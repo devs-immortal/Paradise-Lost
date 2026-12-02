@@ -52,7 +52,7 @@ public abstract class PlayerEntityMixin extends LivingEntity implements Paradise
     @Shadow
     public int experienceLevel;
 
-    public PlayerEntityMixin(EntityType<? extends LivingEntity> type, Level world) {
+    protected PlayerEntityMixin(EntityType<? extends LivingEntity> type, Level world) {
         super(type, world);
     }
 
@@ -151,6 +151,21 @@ public abstract class PlayerEntityMixin extends LivingEntity implements Paradise
         return player.position().add(offset.yRot((float) Math.toRadians(-player.yBodyRot)));
     }
 
+    @Inject(method = "updateSwimming", at = @At("HEAD"), cancellable = true)
+    private void paradiseLost$anchoredDoesNotSwim(CallbackInfo ci) {
+        if (FloatyLeggingsItem.isAnchored((Player) (Object) this)) {
+            this.setSwimming(false);
+            ci.cancel();
+        }
+    }
+
+    @Inject(method = "isSwimming", at = @At("HEAD"), cancellable = true)
+    private void paradiseLost$anchoredIsNotSwimming(CallbackInfoReturnable<Boolean> cir) {
+        if (FloatyLeggingsItem.isAnchored((Player) (Object) this)) {
+            cir.setReturnValue(false);
+        }
+    }
+
     @Inject(method = "travel", at = @At("HEAD"), cancellable = true)
     private void paradiseLost$floatyTravel(Vec3 movementInput, CallbackInfo ci) {
         Player player = (Player) (Object) this;
@@ -213,7 +228,7 @@ public abstract class PlayerEntityMixin extends LivingEntity implements Paradise
                 cir.setReturnValue(false);
             } else {
                 if (fallDistance >= 2.0F) {
-                    awardStat(Stats.FALL_ONE_CM, (int) Math.round((double) fallDistance * 100.0D));
+                    awardStat(Stats.FALL_ONE_CM, (int) Math.round(fallDistance * 100.0D));
                 }
                 cir.setReturnValue(super.causeFallDamage(fallDistance, damageMultiplier, ParadiseLostDamageTypes.of(level(), ParadiseLostDamageTypes.FALL_FROM_PARADISE)));
             }
