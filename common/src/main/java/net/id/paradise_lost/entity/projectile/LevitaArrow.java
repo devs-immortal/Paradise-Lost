@@ -14,9 +14,10 @@ import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
-import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.NotNull;
 
 public class LevitaArrow extends AbstractArrow {
     private static final double CRIT_BURST_RADIUS = 1.5;
@@ -42,15 +43,11 @@ public class LevitaArrow extends AbstractArrow {
         }
     }
 
-    @Override
-    protected void onHit(HitResult result) {
-        boolean crit = this.isCritArrow();
-        double speed = this.getDeltaMovement().length();
-        super.onHit(result);
-        if (!crit || !(this.level() instanceof ServerLevel server)) {
+    private void impact(Vec3 pos, Entity hitEntity) {
+        if (!this.isCritArrow() || !(this.level() instanceof ServerLevel server)) {
             return;
         }
-        Vec3 pos = result.getLocation();
+        double speed = this.getDeltaMovement().length();
         server.sendParticles(ParticleTypes.EXPLOSION, pos.x, pos.y, pos.z, 1, 0.0, 0.0, 0.0, 0.0);
         RandomSource random = this.random;
         for (int i = 0; i < CRIT_BURST_PARTICLES; i++) {
@@ -62,16 +59,27 @@ public class LevitaArrow extends AbstractArrow {
         if (splash <= 0.0F) {
             return;
         }
-        Entity directHit = result.getType() == HitResult.Type.ENTITY ? ((EntityHitResult) result).getEntity() : null;
         Entity owner = this.getOwner();
         AABB area = new AABB(pos, pos).inflate(CRIT_BURST_RADIUS);
         var source = this.damageSources().arrow(this, owner == null ? this : owner);
-        for (Entity entity : server.getEntities(this, area, candidate -> candidate != directHit && candidate != owner && candidate.isAlive())) {
+        for (Entity entity : server.getEntities(this, area, candidate -> candidate != hitEntity && candidate != owner && candidate.isAlive())) {
             if (closestDistanceSqr(entity, pos) > CRIT_BURST_RADIUS * CRIT_BURST_RADIUS) {
                 continue;
             }
             entity.hurt(source, splash);
         }
+    }
+
+    @Override
+    protected void onHitEntity(@NotNull EntityHitResult result) {
+        this.impact(result.getLocation(), result.getEntity());
+        super.onHitEntity(result);
+    }
+
+    @Override
+    protected void onHitBlock(@NotNull BlockHitResult result) {
+        this.impact(result.getLocation(), null);
+        super.onHitBlock(result);
     }
 
     private static double closestDistanceSqr(Entity entity, Vec3 pos) {
