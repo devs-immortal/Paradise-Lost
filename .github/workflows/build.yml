@@ -9,7 +9,7 @@ on:
         type: string
   push:
     branches:
-      - '*/*/master'
+      - $default-branch
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -25,14 +25,11 @@ jobs:
           distribution: microsoft
           java-version: 21
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v6
-
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
       - name: Build with Gradle
-        run: ./gradlew build checkstyleMain
+        run: ./gradlew build
 
       - name: Upload Fabric build
         uses: actions/upload-artifact@v6

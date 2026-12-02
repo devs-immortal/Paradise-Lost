@@ -4,8 +4,8 @@ plugins {
     alias(libs.plugins.moddevgradle)
 }
 
-val modId = providers.gradleProperty("modId").get()
-val sherdsApiVersion = providers.gradleProperty("sherdsApiVersion").get()
+val modId: String by project
+val sherdsApiVersion: String by project
 
 neoForge {
     neoFormVersion = libs.versions.neoform.get()

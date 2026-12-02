@@ -2,16 +2,20 @@ package net.id.paradise_lost.entity;
 
 public interface ParadiseLostEntityExtensions {
 
+    boolean flipped = false;
+    boolean paradiseLostFallen = false;
+    int gravFlipTime = 0;
+
     default int getFlipTime() {
-        return 0;
+        return gravFlipTime;
     }
 
     default boolean getFlipped() {
-        return false;
+        return flipped;
     }
 
     default boolean isParadiseLostFallen() {
-        return false;
+        return paradiseLostFallen;
     }
 
     default void setParadiseLostFallen(boolean value) {

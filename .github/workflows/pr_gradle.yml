@@ -16,16 +16,11 @@ jobs:
           distribution: microsoft
           java-version: 21
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v6
-        with:
-          cache-read-only: false
-
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
       - name: Build with Gradle
-        run: ./gradlew build checkstyleMain
+        run: ./gradlew build
 
       - name: Upload Fabric build
         uses: actions/upload-artifact@v6
@@ -44,3 +39,20 @@ jobs:
             neoforge/build/libs/*.jar
             !neoforge/build/libs/*-sources.jar
           if-no-files-found: error
+
+  checkstyle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: microsoft
+          java-version: 21
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Checkstyle with Gradle
+        run: ./gradlew checkstyleMain

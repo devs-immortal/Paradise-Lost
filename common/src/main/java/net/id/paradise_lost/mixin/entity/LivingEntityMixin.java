@@ -23,6 +23,7 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -33,6 +34,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
@@ -54,14 +56,13 @@ import java.util.Optional;
 import java.util.function.Consumer;
 
 @Mixin(LivingEntity.class)
-public abstract class LivingEntityMixin implements ParadiseLostEntityExtensions {
+public abstract class LivingEntityMixin extends Entity implements ParadiseLostEntityExtensions {
+    private boolean flipped = false;
+    private int gravFlipTime;
 
-    @Unique
-    private boolean paradiseLost$flipped = false;
-
-    @Unique
-    private int paradiseLost$gravFlipTime = 0;
-
+    protected LivingEntityMixin(EntityType<?> type, Level world) {
+        super(type, world);
+    }
 
     @Shadow
     public abstract boolean isDeadOrDying();
@@ -82,23 +83,18 @@ public abstract class LivingEntityMixin implements ParadiseLostEntityExtensions 
 
     @Override
     public boolean getFlipped() {
-        return paradiseLost$flipped;
+        return flipped;
     }
 
     @Override
     public int getFlipTime() {
-        return paradiseLost$gravFlipTime;
+        return gravFlipTime;
     }
 
     @Override
     public void setFlipped() {
-        paradiseLost$flipped = true;
-        paradiseLost$gravFlipTime = 0;
-    }
-
-    @Unique
-    private LivingEntity paradiseLost$self() {
-        return (LivingEntity) (Object) this;
+        flipped = true;
+        gravFlipTime = 0;
     }
 
     @Inject(method = "handleEntityEvent", at = @At("HEAD"), cancellable = true)
@@ -116,12 +112,17 @@ public abstract class LivingEntityMixin implements ParadiseLostEntityExtensions 
         }
     }
 
+    @Override
+    public boolean dampensVibrations() {
+        return FloatyBootsItem.isWearing((LivingEntity) (Object) this) || super.dampensVibrations();
+    }
+
     @ModifyReturnValue(method = "getAttributeValue", at = @At("RETURN"))
     private double paradiseLost$brokenFloatyLeggingsNoArmor(double original, Holder<Attribute> attribute) {
         if (!attribute.is(Attributes.ARMOR)) {
             return original;
         }
-        ItemStack legs = (paradiseLost$self()).getItemBySlot(EquipmentSlot.LEGS);
+        ItemStack legs = ((LivingEntity) (Object) this).getItemBySlot(EquipmentSlot.LEGS);
         if (legs.getItem() instanceof FloatyLeggingsItem leggings && FloatyLeggingsItem.isBroken(legs)) {
             return Math.max(0.0D, original - FloatyLeggingsItem.getDefensePoints(leggings));
         }
@@ -130,7 +131,7 @@ public abstract class LivingEntityMixin implements ParadiseLostEntityExtensions 
 
     @ModifyVariable(method = "calculateFallDamage", at = @At("HEAD"), argsOnly = true, ordinal = 0)
     private float paradiseLost$floatyBootsFeatherFalling(float fallDistance) {
-        if (FloatyBootsItem.isWearing(paradiseLost$self())) {
+        if (FloatyBootsItem.isWearing((LivingEntity) (Object) this)) {
             return Math.max(0.0F, fallDistance - FloatyBootsItem.FEATHER_FALLING_BLOCKS);
         }
         return fallDistance;
@@ -138,16 +139,15 @@ public abstract class LivingEntityMixin implements ParadiseLostEntityExtensions 
 
     @Inject(method = "tick", at = @At("TAIL"))
     private void tick(CallbackInfo ci) {
-        if (paradiseLost$flipped) {
-            paradiseLost$gravFlipTime++;
-            LivingEntity self = paradiseLost$self();
-            if (paradiseLost$gravFlipTime > 20) {
-                paradiseLost$flipped = false;
-                self.fallDistance = 0;
+        if (flipped) {
+            gravFlipTime++;
+            if (gravFlipTime > 20) {
+                flipped = false;
+                this.fallDistance = 0;
             }
-            if (!self.isNoGravity()) {
+            if (!this.isNoGravity()) {
                 Vec3 antiGravity = new Vec3(0, 0.12D, 0);
-                self.setDeltaMovement(self.getDeltaMovement().add(antiGravity));
+                this.setDeltaMovement(this.getDeltaMovement().add(antiGravity));
             }
         }
     }
@@ -179,16 +179,14 @@ public abstract class LivingEntityMixin implements ParadiseLostEntityExtensions 
 
     @Inject(method = "onBelowWorld", at = @At("HEAD"), cancellable = true)
     private void paradiseLost$customVoidDamage(CallbackInfo ci) {
-        LivingEntity self = paradiseLost$self();
-        if (self.level().isClientSide()
-                || self.level().dimension() != ParadiseLostDimension.PARADISE_LOST_WORLD_KEY) {
+        if (this.level().isClientSide() || this.level().dimension() != ParadiseLostDimension.PARADISE_LOST_WORLD_KEY) {
             return;
         }
         if (this.hasEffect(MobEffects.LEVITATION)) {
             ci.cancel();
             return;
         }
-        if (self.isHolding(ItemRegistry.TOTEM_OF_LEVITATION.get())) {
+        if (((LivingEntity) (Object) this).isHolding(ItemRegistry.TOTEM_OF_LEVITATION.get())) {
             return;
         }
         // Escape when paradiseVoidKills is false. When the rule is true (or escape fails),
@@ -200,31 +198,32 @@ public abstract class LivingEntityMixin implements ParadiseLostEntityExtensions 
 
     @Inject(method = "hurt", at = @At("HEAD"), cancellable = true)
     public void damage(DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
-        LivingEntity self = paradiseLost$self();
-        if (!self.isInvulnerableTo(source)
-                && !self.level().isClientSide && !this.isDeadOrDying()) {
-            if (source.is(DamageTypeTags.ALWAYS_MOST_SIGNIFICANT_FALL)) {
+        if (!this.isInvulnerableTo(source) && !this.level().isClientSide && !this.isDeadOrDying()) {
+            if (source.is(DamageTypeTags.IS_FALL)) {
                 float modified = paradiseLost$previewMagicAbsorb(source, amount);
-                if ((modified >= 10.0 || modified >= getHealth()) && MiscUtil.useLevitationTotem(self)) {
-                    self.level().broadcastEntityEvent(self, ParadiseLostEvents.LEVITATION_TOTEM_USED);
-                    self.setDeltaMovement(self.getDeltaMovement().x, 0.6d,
-                            self.getDeltaMovement().z);
-                    self.hurtMarked = true;
+
+                if ((modified >= 10.0 || modified >= getHealth()) && MiscUtil.useLevitationTotem((LivingEntity) (Entity) this)) {
+
+                    level().broadcastEntityEvent(this, ParadiseLostEvents.LEVITATION_TOTEM_USED);
+                    setDeltaMovement(this.getDeltaMovement().x, 0.6d, this.getDeltaMovement().z);
+                    hurtMarked = true;
                     addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 15, 1));
+
                     cir.setReturnValue(false);
                 }
-            } else if (self.level().dimension() == ParadiseLostDimension.PARADISE_LOST_WORLD_KEY
+            } else if (this.level().dimension() == ParadiseLostDimension.PARADISE_LOST_WORLD_KEY
                     && (ParadiseLostVoidEscape.isOutOfWorldDamage(source)
-                    || source == self.level().damageSources().fellOutOfWorld())) {
-                if (MiscUtil.useLevitationTotem(self)) {
-                    self.level().broadcastEntityEvent(self, ParadiseLostEvents.LEVITATION_TOTEM_USED);
-                    self.setDeltaMovement(self.getDeltaMovement().x, 0.6d, self.getDeltaMovement().z);
-                    self.hurtMarked = true;
+                    || source == level().damageSources().fellOutOfWorld())) {
+                if (MiscUtil.useLevitationTotem((LivingEntity) (Entity) this)) {
+
+                    level().broadcastEntityEvent(this, ParadiseLostEvents.LEVITATION_TOTEM_USED);
+                    setDeltaMovement(this.getDeltaMovement().x, 0.6d, this.getDeltaMovement().z);
+                    hurtMarked = true;
                     addEffect(new MobEffectInstance(MobEffects.LEVITATION, 110, 30));
                     addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 320, 1));
 
                     cir.setReturnValue(false);
-                } else if (ParadiseLostVoidEscape.tryEscape(self)) {
+                } else if (ParadiseLostVoidEscape.tryEscape((Entity) (Object) this)) {
                     cir.setReturnValue(false);
                 }
             }
@@ -233,11 +232,10 @@ public abstract class LivingEntityMixin implements ParadiseLostEntityExtensions 
 
     @Unique
     private float paradiseLost$previewMagicAbsorb(DamageSource source, float damageAmount) {
-        LivingEntity self = paradiseLost$self();
         if (source.is(DamageTypeTags.BYPASSES_EFFECTS)) {
             return damageAmount;
         }
-        if (hasEffect(MobEffects.DAMAGE_RESISTANCE) && !source.is(DamageTypeTags.BYPASSES_RESISTANCE)) {
+        if (this.hasEffect(MobEffects.DAMAGE_RESISTANCE) && !source.is(DamageTypeTags.BYPASSES_RESISTANCE)) {
             MobEffectInstance resistance = this.getEffect(MobEffects.DAMAGE_RESISTANCE);
             if (resistance != null) {
                 int reduction = (resistance.getAmplifier() + 1) * 5;
@@ -248,8 +246,8 @@ public abstract class LivingEntityMixin implements ParadiseLostEntityExtensions 
             return damageAmount;
         }
         float protection = 0.0F;
-        if (self.level() instanceof ServerLevel serverLevel) {
-            protection = EnchantmentHelper.getDamageProtection(serverLevel, self, source);
+        if (this.level() instanceof ServerLevel serverLevel) {
+            protection = EnchantmentHelper.getDamageProtection(serverLevel, (LivingEntity) (Object) this, source);
         }
         if (protection > 0.0F) {
             damageAmount = CombatRules.getDamageAfterMagicAbsorb(damageAmount, protection);
@@ -259,7 +257,7 @@ public abstract class LivingEntityMixin implements ParadiseLostEntityExtensions 
 
     @Inject(method = "onEquipItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;gameEvent(Lnet/minecraft/core/Holder;)V"))
     public void onEquipStack(EquipmentSlot slot, ItemStack oldStack, ItemStack newStack, CallbackInfo ci) {
-        if (slot == EquipmentSlot.HEAD && newStack.is(ItemRegistry.XP_CIRCLET.get()) && paradiseLost$self() instanceof Player player) {
+        if (slot == EquipmentSlot.HEAD && newStack.is(ItemRegistry.XP_CIRCLET.get()) && (Object) this instanceof Player player) {
             XpCircletItem.dischargeCirclet(newStack, player);
         }
     }
@@ -267,15 +265,14 @@ public abstract class LivingEntityMixin implements ParadiseLostEntityExtensions 
     @Unique
     @Nullable
     private ItemEntity dropStackInternal(ItemStack stack) {
-        LivingEntity self = paradiseLost$self();
-        Optional<RecipeHolder<SmeltingRecipe>> optional = self.level().getRecipeManager().getRecipeFor(RecipeType.SMELTING,
-                new SingleRecipeInput(stack), self.level());
+        Optional<RecipeHolder<SmeltingRecipe>> optional = this.level().getRecipeManager().getRecipeFor(RecipeType.SMELTING, new SingleRecipeInput(stack), level());
         if (optional.isPresent()) {
-            ItemStack itemStack = ((optional.get()).value()).getResultItem(self.level().registryAccess());
+            ItemStack itemStack = ((optional.get()).value()).getResultItem(level().registryAccess());
             if (!itemStack.isEmpty()) {
-                return self.spawnAtLocation(itemStack.copyWithCount(stack.getCount()), 0.0F);
+                return this.spawnAtLocation(itemStack.copyWithCount(stack.getCount()), 0.0F);
             }
         }
-        return self.spawnAtLocation(stack);
+        return this.spawnAtLocation(stack);
     }
+
 }
