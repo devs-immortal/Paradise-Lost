@@ -16,6 +16,7 @@ public final class ParadiseLostParticleTypes {
     public static final SimpleParticleType LEVITATION_TOTEM = register("levitation_totem");
     public static final SimpleParticleType LIT_CLOUD = register("lit_cloud");
     public static final SimpleParticleType LEVITA_SPARKLE = register("levita_sparkle");
+    public static final SimpleParticleType LEVITA_BURST = register("levita_burst");
 
     private ParadiseLostParticleTypes() {}
 

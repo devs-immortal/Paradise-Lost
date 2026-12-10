@@ -48,7 +48,8 @@ public class LevitaArrow extends AbstractArrow {
             return;
         }
         double speed = this.getDeltaMovement().length();
-        server.sendParticles(ParticleTypes.EXPLOSION, pos.x, pos.y, pos.z, 1, 0.0, 0.0, 0.0, 0.0);
+        double extraHeight = hitEntity == null ? 0.25 : 0.5;
+        server.sendParticles(ParadiseLostParticleTypes.LEVITA_BURST, pos.x, pos.y + extraHeight, pos.z, 1, 0.0, 0.0, 0.0, 0.0);
         RandomSource random = this.random;
         for (int i = 0; i < CRIT_BURST_PARTICLES; i++) {
             Vec3 point = pos.add(randomInsideSphere(random, CRIT_BURST_RADIUS));
