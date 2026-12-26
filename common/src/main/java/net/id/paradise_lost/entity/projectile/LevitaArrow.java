@@ -12,6 +12,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
@@ -55,19 +56,21 @@ public class LevitaArrow extends AbstractArrow {
             Vec3 point = pos.add(randomInsideSphere(random, CRIT_BURST_RADIUS));
             server.sendParticles(ParticleTypes.POOF, point.x, point.y, point.z, 1, 0.0, 0.0, 0.0, 0.0);
         }
-        float regularHit = Mth.ceil(Mth.clamp(speed * this.getBaseDamage(), 0.0, Integer.MAX_VALUE));
-        float splash = regularHit * 0.5F;
-        if (splash <= 0.0F) {
-            return;
-        }
         Entity owner = this.getOwner();
         AABB area = new AABB(pos, pos).inflate(CRIT_BURST_RADIUS);
         var source = this.damageSources().arrow(this, owner == null ? this : owner);
-        for (Entity entity : server.getEntities(this, area, candidate -> candidate != hitEntity && candidate != owner && candidate.isAlive())) {
+        for (Entity entity : server.getEntities(this, area, candidate -> candidate != hitEntity && (owner == null || !owner.isPassengerOfSameVehicle(candidate)) && candidate.isAlive())) {
             if (closestDistanceSqr(entity, pos) > CRIT_BURST_RADIUS * CRIT_BURST_RADIUS) {
                 continue;
             }
-            entity.hurt(source, splash);
+            double damage = this.getBaseDamage();
+            if (this.getWeaponItem() != null) {
+                damage = EnchantmentHelper.modifyDamage(server, this.getWeaponItem(), entity, source, (float) damage);
+            }
+            float regularHit = Mth.ceil(Mth.clamp(speed * damage, 0.0, Integer.MAX_VALUE));
+            if (regularHit > 0.0F) {
+                entity.hurt(source, regularHit * 0.5F);
+            }
         }
     }
 
@@ -75,6 +78,9 @@ public class LevitaArrow extends AbstractArrow {
     protected void onHitEntity(@NotNull EntityHitResult result) {
         this.impact(result.getLocation(), result.getEntity());
         super.onHitEntity(result);
+        if (this.getPierceLevel() <= 0) {
+            this.setCritArrow(false);
+        }
     }
 
     @Override
