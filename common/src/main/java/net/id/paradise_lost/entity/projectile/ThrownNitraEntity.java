@@ -26,8 +26,8 @@ public class ThrownNitraEntity extends ThrowableItemProjectile {
 
     protected void onHit(HitResult hitResult) {
         super.onHit(hitResult);
-        doDamage();
         if (!this.level().isClientSide) {
+            this.doDamage();
             this.level().broadcastEntityEvent(this, (byte) 3);
             this.discard();
         }
@@ -48,6 +48,7 @@ public class ThrownNitraEntity extends ThrowableItemProjectile {
             }
             Vec3 diff = this.position().subtract(e.position()).reverse().normalize();
             e.push(diff.x, diff.y, diff.z);
+            e.hurtMarked = true;
             e.hurt(this.level().damageSources().explosion(this, this.getOwner()), 4);
         }
     }
