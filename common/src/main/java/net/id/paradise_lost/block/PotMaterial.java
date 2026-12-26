@@ -4,10 +4,10 @@ import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 
 public enum PotMaterial implements StringRepresentable {
-    TERRACOTTA("terracotta"),
-    CALCITE("calcite");
+    TERRACOTTA("false"),
+    CALCITE("true");
 
-    public static final EnumProperty<PotMaterial> PROPERTY = EnumProperty.create("paradise_lost_pot", PotMaterial.class);
+    public static final EnumProperty<PotMaterial> PROPERTY = EnumProperty.create("calcite", PotMaterial.class);
 
     private final String name;
 

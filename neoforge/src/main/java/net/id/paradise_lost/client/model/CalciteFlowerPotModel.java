@@ -4,8 +4,6 @@ import net.id.paradise_lost.ModConstants;
 import net.id.paradise_lost.block.PotMaterial;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.renderer.block.model.ItemOverrides;
-import net.minecraft.client.renderer.block.model.ItemTransforms;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.BakedModel;
@@ -14,15 +12,16 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.ChunkRenderTypeSet;
 import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.model.BakedModelWrapper;
 import net.neoforged.neoforge.client.model.data.ModelData;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
 
-public class CalciteFlowerPotModel implements BakedModel {
+public class CalciteFlowerPotModel extends BakedModelWrapper<BakedModel> {
 
     private static final ResourceLocation POT_TEXTURE = ModConstants.locate("block/calcite_flower_pot");
     private static final ResourceLocation SOIL_TEXTURE = ModConstants.locate("block/dirt");
@@ -31,18 +30,15 @@ public class CalciteFlowerPotModel implements BakedModel {
 
     private static final String CALCITE_VARIANT = PotMaterial.PROPERTY.getName() + "=" + PotMaterial.CALCITE.getSerializedName();
 
-    private static final ChunkRenderTypeSet CUTOUT = ChunkRenderTypeSet.of(RenderType.cutout());
-
     private static final int STRIDE = 8;
 
     private static final int UV = 4;
 
-    private final BakedModel wrapped;
     private final TextureAtlasSprite pot;
     private final TextureAtlasSprite soil;
 
     private CalciteFlowerPotModel(BakedModel wrapped, TextureAtlasSprite pot, TextureAtlasSprite soil) {
-        this.wrapped = wrapped;
+        super(wrapped);
         this.pot = pot;
         this.soil = soil;
     }
@@ -86,9 +82,7 @@ public class CalciteFlowerPotModel implements BakedModel {
                 quad.isShade(), quad.hasAmbientOcclusion());
     }
 
-    @Override
-    public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource rand) {
-        List<BakedQuad> quads = this.wrapped.getQuads(state, side, rand);
+    private List<BakedQuad> retextureQuads(List<BakedQuad> quads) {
         List<BakedQuad> out = null;
 
         for (int i = 0; i < quads.size(); i++) {
@@ -114,42 +108,13 @@ public class CalciteFlowerPotModel implements BakedModel {
     }
 
     @Override
-    public ChunkRenderTypeSet getRenderTypes(BlockState state, RandomSource rand, ModelData data) {
-        return CUTOUT;
+    public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, RandomSource rand) {
+        return retextureQuads(this.originalModel.getQuads(state, side, rand));
     }
 
     @Override
-    public boolean useAmbientOcclusion() {
-        return this.wrapped.useAmbientOcclusion();
-    }
-
-    @Override
-    public boolean isGui3d() {
-        return this.wrapped.isGui3d();
-    }
-
-    @Override
-    public boolean usesBlockLight() {
-        return this.wrapped.usesBlockLight();
-    }
-
-    @Override
-    public boolean isCustomRenderer() {
-        return this.wrapped.isCustomRenderer();
-    }
-
-    @Override
-    public TextureAtlasSprite getParticleIcon() {
-        return this.wrapped.getParticleIcon();
-    }
-
-    @Override
-    public ItemTransforms getTransforms() {
-        return this.wrapped.getTransforms();
-    }
-
-    @Override
-    public ItemOverrides getOverrides() {
-        return this.wrapped.getOverrides();
+    public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, RandomSource rand,
+                                    ModelData extraData, @Nullable RenderType renderType) {
+        return retextureQuads(this.originalModel.getQuads(state, side, rand, extraData, renderType));
     }
 }

@@ -45,34 +45,30 @@ public class ModifiedFlowerPotModel extends ForwardingBakedModel {
 
     @Override
     public void emitBlockQuads(BlockAndTintGetter blockView, BlockState state, BlockPos pos, Supplier<RandomSource> randomSupplier, RenderContext context) {
-        if (state.getBlock() instanceof FlowerPotBlock) {
-            QuadEmitter emitter = context.getEmitter();
-
-            boolean shouldReplace = state.hasProperty(PotMaterial.PROPERTY)
-                    && state.getValue(PotMaterial.PROPERTY) == PotMaterial.CALCITE;
-            Function<ResourceLocation, TextureAtlasSprite> atlas = shouldReplace
-                    ? Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
-                    : null;
-
-            for (int i = 0; i <= ModelHelper.NULL_FACE_ID; i++) {
-                final Direction cullFace = ModelHelper.faceFromIndex(i);
-
-                for (BakedQuad q : this.getQuads(state, cullFace, randomSupplier.get())) {
-                    emitter.fromVanilla(q, STANDARD_MATERIAL, cullFace);
-                    if (shouldReplace) {
-                        ResourceLocation sprite = q.getSprite().contents().name();
-                        if (sprite.equals(VANILLA_POT_TEXTURE)) {
-                            emitter.spriteBake(atlas.apply(POT_TEXTURE), MutableQuadView.BAKE_LOCK_UV);
-                        }
-                        if (sprite.equals(VANILLA_SOIL_TEXTURE)) {
-                            emitter.spriteBake(atlas.apply(SOIL_TEXTURE), MutableQuadView.BAKE_LOCK_UV);
-                        }
-                    }
-                    emitter.emit();
-                }
-            }
-        } else {
+        if (!(state.getBlock() instanceof FlowerPotBlock)
+                || !state.hasProperty(PotMaterial.PROPERTY)
+                || state.getValue(PotMaterial.PROPERTY) != PotMaterial.CALCITE) {
             super.emitBlockQuads(blockView, state, pos, randomSupplier, context);
+            return;
+        }
+
+        QuadEmitter emitter = context.getEmitter();
+        Function<ResourceLocation, TextureAtlasSprite> atlas =
+                Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS);
+
+        for (int i = 0; i <= ModelHelper.NULL_FACE_ID; i++) {
+            final Direction cullFace = ModelHelper.faceFromIndex(i);
+
+            for (BakedQuad q : this.getQuads(state, cullFace, randomSupplier.get())) {
+                emitter.fromVanilla(q, STANDARD_MATERIAL, cullFace);
+                ResourceLocation sprite = q.getSprite().contents().name();
+                if (sprite.equals(VANILLA_POT_TEXTURE)) {
+                    emitter.spriteBake(atlas.apply(POT_TEXTURE), MutableQuadView.BAKE_LOCK_UV);
+                } else if (sprite.equals(VANILLA_SOIL_TEXTURE)) {
+                    emitter.spriteBake(atlas.apply(SOIL_TEXTURE), MutableQuadView.BAKE_LOCK_UV);
+                }
+                emitter.emit();
+            }
         }
     }
 }
