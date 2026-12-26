@@ -4,19 +4,28 @@ import net.id.paradise_lost.api.FloatingBlockHelper;
 import net.id.paradise_lost.block.mechanical.LevitaRailBlock;
 import net.id.paradise_lost.entity.MinecartFloatPoseAccess;
 import net.id.paradise_lost.entity.block.FloatingBlockEntity;
+import net.id.paradise_lost.entity.projectile.LevitaArrow;
 import net.id.paradise_lost.registry.BlockRegistry;
+import net.id.paradise_lost.registry.ItemRegistry;
 import net.id.paradise_lost.test.Step;
 import net.id.paradise_lost.util.minecart.MinecartFloatStateHelper;
 import net.id.paradise_lost.util.minecart.MinecartRailLocatorHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.vehicle.AbstractMinecart;
 import net.minecraft.world.entity.vehicle.Minecart;
 import net.minecraft.world.entity.vehicle.MinecartFurnace;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.BaseRailBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -45,6 +54,7 @@ public final class LevitaTests {
     private static int entityId;
     private static int secondId;
     private static int thirdId;
+    private static int fourthId;
     private static int ticks;
     private static double seen;
     private static double speedA;
@@ -1843,6 +1853,115 @@ public final class LevitaTests {
                     return ++ticks >= 30;
                 })
         );
+    }
+
+    @ServerTest("crit levita arrow burst hits nearby mob, spares distant mob, item, and mob behind wall")
+    private static List<Step> critLevitaArrowBurst() {
+        return List.of(
+                setup(world -> {
+                    pos = ahead(6, 0);
+                    Direction side = dir.getClockWise();
+                    fill(world, pos.relative(side, -1), pos.relative(side, 1).above(2), Blocks.STONE.defaultBlockState());
+                    entityId = spawnStationary(world, EntityType.COW, pos.getX() + 1.2, pos.getY(), pos.getZ() - 0.8, false);
+                    secondId = spawnStationary(world, EntityType.COW, pos.getX() + 4.0, pos.getY(), pos.getZ() - 0.8, false);
+                    thirdId = spawnStationary(world, EntityType.COW, pos.getX() + 0.5, pos.getY(), pos.getZ() + 1.5, false);
+                    ItemEntity item = new ItemEntity(world, pos.getX() + 0.5, pos.getY() + 1.5, pos.getZ() - 0.5, new ItemStack(Items.APPLE));
+                    item.setNeverPickUp();
+                    item.setNoGravity(true);
+                    item.setDeltaMovement(Vec3.ZERO);
+                    world.addFreshEntity(item);
+                    fourthId = item.getId();
+
+                    LevitaArrow arrow = new LevitaArrow(world, pos.getX() + 0.5, pos.getY() + 1.5, pos.getZ() - 1.0,
+                            new ItemStack(ItemRegistry.LEVITA_ARROW.get()), null);
+                    arrow.setCritArrow(true);
+                    arrow.setDeltaMovement(0, 0, 2.0);
+                    world.addFreshEntity(arrow);
+                }),
+                Step.run(5, () -> {
+                    ServerLevel world = level();
+                    LivingEntity near = (LivingEntity) world.getEntity(entityId);
+                    LivingEntity far = (LivingEntity) world.getEntity(secondId);
+                    LivingEntity behindWall = (LivingEntity) world.getEntity(thirdId);
+                    Entity item = world.getEntity(fourthId);
+                    List<String> wrong = new ArrayList<>();
+                    expect(wrong, near != null && near.getHealth() < near.getMaxHealth(), "nearby mob was not damaged by burst");
+                    expect(wrong, far != null && far.getHealth() == far.getMaxHealth(), "distant mob was damaged by burst");
+                    expect(wrong, behindWall != null && behindWall.getHealth() == behindWall.getMaxHealth(), "mob behind wall was damaged by burst");
+                    expect(wrong, item != null && item.isAlive(), "dropped item was destroyed by burst");
+                    checkAll(wrong);
+                })
+        );
+    }
+
+    @ServerTest("crit levita arrow headshot bursts at impact height, not feet")
+    private static List<Step> critLevitaArrowHeadshotBurst() {
+        return List.of(
+                setup(world -> {
+                    pos = ahead(6, 0);
+                    spawnStationary(world, EntityType.IRON_GOLEM, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, false);
+                    entityId = spawnStationary(world, EntityType.CHICKEN, pos.getX() + 1.6, pos.getY() + 2.1, pos.getZ() - 0.5, true);
+                    secondId = spawnStationary(world, EntityType.CHICKEN, pos.getX() + 1.6, pos.getY(), pos.getZ() + 0.5, false);
+
+                    LevitaArrow arrow = new LevitaArrow(world, pos.getX() + 0.5, pos.getY() + 2.5, pos.getZ() - 1.0,
+                            new ItemStack(ItemRegistry.LEVITA_ARROW.get()), null);
+                    arrow.setCritArrow(true);
+                    arrow.setDeltaMovement(0, 0, 2.0);
+                    world.addFreshEntity(arrow);
+                }),
+                Step.run(5, () -> {
+                    ServerLevel world = level();
+                    LivingEntity nearHead = (LivingEntity) world.getEntity(entityId);
+                    LivingEntity nearFeet = (LivingEntity) world.getEntity(secondId);
+                    List<String> wrong = new ArrayList<>();
+                    expect(wrong, nearHead != null && nearHead.getHealth() < nearHead.getMaxHealth(), "mob near head was not damaged");
+                    expect(wrong, nearFeet != null && nearFeet.getHealth() == nearFeet.getMaxHealth(), "mob near feet was damaged by headshot");
+                    checkAll(wrong);
+                })
+        );
+    }
+
+    @ServerTest("piercing crit levita arrow does not burst after pierce limit is spent")
+    private static List<Step> piercingLevitaArrowNoExtraBurst() {
+        return List.of(
+                setup(world -> {
+                    pos = ahead(6, 0);
+                    entityId = spawnStationary(world, EntityType.COW, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, false);
+                    secondId = spawnStationary(world, EntityType.COW, pos.getX() + 0.5, pos.getY(), pos.getZ() + 2.5, false);
+                    thirdId = spawnStationary(world, EntityType.COW, pos.getX() + 0.5, pos.getY(), pos.getZ() + 4.5, false);
+                    fourthId = spawnStationary(world, EntityType.COW, pos.getX() + 1.5, pos.getY(), pos.getZ() + 4.5, false);
+
+                    ItemStack crossbow = new ItemStack(Items.CROSSBOW);
+                    crossbow.enchant(world.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.PIERCING), 1);
+                    LevitaArrow arrow = new LevitaArrow(world, pos.getX() + 0.5, pos.getY() + 0.7, pos.getZ() - 1.0,
+                            new ItemStack(ItemRegistry.LEVITA_ARROW.get()), crossbow);
+                    arrow.setCritArrow(true);
+                    arrow.setDeltaMovement(0, 0, 3.0);
+                    world.addFreshEntity(arrow);
+                }),
+                Step.run(10, () -> {
+                    ServerLevel world = level();
+                    LivingEntity first = (LivingEntity) world.getEntity(entityId);
+                    LivingEntity second = (LivingEntity) world.getEntity(secondId);
+                    LivingEntity third = (LivingEntity) world.getEntity(thirdId);
+                    LivingEntity besideThird = (LivingEntity) world.getEntity(fourthId);
+                    List<String> wrong = new ArrayList<>();
+                    expect(wrong, first != null && first.getHealth() < first.getMaxHealth(), "first pierced mob was not damaged");
+                    expect(wrong, second != null && second.getHealth() < second.getMaxHealth(), "second pierced mob was not damaged");
+                    expect(wrong, third != null && third.getHealth() == third.getMaxHealth(), "third mob past pierce limit was damaged");
+                    expect(wrong, besideThird != null && besideThird.getHealth() == besideThird.getMaxHealth(), "mob beside third mob was damaged by extra burst");
+                    checkAll(wrong);
+                })
+        );
+    }
+
+    private static int spawnStationary(ServerLevel world, EntityType<? extends Mob> type, double x, double y, double z, boolean noGravity) {
+        Mob mob = type.create(world);
+        mob.setNoAi(true);
+        mob.setNoGravity(noGravity);
+        mob.moveTo(x, y, z, 0, 0);
+        world.addFreshEntity(mob);
+        return mob.getId();
     }
 
     private static Step setup(Consumer<ServerLevel> builder) {
