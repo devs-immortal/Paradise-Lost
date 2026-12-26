@@ -14,6 +14,8 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tier;
@@ -47,8 +49,8 @@ public class SoulSwordItem extends SwordItem {
             var newSouls = new LinkedList<>(current.soulIds());
             boolean gainedSoul = false;
 
-            var entityName = target.getType().getDescriptionId();
-            if (!newSouls.contains(entityName)) {
+            var entityName = getSoulId(target);
+            if (!entityName.isBlank() && !newSouls.contains(entityName)) {
                 newSouls.add(entityName);
                 gainedSoul = true;
 
@@ -95,5 +97,15 @@ public class SoulSwordItem extends SwordItem {
 
     private void playCollectEffects(Level world, BlockPos pos) {
         world.playSound(null, pos, ParadiseLostSoundEvents.SOUL_BLADE_HARVEST, SoundSource.PLAYERS, 1.5F, 0.0F);
+    }
+
+    private static String getSoulId(LivingEntity target) {
+        if (target instanceof Player player) {
+            return "player:" + player.getUUID();
+        }
+        if (target instanceof Mob) {
+            return target.getType().getDescriptionId();
+        }
+        return "";
     }
 }
