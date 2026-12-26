@@ -6,13 +6,13 @@ import net.id.paradise_lost.registry.ItemRegistry;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
@@ -44,28 +44,27 @@ public class LevitaArrow extends AbstractArrow {
         }
     }
 
-    private void impact(Vec3 pos, Entity hitEntity) {
-        if (!this.isCritArrow() || !(this.level() instanceof ServerLevel server)) {
+    private void impact(Vec3 pos, Entity hitEntity, double speed) {
+        if (!(this.level() instanceof ServerLevel server)) {
             return;
         }
-        double speed = this.getDeltaMovement().length();
-        double extraHeight = hitEntity == null ? 0.25 : 0.5;
-        server.sendParticles(ParadiseLostParticleTypes.LEVITA_BURST, pos.x, pos.y + extraHeight, pos.z, 1, 0.0, 0.0, 0.0, 0.0);
-        RandomSource random = this.random;
-        for (int i = 0; i < CRIT_BURST_PARTICLES; i++) {
-            Vec3 point = pos.add(randomInsideSphere(random, CRIT_BURST_RADIUS));
-            server.sendParticles(ParticleTypes.POOF, point.x, point.y, point.z, 1, 0.0, 0.0, 0.0, 0.0);
-        }
+        server.sendParticles(ParadiseLostParticleTypes.LEVITA_BURST, pos.x, pos.y, pos.z, 1, 0.0, 0.0, 0.0, 0.0);
+        double spread = CRIT_BURST_RADIUS * 0.45;
+        server.sendParticles(ParticleTypes.POOF, pos.x, pos.y, pos.z, CRIT_BURST_PARTICLES, spread, spread, spread, 0.0);
         Entity owner = this.getOwner();
         AABB area = new AABB(pos, pos).inflate(CRIT_BURST_RADIUS);
         var source = this.damageSources().arrow(this, owner == null ? this : owner);
-        for (Entity entity : server.getEntities(this, area, candidate -> candidate != hitEntity && (owner == null || !owner.isPassengerOfSameVehicle(candidate)) && candidate.isAlive())) {
-            if (closestDistanceSqr(entity, pos) > CRIT_BURST_RADIUS * CRIT_BURST_RADIUS) {
+        ItemStack weapon = this.getWeaponItem();
+        double radiusSqr = CRIT_BURST_RADIUS * CRIT_BURST_RADIUS;
+        for (Entity entity : server.getEntities(this, area, candidate -> candidate != hitEntity
+                && candidate.canBeHitByProjectile()
+                && (owner == null || !owner.isPassengerOfSameVehicle(candidate)))) {
+            if (entity.getBoundingBox().distanceToSqr(pos) > radiusSqr || Explosion.getSeenPercent(pos, entity) == 0.0F) {
                 continue;
             }
             double damage = this.getBaseDamage();
-            if (this.getWeaponItem() != null) {
-                damage = EnchantmentHelper.modifyDamage(server, this.getWeaponItem(), entity, source, (float) damage);
+            if (weapon != null) {
+                damage = EnchantmentHelper.modifyDamage(server, weapon, entity, source, (float) damage);
             }
             float regularHit = Mth.ceil(Mth.clamp(speed * damage, 0.0, Integer.MAX_VALUE));
             if (regularHit > 0.0F) {
@@ -76,37 +75,33 @@ public class LevitaArrow extends AbstractArrow {
 
     @Override
     protected void onHitEntity(@NotNull EntityHitResult result) {
-        this.impact(result.getLocation(), result.getEntity());
+        boolean crit = this.isCritArrow();
+        double speed = this.getDeltaMovement().length();
+        Entity hitEntity = result.getEntity();
+        Vec3 hitPos = null;
+        if (crit) {
+            AABB hitBox = hitEntity.getBoundingBox().inflate(0.3);
+            Vec3 start = this.position();
+            hitPos = hitBox.contains(start)
+                    ? start
+                    : hitBox.clip(start, start.add(this.getDeltaMovement())).orElseGet(() -> hitEntity.getBoundingBox().getCenter());
+        }
         super.onHitEntity(result);
         if (this.getPierceLevel() <= 0) {
             this.setCritArrow(false);
+        }
+        if (crit && (this.getPierceLevel() <= 0 || !this.isRemoved())) {
+            this.impact(hitPos, hitEntity, speed);
         }
     }
 
     @Override
     protected void onHitBlock(@NotNull BlockHitResult result) {
-        this.impact(result.getLocation(), null);
+        if (this.isCritArrow()) {
+            Vec3 pos = result.getLocation().add(Vec3.atLowerCornerOf(result.getDirection().getNormal()).scale(0.05));
+            this.impact(pos, null, this.getDeltaMovement().length());
+        }
         super.onHitBlock(result);
-    }
-
-    private static double closestDistanceSqr(Entity entity, Vec3 pos) {
-        AABB box = entity.getBoundingBox();
-        double x = Mth.clamp(pos.x, box.minX, box.maxX);
-        double y = Mth.clamp(pos.y, box.minY, box.maxY);
-        double z = Mth.clamp(pos.z, box.minZ, box.maxZ);
-        return pos.distanceToSqr(x, y, z);
-    }
-
-    private static Vec3 randomInsideSphere(RandomSource random, double radius) {
-        double x;
-        double y;
-        double z;
-        do {
-            x = random.nextDouble() * 2.0 - 1.0;
-            y = random.nextDouble() * 2.0 - 1.0;
-            z = random.nextDouble() * 2.0 - 1.0;
-        } while (x * x + y * y + z * z > 1.0);
-        return new Vec3(x * radius, y * radius, z * radius);
     }
 
     @Override
