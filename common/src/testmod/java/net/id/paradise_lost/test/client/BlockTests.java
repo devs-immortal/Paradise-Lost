@@ -396,6 +396,33 @@ public final class BlockTests {
         );
     }
 
+    @ClientTest(value = "breaking a planted calcite pot drops calcite pot and flower", group = "Flower pot")
+    private static List<Step> calcitePlantedFlowerPotDrops() {
+        return List.of(
+                Step.run(0, () -> onServer(server -> {
+                    ServerPlayer player = player(server);
+                    pos = ahead(player, 2, 0);
+                    player.serverLevel().setBlockAndUpdate(pos, BlockRegistry.CALCITE_FLOWER_POT.get().defaultBlockState());
+                    hold(player, BlockRegistry.ANCIENT_FLOWER.get().asItem(), 1);
+                })),
+                Step.run(10, () -> useOn(pos)),
+                Step.until("flower potted in calcite", 20, () -> fromServer(server -> {
+                    BlockState state = world(server).getBlockState(pos);
+                    return state.is(BlockRegistry.POTTED_ANCIENT_FLOWER.get())
+                            && state.getValue(PotMaterial.PROPERTY) == PotMaterial.CALCITE;
+                })),
+                Step.run(0, () -> onServer(server -> {
+                    ServerPlayer player = player(server);
+                    player.gameMode.destroyBlock(pos);
+                    Map<Item, Integer> drops = drops(player.serverLevel(), pos);
+                    check(drops.equals(Map.of(
+                            BlockRegistry.CALCITE_FLOWER_POT.get().asItem(), 1,
+                            BlockRegistry.ANCIENT_FLOWER.get().asItem(), 1
+                    )), "planted calcite pot dropped " + describe(drops));
+                }))
+        );
+    }
+
     @ClientTest(value = "vanilla pot still works with a Paradise Lost flower", group = "Flower pot")
     private static List<Step> vanillaFlowerPot() {
         return List.of(
