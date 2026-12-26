@@ -117,12 +117,11 @@ loom {
 
     runs {
         configureEach {
-            runDir("runs/$name")
-            ideConfigGenerated(true)
-            vmArgs(debugJvmArgs)
-            configName = "Fabric ${name.capitalized()}"
-            preferGradleTask = true
+            runDirectory = file("runs/$name")
             generateRunConfig = true
+            preferGradleTask = true
+            jvmArguments.addAll(debugJvmArgs)
+            displayName = "Fabric ${name.capitalized()}"
         }
 
         named("client") {
