@@ -18,7 +18,7 @@ public class LevitaBurstParticle extends TextureSheetParticle {
         this.rCol = f;
         this.gCol = f;
         this.bCol = f;
-        this.quadSize = 2.0F * (1.0F - (float)quadSizeMultiplier * 0.5F);
+        this.quadSize = 2.0F * (1.0F - (float) quadSizeMultiplier * 0.5F);
         this.sprites = sprites;
         this.setSpriteFromAge(sprites);
     }
