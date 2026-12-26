@@ -57,8 +57,12 @@ import java.util.function.Consumer;
 
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin extends Entity implements ParadiseLostEntityExtensions {
-    private boolean flipped = false;
-    private int gravFlipTime;
+
+    @Unique
+    private boolean paradiseLost$flipped = false;
+
+    @Unique
+    private int paradiseLost$gravFlipTime = 0;
 
     protected LivingEntityMixin(EntityType<?> type, Level world) {
         super(type, world);
@@ -83,18 +87,18 @@ public abstract class LivingEntityMixin extends Entity implements ParadiseLostEn
 
     @Override
     public boolean getFlipped() {
-        return flipped;
+        return paradiseLost$flipped;
     }
 
     @Override
     public int getFlipTime() {
-        return gravFlipTime;
+        return paradiseLost$gravFlipTime;
     }
 
     @Override
     public void setFlipped() {
-        flipped = true;
-        gravFlipTime = 0;
+        paradiseLost$flipped = true;
+        paradiseLost$gravFlipTime = 0;
     }
 
     @Inject(method = "handleEntityEvent", at = @At("HEAD"), cancellable = true)
@@ -110,11 +114,6 @@ public abstract class LivingEntityMixin extends Entity implements ParadiseLostEn
         if ((Object) this instanceof Player player) {
             ((ParadiseLostEntityExtensions) player).isFloatyAnchored();
         }
-    }
-
-    @Override
-    public boolean dampensVibrations() {
-        return FloatyBootsItem.isWearing((LivingEntity) (Object) this) || super.dampensVibrations();
     }
 
     @ModifyReturnValue(method = "getAttributeValue", at = @At("RETURN"))
@@ -139,10 +138,10 @@ public abstract class LivingEntityMixin extends Entity implements ParadiseLostEn
 
     @Inject(method = "tick", at = @At("TAIL"))
     private void tick(CallbackInfo ci) {
-        if (flipped) {
-            gravFlipTime++;
-            if (gravFlipTime > 20) {
-                flipped = false;
+        if (paradiseLost$flipped) {
+            paradiseLost$gravFlipTime++;
+            if (paradiseLost$gravFlipTime > 20) {
+                paradiseLost$flipped = false;
                 this.fallDistance = 0;
             }
             if (!this.isNoGravity()) {
@@ -191,7 +190,7 @@ public abstract class LivingEntityMixin extends Entity implements ParadiseLostEn
         }
         // Escape when paradiseVoidKills is false. When the rule is true (or escape fails),
         // leave vanilla void damage alone.
-        if (ParadiseLostVoidEscape.tryEscape((Entity) (Object) this)) {
+        if (ParadiseLostVoidEscape.tryEscape(this)) {
             ci.cancel();
         }
     }
@@ -201,21 +200,17 @@ public abstract class LivingEntityMixin extends Entity implements ParadiseLostEn
         if (!this.isInvulnerableTo(source) && !this.level().isClientSide && !this.isDeadOrDying()) {
             if (source.is(DamageTypeTags.IS_FALL)) {
                 float modified = paradiseLost$previewMagicAbsorb(source, amount);
-
-                if ((modified >= 10.0 || modified >= getHealth()) && MiscUtil.useLevitationTotem((LivingEntity) (Entity) this)) {
-
+                if ((modified >= 10.0 || modified >= getHealth()) && MiscUtil.useLevitationTotem((LivingEntity) (Object) this)) {
                     level().broadcastEntityEvent(this, ParadiseLostEvents.LEVITATION_TOTEM_USED);
                     setDeltaMovement(this.getDeltaMovement().x, 0.6d, this.getDeltaMovement().z);
                     hurtMarked = true;
                     addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 15, 1));
-
                     cir.setReturnValue(false);
                 }
             } else if (this.level().dimension() == ParadiseLostDimension.PARADISE_LOST_WORLD_KEY
                     && (ParadiseLostVoidEscape.isOutOfWorldDamage(source)
                     || source == level().damageSources().fellOutOfWorld())) {
-                if (MiscUtil.useLevitationTotem((LivingEntity) (Entity) this)) {
-
+                if (MiscUtil.useLevitationTotem((LivingEntity) (Object) this)) {
                     level().broadcastEntityEvent(this, ParadiseLostEvents.LEVITATION_TOTEM_USED);
                     setDeltaMovement(this.getDeltaMovement().x, 0.6d, this.getDeltaMovement().z);
                     hurtMarked = true;
@@ -223,7 +218,7 @@ public abstract class LivingEntityMixin extends Entity implements ParadiseLostEn
                     addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 320, 1));
 
                     cir.setReturnValue(false);
-                } else if (ParadiseLostVoidEscape.tryEscape((Entity) (Object) this)) {
+                } else if (ParadiseLostVoidEscape.tryEscape(this)) {
                     cir.setReturnValue(false);
                 }
             }
@@ -235,7 +230,7 @@ public abstract class LivingEntityMixin extends Entity implements ParadiseLostEn
         if (source.is(DamageTypeTags.BYPASSES_EFFECTS)) {
             return damageAmount;
         }
-        if (this.hasEffect(MobEffects.DAMAGE_RESISTANCE) && !source.is(DamageTypeTags.BYPASSES_RESISTANCE)) {
+        if (hasEffect(MobEffects.DAMAGE_RESISTANCE) && !source.is(DamageTypeTags.BYPASSES_RESISTANCE)) {
             MobEffectInstance resistance = this.getEffect(MobEffects.DAMAGE_RESISTANCE);
             if (resistance != null) {
                 int reduction = (resistance.getAmplifier() + 1) * 5;
@@ -265,7 +260,8 @@ public abstract class LivingEntityMixin extends Entity implements ParadiseLostEn
     @Unique
     @Nullable
     private ItemEntity dropStackInternal(ItemStack stack) {
-        Optional<RecipeHolder<SmeltingRecipe>> optional = this.level().getRecipeManager().getRecipeFor(RecipeType.SMELTING, new SingleRecipeInput(stack), level());
+        Optional<RecipeHolder<SmeltingRecipe>> optional = this.level().getRecipeManager().getRecipeFor(
+                RecipeType.SMELTING, new SingleRecipeInput(stack), level());
         if (optional.isPresent()) {
             ItemStack itemStack = ((optional.get()).value()).getResultItem(level().registryAccess());
             if (!itemStack.isEmpty()) {
@@ -274,5 +270,4 @@ public abstract class LivingEntityMixin extends Entity implements ParadiseLostEn
         }
         return this.spawnAtLocation(stack);
     }
-
 }

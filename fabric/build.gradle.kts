@@ -119,6 +119,7 @@ loom {
         configureEach {
             runDirectory = file("runs/$name")
             generateRunConfig = true
+            preferGradleTask = true
             jvmArguments.addAll(debugJvmArgs)
             displayName = "Fabric ${name.capitalized()}"
         }
