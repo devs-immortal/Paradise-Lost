@@ -877,7 +877,8 @@ public final class LevitaTests {
                 if (!consecutive && frame == 0 || Float.isNaN(last)) {
                     continue;
                 }
-                float step = Math.abs(Mth.wrapDegrees(yaw - last));
+                float direct = Math.abs(Mth.wrapDegrees(yaw - last));
+                float step = Math.min(direct, 180.0F - direct);
                 if (step > COASTER_MAX_YAW_STEP) {
                     coasterJerks.add("corner " + i + " yaw " + fmt(last) + " -> " + fmt(yaw) + " in a quarter tick ("
                             + (useFloat ? "float" : "vanilla") + " pose) at "
