@@ -11,7 +11,6 @@ import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -25,15 +24,10 @@ public class ThrownNitraEntity extends ThrowableItemProjectile {
         super(EntityRegistry.THROWN_NITRA.get(), owner, world);
     }
 
-    protected void onHitEntity(EntityHitResult entityHitResult) {
-        super.onHitEntity(entityHitResult);
-        doDamage();
-    }
-
     protected void onHit(HitResult hitResult) {
         super.onHit(hitResult);
-        doDamage();
         if (!this.level().isClientSide) {
+            this.doDamage();
             this.level().broadcastEntityEvent(this, (byte) 3);
             this.discard();
         }
@@ -54,7 +48,8 @@ public class ThrownNitraEntity extends ThrowableItemProjectile {
             }
             Vec3 diff = this.position().subtract(e.position()).reverse().normalize();
             e.push(diff.x, diff.y, diff.z);
-            e.hurt(this.level().damageSources().explosion(null, e), 2);
+            e.hurtMarked = true;
+            e.hurt(this.level().damageSources().explosion(this, this.getOwner()), 4);
         }
     }
 

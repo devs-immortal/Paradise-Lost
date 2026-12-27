@@ -45,5 +45,13 @@ public class ParadiseLostParticleDescriptionProvider extends ParticleDescription
                 ModConstants.locate("levita_sparkle_3"),
                 ModConstants.locate("levita_sparkle_4"),
                 ModConstants.locate("levita_sparkle_5"));
+        spriteSet(ParadiseLostParticleTypes.LEVITA_BURST,
+                ModConstants.locate("levita_burst_0"),
+                ModConstants.locate("levita_burst_1"),
+                ModConstants.locate("levita_burst_2"),
+                ModConstants.locate("levita_burst_3"),
+                ModConstants.locate("levita_burst_4"),
+                ModConstants.locate("levita_burst_5"),
+                ModConstants.locate("levita_burst_6"));
     }
 }

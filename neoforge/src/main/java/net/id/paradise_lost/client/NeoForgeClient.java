@@ -78,6 +78,7 @@ public class NeoForgeClient {
         event.registerSpriteSet(ParadiseLostParticleTypes.LEVITATION_TOTEM, LevitationTotemParticle.DefaultFactory::new);
         event.registerSpriteSet(ParadiseLostParticleTypes.LIT_CLOUD, LitCloudParticle.DefaultFactory::new);
         event.registerSpriteSet(ParadiseLostParticleTypes.LEVITA_SPARKLE, LevitaSparkleParticle.DefaultFactory::new);
+        event.registerSpriteSet(ParadiseLostParticleTypes.LEVITA_BURST, LevitaBurstParticle.DefaultFactory::new);
     }
 
     private static void registerScreens(RegisterMenuScreensEvent event) {

@@ -37,12 +37,13 @@
     "server.ServerPlayNetworkHandlerMixin",
     "server.ServerWorldMixin",
     "util.SlotAccessor",
+    "util.VibrationMixin",
     "world.gen.SurfaceBuilderMixin",
     "world.gen.structure.JigsawStructureMixin"
   ],
   "client": [
     "client.ClientWorldMixin",
-    "client.network.ClientPlayerEntityMixin",
+    "entity.ClientPlayerEntityMixin",
     "client.network.ClientPlayNetworkHandlerMixin",
     "client.render.BackgroundRendererMixin",
     "client.render.ClientWorldPropertiesMixin",
