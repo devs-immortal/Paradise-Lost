@@ -619,4 +619,21 @@ public final class MinecartFloatRenderHelper {
         }
         return MinecartRailLocatorHelper.isUnsettledAboveFlatRail(cart);
     }
+
+    public static double adjustClientRailLookupY(AbstractMinecart cart, double x, double y, double z) {
+        if (!cart.level().isClientSide()
+                || MinecartFloatPoseHelper.POS_CAPTURE_BYPASS.get() > 0
+                || !MinecartFloatStateHelper.isFloating(cart)
+                || MinecartFloatStateHelper.isOffRail(cart)) {
+            return y;
+        }
+        if (MinecartRailLocatorHelper.railAtOrBelow(cart.level(), x, y, z) != null) {
+            return y;
+        }
+        BlockPos above = BlockPos.containing(x, y, z).above();
+        if (BaseRailBlock.isRail(cart.level().getBlockState(above)) && above.getY() - y <= 0.3D) {
+            return above.getY();
+        }
+        return y;
+    }
 }
