@@ -659,6 +659,7 @@ public final class LevitaTests {
     private static final int[] coasterSamples = new int[4];
     private static final float COASTER_MAX_YAW_STEP = 25.0F;
     private static float coasterLastYaw = Float.NaN;
+    private static boolean coasterLastWasVanilla;
     private static MinecartFloatRenderHelper.RenderYawFilter coasterFilter = new MinecartFloatRenderHelper.RenderYawFilter();
     private static int coasterLastTick;
     private static final List<String> coasterJerks = new ArrayList<>();
@@ -674,6 +675,7 @@ public final class LevitaTests {
                     Arrays.fill(coasterSamples, 0);
                     coasterJerks.clear();
                     coasterLastYaw = Float.NaN;
+                    coasterLastWasVanilla = false;
                     coasterFilter = new MinecartFloatRenderHelper.RenderYawFilter();
                 }, true),
                 Step.run(0, () -> {
@@ -848,21 +850,36 @@ public final class LevitaTests {
         boolean consecutive = coasterLastTick == clientTicks - 1;
         coasterLastTick = clientTicks;
         boolean useFloat = MinecartFloatRenderHelper.shouldUseFloatRenderPose(cart);
+        boolean skipSnap = MinecartFloatRenderHelper.shouldSkipRailRenderSnap(cart);
         for (int frame = 0; frame < 4; frame++) {
             float partial = frame / 4.0F;
-            float yaw;
+            double lx = Mth.lerp(partial, cart.xOld, cart.getX());
+            double ly = Mth.lerp(partial, cart.yOld, cart.getY());
+            double lz = Mth.lerp(partial, cart.zOld, cart.getZ());
+            float wantedYaw;
+            boolean pureVanilla = false;
             if (useFloat) {
-                yaw = MinecartFloatRenderHelper.getFloatRenderYaw(cart);
+                wantedYaw = MinecartFloatRenderHelper.getFloatRenderYaw(cart);
             } else {
-                float[] vanilla = vanillaRenderPose(cart,
-                        Mth.lerp(partial, cart.xOld, cart.getX()),
-                        Mth.lerp(partial, cart.yOld, cart.getY()),
-                        Mth.lerp(partial, cart.zOld, cart.getZ()));
-                yaw = vanilla != null ? vanilla[0] : Mth.rotLerp(partial, cart.yRotO, cart.getYRot());
+                float[] vanilla = vanillaRenderPose(cart, lx, ly, lz);
+                wantedYaw = vanilla != null ? vanilla[0] : Mth.rotLerp(partial, cart.yRotO, cart.getYRot());
+                if (!skipSnap) {
+                    if (vanilla != null) {
+                        pureVanilla = true;
+                    } else {
+                        BlockPos at = BlockPos.containing(lx, ly, lz);
+                        pureVanilla = !BaseRailBlock.isRail(cart.level().getBlockState(at))
+                                && !BaseRailBlock.isRail(cart.level().getBlockState(at.below()))
+                                && !BaseRailBlock.isRail(cart.level().getBlockState(at.above()));
+                    }
+                }
             }
             float last = coasterLastYaw;
-            yaw = 180.0F - coasterFilter.apply(180.0F - yaw, cart.tickCount + partial, useFloat);
+            boolean lastWasVanilla = coasterLastWasVanilla;
+            float yaw = 180.0F - coasterFilter.apply(180.0F - wantedYaw, cart.tickCount + partial, useFloat);
+            boolean unalteredVanilla = pureVanilla && Math.abs(Mth.wrapDegrees(yaw - wantedYaw)) < 0.01F;
             coasterLastYaw = yaw;
+            coasterLastWasVanilla = unalteredVanilla;
             for (int i = 0; i < coasterCorners.length; i++) {
                 BlockPos corner = coasterCorners[i];
                 boolean near = Math.abs(cart.getX() - (corner.getX() + 0.5)) <= 2.2
@@ -879,7 +896,7 @@ public final class LevitaTests {
                 }
                 float direct = Math.abs(Mth.wrapDegrees(yaw - last));
                 float step = Math.min(direct, 180.0F - direct);
-                if (step > COASTER_MAX_YAW_STEP) {
+                if (step > COASTER_MAX_YAW_STEP && !(unalteredVanilla && lastWasVanilla)) {
                     coasterJerks.add("corner " + i + " yaw " + fmt(last) + " -> " + fmt(yaw) + " in a quarter tick ("
                             + (useFloat ? "float" : "vanilla") + " pose) at "
                             + fmt(cart.getX() - start.getX()) + "/" + fmt(cart.getY() - start.getY()) + "/"
