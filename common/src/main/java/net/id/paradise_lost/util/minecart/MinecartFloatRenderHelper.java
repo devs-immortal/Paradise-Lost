@@ -602,6 +602,10 @@ public final class MinecartFloatRenderHelper {
         if (MinecartFloatStateHelper.isOffRail(cart)) {
             return true;
         }
+        BlockPos under = MinecartRailLocatorHelper.railAtOrBelow(cart.level(), cart.getX(), cart.getY(), cart.getZ());
+        if (under != null && cart.getY() - under.getY() <= 0.8D && isRidingCurveLikeVanilla(cart)) {
+            return false;
+        }
         BlockPos railPos = MinecartRailLocatorHelper.findRailPos(cart);
         if (railPos != null && MinecartRailLocatorHelper.isMidairAboveRail(cart, railPos, false)) {
             return true;
@@ -614,5 +618,22 @@ public final class MinecartFloatRenderHelper {
             return true;
         }
         return MinecartRailLocatorHelper.isUnsettledAboveFlatRail(cart);
+    }
+
+    public static double adjustClientRailLookupY(AbstractMinecart cart, double x, double y, double z) {
+        if (!cart.level().isClientSide()
+                || MinecartFloatPoseHelper.POS_CAPTURE_BYPASS.get() > 0
+                || !MinecartFloatStateHelper.isFloating(cart)
+                || MinecartFloatStateHelper.isOffRail(cart)) {
+            return y;
+        }
+        if (MinecartRailLocatorHelper.railAtOrBelow(cart.level(), x, y, z) != null) {
+            return y;
+        }
+        BlockPos above = BlockPos.containing(x, y, z).above();
+        if (BaseRailBlock.isRail(cart.level().getBlockState(above)) && above.getY() - y <= 0.3D) {
+            return above.getY();
+        }
+        return y;
     }
 }

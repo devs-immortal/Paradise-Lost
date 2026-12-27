@@ -154,16 +154,28 @@ public abstract class AbstractMinecartEntityMixin extends VehicleEntity implemen
      */
     @Inject(method = "getPos(DDD)Lnet/minecraft/world/phys/Vec3;", at = @At("HEAD"), cancellable = true)
     private void paradiseLost$skipFloatingRailSnap(double x, double y, double z, CallbackInfoReturnable<Vec3> cir) {
-        if (MinecartFloatRenderHelper.shouldSkipRailRenderSnap((AbstractMinecart) (Object) this)) {
+        AbstractMinecart cart = (AbstractMinecart) (Object) this;
+        if (MinecartFloatRenderHelper.shouldSkipRailRenderSnap(cart)) {
             cir.setReturnValue(null);
+            return;
+        }
+        double adjustedY = MinecartFloatRenderHelper.adjustClientRailLookupY(cart, x, y, z);
+        if (adjustedY != y) {
+            cir.setReturnValue(cart.getPos(x, adjustedY, z));
         }
     }
 
     @Inject(method = "getPosOffs(DDDD)Lnet/minecraft/world/phys/Vec3;", at = @At("HEAD"), cancellable = true)
     private void paradiseLost$skipFloatingRailOffs(
             double x, double y, double z, double offset, CallbackInfoReturnable<Vec3> cir) {
-        if (MinecartFloatRenderHelper.shouldSkipRailRenderSnap((AbstractMinecart) (Object) this)) {
+        AbstractMinecart cart = (AbstractMinecart) (Object) this;
+        if (MinecartFloatRenderHelper.shouldSkipRailRenderSnap(cart)) {
             cir.setReturnValue(null);
+            return;
+        }
+        double adjustedY = MinecartFloatRenderHelper.adjustClientRailLookupY(cart, x, y, z);
+        if (adjustedY != y) {
+            cir.setReturnValue(cart.getPosOffs(x, adjustedY, z, offset));
         }
     }
 
