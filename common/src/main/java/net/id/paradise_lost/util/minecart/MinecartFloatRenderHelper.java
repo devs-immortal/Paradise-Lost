@@ -602,6 +602,10 @@ public final class MinecartFloatRenderHelper {
         if (MinecartFloatStateHelper.isOffRail(cart)) {
             return true;
         }
+        BlockPos under = MinecartRailLocatorHelper.railAtOrBelow(cart.level(), cart.getX(), cart.getY(), cart.getZ());
+        if (under != null && cart.getY() - under.getY() <= 0.8D && isRidingCurveLikeVanilla(cart)) {
+            return false;
+        }
         BlockPos railPos = MinecartRailLocatorHelper.findRailPos(cart);
         if (railPos != null && MinecartRailLocatorHelper.isMidairAboveRail(cart, railPos, false)) {
             return true;
