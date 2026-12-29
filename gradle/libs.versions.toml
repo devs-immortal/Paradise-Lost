@@ -41,6 +41,7 @@
     plugin-idea-ext                 = "1.4.1"
     plugin-mixin                    = "0.7.+"
     plugin-loom                     = "1.17-SNAPSHOT"
+    plugin-spotless                 = "8.12.0"
 
 # See the below link for more information about version catalogues
 # https://docs.gradle.org/current/userguide/version_catalogs.html
@@ -79,3 +80,4 @@
 # Misc
     ideaext                 = { id = "org.jetbrains.gradle.plugin.idea-ext",    version.ref = "plugin-idea-ext" }
     mixin                   = { id = "org.spongepowered.mixin",                 version.ref = "plugin-mixin" }
+    spotless                = { id = "com.diffplug.spotless",                   version.ref = "plugin-spotless" }
