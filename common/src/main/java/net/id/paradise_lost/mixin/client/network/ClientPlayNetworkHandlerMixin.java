@@ -1,8 +1,8 @@
 package net.id.paradise_lost.mixin.client.network;
 
-import net.id.paradise_lost.particle.ParadiseLostParticleTypes;
 import net.id.paradise_lost.client.rendering.util.ParadiseLostEvents;
 import net.id.paradise_lost.client.sound.LevitaMovingMinecartSoundInstance;
+import net.id.paradise_lost.particle.ParadiseLostParticleTypes;
 import net.id.paradise_lost.registry.ItemRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientCommonPacketListenerImpl;
@@ -33,18 +33,18 @@ public abstract class ClientPlayNetworkHandlerMixin extends ClientCommonPacketLi
     @Inject(method = "postAddEntitySoundInstance", at = @At("HEAD"))
     private void playSpawnSound(Entity entity, CallbackInfo ci) {
         if (entity instanceof AbstractMinecart abstractMinecartEntity) {
-            this.minecraft.getSoundManager().play(new LevitaMovingMinecartSoundInstance(abstractMinecartEntity, false));
+            minecraft.getSoundManager().play(new LevitaMovingMinecartSoundInstance(abstractMinecartEntity, false));
         }
     }
 
     @Inject(method = "handleEntityEvent", at = @At("RETURN"))
     public void onEntityStatus(ClientboundEntityEventPacket packet, CallbackInfo ci) {
-        Entity entity = packet.getEntity(this.level);
+        Entity entity = packet.getEntity(level);
         if (entity != null && packet.getEventId() == ParadiseLostEvents.LEVITATION_TOTEM_USED) {
-            this.minecraft.particleEngine.createTrackingEmitter(entity, ParadiseLostParticleTypes.LEVITATION_TOTEM, 30);
-            this.level.playLocalSound(entity.getX(), entity.getY(), entity.getZ(), SoundEvents.TOTEM_USE, entity.getSoundSource(), 1.0F, 1.0F, false);
-            if (entity == this.minecraft.player) {
-                this.minecraft.gameRenderer.displayItemActivation(ItemRegistry.TOTEM_OF_LEVITATION.get().getDefaultInstance());
+            minecraft.particleEngine.createTrackingEmitter(entity, ParadiseLostParticleTypes.LEVITATION_TOTEM, 30);
+            level.playLocalSound(entity.getX(), entity.getY(), entity.getZ(), SoundEvents.TOTEM_USE, entity.getSoundSource(), 1.0F, 1.0F, false);
+            if (entity == minecraft.player) {
+                minecraft.gameRenderer.displayItemActivation(ItemRegistry.TOTEM_OF_LEVITATION.get().getDefaultInstance());
             }
         }
     }

@@ -14,10 +14,16 @@ public class TrialSpawnerMarkerProcessor extends StructureProcessor {
     public static final MapCodec<TrialSpawnerMarkerProcessor> CODEC = MapCodec.unit(TrialSpawnerMarkerProcessor::new);
 
     @Override
-    public StructureTemplate.StructureBlockInfo processBlock(LevelReader level, BlockPos offset, BlockPos pivot,
-                                                             StructureTemplate.StructureBlockInfo original, StructureTemplate.StructureBlockInfo current,
-                                                             StructurePlaceSettings settings) {
-        if (!current.state().is(Blocks.TRIAL_SPAWNER)) return current;
+    public StructureTemplate.StructureBlockInfo processBlock(
+        LevelReader level,
+        BlockPos offset,
+        BlockPos pivot,
+        StructureTemplate.StructureBlockInfo original,
+        StructureTemplate.StructureBlockInfo current,
+        StructurePlaceSettings settings
+    ) {
+        if (!current.state().is(Blocks.TRIAL_SPAWNER))
+            return current;
         return level.getBlockState(current.pos()).isAir() ? null : current;
     }
 

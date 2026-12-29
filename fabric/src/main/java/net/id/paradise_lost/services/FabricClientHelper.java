@@ -1,8 +1,8 @@
 package net.id.paradise_lost.services;
 
+import net.fabricmc.api.EnvType;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.loader.api.FabricLoader;
-import net.fabricmc.api.EnvType;
 import net.id.paradise_lost.platform.services.IClientHelper;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.RenderType;

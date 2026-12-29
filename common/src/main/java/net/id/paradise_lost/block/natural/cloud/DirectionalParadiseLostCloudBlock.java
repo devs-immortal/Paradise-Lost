@@ -27,7 +27,7 @@ public class DirectionalParadiseLostCloudBlock extends ParadiseLostCloudBlock {
 
     public DirectionalParadiseLostCloudBlock(Properties settings) {
         super(settings);
-        this.registerDefaultState(this.defaultBlockState().setValue(FACING, Direction.UP));
+        registerDefaultState(defaultBlockState().setValue(FACING, Direction.UP));
     }
 
     @Override
@@ -76,9 +76,9 @@ public class DirectionalParadiseLostCloudBlock extends ParadiseLostCloudBlock {
 
         if (true) {
             Vec3 launchVec = new Vec3(
-                    direction.getStepX(),
-                    direction.getStepY(),
-                    direction.getStepZ()
+                direction.getStepX(),
+                direction.getStepY(),
+                direction.getStepZ()
             ).normalize();
 
             double launchStrength = 2.2;

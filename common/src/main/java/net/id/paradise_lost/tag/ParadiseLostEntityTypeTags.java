@@ -1,9 +1,9 @@
 package net.id.paradise_lost.tag;
 
+import net.id.paradise_lost.ModConstants;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
-import net.id.paradise_lost.ModConstants;
 
 public class ParadiseLostEntityTypeTags {
 

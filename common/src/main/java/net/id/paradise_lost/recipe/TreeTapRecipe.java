@@ -52,7 +52,7 @@ public class TreeTapRecipe implements Recipe<RecipeInput> {
     }
 
     public boolean matches(RecipeInput inventory, BlockState tappedState) {
-        return ingredient.test(inventory.getItem(0)) && tappedState.is(this.tappedBlock);
+        return ingredient.test(inventory.getItem(0)) && tappedState.is(tappedBlock);
     }
 
     protected BlockState lookupTappedState(RecipeInput inventory, Level world) {
@@ -98,23 +98,31 @@ public class TreeTapRecipe implements Recipe<RecipeInput> {
     }
 
     public static class Serializer implements RecipeSerializer<TreeTapRecipe> {
-        private static final MapCodec<TreeTapRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+        private static final MapCodec<TreeTapRecipe> CODEC = RecordCodecBuilder.mapCodec(
+            instance -> instance.group(
                 Ingredient.CODEC.fieldOf("ingredient").forGetter(recipe -> recipe.ingredient),
                 BuiltInRegistries.BLOCK.byNameCodec().fieldOf("tapped_block").forGetter(recipe -> recipe.tappedBlock),
                 BuiltInRegistries.BLOCK.byNameCodec().fieldOf("result_block").forGetter(recipe -> recipe.resultBlock),
                 ItemStack.CODEC.fieldOf("result").forGetter(recipe -> recipe.result),
                 PotionContents.CODEC.optionalFieldOf("potion_content").forGetter(Serializer::potionContents),
                 ExtraCodecs.POSITIVE_INT.fieldOf("chance").forGetter(recipe -> recipe.chance)
-        ).apply(instance, TreeTapRecipe::new));
+            ).apply(instance, TreeTapRecipe::new)
+        );
 
         private static final StreamCodec<RegistryFriendlyByteBuf, TreeTapRecipe> PACKET_CODEC = StreamCodec.composite(
-                Ingredient.CONTENTS_STREAM_CODEC, recipe -> recipe.ingredient,
-                ByteBufCodecs.registry(Registries.BLOCK), recipe -> recipe.tappedBlock,
-                ByteBufCodecs.registry(Registries.BLOCK), recipe -> recipe.resultBlock,
-                ItemStack.STREAM_CODEC, recipe -> recipe.result,
-                ByteBufCodecs.optional(PotionContents.STREAM_CODEC), Serializer::potionContents,
-                ByteBufCodecs.VAR_INT, recipe -> recipe.chance,
-                TreeTapRecipe::new
+            Ingredient.CONTENTS_STREAM_CODEC,
+            recipe -> recipe.ingredient,
+            ByteBufCodecs.registry(Registries.BLOCK),
+            recipe -> recipe.tappedBlock,
+            ByteBufCodecs.registry(Registries.BLOCK),
+            recipe -> recipe.resultBlock,
+            ItemStack.STREAM_CODEC,
+            recipe -> recipe.result,
+            ByteBufCodecs.optional(PotionContents.STREAM_CODEC),
+            Serializer::potionContents,
+            ByteBufCodecs.VAR_INT,
+            recipe -> recipe.chance,
+            TreeTapRecipe::new
         );
 
         private static Optional<PotionContents> potionContents(TreeTapRecipe recipe) {

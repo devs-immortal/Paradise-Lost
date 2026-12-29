@@ -32,17 +32,18 @@ public class WardedJarItem extends Item {
 
     public WardedJarItem(Properties settings) {
         super(settings);
-        this.containedEntityType = null;
+        containedEntityType = null;
     }
 
     public WardedJarItem(EntityType<? extends Mob> type, Properties settings) {
         super(settings);
-        this.containedEntityType = type;
+        containedEntityType = type;
     }
 
     @Override
     public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity entity, InteractionHand hand) {
-        if (this.containedEntityType != null) return InteractionResult.PASS;
+        if (containedEntityType != null)
+            return InteractionResult.PASS;
         Level world = player.level();
         if (entity.getType().equals(EntityType.ALLAY)) {
             ItemEntity itemEntity = new ItemEntity(world, entity.getX(), entity.getY(), entity.getZ(), entity.getItemInHand(InteractionHand.MAIN_HAND));
@@ -64,12 +65,14 @@ public class WardedJarItem extends Item {
             player.setItemInHand(hand, filled);
         } else {
             stack.consume(1, player);
-            if (!player.getInventory().add(filled)) player.drop(filled, false);
+            if (!player.getInventory().add(filled))
+                player.drop(filled, false);
         }
     }
 
     public InteractionResult useOn(UseOnContext context) {
-        if (this.containedEntityType == null) return InteractionResult.PASS;
+        if (containedEntityType == null)
+            return InteractionResult.PASS;
         Level world = context.getLevel();
         if (world instanceof ServerLevel) {
             Player user = context.getPlayer();
@@ -94,7 +97,8 @@ public class WardedJarItem extends Item {
 
     public InteractionResultHolder<ItemStack> use(Level world, Player user, InteractionHand hand) {
         ItemStack itemStack = user.getItemInHand(hand);
-        if (this.containedEntityType == null) return InteractionResultHolder.pass(itemStack);
+        if (containedEntityType == null)
+            return InteractionResultHolder.pass(itemStack);
         BlockHitResult blockHitResult = getPlayerPOVHitResult(world, user, ClipContext.Fluid.SOURCE_ONLY);
         if (blockHitResult.getType() != HitResult.Type.BLOCK) {
             return InteractionResultHolder.pass(itemStack);
@@ -105,7 +109,7 @@ public class WardedJarItem extends Item {
             if (!(world.getBlockState(blockPos).getBlock() instanceof LiquidBlock)) {
                 return InteractionResultHolder.pass(itemStack);
             } else if (world.mayInteract(user, blockPos) && user.mayUseItemAt(blockPos, blockHitResult.getDirection(), itemStack)) {
-                Entity entity = this.containedEntityType.spawn((ServerLevel) world, itemStack, user, blockPos, MobSpawnType.MOB_SUMMONED, false, false);
+                Entity entity = containedEntityType.spawn((ServerLevel) world, itemStack, user, blockPos, MobSpawnType.MOB_SUMMONED, false, false);
                 if (entity == null) {
                     return InteractionResultHolder.pass(itemStack);
                 } else {

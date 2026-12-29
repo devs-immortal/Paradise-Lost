@@ -16,7 +16,8 @@ import java.util.List;
 
 @Mixin(ServerGamePacketListenerImpl.class)
 public abstract class ServerPlayNetworkHandlerMixin {
-    @Shadow public ServerPlayer player;
+    @Shadow
+    public ServerPlayer player;
 
     @Inject(method = "isPlayerCollidingWithAnythingNew", at = @At("RETURN"), cancellable = true)
     void isPlayerNotCollidingWithBlocks(LevelReader worldView, AABB box, double newX, double newY, double newZ, CallbackInfoReturnable<Boolean> cir) {

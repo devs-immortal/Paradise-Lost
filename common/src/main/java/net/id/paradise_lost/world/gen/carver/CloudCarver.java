@@ -1,9 +1,6 @@
 package net.id.paradise_lost.world.gen.carver;
 
 import com.mojang.serialization.Codec;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.function.Function;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.util.Mth;
@@ -16,6 +13,9 @@ import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.Aquifer;
 import net.minecraft.world.level.levelgen.carver.CarvingContext;
 import net.minecraft.world.level.levelgen.carver.WorldCarver;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.function.Function;
 
 public class CloudCarver extends WorldCarver<CloudCarverConfig> {
 
@@ -28,7 +28,16 @@ public class CloudCarver extends WorldCarver<CloudCarverConfig> {
     }
 
     @Override
-    public boolean carve(CarvingContext context, CloudCarverConfig config, ChunkAccess chunk, Function<BlockPos, Holder<Biome>> posToBiome, RandomSource random, Aquifer sampler, ChunkPos pos, CarvingMask carvingMask) {
+    public boolean carve(
+        CarvingContext context,
+        CloudCarverConfig config,
+        ChunkAccess chunk,
+        Function<BlockPos, Holder<Biome>> posToBiome,
+        RandomSource random,
+        Aquifer sampler,
+        ChunkPos pos,
+        CarvingMask carvingMask
+    ) {
         int mainChunkX = chunk.getPos().x;
         int mainChunkZ = chunk.getPos().z;
 
@@ -62,14 +71,54 @@ public class CloudCarver extends WorldCarver<CloudCarverConfig> {
 
                 int maxBranches = size - random.nextInt(size / 4);
 
-                this.carveTunnels(context, config, chunk, posToBiome, carvingMask, random.nextLong(), sampler, mainChunkX, mainChunkZ, x, y, z, width, yaw, pitch, yawToPitchRatio, 0, maxBranches, ((context1, scaledRelativeX, scaledRelativeY, scaledRelativeZ, y1) -> isPositionExcluded(scaledRelativeX, scaledRelativeY, scaledRelativeZ)));
+                carveTunnels(
+                    context,
+                    config,
+                    chunk,
+                    posToBiome,
+                    carvingMask,
+                    random.nextLong(),
+                    sampler,
+                    mainChunkX,
+                    mainChunkZ,
+                    x,
+                    y,
+                    z,
+                    width,
+                    yaw,
+                    pitch,
+                    yawToPitchRatio,
+                    0,
+                    maxBranches,
+                    ((context1, scaledRelativeX, scaledRelativeY, scaledRelativeZ, y1) -> isPositionExcluded(scaledRelativeX, scaledRelativeY, scaledRelativeZ))
+                );
 
             }
         }
         return true;
     }
 
-    protected void carveTunnels(CarvingContext context, CloudCarverConfig config, ChunkAccess chunk, Function<BlockPos, Holder<Biome>> posToBiome, CarvingMask carvingMask, long seed, Aquifer sampler, int mainChunkX, int mainChunkZ, double x, double y, double z, float width, float yaw, float pitch, float yawToPitchRatio, int branchStartIndex, int branchCount, CarveSkipChecker skipPredicate) {
+    protected void carveTunnels(
+        CarvingContext context,
+        CloudCarverConfig config,
+        ChunkAccess chunk,
+        Function<BlockPos, Holder<Biome>> posToBiome,
+        CarvingMask carvingMask,
+        long seed,
+        Aquifer sampler,
+        int mainChunkX,
+        int mainChunkZ,
+        double x,
+        double y,
+        double z,
+        float width,
+        float yaw,
+        float pitch,
+        float yawToPitchRatio,
+        int branchStartIndex,
+        int branchCount,
+        CarveSkipChecker skipPredicate
+    ) {
 
         RandomSource random = RandomSource.create(seed);
 

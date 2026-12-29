@@ -32,55 +32,55 @@ public class FloatyMinecartAttachment extends CommonDataAttachment<FloatyMinecar
      * Applies the change and only writes it back when something actually differs, so nothing gets synced for nothing.
      */
     public void update(Entity cart, UnaryOperator<State> change) {
-        State current = this.get(cart);
+        State current = get(cart);
         State next = change.apply(current);
         if (!next.equals(current)) {
-            this.set(cart, next);
+            set(cart, next);
         }
     }
 
     public int getFloatTicks(Entity cart) {
-        return this.get(cart).floatTicks();
+        return get(cart).floatTicks();
     }
 
     public void setFloatTicks(Entity cart, int ticks) {
-        this.update(cart, state -> state.withFloatTicks(ticks));
+        update(cart, state -> state.withFloatTicks(ticks));
     }
 
     public int getIncline(Entity cart) {
-        return this.get(cart).incline();
+        return get(cart).incline();
     }
 
     public void setIncline(Entity cart, int incline) {
-        this.update(cart, state -> state.withIncline(incline));
+        update(cart, state -> state.withIncline(incline));
     }
 
     public String getRailShapeName(Entity cart) {
-        return this.get(cart).railShape();
+        return get(cart).railShape();
     }
 
     public void setRailShapeName(Entity cart, String shapeName) {
-        this.update(cart, state -> state.withRailShape(shapeName));
+        update(cart, state -> state.withRailShape(shapeName));
     }
 
     public boolean isOffRail(Entity cart) {
-        return this.get(cart).offRail();
+        return get(cart).offRail();
     }
 
     public void setOffRail(Entity cart, boolean offRail) {
-        this.update(cart, state -> state.withOffRail(offRail));
+        update(cart, state -> state.withOffRail(offRail));
     }
 
     public float getPoseYaw(Entity cart) {
-        return this.get(cart).poseYaw();
+        return get(cart).poseYaw();
     }
 
     public float getPosePitch(Entity cart) {
-        return this.get(cart).posePitch();
+        return get(cart).posePitch();
     }
 
     public void setPose(Entity cart, float yaw, float pitch) {
-        this.update(cart, state -> state.withPose(yaw, pitch));
+        update(cart, state -> state.withPose(yaw, pitch));
     }
 
     /**
@@ -91,47 +91,61 @@ public class FloatyMinecartAttachment extends CommonDataAttachment<FloatyMinecar
      * @param poseYaw    yaw the client should draw the cart with
      * @param posePitch  pitch the client should draw the cart with
      */
-    public record State(int floatTicks, int incline, String railShape, boolean offRail, float poseYaw,
-                        float posePitch) {
+    public record State(
+        int floatTicks,
+        int incline,
+        String railShape,
+        boolean offRail,
+        float poseYaw,
+        float posePitch
+    ) {
         public static final State DEFAULT = new State(0, 0, "", false, 0.0F, 0.0F);
 
-        public static final Codec<State> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+        public static final Codec<State> CODEC = RecordCodecBuilder.create(
+            instance -> instance.group(
                 Codec.INT.optionalFieldOf("float_ticks", 0).forGetter(State::floatTicks),
                 Codec.INT.optionalFieldOf("incline", 0).forGetter(State::incline),
                 Codec.STRING.optionalFieldOf("rail_shape", "").forGetter(State::railShape),
                 Codec.BOOL.optionalFieldOf("off_rail", false).forGetter(State::offRail),
                 Codec.FLOAT.optionalFieldOf("pose_yaw", 0.0F).forGetter(State::poseYaw),
                 Codec.FLOAT.optionalFieldOf("pose_pitch", 0.0F).forGetter(State::posePitch)
-        ).apply(instance, State::new));
+            ).apply(instance, State::new)
+        );
 
         public static final StreamCodec<ByteBuf, State> STREAM_CODEC = StreamCodec.composite(
-                ByteBufCodecs.VAR_INT, State::floatTicks,
-                ByteBufCodecs.VAR_INT, State::incline,
-                ByteBufCodecs.STRING_UTF8, State::railShape,
-                ByteBufCodecs.BOOL, State::offRail,
-                ByteBufCodecs.FLOAT, State::poseYaw,
-                ByteBufCodecs.FLOAT, State::posePitch,
-                State::new
+            ByteBufCodecs.VAR_INT,
+            State::floatTicks,
+            ByteBufCodecs.VAR_INT,
+            State::incline,
+            ByteBufCodecs.STRING_UTF8,
+            State::railShape,
+            ByteBufCodecs.BOOL,
+            State::offRail,
+            ByteBufCodecs.FLOAT,
+            State::poseYaw,
+            ByteBufCodecs.FLOAT,
+            State::posePitch,
+            State::new
         );
 
         public State withFloatTicks(int value) {
-            return new State(value, this.incline, this.railShape, this.offRail, this.poseYaw, this.posePitch);
+            return new State(value, incline, railShape, offRail, poseYaw, posePitch);
         }
 
         public State withIncline(int value) {
-            return new State(this.floatTicks, value, this.railShape, this.offRail, this.poseYaw, this.posePitch);
+            return new State(floatTicks, value, railShape, offRail, poseYaw, posePitch);
         }
 
         public State withRailShape(String value) {
-            return new State(this.floatTicks, this.incline, value, this.offRail, this.poseYaw, this.posePitch);
+            return new State(floatTicks, incline, value, offRail, poseYaw, posePitch);
         }
 
         public State withOffRail(boolean value) {
-            return new State(this.floatTicks, this.incline, this.railShape, value, this.poseYaw, this.posePitch);
+            return new State(floatTicks, incline, railShape, value, poseYaw, posePitch);
         }
 
         public State withPose(float yaw, float pitch) {
-            return new State(this.floatTicks, this.incline, this.railShape, this.offRail, yaw, pitch);
+            return new State(floatTicks, incline, railShape, offRail, yaw, pitch);
         }
     }
 }

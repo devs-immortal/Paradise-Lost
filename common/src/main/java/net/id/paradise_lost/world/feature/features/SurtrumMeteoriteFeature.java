@@ -34,7 +34,8 @@ public class SurtrumMeteoriteFeature extends Feature<NoneFeatureConfiguration> {
             } else if (Math.sqrt(center.distSqr(i)) < size + rand.nextFloat() * 0.7) {
                 if (rand.nextBoolean()) {
                     for (BlockPos j : BlockPos.withinManhattan(i, 1, 1, 1)) {
-                        if (Math.sqrt(i.distSqr(j)) < 1 + rand.nextFloat() && world.getBlockState(j).isAir()) world.setBlock(j, BlockRegistry.FLOESTONE.get().defaultBlockState(), Block.UPDATE_CLIENTS);
+                        if (Math.sqrt(i.distSqr(j)) < 1 + rand.nextFloat() && world.getBlockState(j).isAir())
+                            world.setBlock(j, BlockRegistry.FLOESTONE.get().defaultBlockState(), Block.UPDATE_CLIENTS);
                     }
                 } else {
                     world.setBlock(i, BlockRegistry.FLOESTONE.get().defaultBlockState(), Block.UPDATE_CLIENTS);

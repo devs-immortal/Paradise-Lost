@@ -37,7 +37,7 @@ public class ParadiseLostHangerBlock extends BushBlock implements BonemealableBl
 
     public ParadiseLostHangerBlock(Properties settings) {
         super(settings.offsetType(OffsetType.XZ));
-        this.registerDefaultState((this.stateDefinition.any()).setValue(TIP, true));
+        registerDefaultState((stateDefinition.any()).setValue(TIP, true));
     }
 
     @Override
@@ -54,12 +54,13 @@ public class ParadiseLostHangerBlock extends BushBlock implements BonemealableBl
 
     @Override
     protected boolean mayPlaceOn(BlockState ceiling, BlockGetter world, BlockPos pos) {
-        return ceiling.getBlock() instanceof ParadiseLostHangerBlock || ceiling.getBlock() instanceof LeavesBlock || ceiling.isFaceSturdy(world, pos, Direction.DOWN);
+        return ceiling.getBlock() instanceof ParadiseLostHangerBlock || ceiling.getBlock() instanceof LeavesBlock
+                || ceiling.isFaceSturdy(world, pos, Direction.DOWN);
     }
 
     @Override
     public boolean canSurvive(BlockState state, LevelReader world, BlockPos pos) {
-        return this.mayPlaceOn(world.getBlockState(pos.above()), world, pos.above());
+        return mayPlaceOn(world.getBlockState(pos.above()), world, pos.above());
     }
 
     @Override
@@ -67,9 +68,9 @@ public class ParadiseLostHangerBlock extends BushBlock implements BonemealableBl
         if (!state.canSurvive(world, pos)) {
             return Blocks.AIR.defaultBlockState();
         } else if (!(world.getBlockState(pos.below()).getBlock() instanceof ParadiseLostHangerBlock)) {
-            return this.defaultBlockState().setValue(TIP, true);
+            return defaultBlockState().setValue(TIP, true);
         } else {
-            return this.defaultBlockState().setValue(TIP, false);
+            return defaultBlockState().setValue(TIP, false);
         }
     }
 
@@ -100,7 +101,7 @@ public class ParadiseLostHangerBlock extends BushBlock implements BonemealableBl
 
     @Override
     public void performBonemeal(ServerLevel world, RandomSource random, BlockPos pos, BlockState state) {
-        world.setBlockAndUpdate(pos, this.defaultBlockState().setValue(TIP, false));
-        world.setBlockAndUpdate(pos.below(), this.defaultBlockState());
+        world.setBlockAndUpdate(pos, defaultBlockState().setValue(TIP, false));
+        world.setBlockAndUpdate(pos.below(), defaultBlockState());
     }
 }

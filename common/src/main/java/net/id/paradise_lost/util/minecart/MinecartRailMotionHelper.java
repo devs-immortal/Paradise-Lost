@@ -4,20 +4,20 @@ import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.vehicle.AbstractMinecart;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseRailBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.RailShape;
 import net.minecraft.world.phys.Vec3;
+
 import java.util.Map;
 
 /**
  * Rail exit geometry, incline from motion, and steering velocity onto a rail.
  */
 public final class MinecartRailMotionHelper {
-    private MinecartRailMotionHelper() {
-    }
+    private MinecartRailMotionHelper() {}
 
     static final double MOTION_EPSILON = 0.05D;
 
@@ -36,16 +36,16 @@ public final class MinecartRailMotionHelper {
     private static final double PARALLEL_DOT = 0.92D;
 
     static final Map<RailShape, Pair<Vec3i, Vec3i>> RAIL_EXITS = Map.ofEntries(
-            Map.entry(RailShape.NORTH_SOUTH, Pair.of(Direction.NORTH.getNormal(), Direction.SOUTH.getNormal())),
-            Map.entry(RailShape.EAST_WEST, Pair.of(Direction.WEST.getNormal(), Direction.EAST.getNormal())),
-            Map.entry(RailShape.ASCENDING_EAST, Pair.of(Direction.WEST.getNormal().below(), Direction.EAST.getNormal())),
-            Map.entry(RailShape.ASCENDING_WEST, Pair.of(Direction.WEST.getNormal(), Direction.EAST.getNormal().below())),
-            Map.entry(RailShape.ASCENDING_NORTH, Pair.of(Direction.NORTH.getNormal(), Direction.SOUTH.getNormal().below())),
-            Map.entry(RailShape.ASCENDING_SOUTH, Pair.of(Direction.NORTH.getNormal().below(), Direction.SOUTH.getNormal())),
-            Map.entry(RailShape.SOUTH_EAST, Pair.of(Direction.SOUTH.getNormal(), Direction.EAST.getNormal())),
-            Map.entry(RailShape.SOUTH_WEST, Pair.of(Direction.SOUTH.getNormal(), Direction.WEST.getNormal())),
-            Map.entry(RailShape.NORTH_WEST, Pair.of(Direction.NORTH.getNormal(), Direction.WEST.getNormal())),
-            Map.entry(RailShape.NORTH_EAST, Pair.of(Direction.NORTH.getNormal(), Direction.EAST.getNormal()))
+        Map.entry(RailShape.NORTH_SOUTH, Pair.of(Direction.NORTH.getNormal(), Direction.SOUTH.getNormal())),
+        Map.entry(RailShape.EAST_WEST, Pair.of(Direction.WEST.getNormal(), Direction.EAST.getNormal())),
+        Map.entry(RailShape.ASCENDING_EAST, Pair.of(Direction.WEST.getNormal().below(), Direction.EAST.getNormal())),
+        Map.entry(RailShape.ASCENDING_WEST, Pair.of(Direction.WEST.getNormal(), Direction.EAST.getNormal().below())),
+        Map.entry(RailShape.ASCENDING_NORTH, Pair.of(Direction.NORTH.getNormal(), Direction.SOUTH.getNormal().below())),
+        Map.entry(RailShape.ASCENDING_SOUTH, Pair.of(Direction.NORTH.getNormal().below(), Direction.SOUTH.getNormal())),
+        Map.entry(RailShape.SOUTH_EAST, Pair.of(Direction.SOUTH.getNormal(), Direction.EAST.getNormal())),
+        Map.entry(RailShape.SOUTH_WEST, Pair.of(Direction.SOUTH.getNormal(), Direction.WEST.getNormal())),
+        Map.entry(RailShape.NORTH_WEST, Pair.of(Direction.NORTH.getNormal(), Direction.WEST.getNormal())),
+        Map.entry(RailShape.NORTH_EAST, Pair.of(Direction.NORTH.getNormal(), Direction.EAST.getNormal()))
     );
 
     public static void updateInclineFromRail(AbstractMinecart cart, RailShape shape, Vec3 motion) {
@@ -131,7 +131,7 @@ public final class MinecartRailMotionHelper {
         boolean ascending = shape.isAscending();
         boolean firstHigh = ascending && first.getY() >= second.getY();
         boolean secondHigh = ascending && second.getY() >= first.getY();
-        return new Face[] { exitFace(pos, first, firstHigh), exitFace(pos, second, secondHigh) };
+        return new Face[]{exitFace(pos, first, firstHigh), exitFace(pos, second, secondHigh)};
     }
 
     private static Face exitFace(BlockPos pos, Vec3i exit, boolean highEnd) {
@@ -157,8 +157,8 @@ public final class MinecartRailMotionHelper {
             if (other == null) {
                 return false;
             }
-            return this.a.equals(other.a) && this.b.equals(other.b)
-                    || this.a.equals(other.b) && this.b.equals(other.a);
+            return a.equals(other.a) && b.equals(other.b)
+                    || a.equals(other.b) && b.equals(other.a);
         }
     }
 

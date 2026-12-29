@@ -10,7 +10,6 @@ import java.util.function.Supplier;
 public class NeoForgeCompatHelper implements ICompatHelper {
     @Override
     public void addValidBlock(BlockEntityType<?> type, Supplier<Block> block) {
-        NeoForgePlatformHelper.modBus().addListener((BlockEntityTypeAddBlocksEvent event) ->
-                event.modify(type, block.get()));
+        NeoForgePlatformHelper.modBus().addListener((BlockEntityTypeAddBlocksEvent event) -> event.modify(type, block.get()));
     }
 }

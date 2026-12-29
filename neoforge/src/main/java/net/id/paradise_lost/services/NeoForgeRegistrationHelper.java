@@ -73,10 +73,10 @@ public class NeoForgeRegistrationHelper implements IRegistrationHelper {
 
     @Override
     public GameRules.Key<GameRules.BooleanValue> registerBooleanGameRule(
-            String name,
-            GameRules.Category category,
-            boolean defaultValue,
-            BiConsumer<MinecraftServer, GameRules.BooleanValue> onChanged
+        String name,
+        GameRules.Category category,
+        boolean defaultValue,
+        BiConsumer<MinecraftServer, GameRules.BooleanValue> onChanged
     ) {
         return GameRules.register(name, category, GameRules.BooleanValue.create(defaultValue, onChanged));
     }

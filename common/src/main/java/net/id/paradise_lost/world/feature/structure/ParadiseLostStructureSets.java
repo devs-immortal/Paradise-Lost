@@ -28,20 +28,40 @@ public final class ParadiseLostStructureSets {
 
     public static void bootstrap(BootstrapContext<StructureSet> context) {
         HolderGetter<Structure> structures = context.lookup(Registries.STRUCTURE);
-        context.register(AUREL_TOWER, new StructureSet(
+        context.register(
+            AUREL_TOWER,
+            new StructureSet(
                 List.of(StructureSet.entry(structures.getOrThrow(ResourceKey.create(Registries.STRUCTURE, locate("aurel_tower"))), 1)),
-                new RandomSpreadStructurePlacement(28, 7, RandomSpreadType.LINEAR, 42069)));
-        context.register(BIRDCAGE, new StructureSet(
+                new RandomSpreadStructurePlacement(28, 7, RandomSpreadType.LINEAR, 42069)
+            )
+        );
+        context.register(
+            BIRDCAGE,
+            new StructureSet(
                 List.of(StructureSet.entry(structures.getOrThrow(ResourceKey.create(Registries.STRUCTURE, locate("birdcage"))), 1)),
-                new RandomSpreadStructurePlacement(60, 18, RandomSpreadType.LINEAR, 60030)));
-        context.register(PALACE, new StructureSet(
+                new RandomSpreadStructurePlacement(60, 18, RandomSpreadType.LINEAR, 60030)
+            )
+        );
+        context.register(
+            PALACE,
+            new StructureSet(
                 List.of(StructureSet.entry(structures.getOrThrow(ResourceKey.create(Registries.STRUCTURE, locate("palace"))), 1)),
-                new RandomSpreadStructurePlacement(70, 23, RandomSpreadType.LINEAR, 7222)));
-        context.register(REMAINS, new StructureSet(
+                new RandomSpreadStructurePlacement(70, 23, RandomSpreadType.LINEAR, 7222)
+            )
+        );
+        context.register(
+            REMAINS,
+            new StructureSet(
                 List.of(StructureSet.entry(structures.getOrThrow(ResourceKey.create(Registries.STRUCTURE, locate("remains"))), 1)),
-                new RandomSpreadStructurePlacement(24, 6, RandomSpreadType.LINEAR, 3456)));
-        context.register(VAULT, new StructureSet(
+                new RandomSpreadStructurePlacement(24, 6, RandomSpreadType.LINEAR, 3456)
+            )
+        );
+        context.register(
+            VAULT,
+            new StructureSet(
                 List.of(StructureSet.entry(structures.getOrThrow(ResourceKey.create(Registries.STRUCTURE, locate("vault"))), 1)),
-                new RandomSpreadStructurePlacement(40, 16, RandomSpreadType.LINEAR, 60000)));
+                new RandomSpreadStructurePlacement(40, 16, RandomSpreadType.LINEAR, 60000)
+            )
+        );
     }
 }

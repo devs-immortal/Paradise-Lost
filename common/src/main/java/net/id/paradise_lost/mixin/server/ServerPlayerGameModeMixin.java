@@ -27,14 +27,14 @@ public abstract class ServerPlayerGameModeMixin {
 
     @Inject(method = "changeGameModeForPlayer", at = @At("HEAD"))
     private void paradiseLost$captureGameMode(GameType gameMode, CallbackInfoReturnable<Boolean> cir) {
-        this.paradiseLost$floatyPreviousGameMode = this.gameModeForPlayer;
+        paradiseLost$floatyPreviousGameMode = gameModeForPlayer;
     }
 
     @Inject(method = "changeGameModeForPlayer", at = @At("RETURN"))
     private void paradiseLost$floatyOnGameModeChanged(GameType gameMode, CallbackInfoReturnable<Boolean> cir) {
-        if (!Boolean.TRUE.equals(cir.getReturnValue()) || this.paradiseLost$floatyPreviousGameMode == null) {
+        if (!Boolean.TRUE.equals(cir.getReturnValue()) || paradiseLost$floatyPreviousGameMode == null) {
             return;
         }
-        FloatyLeggingsItem.onGameModeChanged(this.player, this.paradiseLost$floatyPreviousGameMode, gameMode);
+        FloatyLeggingsItem.onGameModeChanged(player, paradiseLost$floatyPreviousGameMode, gameMode);
     }
 }

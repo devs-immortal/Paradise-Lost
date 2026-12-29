@@ -24,13 +24,18 @@ import static net.id.paradise_lost.test.server.ServerTestHelpers.level;
 
 public final class BoatTests {
     public static final List<Supplier<? extends EntityType<? extends Boat>>> BOATS = List.of(
-            EntityRegistry.AUREL_BOAT, EntityRegistry.MOTHER_AUREL_BOAT, EntityRegistry.MENTH_BOAT, EntityRegistry.WISTERIA_BOAT,
-            EntityRegistry.AUREL_CHEST_BOAT, EntityRegistry.MOTHER_AUREL_CHEST_BOAT, EntityRegistry.MENTH_CHEST_BOAT, EntityRegistry.WISTERIA_CHEST_BOAT
+        EntityRegistry.AUREL_BOAT,
+        EntityRegistry.MOTHER_AUREL_BOAT,
+        EntityRegistry.MENTH_BOAT,
+        EntityRegistry.WISTERIA_BOAT,
+        EntityRegistry.AUREL_CHEST_BOAT,
+        EntityRegistry.MOTHER_AUREL_CHEST_BOAT,
+        EntityRegistry.MENTH_CHEST_BOAT,
+        EntityRegistry.WISTERIA_CHEST_BOAT
     );
     public static final List<String> WOODS = List.of("aurel", "mother_aurel", "menth", "wisteria");
 
-    private BoatTests() {
-    }
+    private BoatTests() {}
 
     public static EntityType<? extends Boat> boat(int index) {
         return BOATS.get(index).get();
@@ -48,7 +53,8 @@ public final class BoatTests {
             List<String> wrong = new ArrayList<>();
             for (int i = 0; i < BOATS.size(); i++) {
                 Boat boat = boat(i).create(world);
-                if (boat instanceof ChestBoat chest) chest.setItem(3, new ItemStack(Items.DIAMOND));
+                if (boat instanceof ChestBoat chest)
+                    chest.setItem(3, new ItemStack(Items.DIAMOND));
                 CompoundTag nbt = new CompoundTag();
                 boat.save(nbt);
                 Entity loaded = EntityType.create(nbt, world).orElse(null);
@@ -79,8 +85,10 @@ public final class BoatTests {
                 Entity loadedBoat = EntityType.create(boatTag, world).orElse(null);
                 EntityType<? extends Boat> expectedBoat = boat(i);
                 if (loadedBoat == null || loadedBoat.getType() != expectedBoat) {
-                    wrong.add("boat " + wood + " loaded as "
-                            + (loadedBoat == null ? "nothing" : EntityType.getKey(loadedBoat.getType())));
+                    wrong.add(
+                        "boat " + wood + " loaded as "
+                                + (loadedBoat == null ? "nothing" : EntityType.getKey(loadedBoat.getType()))
+                    );
                 }
 
                 CompoundTag chestTag = new CompoundTag();
@@ -90,8 +98,10 @@ public final class BoatTests {
                 Entity loadedChest = EntityType.create(chestTag, world).orElse(null);
                 EntityType<? extends Boat> expectedChest = boat(i + 4);
                 if (loadedChest == null || loadedChest.getType() != expectedChest) {
-                    wrong.add("chest_boat " + wood + " loaded as "
-                            + (loadedChest == null ? "nothing" : EntityType.getKey(loadedChest.getType())));
+                    wrong.add(
+                        "chest_boat " + wood + " loaded as "
+                                + (loadedChest == null ? "nothing" : EntityType.getKey(loadedChest.getType()))
+                    );
                 }
             }
             checkAll(wrong);

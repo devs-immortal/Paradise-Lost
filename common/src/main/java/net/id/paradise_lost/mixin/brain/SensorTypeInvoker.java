@@ -1,11 +1,11 @@
 package net.id.paradise_lost.mixin.brain;
 
+import net.minecraft.world.entity.ai.sensing.Sensor;
+import net.minecraft.world.entity.ai.sensing.SensorType;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Invoker;
 
 import java.util.function.Supplier;
-import net.minecraft.world.entity.ai.sensing.Sensor;
-import net.minecraft.world.entity.ai.sensing.SensorType;
 
 @Mixin(SensorType.class)
 public interface SensorTypeInvoker {

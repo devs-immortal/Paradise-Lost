@@ -22,11 +22,11 @@ public class CommonDataAttachment<T> {
     private Object attachment;
 
     public CommonDataAttachment(
-            Function<Object, T> defaultValueSupplier,
-            ResourceLocation name,
-            boolean copyOnDeath,
-            @Nullable Codec<T> codec,
-            @Nullable StreamCodec<? super RegistryFriendlyByteBuf, T> streamCodec
+        Function<Object, T> defaultValueSupplier,
+        ResourceLocation name,
+        boolean copyOnDeath,
+        @Nullable Codec<T> codec,
+        @Nullable StreamCodec<? super RegistryFriendlyByteBuf, T> streamCodec
     ) {
         this.defaultValueSupplier = defaultValueSupplier;
         this.name = name;

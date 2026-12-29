@@ -1,5 +1,7 @@
 package net.id.paradise_lost.mixin.client.render;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.id.paradise_lost.registry.ItemRegistry;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
@@ -24,9 +26,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import static net.id.paradise_lost.ModConstants.locate;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-
 @Mixin(ItemRenderer.class)
 public abstract class ItemRendererMixin {
 
@@ -49,21 +48,21 @@ public abstract class ItemRendererMixin {
 
     @Inject(method = "render", at = @At(value = "HEAD"), cancellable = true)
     public void renderItem(
-            ItemStack stack,
-            ItemDisplayContext renderMode,
-            boolean leftHanded,
-            PoseStack matrices,
-            MultiBufferSource vertexConsumers,
-            int light,
-            int overlay,
-            BakedModel model,
-            CallbackInfo ci
+        ItemStack stack,
+        ItemDisplayContext renderMode,
+        boolean leftHanded,
+        PoseStack matrices,
+        MultiBufferSource vertexConsumers,
+        int light,
+        int overlay,
+        BakedModel model,
+        CallbackInfo ci
     ) {
         if (!stack.isEmpty()) {
             boolean bl = renderMode == ItemDisplayContext.GUI || renderMode == ItemDisplayContext.GROUND || renderMode == ItemDisplayContext.FIXED;
             if (bl && stack.is(ItemRegistry.OLVITE_SPYGLASS.get())) {
                 matrices.pushPose();
-                BakedModel spyglassModel = this.itemModelShaper.getModelManager().getModel(OLVITE_SPYGLASS);
+                BakedModel spyglassModel = itemModelShaper.getModelManager().getModel(OLVITE_SPYGLASS);
                 spyglassModel.getTransforms().getTransform(renderMode).apply(leftHanded, matrices);
                 matrices.translate(-0.5F, -0.5F, -0.5F);
 
@@ -71,7 +70,7 @@ public abstract class ItemRendererMixin {
                 VertexConsumer vertexConsumer;
                 vertexConsumer = getFoilBufferDirect(vertexConsumers, renderLayer, true, stack.hasFoil());
 
-                this.renderModelLists(spyglassModel, stack, light, overlay, matrices, vertexConsumer);
+                renderModelLists(spyglassModel, stack, light, overlay, matrices, vertexConsumer);
 
                 matrices.popPose();
                 ci.cancel();
@@ -82,10 +81,10 @@ public abstract class ItemRendererMixin {
     @Inject(method = "getModel", at = @At(value = "HEAD"), cancellable = true)
     public void getModel(ItemStack stack, Level world, LivingEntity entity, int seed, CallbackInfoReturnable<BakedModel> cir) {
         if (stack.is(ItemRegistry.OLVITE_SPYGLASS.get())) {
-            BakedModel bakedModel = this.itemModelShaper.getModelManager().getModel(OLVITE_SPYGLASS_IN_HAND);
+            BakedModel bakedModel = itemModelShaper.getModelManager().getModel(OLVITE_SPYGLASS_IN_HAND);
             ClientLevel clientWorld = world instanceof ClientLevel ? (ClientLevel) world : null;
             BakedModel bakedModel2 = bakedModel.getOverrides().resolve(bakedModel, stack, clientWorld, entity, seed);
-            cir.setReturnValue(bakedModel2 == null ? this.itemModelShaper.getModelManager().getMissingModel() : bakedModel2);
+            cir.setReturnValue(bakedModel2 == null ? itemModelShaper.getModelManager().getMissingModel() : bakedModel2);
         }
     }
 

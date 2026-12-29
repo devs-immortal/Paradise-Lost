@@ -1,8 +1,8 @@
 package net.id.paradise_lost.item.misc;
 
-import net.id.paradise_lost.registry.BlockRegistry;
 import net.id.paradise_lost.block.mechanical.PalaceDoorBlock;
 import net.id.paradise_lost.block.mechanical.PalaceDoorExtensionBlock;
+import net.id.paradise_lost.registry.BlockRegistry;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.context.UseOnContext;

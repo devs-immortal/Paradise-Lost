@@ -1,14 +1,13 @@
 package net.id.paradise_lost.entity.passive.moa;
 
-import net.id.paradise_lost.platform.Services;
-import net.minecraft.tags.ItemTags;
 import net.id.paradise_lost.block.blockentity.FoodBowlBlockEntity;
 import net.id.paradise_lost.datafixer.MoaGenesDataFix;
-import net.id.paradise_lost.registry.EntityRegistry;
 import net.id.paradise_lost.entity.util.SaddleMountEntity;
-import net.id.paradise_lost.registry.ItemRegistry;
-import net.id.paradise_lost.item.tool.bloodstone.BloodstoneItem;
 import net.id.paradise_lost.item.ParadiseLostDataComponentTypes;
+import net.id.paradise_lost.item.tool.bloodstone.BloodstoneItem;
+import net.id.paradise_lost.platform.Services;
+import net.id.paradise_lost.registry.EntityRegistry;
+import net.id.paradise_lost.registry.ItemRegistry;
 import net.id.paradise_lost.tag.ParadiseLostItemTags;
 import net.id.paradise_lost.util.DummyInventory;
 import net.id.paradise_lost.util.ParadiseLostSoundEvents;
@@ -27,6 +26,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.*;
 import net.minecraft.world.damagesource.DamageSource;
@@ -96,7 +96,7 @@ public class MoaEntity extends SaddleMountEntity implements PlayerRideableJumpin
 
     public MoaEntity(EntityType<? extends MoaEntity> entityType, Level world) {
         super(entityType, world);
-        this.secsUntilEgg = this.getRandomEggTime();
+        secsUntilEgg = getRandomEggTime();
         refreshChest(false);
     }
 
@@ -111,30 +111,35 @@ public class MoaEntity extends SaddleMountEntity implements PlayerRideableJumpin
     @Override
     protected void registerGoals() {
 
-        this.goalSelector.addGoal(0, new MoaEscapeDangerGoal(this, 0.9f));
+        goalSelector.addGoal(0, new MoaEscapeDangerGoal(this, 0.9f));
 
-        this.goalSelector.addGoal(1, new EatFromBowlGoal(0.4, 24, 16));
-        this.goalSelector.addGoal(1, new BreedGoal(this, 0.25F));
-        this.goalSelector.addGoal(2, new TemptGoal(this, 0.7D, Ingredient.of(ParadiseLostItemTags.MOA_TEMPTABLES), false));
+        goalSelector.addGoal(1, new EatFromBowlGoal(0.4, 24, 16));
+        goalSelector.addGoal(1, new BreedGoal(this, 0.25F));
+        goalSelector.addGoal(2, new TemptGoal(this, 0.7D, Ingredient.of(ParadiseLostItemTags.MOA_TEMPTABLES), false));
 
-        this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Parrot.class, 18F, 100f));
-        this.goalSelector.addGoal(7, new InteractGoal(this, Parrot.class, 25, 120f));
+        goalSelector.addGoal(7, new LookAtPlayerGoal(this, Parrot.class, 18F, 100f));
+        goalSelector.addGoal(7, new InteractGoal(this, Parrot.class, 25, 120f));
 
-        this.goalSelector.addGoal(8, new LookAtPlayerGoal(this, LivingEntity.class, 10F, 150f));
-        this.goalSelector.addGoal(8, new InteractGoal(this, LivingEntity.class, 4, 180f));
+        goalSelector.addGoal(8, new LookAtPlayerGoal(this, LivingEntity.class, 10F, 150f));
+        goalSelector.addGoal(8, new InteractGoal(this, LivingEntity.class, 4, 180f));
 
-        this.goalSelector.addGoal(9, new WaterAvoidingRandomStrollGoal(this, 0.32F, 0.01f));
-        this.goalSelector.addGoal(9, new MoaWanderAroundGoal(this, 0.320D, 230));
+        goalSelector.addGoal(9, new WaterAvoidingRandomStrollGoal(this, 0.32F, 0.01f));
+        goalSelector.addGoal(9, new MoaWanderAroundGoal(this, 0.320D, 230));
 
-        this.goalSelector.addGoal(10, new RandomLookAroundGoal(this));
-        this.goalSelector.addGoal(1, new FloatGoal(this));
-        this.goalSelector.addGoal(12, new FollowParentGoal(this, 0.33D));
+        goalSelector.addGoal(10, new RandomLookAroundGoal(this));
+        goalSelector.addGoal(1, new FloatGoal(this));
+        goalSelector.addGoal(12, new FollowParentGoal(this, 0.33D));
 
         super.registerGoals();
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType spawnReason, @Nullable SpawnGroupData entityData) {
+    public SpawnGroupData finalizeSpawn(
+        ServerLevelAccessor world,
+        DifficultyInstance difficulty,
+        MobSpawnType spawnReason,
+        @Nullable SpawnGroupData entityData
+    ) {
 
         MoaGenes genes = getGenes();
         if (!genes.isInitialized()) {
@@ -314,7 +319,7 @@ public class MoaEntity extends SaddleMountEntity implements PlayerRideableJumpin
         float finalNumber = 1;
         from *= 100;
         to *= 100;
-        finalNumber = from + this.random.nextInt((int) to);
+        finalNumber = from + random.nextInt((int) to);
         return finalNumber / 100;
     }
 
@@ -323,30 +328,57 @@ public class MoaEntity extends SaddleMountEntity implements PlayerRideableJumpin
     private float songChance = 0;
 
     public void attemptMoaSound() {
-        if (this.random.nextFloat() < 0.2f + this.soundChance) {
-            if (this.random.nextFloat() > 0.05f + this.songChance || isBaby()) {
+        if (random.nextFloat() < 0.2f + soundChance) {
+            if (random.nextFloat() > 0.05f + songChance || isBaby()) {
 
-                this.moaSoundCallCooldown = (int) getRandomFloat(60, 150);
-                this.songChance += getRandomFloat(0.04f, 0.1f);
+                moaSoundCallCooldown = (int) getRandomFloat(60, 150);
+                songChance += getRandomFloat(0.04f, 0.1f);
 
                 if (!isBaby()) {
-                    this.level().playSound(null, this.getX(), this.getY(), this.getZ(), ParadiseLostSoundEvents.ENTITY_MOA_AMBIENT, SoundSource.NEUTRAL, 0.4f, getRandomFloat(0.85f, 0.92f));
+                    level().playSound(
+                        null,
+                        getX(),
+                        getY(),
+                        getZ(),
+                        ParadiseLostSoundEvents.ENTITY_MOA_AMBIENT,
+                        SoundSource.NEUTRAL,
+                        0.4f,
+                        getRandomFloat(0.85f, 0.92f)
+                    );
                 } else {
-                    this.level().playSound(null, this.getX(), this.getY(), this.getZ(), ParadiseLostSoundEvents.ENTITY_MOA_AMBIENT, SoundSource.NEUTRAL, 0.35f, getRandomFloat(1f, 1.1f));
+                    level().playSound(
+                        null,
+                        getX(),
+                        getY(),
+                        getZ(),
+                        ParadiseLostSoundEvents.ENTITY_MOA_AMBIENT,
+                        SoundSource.NEUTRAL,
+                        0.35f,
+                        getRandomFloat(1f, 1.1f)
+                    );
                 }
             } else {
 
-                this.moaSoundCallCooldown = (int) getRandomFloat(60, 150);
-                this.songChance = 0;
-                this.level().playSound(null, this.getX(), this.getY(), this.getZ(), ParadiseLostSoundEvents.ENTITY_MOA_AMBIENT_SING, SoundSource.NEUTRAL, 0.3f, getRandomFloat(0.98f, 1.02f));
+                moaSoundCallCooldown = (int) getRandomFloat(60, 150);
+                songChance = 0;
+                level().playSound(
+                    null,
+                    getX(),
+                    getY(),
+                    getZ(),
+                    ParadiseLostSoundEvents.ENTITY_MOA_AMBIENT_SING,
+                    SoundSource.NEUTRAL,
+                    0.3f,
+                    getRandomFloat(0.98f, 1.02f)
+                );
             }
         } else {
             if (isSaddled()) {
-                this.moaSoundCallCooldown = (int) getRandomFloat(60, 150);
-                this.soundChance += getRandomFloat(0.02f, 0.06f);
+                moaSoundCallCooldown = (int) getRandomFloat(60, 150);
+                soundChance += getRandomFloat(0.02f, 0.06f);
             } else {
-                this.moaSoundCallCooldown = (int) getRandomFloat(30, 90);
-                this.soundChance += getRandomFloat(0.02f, 0.09f);
+                moaSoundCallCooldown = (int) getRandomFloat(30, 90);
+                soundChance += getRandomFloat(0.02f, 0.09f);
             }
         }
     }
@@ -355,22 +387,31 @@ public class MoaEntity extends SaddleMountEntity implements PlayerRideableJumpin
 
     public void attemptMoaFlap(boolean bypassFlapCheck) {
         if (getWingRoll() > 0.8 && canFlap || bypassFlapCheck) {
-            if (!this.level().isClientSide) {
-                this.level().playSound(null, this.getX(), this.getY(), this.getZ(), ParadiseLostSoundEvents.ENTITY_MOA_GLIDING, SoundSource.NEUTRAL, 0.9F, getRandomFloat(0.9f, 0.97f));
+            if (!level().isClientSide) {
+                level().playSound(
+                    null,
+                    getX(),
+                    getY(),
+                    getZ(),
+                    ParadiseLostSoundEvents.ENTITY_MOA_GLIDING,
+                    SoundSource.NEUTRAL,
+                    0.9F,
+                    getRandomFloat(0.9f, 0.97f)
+                );
             }
-            this.canFlap = false;
+            canFlap = false;
         } else if (getWingRoll() < -0.3f) {
-            this.canFlap = true;
+            canFlap = true;
         }
     }
 
     public int getRandomEggTime() {
-        return 775 + this.random.nextInt(50);
+        return 775 + random.nextInt(50);
     }
 
     @Override
     protected void playHurtSound(DamageSource source) {
-        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), ParadiseLostSoundEvents.ENTITY_MOA_HURT, SoundSource.NEUTRAL, 0.2F, getRandomFloat(0.78f, 0.82f));
+        level().playSound(null, getX(), getY(), getZ(), ParadiseLostSoundEvents.ENTITY_MOA_HURT, SoundSource.NEUTRAL, 0.2F, getRandomFloat(0.78f, 0.82f));
     }
 
     boolean shouldRoll;
@@ -379,11 +420,11 @@ public class MoaEntity extends SaddleMountEntity implements PlayerRideableJumpin
     public void tick() {
         isInAir = !onGround();
 
-        if (!this.level().isClientSide) {
-            if (this.moaSoundCallCooldown > 0) {
-                this.moaSoundCallCooldown--;
+        if (!level().isClientSide) {
+            if (moaSoundCallCooldown > 0) {
+                moaSoundCallCooldown--;
             } else {
-                this.attemptMoaSound();
+                attemptMoaSound();
             }
         }
 
@@ -430,7 +471,7 @@ public class MoaEntity extends SaddleMountEntity implements PlayerRideableJumpin
             produceParticles((ParticleOptions) getGenes().getRace().particles(), 5, 0.25F);
         }
 
-        this.fall();
+        fall();
         super.tick();
     }
 
@@ -460,17 +501,17 @@ public class MoaEntity extends SaddleMountEntity implements PlayerRideableJumpin
 
     @Override
     public boolean canBeControlledByRider() {
-        return this.isSaddled();
+        return isSaddled();
     }
 
     @Nullable
     public LivingEntity getControllingPassenger() {
-        Entity passenger = this.getFirstPassenger();
+        Entity passenger = getFirstPassenger();
         if (passenger instanceof Mob mobEntity) {
             return mobEntity;
         } else {
-            if (this.isSaddled()) {
-                passenger = this.getFirstPassenger();
+            if (isSaddled()) {
+                passenger = getFirstPassenger();
                 if (passenger instanceof Player) {
                     Player playerEntity = (Player) passenger;
                     return playerEntity;
@@ -519,57 +560,58 @@ public class MoaEntity extends SaddleMountEntity implements PlayerRideableJumpin
             curFlyingSpeed = Math.clamp(curFlyingSpeed - 0.05f, genGlidingSpeed * 0.1f, genGlidingSpeed);
         } else {
             curGroundSpeed = Math.clamp(curGroundSpeed + groundAcceleration, genGroundSpeed * 0.07f, genGroundSpeed);
-            curFlyingSpeed = Math.clamp(curFlyingSpeed + flyingAcceleration + (Math.abs((float) getDeltaMovement().y / 10)), genGlidingSpeed * 0.1f, genGlidingSpeed);
+            curFlyingSpeed =
+                    Math.clamp(curFlyingSpeed + flyingAcceleration + (Math.abs((float) getDeltaMovement().y / 10)), genGlidingSpeed * 0.1f, genGlidingSpeed);
         }
     }
 
     @Override
     protected void tickRidden(Player controllingPlayer, Vec3 movementInput) {
-        if (this.isAlive()) {
-            if (this.isVehicle() && controllingPlayer != null && this.canBeControlledByRider()) {
-                this.yRotO = this.getYRot();
-                this.setYRot(controllingPlayer.getYRot());
-                this.setXRot(controllingPlayer.getXRot() * 0.5F);
-                this.setRot(this.getYRot(), this.getXRot());
-                this.yBodyRot = this.getYRot();
-                this.yHeadRot = this.yBodyRot;
+        if (isAlive()) {
+            if (isVehicle() && controllingPlayer != null && canBeControlledByRider()) {
+                yRotO = getYRot();
+                setYRot(controllingPlayer.getYRot());
+                setXRot(controllingPlayer.getXRot() * 0.5F);
+                setRot(getYRot(), getXRot());
+                yBodyRot = getYRot();
+                yHeadRot = yBodyRot;
                 var movement = getRiddenInput(controllingPlayer, movementInput);
 
                 calcAcceleration(controllingPlayer);
-                if (this.jumpStrength > 0.0F && this.onGround() && !this.isInAir) {
+                if (jumpStrength > 0.0F && onGround() && !isInAir) {
 
-                    double jumpVelocity = 0.1 * this.jumpStrength * this.getBlockJumpFactor();
+                    double jumpVelocity = 0.1 * jumpStrength * getBlockJumpFactor();
 
-                    if (this.hasEffect(MobEffects.JUMP)) {
-                        int boostLevel = this.getEffect(MobEffects.JUMP).getAmplifier() + 1;
+                    if (hasEffect(MobEffects.JUMP)) {
+                        int boostLevel = getEffect(MobEffects.JUMP).getAmplifier() + 1;
                         jumpVelocity += boostLevel * 0.1;
                     }
 
-                    Vec3 currentVelocity = this.getDeltaMovement();
-                    this.setDeltaMovement(currentVelocity.x, jumpVelocity, currentVelocity.z);
+                    Vec3 currentVelocity = getDeltaMovement();
+                    setDeltaMovement(currentVelocity.x, jumpVelocity, currentVelocity.z);
 
                     if (movement.z > 0.0F) {
                         float adjVel = jumpStrength / 3F;
-                        float sinYaw = Mth.sin(this.getYRot() * 0.017453292F);
-                        float cosYaw = Mth.cos(this.getYRot() * 0.017453292F);
-                        this.setDeltaMovement(this.getDeltaMovement().add(-0.3F * sinYaw * adjVel, 0.0D, 0.3F * cosYaw * adjVel));
+                        float sinYaw = Mth.sin(getYRot() * 0.017453292F);
+                        float cosYaw = Mth.cos(getYRot() * 0.017453292F);
+                        setDeltaMovement(getDeltaMovement().add(-0.3F * sinYaw * adjVel, 0.0D, 0.3F * cosYaw * adjVel));
                     }
-                    this.jumpStrength = 0.0F;
+                    jumpStrength = 0.0F;
                 }
 
                 if (jumpStrength <= 0.01F && onGround()) {
-                    this.jumpStrength = 0.0F;
-                    this.jumping = false;
+                    jumpStrength = 0.0F;
+                    jumping = false;
                     isInAir = false;
                 }
 
-                if (this.isControlledByLocalInstance()) {
+                if (isControlledByLocalInstance()) {
                     super.travel(new Vec3(movement.x, movement.y, movement.z));
                 } else {
-                    this.setDeltaMovement(Vec3.ZERO);
+                    setDeltaMovement(Vec3.ZERO);
                 }
 
-                this.calculateEntityAnimation(false);
+                calculateEntityAnimation(false);
             } else {
                 super.travel(movementInput);
             }
@@ -584,10 +626,10 @@ public class MoaEntity extends SaddleMountEntity implements PlayerRideableJumpin
     protected void updateWalkAnimation(float posDelta) {
         if (isVehicle()) {
             float speed = Math.min(posDelta * 2.0F, 0.5F);
-            this.walkAnimation.update(speed, 0.4F);
+            walkAnimation.update(speed, 0.4F);
         } else {
             float speed = Math.min(posDelta * 4.0F, 3F);
-            this.walkAnimation.update(speed, 0.5F);
+            walkAnimation.update(speed, 0.5F);
         }
 
     }
@@ -683,14 +725,14 @@ public class MoaEntity extends SaddleMountEntity implements PlayerRideableJumpin
     public void addAdditionalSaveData(CompoundTag compound) {
         super.addAdditionalSaveData(compound);
         compound.putInt("airTicks", entityData.get(AIR_TICKS));
-        compound.put("chest", entityData.get(CHEST).saveOptional(this.registryAccess()));
+        compound.put("chest", entityData.get(CHEST).saveOptional(registryAccess()));
         if (inventory != DUMMY) {
             // SimpleContainer.createTag/fromTag pack non-empty stacks into consecutive slots,
             // which reshuffles the chest on relog. Write Slot indices ourselves.
             compound.put("chestContents", saveChestContents());
         }
         CompoundTag genesTag = new CompoundTag();
-        getGenes().writeToNbt(genesTag, this.registryAccess());
+        getGenes().writeToNbt(genesTag, registryAccess());
         compound.put("moaGenes", genesTag);
     }
 
@@ -698,14 +740,14 @@ public class MoaEntity extends SaddleMountEntity implements PlayerRideableJumpin
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
         entityData.set(AIR_TICKS, compound.getInt("airTicks"));
-        entityData.set(CHEST, ItemStack.parseOptional(this.registryAccess(), compound.getCompound("chest")));
+        entityData.set(CHEST, ItemStack.parseOptional(registryAccess(), compound.getCompound("chest")));
         refreshChest(false);
         if (inventory != DUMMY && compound.contains("chestContents", Tag.TAG_LIST)) {
             loadChestContents(compound.getList("chestContents", Tag.TAG_COMPOUND));
         }
         MoaGenesDataFix.migrate(compound);
         if (compound.contains("moaGenes", Tag.TAG_COMPOUND)) {
-            getGenes().readFromNbt(compound.getCompound("moaGenes"), this.registryAccess());
+            getGenes().readFromNbt(compound.getCompound("moaGenes"), registryAccess());
         }
         syncGenes();
 
@@ -730,13 +772,13 @@ public class MoaEntity extends SaddleMountEntity implements PlayerRideableJumpin
             playSound(ParadiseLostSoundEvents.ENTITY_MOA_LAY_EGG, 0.8F, 1.5F);
 
             Containers.dropItemStack(world, getX(), getY(), getZ(), egg);
-            this.setAge(6000);
+            setAge(6000);
             other.setAge(6000);
-            this.resetLove();
+            resetLove();
             other.resetLove();
             world.broadcastEntityEvent(this, (byte) 18);
             if (world.getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) {
-                world.addFreshEntity(new ExperienceOrb(world, this.getX(), this.getY(), this.getZ(), this.getRandom().nextInt(16) + 4));
+                world.addFreshEntity(new ExperienceOrb(world, getX(), getY(), getZ(), getRandom().nextInt(16) + 4));
             }
 
             produceParticlesServer(ParticleTypes.HAPPY_VILLAGER, 6 + random.nextInt(7), 1, 0);
@@ -746,13 +788,13 @@ public class MoaEntity extends SaddleMountEntity implements PlayerRideableJumpin
 
     @Override
     protected void playStepSound(BlockPos posIn, BlockState stateIn) {
-        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), ParadiseLostSoundEvents.ENTITY_MOA_STEP, SoundSource.NEUTRAL, 0.12F, 1F);
+        level().playSound(null, getX(), getY(), getZ(), ParadiseLostSoundEvents.ENTITY_MOA_STEP, SoundSource.NEUTRAL, 0.12F, 1F);
     }
 
     public void fall() {
         calcGeneSpeeds();
-        if (this.getDeltaMovement().y < 0.0D && !this.isShiftKeyDown()) {
-            this.setDeltaMovement(this.getDeltaMovement().multiply(1D, isGliding() ? genGlidingDecay : 1f, 1.0D));
+        if (getDeltaMovement().y < 0.0D && !isShiftKeyDown()) {
+            setDeltaMovement(getDeltaMovement().multiply(1D, isGliding() ? genGlidingDecay : 1f, 1.0D));
         }
 
     }
@@ -789,13 +831,15 @@ public class MoaEntity extends SaddleMountEntity implements PlayerRideableJumpin
     @Override
     protected void dropFromLootTable(DamageSource source, boolean causedByPlayer) {
         super.dropFromLootTable(source, causedByPlayer);
-        spawnAtLocation(new ItemStack(ItemRegistry.MOA_MEAT.get(), (int) Math.round(0.337 + random.nextFloat() * getGenes().getAttribute(MoaAttributes.DROP_MULTIPLIER))));
+        spawnAtLocation(
+            new ItemStack(ItemRegistry.MOA_MEAT.get(), (int) Math.round(0.337 + random.nextFloat() * getGenes().getAttribute(MoaAttributes.DROP_MULTIPLIER)))
+        );
     }
 
     @Override
     public void onPlayerJump(int heldJumpStrength) {
 
-        if (this.isSaddled()) {
+        if (isSaddled()) {
             if (heldJumpStrength <= 0.2f) {
                 heldJumpStrength = 0;
             } else {
@@ -805,32 +849,40 @@ public class MoaEntity extends SaddleMountEntity implements PlayerRideableJumpin
                     jumpStrength = ((heldJumpStrength * 4) - 3) * genJumpHeight;
                 }
 
-                this.jumping = true;
+                jumping = true;
             }
         } else {
             heldJumpStrength = 0;
-            this.jumping = false;
+            jumping = false;
         }
     }
 
     @Override
     public boolean canJump() {
-        return this.isSaddled();
+        return isSaddled();
     }
 
     @Override
     public void handleStartJump(int height) {
         if (!isGliding() && onGround()) {
-            this.level().playSound(null, this.getX(), this.getY(), this.getZ(), ParadiseLostSoundEvents.ENTITY_MOA_GLIDING, SoundSource.NEUTRAL, 0.25F, getRandomFloat(0.64f, 0.69f));
-            this.jumping = true;
+            level().playSound(
+                null,
+                getX(),
+                getY(),
+                getZ(),
+                ParadiseLostSoundEvents.ENTITY_MOA_GLIDING,
+                SoundSource.NEUTRAL,
+                0.25F,
+                getRandomFloat(0.64f, 0.69f)
+            );
+            jumping = true;
         } else {
-            this.jumping = false;
+            jumping = false;
         }
     }
 
     @Override
-    public void handleStopJump() {
-    }
+    public void handleStopJump() {}
 
     public MoaGenes getGenes() {
         if (genes == null) {
@@ -845,7 +897,7 @@ public class MoaEntity extends SaddleMountEntity implements PlayerRideableJumpin
             return new MoaGenes();
         }
         MoaGenes synced = new MoaGenes();
-        synced.readFromNbt(tag, this.registryAccess());
+        synced.readFromNbt(tag, registryAccess());
         return synced;
     }
 
@@ -854,7 +906,7 @@ public class MoaEntity extends SaddleMountEntity implements PlayerRideableJumpin
             return;
         }
         CompoundTag tag = new CompoundTag();
-        getGenes().writeToNbt(tag, this.registryAccess());
+        getGenes().writeToNbt(tag, registryAccess());
         entityData.set(GENES, tag);
     }
 
@@ -864,7 +916,7 @@ public class MoaEntity extends SaddleMountEntity implements PlayerRideableJumpin
 
         if (key == GENES && level().isClientSide) {
 
-            this.genes = null;
+            genes = null;
         }
     }
 
@@ -894,7 +946,7 @@ public class MoaEntity extends SaddleMountEntity implements PlayerRideableJumpin
 
     @Override
     protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions dimensions, float scaleFactor) {
-        return new Vec3(0.0F, this.getPassengerAttachmentY(dimensions, scaleFactor), 0.0F);
+        return new Vec3(0.0F, getPassengerAttachmentY(dimensions, scaleFactor), 0.0F);
     }
 
     protected float getPassengerAttachmentY(EntityDimensions dimensions, float scaleFactor) {
@@ -914,7 +966,7 @@ public class MoaEntity extends SaddleMountEntity implements PlayerRideableJumpin
             }
             CompoundTag entry = new CompoundTag();
             entry.putByte("Slot", (byte) i);
-            list.add(stack.save(this.registryAccess(), entry));
+            list.add(stack.save(registryAccess(), entry));
         }
         return list;
     }
@@ -933,12 +985,12 @@ public class MoaEntity extends SaddleMountEntity implements PlayerRideableJumpin
                 CompoundTag entry = list.getCompound(i);
                 int slot = entry.getByte("Slot") & 255;
                 if (slot < inventory.getContainerSize()) {
-                    inventory.setItem(slot, ItemStack.parse(this.registryAccess(), entry).orElse(ItemStack.EMPTY));
+                    inventory.setItem(slot, ItemStack.parse(registryAccess(), entry).orElse(ItemStack.EMPTY));
                 }
             }
         } else {
             // Pre-fix worlds: packed list with no Slot indices — best-effort restore
-            inventory.fromTag(list, this.registryAccess());
+            inventory.fromTag(list, registryAccess());
         }
     }
 
@@ -967,7 +1019,7 @@ public class MoaEntity extends SaddleMountEntity implements PlayerRideableJumpin
         }
 
         public boolean shouldRecalculatePath() {
-            return this.tryTicks % 100 == 0;
+            return tryTicks % 100 == 0;
         }
 
         protected boolean isValidTarget(LevelReader world, BlockPos pos) {
@@ -979,13 +1031,13 @@ public class MoaEntity extends SaddleMountEntity implements PlayerRideableJumpin
         }
 
         public void tick() {
-            if (this.isReachedTarget()) {
-                if (this.timer >= 20) {
-                    this.tryEat();
+            if (isReachedTarget()) {
+                if (timer >= 20) {
+                    tryEat();
                 } else {
-                    ++this.timer;
+                    ++timer;
                 }
-            } else if (!this.isReachedTarget() && MoaEntity.this.random.nextFloat() < 0.025F) {
+            } else if (!isReachedTarget() && MoaEntity.this.random.nextFloat() < 0.025F) {
                 MoaEntity.this.playSound(ParadiseLostSoundEvents.ENTITY_MOA_DEATH, 0.5F, 2.0F);
             }
 
@@ -1014,7 +1066,7 @@ public class MoaEntity extends SaddleMountEntity implements PlayerRideableJumpin
 
         @Override
         public void start() {
-            this.timer = 0;
+            timer = 0;
             super.start();
         }
     }

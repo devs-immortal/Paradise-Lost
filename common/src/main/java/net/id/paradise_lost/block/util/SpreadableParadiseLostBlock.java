@@ -41,7 +41,7 @@ public abstract class SpreadableParadiseLostBlock extends SnowyDirtBlock {
             world.setBlockAndUpdate(pos, BlockRegistry.DIRT.get().defaultBlockState());
         } else {
             if (world.getMaxLocalRawBrightness(pos.above()) >= 9) {
-                BlockState blockState = this.defaultBlockState();
+                BlockState blockState = defaultBlockState();
 
                 for (int i = 0; i < 4; ++i) {
                     BlockPos blockPos = pos.offset(random.nextInt(3) - 1, random.nextInt(5) - 3, random.nextInt(3) - 1);

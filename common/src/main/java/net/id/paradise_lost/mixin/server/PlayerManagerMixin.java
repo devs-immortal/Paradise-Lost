@@ -19,8 +19,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(PlayerList.class)
 public class PlayerManagerMixin {
     @Inject(
-            method = "getPlayerForLogin",
-            at = @At("RETURN")
+        method = "getPlayerForLogin",
+        at = @At("RETURN")
     )
     private void createPlayer(GameProfile profile, ClientInformation syncedOptions, CallbackInfoReturnable<ServerPlayer> cir) {
         if (Services.PLATFORM.isDevelopmentEnvironment()) {

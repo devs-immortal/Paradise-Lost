@@ -23,7 +23,7 @@ public final class TestRun {
     private boolean finished;
 
     public TestRun(String loggerName, List<Class<?>> testClasses, int startDelay, Hooks hooks) {
-        this.log = LoggerFactory.getLogger(loggerName);
+        log = LoggerFactory.getLogger(loggerName);
         this.hooks = hooks;
         testClasses.forEach(type -> tests.addAll(TestLoader.load(type)));
         TestFilter filter = TestFilter.parse(System.getenv("RUN_ONLY"));
@@ -33,7 +33,8 @@ public final class TestRun {
     }
 
     public void tick() {
-        if (finished) return;
+        if (finished)
+            return;
         if (wait > 0) {
             wait--;
         } else if (running == null) {
@@ -44,7 +45,8 @@ public final class TestRun {
     }
 
     private void startNextTest() {
-        if (!hooks.ready()) return;
+        if (!hooks.ready())
+            return;
         Test test = tests.poll();
         if (test == null) {
             finish();
@@ -70,7 +72,8 @@ public final class TestRun {
                 }
                 case Step.Until until -> conditionMet(until);
             };
-            if (!done) return;
+            if (!done)
+                return;
             if (++running.step < running.test.steps().size()) {
                 wait = running.currentStep().delay();
                 if (wait == 0) {
@@ -160,7 +163,8 @@ public final class TestRun {
         static TestFilter parse(String value) {
             List<String> include = new ArrayList<>();
             List<String> exclude = new ArrayList<>();
-            if (value == null) return new TestFilter(include, exclude);
+            if (value == null)
+                return new TestFilter(include, exclude);
             for (String part : value.split(";")) {
                 String filter = part.trim();
                 if (filter.startsWith("!")) {

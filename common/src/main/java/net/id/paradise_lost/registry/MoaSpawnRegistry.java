@@ -39,63 +39,95 @@ public final class MoaSpawnRegistry {
 
     private static final Set<ResourceLocation> WARNED_MISSING_RACES = ConcurrentHashMap.newKeySet();
 
-    private MoaSpawnRegistry() {
-    }
+    private MoaSpawnRegistry() {}
 
-    public static void init() {
-    }
+    public static void init() {}
 
     private static void bootstrap(BootstrapContext<SpawnEntry> context) {
-        table(context, ParadiseLostBiomes.HIGHLANDS_PLAINS_KEY,
-                weighted(MoaRaceRegistry.HIGHLANDS_BLUE, 50),
-                weighted(MoaRaceRegistry.HIGHLANDS_CYAN, 30),
-                weighted(MoaRaceRegistry.MINTGRASS, 35));
+        table(
+            context,
+            ParadiseLostBiomes.HIGHLANDS_PLAINS_KEY,
+            weighted(MoaRaceRegistry.HIGHLANDS_BLUE, 50),
+            weighted(MoaRaceRegistry.HIGHLANDS_CYAN, 30),
+            weighted(MoaRaceRegistry.MINTGRASS, 35)
+        );
 
-        table(context, ParadiseLostBiomes.HIGHLANDS_FOREST_KEY,
-                weighted(MoaRaceRegistry.HIGHLANDS_BLUE, 45),
-                weighted(MoaRaceRegistry.GOLDENROD, 25),
-                weighted(MoaRaceRegistry.TANGERINE, 15));
+        table(
+            context,
+            ParadiseLostBiomes.HIGHLANDS_FOREST_KEY,
+            weighted(MoaRaceRegistry.HIGHLANDS_BLUE, 45),
+            weighted(MoaRaceRegistry.GOLDENROD, 25),
+            weighted(MoaRaceRegistry.TANGERINE, 15)
+        );
 
-        table(context, ParadiseLostBiomes.HIGHLANDS_SHIELD_KEY,
-                weighted(MoaRaceRegistry.GOLDENROD, 10),
-                weighted(MoaRaceRegistry.FOXTROT, 4));
+        table(
+            context,
+            ParadiseLostBiomes.HIGHLANDS_SHIELD_KEY,
+            weighted(MoaRaceRegistry.GOLDENROD, 10),
+            weighted(MoaRaceRegistry.FOXTROT, 4)
+        );
 
-        table(context, ParadiseLostBiomes.HIGHLANDS_THICKET_KEY,
-                weighted(MoaRaceRegistry.MINTGRASS, 45),
-                weighted(MoaRaceRegistry.TANGERINE, 45),
-                weighted(MoaRaceRegistry.REDHOOD, 5),
-                weighted(MoaRaceRegistry.MOONSTRUCK, 5));
+        table(
+            context,
+            ParadiseLostBiomes.HIGHLANDS_THICKET_KEY,
+            weighted(MoaRaceRegistry.MINTGRASS, 45),
+            weighted(MoaRaceRegistry.TANGERINE, 45),
+            weighted(MoaRaceRegistry.REDHOOD, 5),
+            weighted(MoaRaceRegistry.MOONSTRUCK, 5)
+        );
 
-        table(context, ParadiseLostBiomes.WISTERIA_WOODS_KEY,
-                weighted(MoaRaceRegistry.GOLDENROD, 45),
-                weighted(MoaRaceRegistry.STRAWBERRY_WISTAR, 45),
-                weighted(MoaRaceRegistry.BLACKCURRANT_WISTAR, 29),
-                weighted(MoaRaceRegistry.SCARLET, 2));
+        table(
+            context,
+            ParadiseLostBiomes.WISTERIA_WOODS_KEY,
+            weighted(MoaRaceRegistry.GOLDENROD, 45),
+            weighted(MoaRaceRegistry.STRAWBERRY_WISTAR, 45),
+            weighted(MoaRaceRegistry.BLACKCURRANT_WISTAR, 29),
+            weighted(MoaRaceRegistry.SCARLET, 2)
+        );
 
-        table(context, ParadiseLostBiomes.AUTUMNAL_TUNDRA_KEY,
-                weighted(MoaRaceRegistry.GREYHOUND, 15),
-                weighted(MoaRaceRegistry.FROSTGRASS, 10));
+        table(
+            context,
+            ParadiseLostBiomes.AUTUMNAL_TUNDRA_KEY,
+            weighted(MoaRaceRegistry.GREYHOUND, 15),
+            weighted(MoaRaceRegistry.FROSTGRASS, 10)
+        );
 
-        table(context, ParadiseLostBiomes.CONTINENTAL_PLATEAU_KEY,
-                weighted(MoaRaceRegistry.GREYHOUND, 15),
-                weighted(MoaRaceRegistry.FROSTGRASS, 10));
+        table(
+            context,
+            ParadiseLostBiomes.CONTINENTAL_PLATEAU_KEY,
+            weighted(MoaRaceRegistry.GREYHOUND, 15),
+            weighted(MoaRaceRegistry.FROSTGRASS, 10)
+        );
 
-        table(context, ParadiseLostBiomes.CALCITE_CRAGLANDS_KEY,
-                weighted(MoaRaceRegistry.GREYHOUND, 15),
-                weighted(MoaRaceRegistry.FROSTGRASS, 10));
+        table(
+            context,
+            ParadiseLostBiomes.CALCITE_CRAGLANDS_KEY,
+            weighted(MoaRaceRegistry.GREYHOUND, 15),
+            weighted(MoaRaceRegistry.FROSTGRASS, 10)
+        );
 
-        table(context, ParadiseLostBiomes.HIGHLANDS_GRAND_GLADE_KEY,
-                weighted(MoaRaceRegistry.HIGHLANDS_BLUE, 50),
-                weighted(MoaRaceRegistry.HIGHLANDS_CYAN, 30),
-                weighted(MoaRaceRegistry.MINTGRASS, 35));
+        table(
+            context,
+            ParadiseLostBiomes.HIGHLANDS_GRAND_GLADE_KEY,
+            weighted(MoaRaceRegistry.HIGHLANDS_BLUE, 50),
+            weighted(MoaRaceRegistry.HIGHLANDS_CYAN, 30),
+            weighted(MoaRaceRegistry.MINTGRASS, 35)
+        );
 
-        table(context, ParadiseLostBiomes.TRADEWINDS_KEY,
-                weighted(MoaRaceRegistry.HIGHLANDS_BLUE, 45),
-                weighted(MoaRaceRegistry.GOLDENROD, 20),
-                weighted(MoaRaceRegistry.MINTGRASS, 30));
+        table(
+            context,
+            ParadiseLostBiomes.TRADEWINDS_KEY,
+            weighted(MoaRaceRegistry.HIGHLANDS_BLUE, 45),
+            weighted(MoaRaceRegistry.GOLDENROD, 20),
+            weighted(MoaRaceRegistry.MINTGRASS, 30)
+        );
 
-        context.register(ResourceKey.create(REGISTRY.key(), DEFAULT_ID), races(
-                weighted(MoaRaceRegistry.FALLBACK, 1)));
+        context.register(
+            ResourceKey.create(REGISTRY.key(), DEFAULT_ID),
+            races(
+                weighted(MoaRaceRegistry.FALLBACK, 1)
+            )
+        );
     }
 
     private static void table(BootstrapContext<SpawnEntry> context, ResourceKey<Biome> biome, WeightedRace... entries) {
@@ -161,16 +193,20 @@ public final class MoaSpawnRegistry {
     }
 
     public record SpawnEntry(Optional<HolderSet<Biome>> biomes, List<WeightedRace> races) {
-        public static final Codec<SpawnEntry> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+        public static final Codec<SpawnEntry> CODEC = RecordCodecBuilder.create(
+            instance -> instance.group(
                 RegistryCodecs.homogeneousList(Registries.BIOME).optionalFieldOf("biomes").forGetter(SpawnEntry::biomes),
                 WeightedRace.CODEC.listOf().fieldOf("races").forGetter(SpawnEntry::races)
-        ).apply(instance, SpawnEntry::new));
+            ).apply(instance, SpawnEntry::new)
+        );
     }
 
     public record WeightedRace(ResourceLocation race, int weight) {
-        public static final Codec<WeightedRace> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+        public static final Codec<WeightedRace> CODEC = RecordCodecBuilder.create(
+            instance -> instance.group(
                 ResourceLocation.CODEC.fieldOf("race").forGetter(WeightedRace::race),
                 Codec.intRange(1, Integer.MAX_VALUE).fieldOf("weight").forGetter(WeightedRace::weight)
-        ).apply(instance, WeightedRace::new));
+            ).apply(instance, WeightedRace::new)
+        );
     }
 }

@@ -27,4 +27,3 @@ public class ParadiseLostStructureTags {
         return TagKey.create(Registries.STRUCTURE, ModConstants.locate(id));
     }
 }
-

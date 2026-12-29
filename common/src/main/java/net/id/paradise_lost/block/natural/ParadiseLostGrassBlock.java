@@ -1,7 +1,7 @@
 package net.id.paradise_lost.block.natural;
 
-import net.id.paradise_lost.registry.BlockRegistry;
 import net.id.paradise_lost.block.util.SpreadableParadiseLostBlock;
+import net.id.paradise_lost.registry.BlockRegistry;
 import net.id.paradise_lost.world.feature.placed_features.ParadiseLostVegetationPlacedFeatures;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -15,6 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.configurations.RandomPatchConfiguration;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+
 import java.util.List;
 
 public class ParadiseLostGrassBlock extends SpreadableParadiseLostBlock implements BonemealableBlock {
@@ -37,18 +38,19 @@ public class ParadiseLostGrassBlock extends SpreadableParadiseLostBlock implemen
         BlockPos blockPos = pos.above();
         BlockState blockState = BlockRegistry.GRASS.get().defaultBlockState();
 
-        block0: for (int i = 0; i < 128; ++i) {
+        block0 : for (int i = 0; i < 128; ++i) {
             Holder<PlacedFeature> placedFeature;
             BlockPos blockPos2 = blockPos;
 
             for (int j = 0; j < i / 16; ++j) {
                 if (!world.getBlockState(
-                        (blockPos2 = blockPos2.offset(
-                                random.nextInt(3) - 1,
-                                (random.nextInt(3) - 1) * random.nextInt(3) / 2,
-                                random.nextInt(3) - 1
-                        )).below()
-                ).is(this) || world.getBlockState(blockPos2).isCollisionShapeFullBlock(world, blockPos2)) continue block0;
+                    (blockPos2 = blockPos2.offset(
+                        random.nextInt(3) - 1,
+                        (random.nextInt(3) - 1) * random.nextInt(3) / 2,
+                        random.nextInt(3) - 1
+                    )).below()
+                ).is(this) || world.getBlockState(blockPos2).isCollisionShapeFullBlock(world, blockPos2))
+                    continue block0;
             }
 
             BlockState blockState2 = world.getBlockState(blockPos2);

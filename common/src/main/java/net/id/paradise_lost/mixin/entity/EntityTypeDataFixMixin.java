@@ -11,10 +11,10 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 public class EntityTypeDataFixMixin {
 
     @ModifyVariable(
-            method = "create(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/world/level/Level;)Ljava/util/Optional;",
-            at = @At("HEAD"),
-            argsOnly = true,
-            ordinal = 0
+        method = "create(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/world/level/Level;)Ljava/util/Optional;",
+        at = @At("HEAD"),
+        argsOnly = true,
+        ordinal = 0
     )
     private static CompoundTag paradiseLost$fixCreate(CompoundTag tag) {
         ParadiseLostEntityDataFixers.fixEntityTag(tag);
@@ -22,10 +22,10 @@ public class EntityTypeDataFixMixin {
     }
 
     @ModifyVariable(
-            method = "loadEntityRecursive(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/world/level/Level;Ljava/util/function/Function;)Lnet/minecraft/world/entity/Entity;",
-            at = @At("HEAD"),
-            argsOnly = true,
-            ordinal = 0
+        method = "loadEntityRecursive(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/world/level/Level;Ljava/util/function/Function;)Lnet/minecraft/world/entity/Entity;",
+        at = @At("HEAD"),
+        argsOnly = true,
+        ordinal = 0
     )
     private static CompoundTag paradiseLost$fixLoadRecursive(CompoundTag tag) {
         ParadiseLostEntityDataFixers.fixEntityTag(tag);

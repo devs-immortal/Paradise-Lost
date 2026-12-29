@@ -13,8 +13,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 
 public class IncubatorBlockEntityRenderer implements BlockEntityRenderer<IncubatorBlockEntity> {
 
-    public IncubatorBlockEntityRenderer(BlockEntityRendererProvider.Context ctx) {
-    }
+    public IncubatorBlockEntityRenderer(BlockEntityRendererProvider.Context ctx) {}
 
     private boolean isMoaEggInIncubator(IncubatorBlockEntity incubator) {
         return incubator.getItem().getItem() instanceof MoaEggItem;
@@ -35,14 +34,14 @@ public class IncubatorBlockEntityRenderer implements BlockEntityRenderer<Incubat
             matrices.scale(0.9F, 0.9F, 0.9F);
         }
         Minecraft.getInstance().getItemRenderer().renderStatic(
-                entity.getItem(),
-                ItemDisplayContext.FIXED,
-                light,
-                overlay,
-                matrices,
-                vertexConsumers,
-                null,
-                0
+            entity.getItem(),
+            ItemDisplayContext.FIXED,
+            light,
+            overlay,
+            matrices,
+            vertexConsumers,
+            null,
+            0
         );
         matrices.popPose();
     }

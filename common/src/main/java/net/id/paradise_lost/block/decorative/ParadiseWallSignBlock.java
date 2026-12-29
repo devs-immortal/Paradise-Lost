@@ -17,8 +17,8 @@ public class ParadiseWallSignBlock extends WallSignBlock {
     }
 
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        ResourceLocation identifier = BuiltInRegistries.BLOCK.getKey(this.asBlock());
-        this.drops = ResourceKey.create(Registries.LOOT_TABLE, identifier.withPrefix("blocks/"));
+        ResourceLocation identifier = BuiltInRegistries.BLOCK.getKey(asBlock());
+        drops = ResourceKey.create(Registries.LOOT_TABLE, identifier.withPrefix("blocks/"));
         return new ParadiseSignBlockEntity(pos, state);
     }
 }

@@ -1,18 +1,18 @@
 package net.id.paradise_lost.test.client;
 
 import net.id.paradise_lost.ModConstants;
-import net.id.paradise_lost.util.minecart.MinecartFloatRenderHelper;
-import net.id.paradise_lost.util.minecart.MinecartFloatStateHelper;
-import net.id.paradise_lost.util.minecart.MinecartRailLocatorHelper;
 import net.id.paradise_lost.block.mechanical.LevitaRailBlock;
-import net.id.paradise_lost.test.Step;
-import net.id.paradise_lost.test.TickEvents;
 import net.id.paradise_lost.entity.MinecartFloatPoseAccess;
 import net.id.paradise_lost.entity.ParadiseLostEntityExtensions;
 import net.id.paradise_lost.entity.block.FloatingBlockEntity;
 import net.id.paradise_lost.entity.projectile.LevitaArrow;
 import net.id.paradise_lost.item.tool.base_tools.GravityTool;
 import net.id.paradise_lost.registry.BlockRegistry;
+import net.id.paradise_lost.test.Step;
+import net.id.paradise_lost.test.TickEvents;
+import net.id.paradise_lost.util.minecart.MinecartFloatRenderHelper;
+import net.id.paradise_lost.util.minecart.MinecartFloatStateHelper;
+import net.id.paradise_lost.util.minecart.MinecartRailLocatorHelper;
 import net.minecraft.client.server.IntegratedServer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -58,13 +58,13 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
-import java.util.function.Function;
 import java.util.function.DoublePredicate;
+import java.util.function.Function;
 
+import static net.id.paradise_lost.registry.ItemRegistry.*;
 import static net.id.paradise_lost.test.LevitaTrack.*;
 import static net.id.paradise_lost.test.TestHelpers.*;
 import static net.id.paradise_lost.test.client.ClientTestHelpers.*;
-import static net.id.paradise_lost.registry.ItemRegistry.*;
 
 public final class LevitaTests {
     private static final int GAP_STAIRS = 12;
@@ -74,7 +74,7 @@ public final class LevitaTests {
     private static final int SIDE_VIEW_DIST_WIDE = 18;
 
     private enum ShotFrame {
-        CLOSE, WIDE
+            CLOSE, WIDE
     }
 
     private static BlockPos pos;
@@ -93,183 +93,195 @@ public final class LevitaTests {
     private static final int WALK_RAIL_RUN = 3;
     private static double shotResumeAlong = 0;
 
-    private LevitaTests() {
-    }
+    private LevitaTests() {}
 
     private static boolean clientSeesFloating(Block block) {
-        return !client().level.getEntitiesOfClass(FloatingBlockEntity.class, new AABB(pos).inflate(2, 30, 2),
-                e -> e.getBlockState().is(block)).isEmpty();
+        return !client().level.getEntitiesOfClass(
+            FloatingBlockEntity.class,
+            new AABB(pos).inflate(2, 30, 2),
+            e -> e.getBlockState().is(block)
+        ).isEmpty();
     }
 
     @ClientTest("levita floats up and the client sees the floating block")
     private static List<Step> levitaFloats() {
         return List.of(
-                Step.run(0, () -> onServer(server -> {
-                    ServerPlayer player = player(server);
-                    pos = ahead(player, 3, 0);
-                    player.serverLevel().setBlockAndUpdate(pos, BlockRegistry.LEVITA.get().defaultBlockState());
-                })),
-                Step.until("levita to float on the server", 20, () -> fromServer(server -> world(server).getBlockState(pos).isAir())),
-                Step.until("client to see the floating levita", 20, () -> clientSeesFloating(BlockRegistry.LEVITA.get()))
+            Step.run(0, () -> onServer(server -> {
+                ServerPlayer player = player(server);
+                pos = ahead(player, 3, 0);
+                player.serverLevel().setBlockAndUpdate(pos, BlockRegistry.LEVITA.get().defaultBlockState());
+            })),
+            Step.until("levita to float on the server", 20, () -> fromServer(server -> world(server).getBlockState(pos).isAir())),
+            Step.until("client to see the floating levita", 20, () -> clientSeesFloating(BlockRegistry.LEVITA.get()))
         );
     }
 
     @ClientTest("levitator floats only with redstone power")
     private static List<Step> levitatorNeedsPower() {
         return List.of(
-                Step.run(0, () -> onServer(server -> {
-                    ServerPlayer player = player(server);
-                    pos = ahead(player, 3, 0);
-                    player.serverLevel().setBlockAndUpdate(pos, BlockRegistry.LEVITATOR.get().defaultBlockState());
-                })),
-                Step.run(10, () -> onServer(server -> {
-                    ServerLevel world = world(server);
-                    check(world.getBlockState(pos).is(BlockRegistry.LEVITATOR.get()), "unpowered levitator floated away");
-                    world.setBlockAndUpdate(pos.relative(player(server).getDirection().getClockWise()), Blocks.REDSTONE_BLOCK.defaultBlockState());
-                })),
-                Step.until("powered levitator to float", 20, () -> fromServer(server -> world(server).getBlockState(pos).isAir())),
-                Step.until("client to see the floating levitator", 20, () -> clientSeesFloating(BlockRegistry.LEVITATOR.get()))
+            Step.run(0, () -> onServer(server -> {
+                ServerPlayer player = player(server);
+                pos = ahead(player, 3, 0);
+                player.serverLevel().setBlockAndUpdate(pos, BlockRegistry.LEVITATOR.get().defaultBlockState());
+            })),
+            Step.run(10, () -> onServer(server -> {
+                ServerLevel world = world(server);
+                check(world.getBlockState(pos).is(BlockRegistry.LEVITATOR.get()), "unpowered levitator floated away");
+                world.setBlockAndUpdate(pos.relative(player(server).getDirection().getClockWise()), Blocks.REDSTONE_BLOCK.defaultBlockState());
+            })),
+            Step.until("powered levitator to float", 20, () -> fromServer(server -> world(server).getBlockState(pos).isAir())),
+            Step.until("client to see the floating levitator", 20, () -> clientSeesFloating(BlockRegistry.LEVITATOR.get()))
         );
     }
 
     @ClientTest("wand floats a block and loses durability")
     private static List<Step> levitaWandFloatsBlock() {
         return List.of(
-                Step.run(0, () -> onServer(server -> {
-                    ServerPlayer player = player(server);
-                    pos = ahead(player, 2, 0);
-                    player.serverLevel().setBlockAndUpdate(pos, Blocks.STONE.defaultBlockState());
-                    hold(player, LEVITA_WAND.get(), 1);
-                })),
-                Step.run(10, () -> useOn(pos)),
-                Step.until("client to see the floating stone", 20, () -> clientSeesFloating(Blocks.STONE)),
-                Step.run(5, () -> onServer(server -> {
-                    int damage = player(server).getMainHandItem().getDamageValue();
-                    check(damage == 4, "wand damage is " + damage + ", expected 4");
-                }))
+            Step.run(0, () -> onServer(server -> {
+                ServerPlayer player = player(server);
+                pos = ahead(player, 2, 0);
+                player.serverLevel().setBlockAndUpdate(pos, Blocks.STONE.defaultBlockState());
+                hold(player, LEVITA_WAND.get(), 1);
+            })),
+            Step.run(10, () -> useOn(pos)),
+            Step.until("client to see the floating stone", 20, () -> clientSeesFloating(Blocks.STONE)),
+            Step.run(5, () -> onServer(server -> {
+                int damage = player(server).getMainHandItem().getDamageValue();
+                check(damage == 4, "wand damage is " + damage + ", expected 4");
+            }))
         );
     }
 
     @ClientTest("gravity flipped by the wand reaches the client")
     private static List<Step> levitaWandFlipsEntity() {
         return List.of(
-                Step.run(0, () -> onServer(server -> {
-                    ServerPlayer player = player(server);
-                    entityId = spawnNoAi(player, EntityType.COW, ahead(player, 3, 0));
-                })),
-                Step.run(10, () -> onServer(server -> {
-                    ServerPlayer player = player(server);
-                    hold(player, LEVITA_WAND.get(), 1);
-                    GravityTool.flipEntity(player.getMainHandItem(), player, (Cow) world(server).getEntity(entityId), InteractionHand.MAIN_HAND);
-                })),
-                Step.until("client cow to be flipped", 20, () -> ((ParadiseLostEntityExtensions) client().level.getEntity(entityId)).getFlipped()),
-                Step.until("flip to wear off on the client", 60, () -> !((ParadiseLostEntityExtensions) client().level.getEntity(entityId)).getFlipped())
+            Step.run(0, () -> onServer(server -> {
+                ServerPlayer player = player(server);
+                entityId = spawnNoAi(player, EntityType.COW, ahead(player, 3, 0));
+            })),
+            Step.run(10, () -> onServer(server -> {
+                ServerPlayer player = player(server);
+                hold(player, LEVITA_WAND.get(), 1);
+                GravityTool.flipEntity(player.getMainHandItem(), player, (Cow) world(server).getEntity(entityId), InteractionHand.MAIN_HAND);
+            })),
+            Step.until("client cow to be flipped", 20, () -> ((ParadiseLostEntityExtensions) client().level.getEntity(entityId)).getFlipped()),
+            Step.until("flip to wear off on the client", 60, () -> !((ParadiseLostEntityExtensions) client().level.getEntity(entityId)).getFlipped())
         );
     }
 
     @ClientTest("powered levita rail makes a minecart float")
     private static List<Step> levitaRailFloatsMinecart() {
         return List.of(
-                setup(world -> {
-                    track(world, start, "rLrr");
-                    entityId = launch(world, EntityType.MINECART, start, 0.4);
-                }),
-                Step.until("cart to float on the server", 60, () -> serverFloating(entityId)),
-                Step.until("cart to float on the client", 20, () -> clientFloating(entityId))
+            setup(world -> {
+                track(world, start, "rLrr");
+                entityId = launch(world, EntityType.MINECART, start, 0.4);
+            }),
+            Step.until("cart to float on the server", 60, () -> serverFloating(entityId)),
+            Step.until("cart to float on the client", 20, () -> clientFloating(entityId))
         );
     }
 
     @ClientTest("arrow shot from a bow rises on the client")
     private static List<Step> levitaArrowRises() {
         return List.of(
-                Step.run(0, () -> onServer(server -> {
-                    ServerPlayer player = player(server);
-                    hold(player, Items.BOW, 1);
-                    player.getInventory().setItem(1, new ItemStack(LEVITA_ARROW.get(), 4));
-                })),
-                Step.run(10, () -> client().options.keyUse.setDown(true)),
-                Step.run(25, () -> client().options.keyUse.setDown(false)),
-                Step.until("client to see the arrow", 20, () -> levitaArrow() != null),
-                Step.run(0, () -> startY = levitaArrow().getY()),
-                Step.run(10, () -> {
-                    Entity arrow = levitaArrow();
-                    check(arrow != null && arrow.getY() > startY + 0.5, "arrow went from y=" + startY + " to y=" + (
-                            arrow == null
-                                    ? "null"
-                                    : arrow.getY()));
-                })
+            Step.run(0, () -> onServer(server -> {
+                ServerPlayer player = player(server);
+                hold(player, Items.BOW, 1);
+                player.getInventory().setItem(1, new ItemStack(LEVITA_ARROW.get(), 4));
+            })),
+            Step.run(10, () -> client().options.keyUse.setDown(true)),
+            Step.run(25, () -> client().options.keyUse.setDown(false)),
+            Step.until("client to see the arrow", 20, () -> levitaArrow() != null),
+            Step.run(0, () -> startY = levitaArrow().getY()),
+            Step.run(10, () -> {
+                Entity arrow = levitaArrow();
+                check(
+                    arrow != null && arrow.getY() > startY + 0.5,
+                    "arrow went from y=" + startY + " to y=" + (arrow == null
+                            ? "null"
+                            : arrow.getY())
+                );
+            })
         );
     }
 
     @ClientTest("one powered rail gives one float charge that runs out on both sides")
     private static List<Step> railGivesOneCharge() {
         return List.of(
-                setup(world -> {
-                    track(world, start, "rLrrr");
-                    entityId = launch(world, EntityType.MINECART, start, 0.4);
-                }),
-                Step.until("cart to float on the server", 60, () -> serverFloating(entityId)),
-                Step.run(0, () -> onServer(server -> {
-                    int time = MinecartFloatStateHelper.getFloatTime(serverCart(server, entityId));
-                    check(time > CHARGE - 12 && time <= CHARGE, "float time right after the rail is " + time + ", expected about " + CHARGE);
-                })),
-                Step.until("float to end on the server", CHARGE + 20, () -> fromServer(server -> {
-                    AbstractMinecart cart = serverCart(server, entityId);
-                    checkFloatRotation(cart, "server");
-                    return !MinecartFloatStateHelper.isFloating(cart);
-                })),
-                Step.until("float to end on the client", 20, () -> {
-                    AbstractMinecart cart = clientCart(entityId);
-                    checkFloatRotation(cart, "client");
-                    return !MinecartFloatStateHelper.isFloating(cart);
-                })
+            setup(world -> {
+                track(world, start, "rLrrr");
+                entityId = launch(world, EntityType.MINECART, start, 0.4);
+            }),
+            Step.until("cart to float on the server", 60, () -> serverFloating(entityId)),
+            Step.run(0, () -> onServer(server -> {
+                int time = MinecartFloatStateHelper.getFloatTime(serverCart(server, entityId));
+                check(time > CHARGE - 12 && time <= CHARGE, "float time right after the rail is " + time + ", expected about " + CHARGE);
+            })),
+            Step.until("float to end on the server", CHARGE + 20, () -> fromServer(server -> {
+                AbstractMinecart cart = serverCart(server, entityId);
+                checkFloatRotation(cart, "server");
+                return !MinecartFloatStateHelper.isFloating(cart);
+            })),
+            Step.until("float to end on the client", 20, () -> {
+                AbstractMinecart cart = clientCart(entityId);
+                checkFloatRotation(cart, "client");
+                return !MinecartFloatStateHelper.isFloating(cart);
+            })
         );
     }
 
     @ClientTest("rail trigger shows on the client and clears again")
     private static List<Step> triggerLockClears() {
         return List.of(
-                setup(world -> {
-                    track(world, start, "rLrrr");
-                    pos = start.relative(dir, 1);
-                    entityId = launch(world, EntityType.MINECART, start, 0.4);
-                }),
-                Step.until("rail to be triggered on the server", 40, () -> fromServer(server -> world(server).getBlockState(pos).getValue(LevitaRailBlock.TRIGGERED))),
-                Step.until("rail to be triggered on the client", 20, () -> client().level.getBlockState(pos).getValue(LevitaRailBlock.TRIGGERED)),
-                Step.until("trigger to clear on the server", 100, () -> fromServer(server -> !world(server).getBlockState(pos).getValue(LevitaRailBlock.TRIGGERED))),
-                Step.until("trigger to clear on the client", 20, () -> !client().level.getBlockState(pos).getValue(LevitaRailBlock.TRIGGERED))
+            setup(world -> {
+                track(world, start, "rLrrr");
+                pos = start.relative(dir, 1);
+                entityId = launch(world, EntityType.MINECART, start, 0.4);
+            }),
+            Step.until(
+                "rail to be triggered on the server",
+                40,
+                () -> fromServer(server -> world(server).getBlockState(pos).getValue(LevitaRailBlock.TRIGGERED))
+            ),
+            Step.until("rail to be triggered on the client", 20, () -> client().level.getBlockState(pos).getValue(LevitaRailBlock.TRIGGERED)),
+            Step.until(
+                "trigger to clear on the server",
+                100,
+                () -> fromServer(server -> !world(server).getBlockState(pos).getValue(LevitaRailBlock.TRIGGERED))
+            ),
+            Step.until("trigger to clear on the client", 20, () -> !client().level.getBlockState(pos).getValue(LevitaRailBlock.TRIGGERED))
         );
     }
 
     @ClientTest("powered slope launches the cart upward at 45 degrees")
     private static List<Step> slopeLaunchesUpward() {
         return List.of(
-                setup(world -> {
-                    singleSlope(world, false);
-                    entityId = launch(world, EntityType.MINECART, start.relative(dir, -2), 0.4);
-                    ticks = 0;
-                }),
-                Step.until("cart to rise 3 blocks", 40, () -> fromServer(server -> {
-                    AbstractMinecart cart = serverCart(server, entityId);
-                    state = describe(cart) + floatState(cart);
-                    return cart.getY() > start.getY() + 3 || ++ticks >= 39;
-                })),
-                Step.run(0, () -> onServer(server -> {
-                    AbstractMinecart cart = serverCart(server, entityId);
-                    check(cart.getY() > start.getY() + 3, "cart did not rise 3 blocks in 40 ticks:" + state);
-                    check(MinecartFloatStateHelper.getIncline(cart) == 1, "server incline is " + MinecartFloatStateHelper.getIncline(cart) + floatState(cart));
-                    check(Math.abs(side(cart)) < 0.1, "cart drifted sideways: " + describe(cart));
-                    checkFloatRotation(cart, "server launch");
-                })),
-                Step.until("client to show the 45 degree float", 20, () -> {
-                    AbstractMinecart cart = clientCart(entityId);
-                    if (MinecartFloatStateHelper.getIncline(cart) != 1
-                            || !((MinecartFloatPoseAccess) cart).paradiseLost$hasRailRenderPose()) {
-                        return false;
-                    }
-                    checkFloatRotation(cart, "client launch");
-                    return Math.abs(Math.abs(cart.getXRot()) - 45) < 1;
-                })
+            setup(world -> {
+                singleSlope(world, false);
+                entityId = launch(world, EntityType.MINECART, start.relative(dir, -2), 0.4);
+                ticks = 0;
+            }),
+            Step.until("cart to rise 3 blocks", 40, () -> fromServer(server -> {
+                AbstractMinecart cart = serverCart(server, entityId);
+                state = describe(cart) + floatState(cart);
+                return cart.getY() > start.getY() + 3 || ++ticks >= 39;
+            })),
+            Step.run(0, () -> onServer(server -> {
+                AbstractMinecart cart = serverCart(server, entityId);
+                check(cart.getY() > start.getY() + 3, "cart did not rise 3 blocks in 40 ticks:" + state);
+                check(MinecartFloatStateHelper.getIncline(cart) == 1, "server incline is " + MinecartFloatStateHelper.getIncline(cart) + floatState(cart));
+                check(Math.abs(side(cart)) < 0.1, "cart drifted sideways: " + describe(cart));
+                checkFloatRotation(cart, "server launch");
+            })),
+            Step.until("client to show the 45 degree float", 20, () -> {
+                AbstractMinecart cart = clientCart(entityId);
+                if (MinecartFloatStateHelper.getIncline(cart) != 1
+                        || !((MinecartFloatPoseAccess) cart).paradiseLost$hasRailRenderPose()) {
+                    return false;
+                }
+                checkFloatRotation(cart, "client launch");
+                return Math.abs(Math.abs(cart.getXRot()) - 45) < 1;
+            })
         );
     }
 
@@ -299,33 +311,39 @@ public final class LevitaTests {
 
     private static List<Step> climbFacesUphillSteps(Direction heading) {
         return List.of(
-                setup(world -> {
-                    dir = heading;
-                    BlockPos powered = start.relative(dir, -1);
-                    RailShape flat = dir.getAxis() == Direction.Axis.X ? RailShape.EAST_WEST : RailShape.NORTH_SOUTH;
-                    world.setBlockAndUpdate(start.relative(dir, -2), Blocks.OAK_LOG.defaultBlockState());
-                    world.setBlockAndUpdate(powered.relative(dir.getClockWise()), Blocks.REDSTONE_BLOCK.defaultBlockState());
-                    world.setBlockAndUpdate(powered, Blocks.POWERED_RAIL.defaultBlockState()
-                            .setValue(PoweredRailBlock.SHAPE, flat));
-                    world.setBlockAndUpdate(start.relative(dir), Blocks.REDSTONE_BLOCK.defaultBlockState());
-                    track(world, start, "L");
-                    slope(world, start);
-                    entityId = launch(world, EntityType.MINECART, powered, 0);
-                    ticks = 0;
-                    climbSamples = 0;
-                    climbViolations.clear();
-                    climbFilter = new MinecartFloatRenderHelper.RenderYawFilter();
-                }),
-                Step.run(0, () -> onServer(server -> standAside(player(server), world(server), 9, 3))),
-                Step.until("cart to climb", 80, () -> {
-                    sampleClimbTilt();
-                    return fromServer(server -> serverCart(server, entityId).getY() > start.getY() + 4 || ++ticks >= 79);
-                }),
-                Step.run(0, () -> {
-                    check(climbSamples >= 4, "the climb was only sampled " + climbSamples + " times");
-                    check(climbViolations.isEmpty(), "climb was not drawn tilted uphill (" + climbViolations.size()
-                            + " samples): " + String.join(" | ", climbViolations.subList(0, Math.min(8, climbViolations.size()))));
-                })
+            setup(world -> {
+                dir = heading;
+                BlockPos powered = start.relative(dir, -1);
+                RailShape flat = dir.getAxis() == Direction.Axis.X ? RailShape.EAST_WEST : RailShape.NORTH_SOUTH;
+                world.setBlockAndUpdate(start.relative(dir, -2), Blocks.OAK_LOG.defaultBlockState());
+                world.setBlockAndUpdate(powered.relative(dir.getClockWise()), Blocks.REDSTONE_BLOCK.defaultBlockState());
+                world.setBlockAndUpdate(
+                    powered,
+                    Blocks.POWERED_RAIL.defaultBlockState()
+                            .setValue(PoweredRailBlock.SHAPE, flat)
+                );
+                world.setBlockAndUpdate(start.relative(dir), Blocks.REDSTONE_BLOCK.defaultBlockState());
+                track(world, start, "L");
+                slope(world, start);
+                entityId = launch(world, EntityType.MINECART, powered, 0);
+                ticks = 0;
+                climbSamples = 0;
+                climbViolations.clear();
+                climbFilter = new MinecartFloatRenderHelper.RenderYawFilter();
+            }),
+            Step.run(0, () -> onServer(server -> standAside(player(server), world(server), 9, 3))),
+            Step.until("cart to climb", 80, () -> {
+                sampleClimbTilt();
+                return fromServer(server -> serverCart(server, entityId).getY() > start.getY() + 4 || ++ticks >= 79);
+            }),
+            Step.run(0, () -> {
+                check(climbSamples >= 4, "the climb was only sampled " + climbSamples + " times");
+                check(
+                    climbViolations.isEmpty(),
+                    "climb was not drawn tilted uphill (" + climbViolations.size()
+                            + " samples): " + String.join(" | ", climbViolations.subList(0, Math.min(8, climbViolations.size())))
+                );
+            })
         );
     }
 
@@ -340,8 +358,13 @@ public final class LevitaTests {
             placedSeen.clear();
         }));
         steps.add(Step.run(0, () -> onServer(server -> standAside(player(server), world(server), 6, 3))));
-        RailShape[] shapes = {RailShape.NORTH_SOUTH, RailShape.EAST_WEST, RailShape.ASCENDING_NORTH,
-                RailShape.ASCENDING_EAST, RailShape.ASCENDING_SOUTH, RailShape.ASCENDING_WEST};
+        RailShape[] shapes = {
+            RailShape.NORTH_SOUTH,
+            RailShape.EAST_WEST,
+            RailShape.ASCENDING_NORTH,
+            RailShape.ASCENDING_EAST,
+            RailShape.ASCENDING_SOUTH,
+            RailShape.ASCENDING_WEST};
         for (RailShape shape : shapes) {
             for (float yaw : new float[]{0, 90}) {
                 steps.add(Step.run(0, () -> onServer(server -> {
@@ -385,14 +408,16 @@ public final class LevitaTests {
                                 why = "pitch " + fmt(pose[1]) + " on a flat rail";
                             }
                             if (why != null && ticks <= 8 && placedSeen.add(shape + " " + yaw + " " + why.split(" ")[0] + " " + ticks)) {
-                                placedViolations.add(shape + " placed yaw " + yaw + " tick " + ticks + "." + frame
-                                        + ": " + why + " floatPose=" + MinecartFloatRenderHelper.shouldUseFloatRenderPose(cart)
-                                        + " skipSnap=" + MinecartFloatRenderHelper.shouldSkipRailRenderSnap(cart)
-                                        + " railPos=" + MinecartRailLocatorHelper.findRailPos(cart)
-                                        + " climbMemory=" + MinecartFloatStateHelper.isClimbMemory(cart)
-                                        + " syncPitch=" + fmt(MinecartFloatStateHelper.getSyncedFloatPitch(cart))
-                                        + " hasPose=" + ((MinecartFloatPoseAccess) cart).paradiseLost$hasRailRenderPose()
-                                        + describe(cart) + floatState(cart));
+                                placedViolations.add(
+                                    shape + " placed yaw " + yaw + " tick " + ticks + "." + frame
+                                            + ": " + why + " floatPose=" + MinecartFloatRenderHelper.shouldUseFloatRenderPose(cart)
+                                            + " skipSnap=" + MinecartFloatRenderHelper.shouldSkipRailRenderSnap(cart)
+                                            + " railPos=" + MinecartRailLocatorHelper.findRailPos(cart)
+                                            + " climbMemory=" + MinecartFloatStateHelper.isClimbMemory(cart)
+                                            + " syncPitch=" + fmt(MinecartFloatStateHelper.getSyncedFloatPitch(cart))
+                                            + " hasPose=" + ((MinecartFloatPoseAccess) cart).paradiseLost$hasRailRenderPose()
+                                            + describe(cart) + floatState(cart)
+                                );
                             }
                         }
                     }
@@ -406,9 +431,17 @@ public final class LevitaTests {
                 })));
             }
         }
-        steps.add(Step.run(0, () -> check(placedViolations.isEmpty(), "cart was drawn wrongly on the rail ("
-                + placedViolations.size() + " samples): "
-                + String.join(" | ", placedViolations.subList(0, Math.min(40, placedViolations.size()))))));
+        steps.add(
+            Step.run(
+                0,
+                () -> check(
+                    placedViolations.isEmpty(),
+                    "cart was drawn wrongly on the rail ("
+                            + placedViolations.size() + " samples): "
+                            + String.join(" | ", placedViolations.subList(0, Math.min(40, placedViolations.size())))
+                )
+            )
+        );
         return steps;
     }
 
@@ -417,45 +450,52 @@ public final class LevitaTests {
     @ClientTest("a valley of descending powered rail and levita climbs is drawn like vanilla while on rails")
     private static List<Step> valleyLevitaDrawnLikeVanillaOnRails() {
         return List.of(
-                setup(world -> {
-                    valleyPoseWrong.clear();
-                    dir = Direction.SOUTH;
-                    valleyLadder(world, start, true);
-                    ticks = 0;
-                    seen = 0;
-                }),
-                Step.run(2, () -> onServer(server -> {
-                    lockValleyShapes(world(server), start);
-                    BlockState descent = world(server).getBlockState(start);
-                    check(descent.getBlock() instanceof BaseRailBlock rail
-                                    && descent.getValue(rail.getShapeProperty()) == ascending(dir.getOpposite()),
-                            "setup: descent rail at " + start.toShortString() + " is " + descent);
-                    entityId = launch(world(server), EntityType.MINECART, start, 0.4);
-                })),
-                Step.run(0, () -> onServer(server -> standAside(player(server), world(server), 6, 3))),
-                Step.until("client to see the cart", 40, () -> client().level.getEntity(entityId) != null),
-                Step.until("cart to leave the valley rails", 50, () -> {
-                    if (client().level.getEntity(entityId) instanceof AbstractMinecart cart) {
-                        BlockPos at = cart.blockPosition();
-                        boolean onDescent = at.equals(start) || at.equals(start.below());
-                        if (onDescent && MinecartRailLocatorHelper.isCartOnRail(cart)
-                                && !MinecartFloatStateHelper.isOffRail(cart)) {
-                            seen = 1;
-                            if (MinecartFloatRenderHelper.shouldUseFloatRenderPose(cart)) {
-                                float[] vanilla = vanillaRenderPose(cart);
-                                valleyPoseWrong.add("tick " + ticks + ": float pose on the descending rail, vanilla="
+            setup(world -> {
+                valleyPoseWrong.clear();
+                dir = Direction.SOUTH;
+                valleyLadder(world, start, true);
+                ticks = 0;
+                seen = 0;
+            }),
+            Step.run(2, () -> onServer(server -> {
+                lockValleyShapes(world(server), start);
+                BlockState descent = world(server).getBlockState(start);
+                check(
+                    descent.getBlock() instanceof BaseRailBlock rail
+                            && descent.getValue(rail.getShapeProperty()) == ascending(dir.getOpposite()),
+                    "setup: descent rail at " + start.toShortString() + " is " + descent
+                );
+                entityId = launch(world(server), EntityType.MINECART, start, 0.4);
+            })),
+            Step.run(0, () -> onServer(server -> standAside(player(server), world(server), 6, 3))),
+            Step.until("client to see the cart", 40, () -> client().level.getEntity(entityId) != null),
+            Step.until("cart to leave the valley rails", 50, () -> {
+                if (client().level.getEntity(entityId) instanceof AbstractMinecart cart) {
+                    BlockPos at = cart.blockPosition();
+                    boolean onDescent = at.equals(start) || at.equals(start.below());
+                    if (onDescent && MinecartRailLocatorHelper.isCartOnRail(cart)
+                            && !MinecartFloatStateHelper.isOffRail(cart)) {
+                        seen = 1;
+                        if (MinecartFloatRenderHelper.shouldUseFloatRenderPose(cart)) {
+                            float[] vanilla = vanillaRenderPose(cart);
+                            valleyPoseWrong.add(
+                                "tick " + ticks + ": float pose on the descending rail, vanilla="
                                         + (vanilla == null ? "none" : fmt(vanilla[0]) + "/" + fmt(vanilla[1]))
-                                        + describe(cart) + floatState(cart));
-                            }
+                                        + describe(cart) + floatState(cart)
+                            );
                         }
                     }
-                    return fromServer(server -> along(serverCart(server, entityId)) > 2.2) || ++ticks >= 40;
-                }),
-                Step.run(0, () -> {
-                    check(seen == 1, "setup: client never saw the cart on the descending rail");
-                    check(valleyPoseWrong.isEmpty(), "levita valley rotated early on the rails: "
-                            + String.join(" | ", valleyPoseWrong.subList(0, Math.min(8, valleyPoseWrong.size()))));
-                })
+                }
+                return fromServer(server -> along(serverCart(server, entityId)) > 2.2) || ++ticks >= 40;
+            }),
+            Step.run(0, () -> {
+                check(seen == 1, "setup: client never saw the cart on the descending rail");
+                check(
+                    valleyPoseWrong.isEmpty(),
+                    "levita valley rotated early on the rails: "
+                            + String.join(" | ", valleyPoseWrong.subList(0, Math.min(8, valleyPoseWrong.size())))
+                );
+            })
         );
     }
 
@@ -475,10 +515,12 @@ public final class LevitaTests {
         if (MinecartFloatRenderHelper.shouldUseFloatRenderPose(cart)) {
             return new float[]{MinecartFloatRenderHelper.getFloatRenderYaw(cart), MinecartFloatRenderHelper.getFloatRenderPitch(cart)};
         }
-        float[] vanilla = vanillaRenderPose(cart,
-                Mth.lerp(partial, cart.xOld, cart.getX()),
-                Mth.lerp(partial, cart.yOld, cart.getY()),
-                Mth.lerp(partial, cart.zOld, cart.getZ()));
+        float[] vanilla = vanillaRenderPose(
+            cart,
+            Mth.lerp(partial, cart.xOld, cart.getX()),
+            Mth.lerp(partial, cart.yOld, cart.getY()),
+            Mth.lerp(partial, cart.zOld, cart.getZ())
+        );
         return vanilla != null
                 ? vanilla
                 : new float[]{Mth.rotLerp(partial, cart.yRotO, cart.getYRot()), cart.getXRot()};
@@ -500,32 +542,35 @@ public final class LevitaTests {
 
     private static List<Step> levelOutSteps(boolean levita, boolean descend) {
         return List.of(
-                setup(world -> {
-                    staircase(world, start, levita);
-                    if (descend) {
-                        entityId = launch(world, EntityType.MINECART, start.relative(dir, STAIRS).above(STAIRS), -0.4);
-                    } else {
-                        entityId = launch(world, EntityType.MINECART, start, 0.4);
-                    }
-                    ticks = 0;
-                    levelSamples = 0;
-                    levelViolations.clear();
-                    levelFilter = new MinecartFloatRenderHelper.RenderYawFilter();
-                    levelDescending = descend;
-                }),
-                Step.run(0, () -> onServer(server -> standAside(player(server), world(server), 9, 3))),
-                Step.until("cart to pass the end of the slope", 110, () -> {
-                    sampleLevelOut();
-                    return fromServer(server -> {
-                        double a = along(serverCart(server, entityId));
-                        return (descend ? a < -6.0 : a > STAIRS + 6) || ++ticks >= 109;
-                    });
-                }),
-                Step.run(0, () -> {
-                    check(levelSamples >= 8, "the end of the slope was only sampled " + levelSamples + " times");
-                    check(levelViolations.isEmpty(), "cart was drawn tilted on the flat (" + levelViolations.size()
-                            + " samples): " + String.join(" | ", levelViolations.subList(0, Math.min(12, levelViolations.size()))));
-                })
+            setup(world -> {
+                staircase(world, start, levita);
+                if (descend) {
+                    entityId = launch(world, EntityType.MINECART, start.relative(dir, STAIRS).above(STAIRS), -0.4);
+                } else {
+                    entityId = launch(world, EntityType.MINECART, start, 0.4);
+                }
+                ticks = 0;
+                levelSamples = 0;
+                levelViolations.clear();
+                levelFilter = new MinecartFloatRenderHelper.RenderYawFilter();
+                levelDescending = descend;
+            }),
+            Step.run(0, () -> onServer(server -> standAside(player(server), world(server), 9, 3))),
+            Step.until("cart to pass the end of the slope", 110, () -> {
+                sampleLevelOut();
+                return fromServer(server -> {
+                    double a = along(serverCart(server, entityId));
+                    return (descend ? a < -6.0 : a > STAIRS + 6) || ++ticks >= 109;
+                });
+            }),
+            Step.run(0, () -> {
+                check(levelSamples >= 8, "the end of the slope was only sampled " + levelSamples + " times");
+                check(
+                    levelViolations.isEmpty(),
+                    "cart was drawn tilted on the flat (" + levelViolations.size()
+                            + " samples): " + String.join(" | ", levelViolations.subList(0, Math.min(12, levelViolations.size())))
+                );
+            })
         );
     }
 
@@ -565,11 +610,14 @@ public final class LevitaTests {
             levelSamples++;
             double allowed = 44.9 * Mth.clamp((0.3 - pastEnd) / 0.6, 0.0, 1.0) + 8.0;
             if (Math.abs(shownPitch) > allowed) {
-                levelViolations.add("along " + fmt(alongNow) + " y " + fmt(y - start.getY()) + " pitch " + fmt(shownPitch)
-                        + " scale " + (scale == null ? "none" : fmt(scale)) + " (" + (useFloat
-                        ? "float"
-                        : "vanilla") + " pose)"
-                        + floatState(cart));
+                levelViolations.add(
+                    "along " + fmt(alongNow) + " y " + fmt(y - start.getY()) + " pitch " + fmt(shownPitch)
+                            + " scale " + (scale == null ? "none" : fmt(scale)) + " (" + (useFloat
+                                    ? "float"
+                                    : "vanilla")
+                            + " pose)"
+                            + floatState(cart)
+                );
             }
         }
     }
@@ -605,20 +653,24 @@ public final class LevitaTests {
                 yaw = MinecartFloatRenderHelper.getFloatRenderYaw(cart);
                 pitch = MinecartFloatRenderHelper.getFloatRenderPitch(cart);
             } else {
-                float[] vanilla = vanillaRenderPose(cart,
-                        Mth.lerp(partial, cart.xOld, cart.getX()),
-                        Mth.lerp(partial, cart.yOld, cart.getY()),
-                        Mth.lerp(partial, cart.zOld, cart.getZ()));
+                float[] vanilla = vanillaRenderPose(
+                    cart,
+                    Mth.lerp(partial, cart.xOld, cart.getX()),
+                    Mth.lerp(partial, cart.yOld, cart.getY()),
+                    Mth.lerp(partial, cart.zOld, cart.getZ())
+                );
                 yaw = vanilla != null ? vanilla[0] : cart.getYRot();
                 pitch = vanilla != null ? vanilla[1] : cart.getXRot();
             }
             float shownYaw = 180.0F - climbFilter.apply(180.0F - yaw, cart.tickCount + partial);
             Float scale = null;
             if (useFloat) {
-                scale = MinecartFloatRenderHelper.railSlopeScale(cart,
-                        Mth.lerp(partial, cart.xOld, cart.getX()),
-                        Mth.lerp(partial, cart.yOld, cart.getY()),
-                        Mth.lerp(partial, cart.zOld, cart.getZ()));
+                scale = MinecartFloatRenderHelper.railSlopeScale(
+                    cart,
+                    Mth.lerp(partial, cart.xOld, cart.getX()),
+                    Mth.lerp(partial, cart.yOld, cart.getY()),
+                    Mth.lerp(partial, cart.zOld, cart.getZ())
+                );
                 pitch *= scale != null ? scale : 1.0F;
             }
             float shownPitch = pitch * climbFilter.pitchSign();
@@ -635,9 +687,11 @@ public final class LevitaTests {
                 climbSamples++;
             }
             if (Math.abs(facing) < 0.7 || Math.abs(shownPitch) < 10.0F || Math.signum(shownPitch) != Math.signum(facing)) {
-                climbViolations.add("yaw " + fmt(shownYaw) + " pitch " + fmt(shownPitch) + " while moving "
-                        + fmt(dx) + "/" + fmt(dy) + "/" + fmt(dz) + " (" + (useFloat ? "float" : "vanilla") + " pose)"
-                        + floatState(cart));
+                climbViolations.add(
+                    "yaw " + fmt(shownYaw) + " pitch " + fmt(shownPitch) + " while moving "
+                            + fmt(dx) + "/" + fmt(dy) + "/" + fmt(dz) + " (" + (useFloat ? "float" : "vanilla") + " pose)"
+                            + floatState(cart)
+                );
             }
         }
     }
@@ -660,43 +714,60 @@ public final class LevitaTests {
     @ClientTest("Simple roller coaster")
     private static List<Step> simpleRollerCoaster() {
         return List.of(
-                setup(world -> {
-                    buildCoaster(world);
-                    entityId = launch(world, EntityType.MINECART, loopAt(1, 0, 0), 0.4);
-                    ticks = 0;
-                    coasterStage = 0;
-                    Arrays.fill(coasterSamples, 0);
-                    coasterJerks.clear();
-                    coasterLastYaw = Float.NaN;
-                    coasterFilter = new MinecartFloatRenderHelper.RenderYawFilter();
-                }, true),
-                Step.run(0, () -> onServer(server -> teleport(player(server), world(server),
-                        start.getX() + COASTER_WIDTH / 2.0 + 0.5, start.getY() + 9, start.getZ() + COASTER_DEPTH + 18,
-                        180.0F, 12.0F))),
-                Step.until("cart to run the whole loop", 700, () -> {
-                    sampleCoasterCorners();
-                    return fromServer(server -> {
-                        AbstractMinecart cart = serverCart(server, entityId);
-                        check(cart.getY() > start.getY() - 3, "cart fell off the loop before corner " + coasterStage
-                                + describe(cart) + floatState(cart));
-                        check(++ticks < 650, "cart is stuck before corner " + coasterStage + describe(cart) + floatState(cart));
-                        BlockPos corner = coasterCorners[coasterStage];
-                        boolean there = Math.abs(cart.getX() - (corner.getX() + 0.5)) < 0.8
-                                && Math.abs(cart.getZ() - (corner.getZ() + 0.5)) < 0.8
-                                && Math.abs(cart.getY() - corner.getY()) < 1.2;
-                        if (there) {
-                            coasterStage++;
-                        }
-                        return coasterStage >= coasterCorners.length;
-                    });
-                }),
-                Step.run(0, () -> {
-                    for (int i = 0; i < coasterSamples.length; i++) {
-                        check(coasterSamples[i] >= 3, "corner " + i + " was only sampled " + coasterSamples[i] + " times");
+            setup(world -> {
+                buildCoaster(world);
+                entityId = launch(world, EntityType.MINECART, loopAt(1, 0, 0), 0.4);
+                ticks = 0;
+                coasterStage = 0;
+                Arrays.fill(coasterSamples, 0);
+                coasterJerks.clear();
+                coasterLastYaw = Float.NaN;
+                coasterFilter = new MinecartFloatRenderHelper.RenderYawFilter();
+            }, true),
+            Step.run(
+                0,
+                () -> onServer(
+                    server -> teleport(
+                        player(server),
+                        world(server),
+                        start.getX() + COASTER_WIDTH / 2.0 + 0.5,
+                        start.getY() + 9,
+                        start.getZ() + COASTER_DEPTH + 18,
+                        180.0F,
+                        12.0F
+                    )
+                )
+            ),
+            Step.until("cart to run the whole loop", 700, () -> {
+                sampleCoasterCorners();
+                return fromServer(server -> {
+                    AbstractMinecart cart = serverCart(server, entityId);
+                    check(
+                        cart.getY() > start.getY() - 3,
+                        "cart fell off the loop before corner " + coasterStage
+                                + describe(cart) + floatState(cart)
+                    );
+                    check(++ticks < 650, "cart is stuck before corner " + coasterStage + describe(cart) + floatState(cart));
+                    BlockPos corner = coasterCorners[coasterStage];
+                    boolean there = Math.abs(cart.getX() - (corner.getX() + 0.5)) < 0.8
+                            && Math.abs(cart.getZ() - (corner.getZ() + 0.5)) < 0.8
+                            && Math.abs(cart.getY() - corner.getY()) < 1.2;
+                    if (there) {
+                        coasterStage++;
                     }
-                    check(coasterJerks.isEmpty(), "cart did not turn like vanilla at the corners (" + coasterJerks.size()
-                            + " samples): " + String.join(" | ", coasterJerks.subList(0, Math.min(10, coasterJerks.size()))));
-                })
+                    return coasterStage >= coasterCorners.length;
+                });
+            }),
+            Step.run(0, () -> {
+                for (int i = 0; i < coasterSamples.length; i++) {
+                    check(coasterSamples[i] >= 3, "corner " + i + " was only sampled " + coasterSamples[i] + " times");
+                }
+                check(
+                    coasterJerks.isEmpty(),
+                    "cart did not turn like vanilla at the corners (" + coasterJerks.size()
+                            + " samples): " + String.join(" | ", coasterJerks.subList(0, Math.min(10, coasterJerks.size())))
+                );
+            })
         );
     }
 
@@ -781,10 +852,12 @@ public final class LevitaTests {
             if (useFloat) {
                 yaw = MinecartFloatRenderHelper.getFloatRenderYaw(cart);
             } else {
-                float[] vanilla = vanillaRenderPose(cart,
-                        Mth.lerp(partial, cart.xOld, cart.getX()),
-                        Mth.lerp(partial, cart.yOld, cart.getY()),
-                        Mth.lerp(partial, cart.zOld, cart.getZ()));
+                float[] vanilla = vanillaRenderPose(
+                    cart,
+                    Mth.lerp(partial, cart.xOld, cart.getX()),
+                    Mth.lerp(partial, cart.yOld, cart.getY()),
+                    Mth.lerp(partial, cart.zOld, cart.getZ())
+                );
                 yaw = vanilla != null ? vanilla[0] : Mth.rotLerp(partial, cart.yRotO, cart.getYRot());
             }
             float last = coasterLastYaw;
@@ -806,10 +879,12 @@ public final class LevitaTests {
                 }
                 float step = Math.abs(Mth.wrapDegrees(yaw - last));
                 if (step > COASTER_MAX_YAW_STEP) {
-                    coasterJerks.add("corner " + i + " yaw " + fmt(last) + " -> " + fmt(yaw) + " in a quarter tick ("
-                            + (useFloat ? "float" : "vanilla") + " pose) at "
-                            + fmt(cart.getX() - start.getX()) + "/" + fmt(cart.getY() - start.getY()) + "/"
-                            + fmt(cart.getZ() - start.getZ()) + floatState(cart));
+                    coasterJerks.add(
+                        "corner " + i + " yaw " + fmt(last) + " -> " + fmt(yaw) + " in a quarter tick ("
+                                + (useFloat ? "float" : "vanilla") + " pose) at "
+                                + fmt(cart.getX() - start.getX()) + "/" + fmt(cart.getY() - start.getY()) + "/"
+                                + fmt(cart.getZ() - start.getZ()) + floatState(cart)
+                    );
                 }
             }
         }
@@ -818,63 +893,63 @@ public final class LevitaTests {
     @ClientTest("ridden cart stays on a long climbing run of powered slopes, also when it rolls back")
     private static List<Step> cartStaysOnClimbingRun() {
         return List.of(
-                setup(world -> {
-                    staircase(world, start, true);
-                    entityId = launch(world, EntityType.MINECART, start, 0.4);
-                    check(world.players().getFirst().startRiding(world.getEntity(entityId), true), "setup: startRiding returned false");
-                    ticks = 0;
-                }),
-                Step.until("100 ticks on the run", 110, () -> stairsTick(along -> false))
+            setup(world -> {
+                staircase(world, start, true);
+                entityId = launch(world, EntityType.MINECART, start, 0.4);
+                check(world.players().getFirst().startRiding(world.getEntity(entityId), true), "setup: startRiding returned false");
+                ticks = 0;
+            }),
+            Step.until("100 ticks on the run", 110, () -> stairsTick(along -> false))
         );
     }
 
     @ClientTest("ridden cart stays on a long descending run of powered slopes")
     private static List<Step> cartStaysOnDescendingRun() {
         return List.of(
-                setup(world -> {
-                    staircase(world, start, true);
-                    entityId = launch(world, EntityType.MINECART, start.relative(dir, STAIRS).above(STAIRS), -0.4);
-                    check(world.players().getFirst().startRiding(world.getEntity(entityId), true), "setup: startRiding returned false");
-                    ticks = 0;
-                }),
-                Step.until("cart to reach the bottom", 110, () -> stairsTick(along -> along < -1.5)),
-                Step.run(0, () -> onServer(server -> {
-                    AbstractMinecart cart = serverCart(server, entityId);
-                    check(along(cart) < -1.5, "cart did not reach the bottom: " + describe(cart) + floatState(cart));
-                }))
+            setup(world -> {
+                staircase(world, start, true);
+                entityId = launch(world, EntityType.MINECART, start.relative(dir, STAIRS).above(STAIRS), -0.4);
+                check(world.players().getFirst().startRiding(world.getEntity(entityId), true), "setup: startRiding returned false");
+                ticks = 0;
+            }),
+            Step.until("cart to reach the bottom", 110, () -> stairsTick(along -> along < -1.5)),
+            Step.run(0, () -> onServer(server -> {
+                AbstractMinecart cart = serverCart(server, entityId);
+                check(along(cart) < -1.5, "cart did not reach the bottom: " + describe(cart) + floatState(cart));
+            }))
         );
     }
 
     @ClientTest("empty cart climbs a long run of powered levita slopes")
     private static List<Step> emptyCartAscendsPoweredSlopes() {
         return List.of(
-                setup(world -> {
-                    staircase(world, start, true);
-                    entityId = launch(world, EntityType.MINECART, start, 0.4);
-                    ticks = 0;
-                }),
-                Step.until("cart to reach the top", 110, () -> stairsTick(along -> along > STAIRS - 0.5)),
-                Step.run(0, () -> onServer(server -> {
-                    AbstractMinecart cart = serverCart(server, entityId);
-                    check(along(cart) > STAIRS - 0.5, "cart did not reach the top: " + describe(cart) + floatState(cart));
-                    check(cart.getY() > start.getY() + STAIRS - 0.6, "cart is too low at the top: " + describe(cart) + floatState(cart));
-                }))
+            setup(world -> {
+                staircase(world, start, true);
+                entityId = launch(world, EntityType.MINECART, start, 0.4);
+                ticks = 0;
+            }),
+            Step.until("cart to reach the top", 110, () -> stairsTick(along -> along > STAIRS - 0.5)),
+            Step.run(0, () -> onServer(server -> {
+                AbstractMinecart cart = serverCart(server, entityId);
+                check(along(cart) > STAIRS - 0.5, "cart did not reach the top: " + describe(cart) + floatState(cart));
+                check(cart.getY() > start.getY() + STAIRS - 0.6, "cart is too low at the top: " + describe(cart) + floatState(cart));
+            }))
         );
     }
 
     @ClientTest("empty cart descends a long run of powered levita slopes")
     private static List<Step> emptyCartDescendsPoweredSlopes() {
         return List.of(
-                setup(world -> {
-                    staircase(world, start, true);
-                    entityId = launch(world, EntityType.MINECART, start.relative(dir, STAIRS).above(STAIRS), -0.4);
-                    ticks = 0;
-                }),
-                Step.until("cart to reach the bottom", 110, () -> stairsTick(along -> along < -1.0)),
-                Step.run(0, () -> onServer(server -> {
-                    AbstractMinecart cart = serverCart(server, entityId);
-                    check(along(cart) < -1.0, "cart did not reach the bottom: " + describe(cart) + floatState(cart));
-                }))
+            setup(world -> {
+                staircase(world, start, true);
+                entityId = launch(world, EntityType.MINECART, start.relative(dir, STAIRS).above(STAIRS), -0.4);
+                ticks = 0;
+            }),
+            Step.until("cart to reach the bottom", 110, () -> stairsTick(along -> along < -1.0)),
+            Step.run(0, () -> onServer(server -> {
+                AbstractMinecart cart = serverCart(server, entityId);
+                check(along(cart) < -1.0, "cart did not reach the bottom: " + describe(cart) + floatState(cart));
+            }))
         );
     }
 
@@ -918,19 +993,29 @@ public final class LevitaTests {
         }));
 
         if (ascend) {
-            steps.add(untilShot(tag + " on-rail before " + GAP_LEN + "-block gap", 100,
+            steps.add(
+                untilShot(
+                    tag + " on-rail before " + GAP_LEN + "-block gap",
+                    100,
                     server -> {
                         AbstractMinecart cart = serverCart(server, entityId);
                         checkOnStairs(cart, "server");
                         return along(cart) > GAP_AT - 1.3 && MinecartRailLocatorHelper.isCartOnRail(cart);
-                    }));
+                    }
+                )
+            );
         } else {
-            steps.add(untilShot(tag + " on-rail before " + GAP_LEN + "-block gap", 100,
+            steps.add(
+                untilShot(
+                    tag + " on-rail before " + GAP_LEN + "-block gap",
+                    100,
                     server -> {
                         AbstractMinecart cart = serverCart(server, entityId);
                         checkOnStairs(cart, "server");
                         return along(cart) < GAP_AT + GAP_LEN + 1.3 && MinecartRailLocatorHelper.isCartOnRail(cart);
-                    }));
+                    }
+                )
+            );
         }
         steps.addAll(sideShotSteps("levita_" + tag + "_onrail_before_gap", true, ShotFrame.CLOSE));
 
@@ -998,15 +1083,25 @@ public final class LevitaTests {
             AbstractMinecart cart = serverCart(server, entityId);
             check(seen == 1, "setup: cart never crossed the " + tag + " mid-air gap");
             if (ascend) {
-                check(along(cart) > GAP_STAIRS - 0.5, "cart did not finish the climb after the gap: "
-                        + describe(cart) + floatState(cart));
-                check(cart.getY() > start.getY() + GAP_STAIRS - 1.0,
-                        "cart is too low after the ascend gap: " + describe(cart) + floatState(cart));
+                check(
+                    along(cart) > GAP_STAIRS - 0.5,
+                    "cart did not finish the climb after the gap: "
+                            + describe(cart) + floatState(cart)
+                );
+                check(
+                    cart.getY() > start.getY() + GAP_STAIRS - 1.0,
+                    "cart is too low after the ascend gap: " + describe(cart) + floatState(cart)
+                );
             } else {
-                check(along(cart) < GAP_AT, "cart did not finish the descent after the gap: "
-                        + describe(cart) + floatState(cart));
-                check(cart.getY() < start.getY() + GAP_AT + 1.0,
-                        "cart stayed too high after the descend gap: " + describe(cart) + floatState(cart));
+                check(
+                    along(cart) < GAP_AT,
+                    "cart did not finish the descent after the gap: "
+                            + describe(cart) + floatState(cart)
+                );
+                check(
+                    cart.getY() < start.getY() + GAP_AT + 1.0,
+                    "cart stayed too high after the descend gap: " + describe(cart) + floatState(cart)
+                );
             }
         })));
         return steps;
@@ -1073,8 +1168,12 @@ public final class LevitaTests {
             int lip = gapAir;
             int topAlong = lip + CONNECT_STAIRS - 1;
             launchPhase = phase;
-            entityId = launch(world, EntityType.MINECART,
-                    start.relative(dir, topAlong).above(topAlong), -0.4);
+            entityId = launch(
+                world,
+                EntityType.MINECART,
+                start.relative(dir, topAlong).above(topAlong),
+                -0.4
+            );
             launchPhase = 0.0;
             ticks = 0;
             seen = 0;
@@ -1084,8 +1183,11 @@ public final class LevitaTests {
         steps.add(untilShot(tag + " to leave the stairs into the landing gap", 180, server -> {
             AbstractMinecart cart = serverCart(server, entityId);
             if (along(cart) > -0.2) {
-                check(Math.abs(side(cart)) < 0.45, tag + " cart drifted off the approach"
-                        + describe(cart) + floatState(cart));
+                check(
+                    Math.abs(side(cart)) < 0.45,
+                    tag + " cart drifted off the approach"
+                            + describe(cart) + floatState(cart)
+                );
             }
             boolean inGap = along(cart) < lipAlong - 0.55 && along(cart) > -0.9;
             boolean airborne = MinecartFloatStateHelper.isFloating(cart)
@@ -1110,8 +1212,11 @@ public final class LevitaTests {
             }
             RailShape shape = railShapeAt(world(server), railPos);
             RailShape expect = perpendicular ? RailShape.EAST_WEST : RailShape.NORTH_SOUTH;
-            check(shape == expect, tag + " seated on " + shape + ", expected " + expect
-                    + describe(cart) + floatState(cart));
+            check(
+                shape == expect,
+                tag + " seated on " + shape + ", expected " + expect
+                        + describe(cart) + floatState(cart)
+            );
             checkLandingFacing(cart, expect, tag);
             seen = 1;
             return true;
@@ -1121,31 +1226,49 @@ public final class LevitaTests {
 
         steps.add(untilShot(tag + " to ride along the landing", 160, server -> {
             AbstractMinecart cart = serverCart(server, entityId);
-            check(MinecartRailLocatorHelper.isCartOnRail(cart) && !MinecartFloatStateHelper.isOffRail(cart),
-                    tag + " left the landing rails while riding: " + describe(cart) + floatState(cart));
-            check(Math.abs(cart.getY() - start.getY()) < 0.35,
-                    tag + " is not on the landing height: " + describe(cart) + floatState(cart));
+            check(
+                MinecartRailLocatorHelper.isCartOnRail(cart) && !MinecartFloatStateHelper.isOffRail(cart),
+                tag + " left the landing rails while riding: " + describe(cart) + floatState(cart)
+            );
+            check(
+                Math.abs(cart.getY() - start.getY()) < 0.35,
+                tag + " is not on the landing height: " + describe(cart) + floatState(cart)
+            );
             return Math.abs(alongLand(cart)) > 2.5;
         }));
         steps.addAll(sideShotSteps("levita_" + tag + "_riding", true, ShotFrame.WIDE));
 
-        steps.add(Step.run(0, () -> checkClientRenderFacing(tag,
-                perpendicular ? RailShape.EAST_WEST : RailShape.NORTH_SOUTH)));
+        steps.add(
+            Step.run(
+                0,
+                () -> checkClientRenderFacing(
+                    tag,
+                    perpendicular ? RailShape.EAST_WEST : RailShape.NORTH_SOUTH
+                )
+            )
+        );
         steps.add(Step.run(0, () -> onServer(server -> {
             AbstractMinecart cart = serverCart(server, entityId);
             check(seen == 1, "setup: cart never seated on " + tag + " landing");
-            check(MinecartRailLocatorHelper.isCartOnRail(cart) && !MinecartFloatStateHelper.isOffRail(cart),
-                    tag + " finished off the rails: " + describe(cart) + floatState(cart));
-            check(Math.abs(alongLand(cart)) > 2.5, tag + " did not ride the landing (alongLand="
-                    + fmt(alongLand(cart)) + ")" + describe(cart) + floatState(cart));
+            check(
+                MinecartRailLocatorHelper.isCartOnRail(cart) && !MinecartFloatStateHelper.isOffRail(cart),
+                tag + " finished off the rails: " + describe(cart) + floatState(cart)
+            );
+            check(
+                Math.abs(alongLand(cart)) > 2.5,
+                tag + " did not ride the landing (alongLand="
+                        + fmt(alongLand(cart)) + ")" + describe(cart) + floatState(cart)
+            );
             RailShape expect = perpendicular ? RailShape.EAST_WEST : RailShape.NORTH_SOUTH;
             checkLandingFacing(cart, expect, tag);
             Vec3 motion = cart.getDeltaMovement().multiply(1, 0, 1);
             if (motion.lengthSqr() > 0.01) {
                 Vec3 landAxis = Vec3.atLowerCornerOf(landDir.getNormal());
-                check(Math.abs(motion.normalize().dot(landAxis)) > 0.85,
-                        tag + " motion is not along the landing rails: motion="
-                                + fmt(motion.x) + "/" + fmt(motion.z) + describe(cart) + floatState(cart));
+                check(
+                    Math.abs(motion.normalize().dot(landAxis)) > 0.85,
+                    tag + " motion is not along the landing rails: motion="
+                            + fmt(motion.x) + "/" + fmt(motion.z) + describe(cart) + floatState(cart)
+                );
             }
         })));
         steps.add(shotsFinished());
@@ -1276,13 +1399,24 @@ public final class LevitaTests {
                     && MinecartFloatStateHelper.getIncline(cart) == 0;
             flat[0] = level ? flat[0] + 1 : 0;
             waited[0]++;
-            check(flat[0] >= 3 || waited[0] < 70, tag + " client cart never rode level: dy=" + fmt(cart.getY() - cart.yOld) + describe(cart) + floatState(cart));
+            check(
+                flat[0] >= 3 || waited[0] < 70,
+                tag + " client cart never rode level: dy=" + fmt(cart.getY() - cart.yOld) + describe(cart) + floatState(cart)
+            );
             return flat[0] >= 3;
         }));
         out.add(Step.run(0, () -> renderWatchTicks = 0));
-        out.add(Step.run(0, () -> check(renderViolations.isEmpty(), tag + " client render did not follow the rails ("
-                + renderViolations.size() + " samples): "
-                + String.join(" | ", renderViolations.subList(0, Math.min(8, renderViolations.size()))))));
+        out.add(
+            Step.run(
+                0,
+                () -> check(
+                    renderViolations.isEmpty(),
+                    tag + " client render did not follow the rails ("
+                            + renderViolations.size() + " samples): "
+                            + String.join(" | ", renderViolations.subList(0, Math.min(8, renderViolations.size())))
+                )
+            )
+        );
         out.add(Step.until(tag + " client render to follow the landing rails", 80, () -> {
             checkClientRenderFacing(tag, expect);
             return ++renderWatchTicks >= 8;
@@ -1291,9 +1425,12 @@ public final class LevitaTests {
     }
 
     private static void checkClientRenderFacing(String tag, RailShape expect) {
-        check(renderViolations.isEmpty(), tag + " client render did not follow the rails ("
-                + renderViolations.size() + " samples): "
-                + String.join(" | ", renderViolations.subList(0, Math.min(8, renderViolations.size()))));
+        check(
+            renderViolations.isEmpty(),
+            tag + " client render did not follow the rails ("
+                    + renderViolations.size() + " samples): "
+                    + String.join(" | ", renderViolations.subList(0, Math.min(8, renderViolations.size())))
+        );
         AbstractMinecart cart = clientCart(entityId);
         float yaw;
         float pitch;
@@ -1311,10 +1448,16 @@ public final class LevitaTests {
         boolean yawOk = expect == RailShape.EAST_WEST
                 ? (Math.abs(yaw) <= 8.0F || Math.abs(Math.abs(yaw) - 180.0F) <= 8.0F)
                 : Math.abs(Math.abs(yaw) - 90.0F) <= 8.0F;
-        check(yawOk, tag + " client renders yaw=" + fmt(yaw) + " via " + path + ", not along " + expect
-                + describe(cart) + floatState(cart));
-        check(Math.abs(pitch) < 3.0F, tag + " client renders pitch=" + fmt(pitch) + " via " + path
-                + " on a flat landing" + describe(cart) + floatState(cart));
+        check(
+            yawOk,
+            tag + " client renders yaw=" + fmt(yaw) + " via " + path + ", not along " + expect
+                    + describe(cart) + floatState(cart)
+        );
+        check(
+            Math.abs(pitch) < 3.0F,
+            tag + " client renders pitch=" + fmt(pitch) + " via " + path
+                    + " on a flat landing" + describe(cart) + floatState(cart)
+        );
     }
 
     private static void buildDescendConnectLanding(ServerLevel world, boolean perpendicular, int gapAir) {
@@ -1395,8 +1538,11 @@ public final class LevitaTests {
         steps.add(untilShot(tag + " to leave the stairs into the landing gap", 180, server -> {
             AbstractMinecart cart = serverCart(server, entityId);
             if (along(cart) < landAlong + 0.5) {
-                check(Math.abs(side(cart)) < 0.45, tag + " cart drifted off the approach"
-                        + describe(cart) + floatState(cart));
+                check(
+                    Math.abs(side(cart)) < 0.45,
+                    tag + " cart drifted off the approach"
+                            + describe(cart) + floatState(cart)
+                );
             }
             boolean inGap = along(cart) > CONNECT_STAIRS - 0.45 && along(cart) < landAlong - 0.35;
             boolean airborne = MinecartFloatStateHelper.isFloating(cart)
@@ -1419,12 +1565,17 @@ public final class LevitaTests {
             if (!MinecartRailLocatorHelper.isSettledOnRail(cart, railPos)) {
                 return false;
             }
-            check(cart.getY() >= railPos.getY() - 0.01,
-                    tag + " seated under the landing rails: " + describe(cart) + floatState(cart));
+            check(
+                cart.getY() >= railPos.getY() - 0.01,
+                tag + " seated under the landing rails: " + describe(cart) + floatState(cart)
+            );
             RailShape shape = railShapeAt(world(server), railPos);
             RailShape expect = perpendicular ? RailShape.EAST_WEST : RailShape.NORTH_SOUTH;
-            check(shape == expect, tag + " seated on " + shape + ", expected " + expect
-                    + describe(cart) + floatState(cart));
+            check(
+                shape == expect,
+                tag + " seated on " + shape + ", expected " + expect
+                        + describe(cart) + floatState(cart)
+            );
             checkLandingFacing(cart, expect, tag);
             seen = 1;
             return true;
@@ -1434,31 +1585,49 @@ public final class LevitaTests {
 
         steps.add(untilShot(tag + " to ride along the landing", 160, server -> {
             AbstractMinecart cart = serverCart(server, entityId);
-            check(MinecartRailLocatorHelper.isCartOnRail(cart) && !MinecartFloatStateHelper.isOffRail(cart),
-                    tag + " left the landing rails while riding: " + describe(cart) + floatState(cart));
-            check(Math.abs(cart.getY() - (start.getY() + landY)) < 0.35,
-                    tag + " is not on the landing height: " + describe(cart) + floatState(cart));
+            check(
+                MinecartRailLocatorHelper.isCartOnRail(cart) && !MinecartFloatStateHelper.isOffRail(cart),
+                tag + " left the landing rails while riding: " + describe(cart) + floatState(cart)
+            );
+            check(
+                Math.abs(cart.getY() - (start.getY() + landY)) < 0.35,
+                tag + " is not on the landing height: " + describe(cart) + floatState(cart)
+            );
             return Math.abs(alongLand(cart)) > 2.5;
         }));
         steps.addAll(sideShotSteps("levita_" + tag + "_riding", true, ShotFrame.WIDE));
 
-        steps.add(Step.run(0, () -> checkClientRenderFacing(tag,
-                perpendicular ? RailShape.EAST_WEST : RailShape.NORTH_SOUTH)));
+        steps.add(
+            Step.run(
+                0,
+                () -> checkClientRenderFacing(
+                    tag,
+                    perpendicular ? RailShape.EAST_WEST : RailShape.NORTH_SOUTH
+                )
+            )
+        );
         steps.add(Step.run(0, () -> onServer(server -> {
             AbstractMinecart cart = serverCart(server, entityId);
             check(seen == 1, "setup: cart never seated on " + tag + " landing");
-            check(MinecartRailLocatorHelper.isCartOnRail(cart) && !MinecartFloatStateHelper.isOffRail(cart),
-                    tag + " finished off the rails: " + describe(cart) + floatState(cart));
-            check(Math.abs(alongLand(cart)) > 2.5, tag + " did not ride the landing (alongLand="
-                    + fmt(alongLand(cart)) + ")" + describe(cart) + floatState(cart));
+            check(
+                MinecartRailLocatorHelper.isCartOnRail(cart) && !MinecartFloatStateHelper.isOffRail(cart),
+                tag + " finished off the rails: " + describe(cart) + floatState(cart)
+            );
+            check(
+                Math.abs(alongLand(cart)) > 2.5,
+                tag + " did not ride the landing (alongLand="
+                        + fmt(alongLand(cart)) + ")" + describe(cart) + floatState(cart)
+            );
             RailShape expect = perpendicular ? RailShape.EAST_WEST : RailShape.NORTH_SOUTH;
             checkLandingFacing(cart, expect, tag);
             Vec3 motion = cart.getDeltaMovement().multiply(1, 0, 1);
             if (motion.lengthSqr() > 0.01) {
                 Vec3 landAxis = Vec3.atLowerCornerOf(landDir.getNormal());
-                check(Math.abs(motion.normalize().dot(landAxis)) > 0.85,
-                        tag + " motion is not along the landing rails: motion="
-                                + fmt(motion.x) + "/" + fmt(motion.z) + describe(cart) + floatState(cart));
+                check(
+                    Math.abs(motion.normalize().dot(landAxis)) > 0.85,
+                    tag + " motion is not along the landing rails: motion="
+                            + fmt(motion.x) + "/" + fmt(motion.z) + describe(cart) + floatState(cart)
+                );
             }
         })));
         steps.add(shotsFinished());
@@ -1520,15 +1689,21 @@ public final class LevitaTests {
         boolean yawOk = expect == RailShape.EAST_WEST
                 ? (Math.abs(yaw) <= 5.0F || Math.abs(Math.abs(yaw) - 180.0F) <= 5.0F)
                 : Math.abs(Math.abs(yaw) - 90.0F) <= 5.0F;
-        check(yawOk, tag + " yaw=" + fmt(yaw) + " is not on " + expect + " after connect"
-                + describe(cart) + floatState(cart));
+        check(
+            yawOk,
+            tag + " yaw=" + fmt(yaw) + " is not on " + expect + " after connect"
+                    + describe(cart) + floatState(cart)
+        );
         Vec3 motion = cart.getDeltaMovement().multiply(1, 0, 1);
         if (motion.lengthSqr() > 0.04) {
             boolean motionOk = expect == RailShape.EAST_WEST
                     ? Math.abs(motion.x) >= Math.abs(motion.z) * 0.85
                     : Math.abs(motion.z) >= Math.abs(motion.x) * 0.85;
-            check(motionOk, tag + " motion still on approach axis after connect: "
-                    + fmt(motion.x) + "/" + fmt(motion.z) + describe(cart) + floatState(cart));
+            check(
+                motionOk,
+                tag + " motion still on approach axis after connect: "
+                        + fmt(motion.x) + "/" + fmt(motion.z) + describe(cart) + floatState(cart)
+            );
         }
     }
 
@@ -1574,8 +1749,12 @@ public final class LevitaTests {
             if (ascend) {
                 entityId = launch(world, EntityType.MINECART, start, 0.4);
             } else {
-                entityId = launch(world, EntityType.MINECART,
-                        start.relative(dir, WALK_STAIRS).above(WALK_STAIRS), -0.4);
+                entityId = launch(
+                    world,
+                    EntityType.MINECART,
+                    start.relative(dir, WALK_STAIRS).above(WALK_STAIRS),
+                    -0.4
+                );
             }
             ticks = 0;
             seen = 0;
@@ -1613,8 +1792,11 @@ public final class LevitaTests {
             steps.add(Step.until(tag + " past mid solid ladder", 160, () -> fromServer(server -> {
                 AbstractMinecart cart = serverCart(server, entityId);
                 check(Math.abs(side(cart)) < 0.4, tag + " drifted off ladder" + describe(cart) + floatState(cart));
-                check(walkingSolidDiagonal(cart, expectIncline), tag + " lost slope flight on the solid ladder"
-                        + describe(cart) + floatState(cart));
+                check(
+                    walkingSolidDiagonal(cart, expectIncline),
+                    tag + " lost slope flight on the solid ladder"
+                            + describe(cart) + floatState(cart)
+                );
                 checkFloatRotation(cart, "server " + tag);
                 return along(cart) > WALK_STAIRS * 0.55;
             })));
@@ -1622,8 +1804,11 @@ public final class LevitaTests {
             steps.add(Step.until(tag + " past mid solid ladder", 160, () -> fromServer(server -> {
                 AbstractMinecart cart = serverCart(server, entityId);
                 check(Math.abs(side(cart)) < 0.4, tag + " drifted off ladder" + describe(cart) + floatState(cart));
-                check(walkingSolidDiagonal(cart, expectIncline), tag + " lost slope flight on the solid ladder"
-                        + describe(cart) + floatState(cart));
+                check(
+                    walkingSolidDiagonal(cart, expectIncline),
+                    tag + " lost slope flight on the solid ladder"
+                            + describe(cart) + floatState(cart)
+                );
                 checkFloatRotation(cart, "server " + tag);
                 return along(cart) < WALK_STAIRS * 0.35;
             })));
@@ -1634,15 +1819,23 @@ public final class LevitaTests {
         steps.add(Step.run(0, () -> onServer(server -> {
             AbstractMinecart cart = serverCart(server, entityId);
             check(seen == 1, "setup: cart never entered the solid " + tag + " ladder");
-            check(walkingSolidDiagonal(cart, expectIncline),
-                    tag + " finished without slope flight on the solid ladder (flat coast is a false pass): "
-                            + describe(cart) + floatState(cart));
+            check(
+                walkingSolidDiagonal(cart, expectIncline),
+                tag + " finished without slope flight on the solid ladder (flat coast is a false pass): "
+                        + describe(cart) + floatState(cart)
+            );
             if (ascend) {
-                check(along(cart) > WALK_STAIRS * 0.55, tag + " did not climb the solid ladder: "
-                        + describe(cart) + floatState(cart));
+                check(
+                    along(cart) > WALK_STAIRS * 0.55,
+                    tag + " did not climb the solid ladder: "
+                            + describe(cart) + floatState(cart)
+                );
             } else {
-                check(along(cart) < WALK_STAIRS * 0.45, tag + " did not descend the solid ladder: "
-                        + describe(cart) + floatState(cart));
+                check(
+                    along(cart) < WALK_STAIRS * 0.45,
+                    tag + " did not descend the solid ladder: "
+                            + describe(cart) + floatState(cart)
+                );
             }
         })));
         return steps;
@@ -1697,19 +1890,18 @@ public final class LevitaTests {
     @ClientTest("player stays in a floating cart")
     private static List<Step> riderStaysInFloatingCart() {
         return List.of(
-                setup(world -> {
-                    track(world, start, "rLrrr");
-                    entityId = launch(world, EntityType.MINECART, start, 0.4);
-                    check(world.players().getFirst().startRiding(world.getEntity(entityId), true), "setup: startRiding returned false");
-                }),
-                Step.until("ridden cart to float on the client", 60, () ->
-                        clientFloating(entityId) && client().player.getVehicle() == clientCart(entityId)),
-                Step.until("float to end", CHARGE + 20, () -> fromServer(server -> {
-                    AbstractMinecart cart = serverCart(server, entityId);
-                    check(player(server).getVehicle() == cart, "player left the cart at " + describe(cart) + floatState(cart));
-                    return !MinecartFloatStateHelper.isFloating(cart);
-                })),
-                Step.run(0, () -> check(client().player.getVehicle() == clientCart(entityId), "client player is not in the cart after the float"))
+            setup(world -> {
+                track(world, start, "rLrrr");
+                entityId = launch(world, EntityType.MINECART, start, 0.4);
+                check(world.players().getFirst().startRiding(world.getEntity(entityId), true), "setup: startRiding returned false");
+            }),
+            Step.until("ridden cart to float on the client", 60, () -> clientFloating(entityId) && client().player.getVehicle() == clientCart(entityId)),
+            Step.until("float to end", CHARGE + 20, () -> fromServer(server -> {
+                AbstractMinecart cart = serverCart(server, entityId);
+                check(player(server).getVehicle() == cart, "player left the cart at " + describe(cart) + floatState(cart));
+                return !MinecartFloatStateHelper.isFloating(cart);
+            })),
+            Step.run(0, () -> check(client().player.getVehicle() == clientCart(entityId), "client player is not in the cart after the float"))
         );
     }
 
@@ -1721,140 +1913,170 @@ public final class LevitaTests {
         final double cartLocalZ = 2.5;
         final BlockPos buttonLocal = new BlockPos(1, 1, 2);
         return List.of(
-                Step.run(0, () -> {
-                    client().options.pauseOnLostFocus = false;
-                    client().options.keyShift.setDown(false);
-                    client().options.keyUse.setDown(false);
-                    if (client().screen instanceof net.minecraft.client.gui.screens.PauseScreen) {
-                        client().setScreen(null);
-                    }
-                    onServer(server -> {
-                        ServerPlayer player = player(server);
-                        ServerLevel level = world(server);
-                        server.tickRateManager().setFrozen(false);
-                        player.setGameMode(GameType.CREATIVE);
-                        dir = Direction.SOUTH;
-                        teleport(player, level, player.getX(), player.getY(), player.getZ(), dir.toYRot(), 0.0F);
+            Step.run(0, () -> {
+                client().options.pauseOnLostFocus = false;
+                client().options.keyShift.setDown(false);
+                client().options.keyUse.setDown(false);
+                if (client().screen instanceof net.minecraft.client.gui.screens.PauseScreen) {
+                    client().setScreen(null);
+                }
+                onServer(server -> {
+                    ServerPlayer player = player(server);
+                    ServerLevel level = world(server);
+                    server.tickRateManager().setFrozen(false);
+                    player.setGameMode(GameType.CREATIVE);
+                    dir = Direction.SOUTH;
+                    teleport(player, level, player.getX(), player.getY(), player.getZ(), dir.toYRot(), 0.0F);
 
-                        ItemStack structureBlock = palaceSideDecoStructureBlockItem(structureId);
-                        player.getInventory().clearContent();
-                        check(player.getInventory().add(structureBlock.copy()),
-                                "setup: player did not receive the structure block");
+                    ItemStack structureBlock = palaceSideDecoStructureBlockItem(structureId);
+                    player.getInventory().clearContent();
+                    check(
+                        player.getInventory().add(structureBlock.copy()),
+                        "setup: player did not receive the structure block"
+                    );
 
-                        BlockPos structureBlockAt = player.blockPosition().relative(dir, 1).below();
-                        level.setBlock(structureBlockAt,
-                                Blocks.STRUCTURE_BLOCK.defaultBlockState().setValue(StructureBlock.MODE, StructureMode.LOAD),
-                                Block.UPDATE_ALL);
-                        check(level.getBlockEntity(structureBlockAt) instanceof StructureBlockEntity,
-                                "setup: no structure block entity at " + structureBlockAt.toShortString());
-                        StructureBlockEntity sbe = (StructureBlockEntity) level.getBlockEntity(structureBlockAt);
-                        configurePalaceStructureBlock(sbe, structureId);
-                        activateStructureBlockLoad(sbe, level);
+                    BlockPos structureBlockAt = player.blockPosition().relative(dir, 1).below();
+                    level.setBlock(
+                        structureBlockAt,
+                        Blocks.STRUCTURE_BLOCK.defaultBlockState().setValue(StructureBlock.MODE, StructureMode.LOAD),
+                        Block.UPDATE_ALL
+                    );
+                    check(
+                        level.getBlockEntity(structureBlockAt) instanceof StructureBlockEntity,
+                        "setup: no structure block entity at " + structureBlockAt.toShortString()
+                    );
+                    StructureBlockEntity sbe = (StructureBlockEntity) level.getBlockEntity(structureBlockAt);
+                    configurePalaceStructureBlock(sbe, structureId);
+                    activateStructureBlockLoad(sbe, level);
 
-                        start = structureBlockAt.offset(0, 1, 0);
-                        restampPalacePaletteBlockstates(level, structureId, start);
-                        pos = start.offset(buttonLocal);
-                        assertPalaceStructureBlockstates(level, start, pos);
-                        Vec3 cartAt = Vec3.atLowerCornerOf(start).add(cartLocalX, cartLocalY, cartLocalZ);
-                        AbstractMinecart cart = level.getEntitiesOfClass(AbstractMinecart.class,
-                                        new AABB(cartAt, cartAt).inflate(3.0), e -> true).stream()
-                                .findFirst()
-                                .orElseGet(() -> level.getEntitiesOfClass(AbstractMinecart.class,
-                                                new AABB(start).inflate(24), e -> true).stream()
+                    start = structureBlockAt.offset(0, 1, 0);
+                    restampPalacePaletteBlockstates(level, structureId, start);
+                    pos = start.offset(buttonLocal);
+                    assertPalaceStructureBlockstates(level, start, pos);
+                    Vec3 cartAt = Vec3.atLowerCornerOf(start).add(cartLocalX, cartLocalY, cartLocalZ);
+                    AbstractMinecart cart = level.getEntitiesOfClass(
+                        AbstractMinecart.class,
+                        new AABB(cartAt, cartAt).inflate(3.0),
+                        e -> true
+                    ).stream()
+                            .findFirst()
+                            .orElseGet(
+                                () -> level.getEntitiesOfClass(
+                                    AbstractMinecart.class,
+                                    new AABB(start).inflate(24),
+                                    e -> true
+                                ).stream()
                                         .findFirst()
-                                        .orElse(null));
-                        check(cart != null, "setup: structure did not spawn its minecart near " + cartAt
-                                + " (origin " + start.toShortString() + ") - entities were not placed");
-                        entityId = cart.getId();
-                        startY = cart.getY();
+                                        .orElse(null)
+                            );
+                    check(
+                        cart != null,
+                        "setup: structure did not spawn its minecart near " + cartAt
+                                + " (origin " + start.toShortString() + ") - entities were not placed"
+                    );
+                    entityId = cart.getId();
+                    startY = cart.getY();
 
-                        player.setGameMode(GameType.SURVIVAL);
-                        check(player.startRiding(cart, true), "setup: startRiding returned false");
-                        ticks = 0;
-                        seen = 0;
-                        renderViolations.clear();
-                        renderWatchLast = null;
-                        renderWatchTick = 0;
-                    });
-                }),
-                Step.run(5, () -> onServer(server -> {
+                    player.setGameMode(GameType.SURVIVAL);
+                    check(player.startRiding(cart, true), "setup: startRiding returned false");
+                    ticks = 0;
+                    seen = 0;
+                    renderViolations.clear();
+                    renderWatchLast = null;
+                    renderWatchTick = 0;
+                });
+            }),
+            Step.run(5, () -> onServer(server -> {
+                ServerPlayer player = player(server);
+                AbstractMinecart cart = serverCart(server, entityId);
+                if (player.getVehicle() != cart) {
+                    check(player.startRiding(cart, true), "setup: could not remount palace minecart before button");
+                }
+                BlockState state = world(server).getBlockState(pos);
+                Direction hitFace = Direction.UP;
+                if (state.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.ATTACH_FACE)) {
+                    var face = state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.ATTACH_FACE);
+                    if (face == net.minecraft.world.level.block.state.properties.AttachFace.WALL
+                            && state.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING)) {
+                        hitFace = state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING);
+                    } else if (face == net.minecraft.world.level.block.state.properties.AttachFace.CEILING) {
+                        hitFace = Direction.DOWN;
+                    }
+                }
+                BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(pos), hitFace, pos, false);
+                state.useWithoutItem(world(server), player, hit);
+                check(
+                    world(server).getBlockState(pos).getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.POWERED),
+                    "setup: floestone button did not power after press"
+                );
+            })),
+            Step.until("ride the palace loop back to the start", 20 * 60, () -> {
+                if (client().screen instanceof net.minecraft.client.gui.screens.PauseScreen) {
+                    client().setScreen(null);
+                }
+                sampleClientRender(entityId);
+                return fromServer(server -> {
                     ServerPlayer player = player(server);
                     AbstractMinecart cart = serverCart(server, entityId);
-                    if (player.getVehicle() != cart) {
-                        check(player.startRiding(cart, true), "setup: could not remount palace minecart before button");
+                    if (player.getVehicle() != cart && player.distanceTo(cart) < 4.0) {
+                        player.startRiding(cart, true);
                     }
-                    BlockState state = world(server).getBlockState(pos);
-                    Direction hitFace = Direction.UP;
-                    if (state.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.ATTACH_FACE)) {
-                        var face = state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.ATTACH_FACE);
-                        if (face == net.minecraft.world.level.block.state.properties.AttachFace.WALL
-                                && state.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING)) {
-                            hitFace = state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING);
-                        } else if (face == net.minecraft.world.level.block.state.properties.AttachFace.CEILING) {
-                            hitFace = Direction.DOWN;
-                        }
-                    }
-                    BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(pos), hitFace, pos, false);
-                    state.useWithoutItem(world(server), player, hit);
-                    check(world(server).getBlockState(pos).getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.POWERED),
-                            "setup: floestone button did not power after press");
-                })),
-                Step.until("ride the palace loop back to the start", 20 * 60, () -> {
-                    if (client().screen instanceof net.minecraft.client.gui.screens.PauseScreen) {
-                        client().setScreen(null);
-                    }
-                    sampleClientRender(entityId);
-                    return fromServer(server -> {
-                        ServerPlayer player = player(server);
-                        AbstractMinecart cart = serverCart(server, entityId);
-                        if (player.getVehicle() != cart && player.distanceTo(cart) < 4.0) {
-                            player.startRiding(cart, true);
-                        }
-                        check(player.getVehicle() == cart || player.distanceTo(cart) < 4.0,
-                                "player left the palace minecart" + describe(cart) + floatState(cart));
-                        if (MinecartFloatStateHelper.isFloating(cart) && MinecartFloatStateHelper.getIncline(cart) != 0) {
-                            BlockPos railPos = MinecartRailLocatorHelper.findRailPos(cart);
-                            boolean airborne = MinecartFloatStateHelper.isOffRail(cart)
-                                    || railPos == null
-                                    || !MinecartRailLocatorHelper.isSettledOnRail(cart, railPos);
-                            if (airborne) {
-                                MinecartFloatPoseAccess pose = (MinecartFloatPoseAccess) cart;
-                                float pitch = pose.paradiseLost$hasRailRenderPose()
-                                        ? pose.paradiseLost$getRailRenderPitch()
-                                        : MinecartFloatStateHelper.getSyncedFloatPitch(cart);
-                                if (Math.abs(pitch) <= 1.0F) {
-                                    pitch = MinecartFloatStateHelper.getSyncedFloatPitch(cart);
-                                }
-                                check(Math.abs(Math.abs(pitch) - 45) < 8,
-                                        "palace slope gap pitch is " + fmt(pitch)
-                                                + ", expected about +-45" + describe(cart) + floatState(cart));
-                                check(Math.abs(Math.abs(cart.getXRot()) - 45) < 8
-                                                || Math.abs(Math.abs(pitch) - 45) < 8,
-                                        "palace slope gap entity/pose pitch flat: xRot="
-                                                + fmt(cart.getXRot()) + " pose=" + fmt(pitch)
-                                                + describe(cart) + floatState(cart));
+                    check(
+                        player.getVehicle() == cart || player.distanceTo(cart) < 4.0,
+                        "player left the palace minecart" + describe(cart) + floatState(cart)
+                    );
+                    if (MinecartFloatStateHelper.isFloating(cart) && MinecartFloatStateHelper.getIncline(cart) != 0) {
+                        BlockPos railPos = MinecartRailLocatorHelper.findRailPos(cart);
+                        boolean airborne = MinecartFloatStateHelper.isOffRail(cart)
+                                || railPos == null
+                                || !MinecartRailLocatorHelper.isSettledOnRail(cart, railPos);
+                        if (airborne) {
+                            MinecartFloatPoseAccess pose = (MinecartFloatPoseAccess) cart;
+                            float pitch = pose.paradiseLost$hasRailRenderPose()
+                                    ? pose.paradiseLost$getRailRenderPitch()
+                                    : MinecartFloatStateHelper.getSyncedFloatPitch(cart);
+                            if (Math.abs(pitch) <= 1.0F) {
+                                pitch = MinecartFloatStateHelper.getSyncedFloatPitch(cart);
                             }
+                            check(
+                                Math.abs(Math.abs(pitch) - 45) < 8,
+                                "palace slope gap pitch is " + fmt(pitch)
+                                        + ", expected about +-45" + describe(cart) + floatState(cart)
+                            );
+                            check(
+                                Math.abs(Math.abs(cart.getXRot()) - 45) < 8
+                                        || Math.abs(Math.abs(pitch) - 45) < 8,
+                                "palace slope gap entity/pose pitch flat: xRot="
+                                        + fmt(cart.getXRot()) + " pose=" + fmt(pitch)
+                                        + describe(cart) + floatState(cart)
+                            );
                         }
-                        Vec3 startAt = Vec3.atLowerCornerOf(start).add(cartLocalX, cartLocalY, cartLocalZ);
-                        double dist = player.position().distanceTo(startAt);
-                        if (dist > 3.0) {
-                            seen = 1;
-                        }
-                        ticks++;
-                        return seen == 1 && dist < 1.75;
-                    });
-                }),
-                Step.run(0, () -> onServer(server -> {
-                    check(seen == 1, "setup: cart never left the palace button start");
-                    check(renderViolations.isEmpty(), "client render did not follow the rails (" + renderViolations.size()
-                            + " samples): " + String.join(" | ", renderViolations.subList(0, Math.min(10, renderViolations.size()))));
-                    AbstractMinecart cart = serverCart(server, entityId);
+                    }
                     Vec3 startAt = Vec3.atLowerCornerOf(start).add(cartLocalX, cartLocalY, cartLocalZ);
-                    check(player(server).position().distanceTo(startAt) < 1.75,
-                            "player did not return to the palace minecart start: dist="
-                                    + fmt(player(server).position().distanceTo(startAt))
-                                    + describe(cart) + floatState(cart));
-                }))
+                    double dist = player.position().distanceTo(startAt);
+                    if (dist > 3.0) {
+                        seen = 1;
+                    }
+                    ticks++;
+                    return seen == 1 && dist < 1.75;
+                });
+            }),
+            Step.run(0, () -> onServer(server -> {
+                check(seen == 1, "setup: cart never left the palace button start");
+                check(
+                    renderViolations.isEmpty(),
+                    "client render did not follow the rails (" + renderViolations.size()
+                            + " samples): " + String.join(" | ", renderViolations.subList(0, Math.min(10, renderViolations.size())))
+                );
+                AbstractMinecart cart = serverCart(server, entityId);
+                Vec3 startAt = Vec3.atLowerCornerOf(start).add(cartLocalX, cartLocalY, cartLocalZ);
+                check(
+                    player(server).position().distanceTo(startAt) < 1.75,
+                    "player did not return to the palace minecart start: dist="
+                            + fmt(player(server).position().distanceTo(startAt))
+                            + describe(cart) + floatState(cart)
+                );
+            }))
         );
     }
 
@@ -1895,14 +2117,19 @@ public final class LevitaTests {
     }
 
     private static void activateStructureBlockLoad(StructureBlockEntity sbe, ServerLevel level) {
-        check(sbe.isStructureLoadable(),
-                "setup: structure is not loadable: " + sbe.getStructureName());
+        check(
+            sbe.isStructureLoadable(),
+            "setup: structure is not loadable: " + sbe.getStructureName()
+        );
         boolean placed = sbe.placeStructureIfSameSize(level);
         if (!placed) {
             placed = sbe.placeStructureIfSameSize(level);
         }
-        check(placed, "setup: structure block LOAD_AREA did not place " + sbe.getStructureName()
-                + " (size after prepare=" + sbe.getStructureSize() + ")");
+        check(
+            placed,
+            "setup: structure block LOAD_AREA did not place " + sbe.getStructureName()
+                    + " (size after prepare=" + sbe.getStructureSize() + ")"
+        );
     }
 
     private static void restampPalacePaletteBlockstates(ServerLevel level, ResourceLocation structureId, BlockPos origin) {
@@ -1915,12 +2142,18 @@ public final class LevitaTests {
                 .setIgnoreEntities(true)
                 .setKnownShape(true);
         int flags = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
-        check(template.placeInWorld(level, origin, origin, settings, RandomSource.create(0L), flags),
-                "setup: failed to restamp palette blockstates for " + structureId);
+        check(
+            template.placeInWorld(level, origin, origin, settings, RandomSource.create(0L), flags),
+            "setup: failed to restamp palette blockstates for " + structureId
+        );
 
         for (Block railBlock : List.of(
-                Blocks.RAIL, Blocks.POWERED_RAIL, Blocks.DETECTOR_RAIL, Blocks.ACTIVATOR_RAIL,
-                BlockRegistry.LEVITA_RAIL.get())) {
+            Blocks.RAIL,
+            Blocks.POWERED_RAIL,
+            Blocks.DETECTOR_RAIL,
+            Blocks.ACTIVATOR_RAIL,
+            BlockRegistry.LEVITA_RAIL.get()
+        )) {
             for (StructureTemplate.StructureBlockInfo info : template.filterBlocks(origin, settings, railBlock)) {
                 level.setBlock(info.pos(), info.state(), flags);
             }
@@ -1929,14 +2162,20 @@ public final class LevitaTests {
 
     private static void assertPalaceStructureBlockstates(ServerLevel level, BlockPos origin, BlockPos buttonPos) {
         BlockState button = level.getBlockState(buttonPos);
-        check(button.is(BlockRegistry.FLOESTONE_BUTTON.get()),
-                "setup: expected floestone button at " + buttonPos.toShortString() + ", got " + button);
-        check(button.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.ATTACH_FACE)
-                        == net.minecraft.world.level.block.state.properties.AttachFace.FLOOR,
-                "setup: floestone button face != floor: " + button);
-        check(button.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING)
-                        == Direction.WEST,
-                "setup: floestone button facing != west: " + button);
+        check(
+            button.is(BlockRegistry.FLOESTONE_BUTTON.get()),
+            "setup: expected floestone button at " + buttonPos.toShortString() + ", got " + button
+        );
+        check(
+            button.getValue(
+                net.minecraft.world.level.block.state.properties.BlockStateProperties.ATTACH_FACE
+            ) == net.minecraft.world.level.block.state.properties.AttachFace.FLOOR,
+            "setup: floestone button face != floor: " + button
+        );
+        check(
+            button.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING) == Direction.WEST,
+            "setup: floestone button facing != west: " + button
+        );
 
         expectRailShape(level, origin.offset(2, 0, 2), RailShape.EAST_WEST);
         expectRailShape(level, origin.offset(4, 0, 5), RailShape.ASCENDING_EAST);
@@ -1951,19 +2190,28 @@ public final class LevitaTests {
         expectRailShape(level, origin.offset(10, 6, 8), RailShape.ASCENDING_SOUTH);
 
         BlockState levita = level.getBlockState(origin.offset(4, 0, 7));
-        check(levita.is(BlockRegistry.LEVITA_RAIL.get()),
-                "setup: missing levita rail at origin+(4,0,7): " + levita);
-        check(level.getBlockState(origin.offset(4, 0, 6)).is(Blocks.REDSTONE_TORCH),
-                "setup: missing redstone torch at origin+(4,0,6)");
+        check(
+            levita.is(BlockRegistry.LEVITA_RAIL.get()),
+            "setup: missing levita rail at origin+(4,0,7): " + levita
+        );
+        check(
+            level.getBlockState(origin.offset(4, 0, 6)).is(Blocks.REDSTONE_TORCH),
+            "setup: missing redstone torch at origin+(4,0,6)"
+        );
     }
 
     private static void expectRailShape(ServerLevel level, BlockPos at, RailShape expect) {
         BlockState state = level.getBlockState(at);
-        check(state.getBlock() instanceof BaseRailBlock,
-                "setup: expected rail at " + at.toShortString() + ", got " + state);
+        check(
+            state.getBlock() instanceof BaseRailBlock,
+            "setup: expected rail at " + at.toShortString() + ", got " + state
+        );
         RailShape shape = state.getValue(((BaseRailBlock) state.getBlock()).getShapeProperty());
-        check(shape == expect, "setup: rail at " + at.toShortString() + " shape=" + shape
-                + ", expected " + expect + " from structure NBT (got " + state + ")");
+        check(
+            shape == expect,
+            "setup: rail at " + at.toShortString() + " shape=" + shape
+                    + ", expected " + expect + " from structure NBT (got " + state + ")"
+        );
     }
 
     private static Step setup(Consumer<ServerLevel> builder) {
@@ -2066,8 +2314,7 @@ public final class LevitaTests {
         return sideShotSteps(uniqueName, spectator, ShotFrame.CLOSE);
     }
 
-    private record Shot(String name, boolean spectator, ShotFrame frame, int cartId, Vec3 target) {
-    }
+    private record Shot(String name, boolean spectator, ShotFrame frame, int cartId, Vec3 target) {}
 
     private static final ArrayDeque<Shot> shotQueue = new ArrayDeque<>();
     private static Shot activeShot;
@@ -2195,8 +2442,10 @@ public final class LevitaTests {
 
     private static void staircaseWithGap(ServerLevel world, BlockPos from, int gapAt, int gapLength) {
         int stairs = activeStairs;
-        check(gapAt > 0 && gapLength >= 1 && gapAt + gapLength < stairs - 1,
-                "setup: gap [" + gapAt + "," + (gapAt + gapLength) + ") must fit inside 0.." + stairs);
+        check(
+            gapAt > 0 && gapLength >= 1 && gapAt + gapLength < stairs - 1,
+            "setup: gap [" + gapAt + "," + (gapAt + gapLength) + ") must fit inside 0.." + stairs
+        );
         for (int i = 0; i < stairs; i++) {
             if (i >= gapAt && i < gapAt + gapLength) {
                 world.setBlockAndUpdate(from.relative(dir, i).above(i).below(), Blocks.STONE.defaultBlockState());
@@ -2234,8 +2483,10 @@ public final class LevitaTests {
             AbstractMinecart cart = serverCart(server, entityId);
             checkOnStairs(cart, "server");
             int serverIncline = MinecartFloatStateHelper.getIncline(cart);
-            check(seenIncline == 0 || serverIncline == 0 || seenIncline == serverIncline,
-                    "client incline " + seenIncline + " but server incline " + serverIncline + describe(cart));
+            check(
+                seenIncline == 0 || serverIncline == 0 || seenIncline == serverIncline,
+                "client incline " + seenIncline + " but server incline " + serverIncline + describe(cart)
+            );
             return done.test(along(cart)) || ++ticks >= 100;
         });
     }
@@ -2249,14 +2500,20 @@ public final class LevitaTests {
             return;
         }
         double expected = Math.clamp(a + 0.5, 0, activeStairs);
-        check(Math.abs(rise - expected) < 0.6, where + " cart is " + fmt(rise) + " above the bottom, expected about " + fmt(expected)
-                + describe(cart) + floatState(cart));
+        check(
+            Math.abs(rise - expected) < 0.6,
+            where + " cart is " + fmt(rise) + " above the bottom, expected about " + fmt(expected)
+                    + describe(cart) + floatState(cart)
+        );
         checkFloatRotation(cart, where);
     }
 
     private static void checkGapPath(AbstractMinecart cart, String where) {
-        check(Math.abs(side(cart)) < 0.35, where + " cart is " + fmt(side(cart)) + " blocks beside the track"
-                + describe(cart) + floatState(cart));
+        check(
+            Math.abs(side(cart)) < 0.35,
+            where + " cart is " + fmt(side(cart)) + " blocks beside the track"
+                    + describe(cart) + floatState(cart)
+        );
         checkFloatRotation(cart, where);
     }
 
@@ -2317,68 +2574,76 @@ public final class LevitaTests {
     @ClientTest("client draws a floating cart level and straight over rails below it (#953)")
     private static List<Step> clientIgnoresRailsBelow() {
         return List.of(
-                setup(world -> {
-                    g953Wrong.clear();
-                    Arrays.fill(g953Failed, false);
-                    for (int lane = 0; lane < G953_LANES.length; lane++) {
-                        BlockPos lane0 = start.relative(dir.getClockWise(), 3 * lane);
-                        fill(world, lane0, lane0.relative(dir, 3), Blocks.STONE.defaultBlockState());
-                        track(world, lane0.above(), "rLrr");
-                        for (int i = 6; i <= 9; i++) {
-                            world.setBlockAndUpdate(lane0.relative(dir, i), Blocks.RAIL.defaultBlockState());
-                        }
-                        for (int i = 6; i <= 9; i++) {
-                            forceShape(world, lane0.relative(dir, i), g953Shape(lane));
-                        }
-                        g953Ids[lane] = launch(world, EntityType.MINECART, lane0.above(), 0.4);
+            setup(world -> {
+                g953Wrong.clear();
+                Arrays.fill(g953Failed, false);
+                for (int lane = 0; lane < G953_LANES.length; lane++) {
+                    BlockPos lane0 = start.relative(dir.getClockWise(), 3 * lane);
+                    fill(world, lane0, lane0.relative(dir, 3), Blocks.STONE.defaultBlockState());
+                    track(world, lane0.above(), "rLrr");
+                    for (int i = 6; i <= 9; i++) {
+                        world.setBlockAndUpdate(lane0.relative(dir, i), Blocks.RAIL.defaultBlockState());
                     }
-                }),
-                Step.run(0, () -> onServer(server -> lookFrom(player(server), world(server),
+                    for (int i = 6; i <= 9; i++) {
+                        forceShape(world, lane0.relative(dir, i), g953Shape(lane));
+                    }
+                    g953Ids[lane] = launch(world, EntityType.MINECART, lane0.above(), 0.4);
+                }
+            }),
+            Step.run(
+                0,
+                () -> onServer(
+                    server -> lookFrom(
+                        player(server),
+                        world(server),
                         Vec3.atBottomCenterOf(start).relative(dir, 8).relative(dir.getCounterClockWise(), 12).add(0, 3, 0),
-                        Vec3.atBottomCenterOf(start).relative(dir, 8).relative(dir.getClockWise(), 6).add(0, 1, 0)))),
-                Step.until("client to know all the carts", 40, () -> {
-                    for (int id : g953Ids) {
-                        if (client().level.getEntity(id) == null) {
-                            return false;
-                        }
+                        Vec3.atBottomCenterOf(start).relative(dir, 8).relative(dir.getClockWise(), 6).add(0, 1, 0)
+                    )
+                )
+            ),
+            Step.until("client to know all the carts", 40, () -> {
+                for (int id : g953Ids) {
+                    if (client().level.getEntity(id) == null) {
+                        return false;
                     }
-                    return true;
-                }),
-                Step.until("client carts to fly over the rails", 160, () -> {
-                    boolean done = true;
-                    for (int lane = 0; lane < G953_LANES.length; lane++) {
-                        AbstractMinecart cart = clientCart(g953Ids[lane]);
-                        double a = along(cart);
-                        done &= a > 12.5;
-                        if (a < 5 || a > 12.5 || g953Failed[lane]) {
-                            continue;
-                        }
-                        float[] pose = clientRenderPose(cart);
-                        float yaw = Mth.wrapDegrees(pose[0]);
-                        boolean x = dir.getAxis() == Direction.Axis.X;
-                        boolean yawOk = x
-                                ? (Math.abs(yaw) <= 8.0F || Math.abs(Math.abs(yaw) - 180.0F) <= 8.0F)
-                                : Math.abs(Math.abs(yaw) - 90.0F) <= 8.0F;
-                        String problem = null;
-                        if (!MinecartFloatStateHelper.isFloating(cart)) {
-                            problem = "cart stopped floating";
-                        } else if (Math.abs(cart.getY() - (start.getY() + 1)) > 0.15) {
-                            problem = "cart left its flight level";
-                        } else if (Math.abs(side(cart) - 3 * lane) > 0.25) {
-                            problem = "cart swerved";
-                        } else if (Math.abs(pose[1]) > 3.0F) {
-                            problem = "cart drawn with pitch " + fmt(pose[1]);
-                        } else if (!yawOk) {
-                            problem = "cart drawn with yaw " + fmt(yaw);
-                        }
-                        if (problem != null) {
-                            g953Failed[lane] = true;
-                            g953Wrong.add(G953_LANES[lane] + ": " + problem + describe(cart) + floatState(cart));
-                        }
+                }
+                return true;
+            }),
+            Step.until("client carts to fly over the rails", 160, () -> {
+                boolean done = true;
+                for (int lane = 0; lane < G953_LANES.length; lane++) {
+                    AbstractMinecart cart = clientCart(g953Ids[lane]);
+                    double a = along(cart);
+                    done &= a > 12.5;
+                    if (a < 5 || a > 12.5 || g953Failed[lane]) {
+                        continue;
                     }
-                    return done;
-                }),
-                Step.run(0, () -> checkAll(g953Wrong))
+                    float[] pose = clientRenderPose(cart);
+                    float yaw = Mth.wrapDegrees(pose[0]);
+                    boolean x = dir.getAxis() == Direction.Axis.X;
+                    boolean yawOk = x
+                            ? (Math.abs(yaw) <= 8.0F || Math.abs(Math.abs(yaw) - 180.0F) <= 8.0F)
+                            : Math.abs(Math.abs(yaw) - 90.0F) <= 8.0F;
+                    String problem = null;
+                    if (!MinecartFloatStateHelper.isFloating(cart)) {
+                        problem = "cart stopped floating";
+                    } else if (Math.abs(cart.getY() - (start.getY() + 1)) > 0.15) {
+                        problem = "cart left its flight level";
+                    } else if (Math.abs(side(cart) - 3 * lane) > 0.25) {
+                        problem = "cart swerved";
+                    } else if (Math.abs(pose[1]) > 3.0F) {
+                        problem = "cart drawn with pitch " + fmt(pose[1]);
+                    } else if (!yawOk) {
+                        problem = "cart drawn with yaw " + fmt(yaw);
+                    }
+                    if (problem != null) {
+                        g953Failed[lane] = true;
+                        g953Wrong.add(G953_LANES[lane] + ": " + problem + describe(cart) + floatState(cart));
+                    }
+                }
+                return done;
+            }),
+            Step.run(0, () -> checkAll(g953Wrong))
         );
     }
 
@@ -2396,64 +2661,81 @@ public final class LevitaTests {
     @ClientTest("client keeps drawing a floating cart level while pistons push it up")
     private static List<Step> clientCartPushedByPistonsStaysLevel() {
         return List.of(
-                setup(world -> {
-                    pistonWrong.clear();
-                    Arrays.fill(pistonFired, false);
-                    Arrays.fill(pistonFailed, false);
-                    Direction side = dir.getClockWise();
-                    for (int lane = 0; lane < PISTON_FIRE_AT.length; lane++) {
-                        BlockPos lane0 = start.relative(side, 3 * lane);
-                        fill(world, lane0.relative(dir, -3).below(3).relative(side, -1), lane0.relative(dir, 20).above(4).relative(side, 1), Blocks.AIR.defaultBlockState());
-                        fill(world, lane0.relative(dir, -3).below(), lane0.relative(dir, 20).below(), Blocks.STONE.defaultBlockState());
-                        track(world, lane0, "rrLL");
-                        for (int i = 7; i < 10; i++) {
-                            world.setBlockAndUpdate(lane0.relative(dir, i).below(),
-                                    Blocks.PISTON.defaultBlockState().setValue(BlockStateProperties.FACING, Direction.UP));
-                        }
-                        pistonIds[lane] = launch(world, EntityType.MINECART, lane0, 0.4);
+            setup(world -> {
+                pistonWrong.clear();
+                Arrays.fill(pistonFired, false);
+                Arrays.fill(pistonFailed, false);
+                Direction side = dir.getClockWise();
+                for (int lane = 0; lane < PISTON_FIRE_AT.length; lane++) {
+                    BlockPos lane0 = start.relative(side, 3 * lane);
+                    fill(
+                        world,
+                        lane0.relative(dir, -3).below(3).relative(side, -1),
+                        lane0.relative(dir, 20).above(4).relative(side, 1),
+                        Blocks.AIR.defaultBlockState()
+                    );
+                    fill(world, lane0.relative(dir, -3).below(), lane0.relative(dir, 20).below(), Blocks.STONE.defaultBlockState());
+                    track(world, lane0, "rrLL");
+                    for (int i = 7; i < 10; i++) {
+                        world.setBlockAndUpdate(
+                            lane0.relative(dir, i).below(),
+                            Blocks.PISTON.defaultBlockState().setValue(BlockStateProperties.FACING, Direction.UP)
+                        );
                     }
-                }),
-                Step.run(0, () -> onServer(server -> lookFrom(player(server), world(server),
+                    pistonIds[lane] = launch(world, EntityType.MINECART, lane0, 0.4);
+                }
+            }),
+            Step.run(
+                0,
+                () -> onServer(
+                    server -> lookFrom(
+                        player(server),
+                        world(server),
                         Vec3.atBottomCenterOf(start).relative(dir, 8).relative(dir.getCounterClockWise(), 12).add(0, 3, 0),
-                        Vec3.atBottomCenterOf(start).relative(dir, 8).relative(dir.getClockWise(), 6).add(0, 1, 0)))),
-                Step.until("client to know all the carts", 40, () -> {
-                    for (int id : pistonIds) {
-                        if (client().level.getEntity(id) == null) {
-                            return false;
-                        }
+                        Vec3.atBottomCenterOf(start).relative(dir, 8).relative(dir.getClockWise(), 6).add(0, 1, 0)
+                    )
+                )
+            ),
+            Step.until("client to know all the carts", 40, () -> {
+                for (int id : pistonIds) {
+                    if (client().level.getEntity(id) == null) {
+                        return false;
                     }
-                    return true;
-                }),
-                Step.until("client carts to fly over the pistons", 160, () -> {
-                    Direction side = dir.getClockWise();
-                    boolean done = true;
-                    for (int lane = 0; lane < PISTON_FIRE_AT.length; lane++) {
-                        AbstractMinecart cart = clientCart(pistonIds[lane]);
-                        double a = along(cart);
-                        done &= a > 14;
-                        if (!pistonFired[lane] && a > PISTON_FIRE_AT[lane]) {
-                            pistonFired[lane] = true;
-                            int fired = lane;
-                            onServer(server -> {
-                                BlockPos lane0 = start.relative(side, 3 * fired);
-                                for (int i = 7; i < 10; i++) {
-                                    world(server).setBlockAndUpdate(lane0.relative(dir, i).below().relative(side), Blocks.REDSTONE_BLOCK.defaultBlockState());
-                                }
-                            });
-                        }
-                        if (a < 3 || a > 14 || pistonFailed[lane]) {
-                            continue;
-                        }
-                        float[] pose = clientRenderPose(cart);
-                        if (Math.abs(pose[1]) > 3.0F) {
-                            pistonFailed[lane] = true;
-                            pistonWrong.add("pistons extend when the cart is at " + PISTON_FIRE_AT[lane] + ": cart drawn with pitch " + fmt(pose[1])
-                                    + describe(cart) + floatState(cart));
-                        }
+                }
+                return true;
+            }),
+            Step.until("client carts to fly over the pistons", 160, () -> {
+                Direction side = dir.getClockWise();
+                boolean done = true;
+                for (int lane = 0; lane < PISTON_FIRE_AT.length; lane++) {
+                    AbstractMinecart cart = clientCart(pistonIds[lane]);
+                    double a = along(cart);
+                    done &= a > 14;
+                    if (!pistonFired[lane] && a > PISTON_FIRE_AT[lane]) {
+                        pistonFired[lane] = true;
+                        int fired = lane;
+                        onServer(server -> {
+                            BlockPos lane0 = start.relative(side, 3 * fired);
+                            for (int i = 7; i < 10; i++) {
+                                world(server).setBlockAndUpdate(lane0.relative(dir, i).below().relative(side), Blocks.REDSTONE_BLOCK.defaultBlockState());
+                            }
+                        });
                     }
-                    return done;
-                }),
-                Step.run(0, () -> checkAll(pistonWrong))
+                    if (a < 3 || a > 14 || pistonFailed[lane]) {
+                        continue;
+                    }
+                    float[] pose = clientRenderPose(cart);
+                    if (Math.abs(pose[1]) > 3.0F) {
+                        pistonFailed[lane] = true;
+                        pistonWrong.add(
+                            "pistons extend when the cart is at " + PISTON_FIRE_AT[lane] + ": cart drawn with pitch " + fmt(pose[1])
+                                    + describe(cart) + floatState(cart)
+                        );
+                    }
+                }
+                return done;
+            }),
+            Step.run(0, () -> checkAll(pistonWrong))
         );
     }
 
@@ -2465,34 +2747,40 @@ public final class LevitaTests {
         int slopes = 3;
         int height = 8;
         return List.of(
-                setup(world -> {
-                    BlockPos base = start.above(height);
-                    for (int i = 0; i < slopes; i++) {
-                        placePoweredLevitaRail(world, base.relative(dir, i).above(i));
-                    }
-                    BlockPos top = base.relative(dir, slopes).above(slopes);
-                    fill(world, top.below(), top.relative(dir, 3).below(), Blocks.STONE.defaultBlockState());
-                    track(world, top, "LLL");
-                    for (int i = 0; i < slopes; i++) {
-                        slope(world, base.relative(dir, i).above(i));
-                    }
-                    entityId = launch(world, EntityType.MINECART, top.relative(dir, 2), -0.4);
-                    ticks = 0;
-                }, true),
-                Step.run(0, () -> onServer(server -> standAside(player(server), world(server), 12, 6))),
-                Step.until("client to know the cart", 40, () -> client().level.getEntity(entityId) != null),
-                Step.until("client cart to pass the last slope", 150, () -> {
-                    watchClientRender();
-                    return along(clientCart(entityId)) < -0.6;
-                }),
-                Step.until("client cart to keep diving", 40, () -> {
-                    watchClientRender();
-                    AbstractMinecart cart = clientCart(entityId);
-                    check(cart.getY() > start.getY() - 0.5, "client cart hit the ground" + describe(cart) + floatState(cart));
-                    return cart.getY() < start.getY() + height - 4;
-                }),
-                Step.run(0, () -> check(renderViolations.isEmpty(), "client render of the dive was wrong (" + renderViolations.size() + " samples): "
-                        + String.join(" | ", renderViolations.subList(0, Math.min(8, renderViolations.size())))))
+            setup(world -> {
+                BlockPos base = start.above(height);
+                for (int i = 0; i < slopes; i++) {
+                    placePoweredLevitaRail(world, base.relative(dir, i).above(i));
+                }
+                BlockPos top = base.relative(dir, slopes).above(slopes);
+                fill(world, top.below(), top.relative(dir, 3).below(), Blocks.STONE.defaultBlockState());
+                track(world, top, "LLL");
+                for (int i = 0; i < slopes; i++) {
+                    slope(world, base.relative(dir, i).above(i));
+                }
+                entityId = launch(world, EntityType.MINECART, top.relative(dir, 2), -0.4);
+                ticks = 0;
+            }, true),
+            Step.run(0, () -> onServer(server -> standAside(player(server), world(server), 12, 6))),
+            Step.until("client to know the cart", 40, () -> client().level.getEntity(entityId) != null),
+            Step.until("client cart to pass the last slope", 150, () -> {
+                watchClientRender();
+                return along(clientCart(entityId)) < -0.6;
+            }),
+            Step.until("client cart to keep diving", 40, () -> {
+                watchClientRender();
+                AbstractMinecart cart = clientCart(entityId);
+                check(cart.getY() > start.getY() - 0.5, "client cart hit the ground" + describe(cart) + floatState(cart));
+                return cart.getY() < start.getY() + height - 4;
+            }),
+            Step.run(
+                0,
+                () -> check(
+                    renderViolations.isEmpty(),
+                    "client render of the dive was wrong (" + renderViolations.size() + " samples): "
+                            + String.join(" | ", renderViolations.subList(0, Math.min(8, renderViolations.size())))
+                )
+            )
         );
     }
 
@@ -2503,28 +2791,31 @@ public final class LevitaTests {
     private static List<Step> clientLaunchDistanceGrows() {
         int rails = 4;
         return List.of(
-                setup(world -> {
-                    fill(world, start.relative(dir, -2).below(), start.relative(dir, rails + 1).below(), Blocks.STONE.defaultBlockState());
-                    track(world, start.relative(dir, -2), "rr" + "L".repeat(rails) + "L");
-                    world.setBlockAndUpdate(start.relative(dir, rails + 1), Blocks.STONE.defaultBlockState());
-                    slope(world, start.relative(dir, rails));
-                    entityId = launch(world, EntityType.MINECART, start.relative(dir, -2), 0.4);
-                    startY = start.getY();
-                    seen = startY;
-                    ticks = 0;
-                }, true),
-                Step.run(0, () -> onServer(server -> standAside(player(server), world(server), 14, 8))),
-                Step.until("client to know the cart", 40, () -> client().level.getEntity(entityId) != null),
-                Step.until("150 ticks of flight", 160, () -> {
-                    watchClientRender();
-                    seen = Math.max(seen, clientCart(entityId).getY());
-                    return ++ticks >= 150;
-                }),
-                Step.run(0, () -> {
-                    check(seen - startY > 38, "client cart rose only " + fmt(seen - startY) + " blocks, one charge alone reaches about 33");
-                    check(renderViolations.isEmpty(), "client render of the climb was wrong (" + renderViolations.size() + " samples): "
-                            + String.join(" | ", renderViolations.subList(0, Math.min(8, renderViolations.size()))));
-                })
+            setup(world -> {
+                fill(world, start.relative(dir, -2).below(), start.relative(dir, rails + 1).below(), Blocks.STONE.defaultBlockState());
+                track(world, start.relative(dir, -2), "rr" + "L".repeat(rails) + "L");
+                world.setBlockAndUpdate(start.relative(dir, rails + 1), Blocks.STONE.defaultBlockState());
+                slope(world, start.relative(dir, rails));
+                entityId = launch(world, EntityType.MINECART, start.relative(dir, -2), 0.4);
+                startY = start.getY();
+                seen = startY;
+                ticks = 0;
+            }, true),
+            Step.run(0, () -> onServer(server -> standAside(player(server), world(server), 14, 8))),
+            Step.until("client to know the cart", 40, () -> client().level.getEntity(entityId) != null),
+            Step.until("150 ticks of flight", 160, () -> {
+                watchClientRender();
+                seen = Math.max(seen, clientCart(entityId).getY());
+                return ++ticks >= 150;
+            }),
+            Step.run(0, () -> {
+                check(seen - startY > 38, "client cart rose only " + fmt(seen - startY) + " blocks, one charge alone reaches about 33");
+                check(
+                    renderViolations.isEmpty(),
+                    "client render of the climb was wrong (" + renderViolations.size() + " samples): "
+                            + String.join(" | ", renderViolations.subList(0, Math.min(8, renderViolations.size())))
+                );
+            })
         );
     }
 
@@ -2534,25 +2825,29 @@ public final class LevitaTests {
     @ClientTest("client sees a triggered levita rail stay off until its delay is over (#954)")
     private static List<Step> clientTriggeredRailStaysOff() {
         return List.of(
-                setup(world -> {
-                    track(world, start, "rrLrrr");
-                    pos = start.relative(dir, 2);
-                    entityId = launch(world, EntityType.MINECART, start, 0.4);
-                    ticks = 0;
-                }),
-                Step.run(0, () -> onServer(server -> standAside(player(server), world(server), 6, 3))),
-                Step.until("client to see the rail and the cart", 40, () -> client().level.getEntity(entityId) != null
-                        && client().level.getBlockState(pos).getBlock() instanceof LevitaRailBlock),
-                Step.until("rail to be triggered on the client", 40, () -> client().level.getBlockState(pos).getValue(LevitaRailBlock.TRIGGERED)),
-                Step.until("first cart to fly on", 40, () -> along(clientCart(entityId)) > 5),
-                Step.run(0, () -> onServer(server -> shotSecondId = launch(world(server), EntityType.MINECART, pos, 0))),
-                Step.until("client to know the second cart", 20, () -> client().level.getEntity(shotSecondId) != null),
-                Step.until("20 ticks on the triggered rail", 30, () -> {
-                    check(client().level.getBlockState(pos).getValue(LevitaRailBlock.TRIGGERED), "setup: the rail was reset too early");
-                    check(!clientFloating(shotSecondId), "the client sees a triggered rail charge a cart that stands on it" + floatState(clientCart(shotSecondId)));
-                    return ++ticks >= 20;
-                }),
-                Step.until("cart to float again once the rail has reset", 100, () -> clientFloating(shotSecondId))
+            setup(world -> {
+                track(world, start, "rrLrrr");
+                pos = start.relative(dir, 2);
+                entityId = launch(world, EntityType.MINECART, start, 0.4);
+                ticks = 0;
+            }),
+            Step.run(0, () -> onServer(server -> standAside(player(server), world(server), 6, 3))),
+            Step.until(
+                "client to see the rail and the cart",
+                40,
+                () -> client().level.getEntity(entityId) != null
+                        && client().level.getBlockState(pos).getBlock() instanceof LevitaRailBlock
+            ),
+            Step.until("rail to be triggered on the client", 40, () -> client().level.getBlockState(pos).getValue(LevitaRailBlock.TRIGGERED)),
+            Step.until("first cart to fly on", 40, () -> along(clientCart(entityId)) > 5),
+            Step.run(0, () -> onServer(server -> shotSecondId = launch(world(server), EntityType.MINECART, pos, 0))),
+            Step.until("client to know the second cart", 20, () -> client().level.getEntity(shotSecondId) != null),
+            Step.until("20 ticks on the triggered rail", 30, () -> {
+                check(client().level.getBlockState(pos).getValue(LevitaRailBlock.TRIGGERED), "setup: the rail was reset too early");
+                check(!clientFloating(shotSecondId), "the client sees a triggered rail charge a cart that stands on it" + floatState(clientCart(shotSecondId)));
+                return ++ticks >= 20;
+            }),
+            Step.until("cart to float again once the rail has reset", 100, () -> clientFloating(shotSecondId))
         );
     }
 

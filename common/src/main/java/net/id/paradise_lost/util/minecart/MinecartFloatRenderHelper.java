@@ -17,8 +17,7 @@ import java.util.WeakHashMap;
  * Chooses the yaw and pitch drawn on the client, and when to leave that to vanilla.
  */
 public final class MinecartFloatRenderHelper {
-    private MinecartFloatRenderHelper() {
-    }
+    private MinecartFloatRenderHelper() {}
 
     private static final Map<AbstractMinecart, float[]> CLIENT_MOTION_POSE = new WeakHashMap<>();
 
@@ -235,7 +234,7 @@ public final class MinecartFloatRenderHelper {
         boolean pitchOk = Math.abs(Math.abs(pitch) - 45.0F) < 8.0F
                 && MinecartFloatPoseHelper.isSlopeYawAlignedWithMotion(cart, yaw)
                 && (shape == null || !shape.isAscending()
-                || Math.abs(pitch - MinecartFloatPoseHelper.pitchFromAscendingShape(shape, yaw)) <= 10.0F);
+                        || Math.abs(pitch - MinecartFloatPoseHelper.pitchFromAscendingShape(shape, yaw)) <= 10.0F);
         // Keep the slope in mid-air even if the incline already synced to 0 (curves only).
         if (!settled && MinecartFloatRotationHelper.shouldKeepMidairSlopePose(cart, railPos) && pitchOk) {
             return pitch;
@@ -349,8 +348,9 @@ public final class MinecartFloatRenderHelper {
                 return drawn;
             }
             if (Math.min(
-                    Math.abs(Mth.wrapDegrees(wanted - drawn)),
-                    Math.abs(Mth.wrapDegrees(wanted + 180.0F - drawn))) < 1.0F) {
+                Math.abs(Mth.wrapDegrees(wanted - drawn)),
+                Math.abs(Mth.wrapDegrees(wanted + 180.0F - drawn))
+            ) < 1.0F) {
                 return reset(wanted, time);
             }
             return drawn;
@@ -538,7 +538,8 @@ public final class MinecartFloatRenderHelper {
         // Settled on a flat or corner with the incline cleared: vanilla pose. Do this before the client motion
         // pose, or leftover climb dy after a piston-style shove or a landing lerp keeps 45 degrees on the flat.
         // Off-rail skips getPos, so a cart floating through a corner would otherwise fall back to a stale yaw.
-        if (!MinecartFloatStateHelper.isOffRail(cart) && MinecartFloatStateHelper.getIncline(cart) == 0 && railPos != null && MinecartRailLocatorHelper.isSettledOnRail(cart, railPos)) {
+        if (!MinecartFloatStateHelper.isOffRail(cart) && MinecartFloatStateHelper.getIncline(cart) == 0 && railPos != null
+                && MinecartRailLocatorHelper.isSettledOnRail(cart, railPos)) {
             BlockState railState = cart.level().getBlockState(railPos);
             if (railState.getBlock() instanceof BaseRailBlock rail
                     && !railState.getValue(rail.getShapeProperty()).isAscending()) {

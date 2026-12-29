@@ -43,6 +43,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
+
 import java.util.List;
 
 public abstract class BlockLikeEntity extends Entity implements PostTickEntity {
@@ -60,19 +61,19 @@ public abstract class BlockLikeEntity extends Entity implements PostTickEntity {
 
     protected BlockLikeEntity(EntityType<? extends BlockLikeEntity> entityType, Level world) {
         super(entityType, world);
-        this.moveTime = 0;
+        moveTime = 0;
     }
 
     protected BlockLikeEntity(EntityType<? extends BlockLikeEntity> entityType, Level world, double x, double y, double z, BlockState blockState) {
         this(entityType, world);
         this.blockState = blockState;
-        this.blocksBuilding = true;
-        this.setPos(x, y, z);
-        this.setDeltaMovement(Vec3.ZERO);
-        this.xo = x;
-        this.yo = y;
-        this.zo = z;
-        this.setOrigin(this.blockPosition());
+        blocksBuilding = true;
+        setPos(x, y, z);
+        setDeltaMovement(Vec3.ZERO);
+        xo = x;
+        yo = y;
+        zo = z;
+        setOrigin(blockPosition());
     }
 
     protected BlockLikeEntity(EntityType<? extends BlockLikeEntity> entityType, Level world, BlockPos pos, BlockState blockState, boolean partOfSet) {
@@ -82,19 +83,19 @@ public abstract class BlockLikeEntity extends Entity implements PostTickEntity {
 
     @Override
     protected AABB makeBoundingBox() {
-        if (this.entityData == null || this.blockState == null) {
+        if (entityData == null || blockState == null) {
             return super.makeBoundingBox();
         }
-        BlockPos origin = this.entityData.get(ORIGIN);
-        VoxelShape shape = this.blockState.getCollisionShape(level(), origin);
+        BlockPos origin = entityData.get(ORIGIN);
+        VoxelShape shape = blockState.getCollisionShape(level(), origin);
         if (shape.isEmpty()) {
-            this.collides = false;
-            shape = this.blockState.getShape(level(), origin);
+            collides = false;
+            shape = blockState.getShape(level(), origin);
             if (shape.isEmpty()) {
                 return super.makeBoundingBox();
             }
         } else {
-            this.collides = true;
+            collides = true;
         }
         AABB box = shape.bounds();
         return box.move(position().subtract(new Vec3(0.5, 0, 0.5)));
@@ -103,156 +104,171 @@ public abstract class BlockLikeEntity extends Entity implements PostTickEntity {
     @Override
     public void tick() {
 
-        if (this.hurtEntities) {
-            double verticalSpeed = Math.abs(this.getDeltaMovement().y());
-            this.fallHurtAmount = this.blockState.getBlock().defaultDestroyTime() * (float) verticalSpeed;
-            this.fallHurtMax = Math.max(Math.round(this.fallHurtAmount), this.fallHurtMax);
+        if (hurtEntities) {
+            double verticalSpeed = Math.abs(getDeltaMovement().y());
+            fallHurtAmount = blockState.getBlock().defaultDestroyTime() * (float) verticalSpeed;
+            fallHurtMax = Math.max(Math.round(fallHurtAmount), fallHurtMax);
         }
     }
 
     public abstract void postTickMovement();
 
     public void postTickEntityCollision(Entity entity) {
-        if (this.blockState.is(ParadiseLostBlockTags.NO_ACTION_FLOATERS)) return;
+        if (blockState.is(ParadiseLostBlockTags.NO_ACTION_FLOATERS))
+            return;
         if (!(entity instanceof BlockLikeEntity ble && ble.partOfSet)) {
-            if (entity.getY() > this.getY() + 0.49D) this.blockState.getBlock().stepOn(level(), this.blockPosition(), this.blockState, entity);
-            this.blockState.entityInside(level(), this.blockPosition(), entity);
+            if (entity.getY() > getY() + 0.49D)
+                blockState.getBlock().stepOn(level(), blockPosition(), blockState, entity);
+            blockState.entityInside(level(), blockPosition(), entity);
         }
     }
 
     public boolean shouldCease() {
-        if (this.level().isClientSide) return false;
+        if (level().isClientSide)
+            return false;
 
-        BlockPos blockPos = this.blockPosition();
-        boolean isConcrete = this.blockState.getBlock() instanceof ConcretePowderBlock;
+        BlockPos blockPos = blockPosition();
+        boolean isConcrete = blockState.getBlock() instanceof ConcretePowderBlock;
 
-        if (isConcrete && this.level().getFluidState(blockPos).is(FluidTags.WATER)) {
+        if (isConcrete && level().getFluidState(blockPos).is(FluidTags.WATER)) {
             return true;
         }
 
-        double speed = this.getDeltaMovement().lengthSqr();
+        double speed = getDeltaMovement().lengthSqr();
 
         if (isConcrete && speed > 1.0D) {
-            BlockHitResult blockHitResult = this.level().clip(new ClipContext(
-                    new Vec3(this.xo, this.yo, this.zo),
-                    new Vec3(this.getX(), this.getY(), this.getZ()),
-                    ClipContext.Block.COLLIDER, ClipContext.Fluid.SOURCE_ONLY, this)
+            BlockHitResult blockHitResult = level().clip(
+                new ClipContext(
+                    new Vec3(xo, yo, zo),
+                    new Vec3(getX(), getY(), getZ()),
+                    ClipContext.Block.COLLIDER,
+                    ClipContext.Fluid.SOURCE_ONLY,
+                    this
+                )
             );
 
             if (blockHitResult.getType() != HitResult.Type.MISS
-                    && this.level().getFluidState(blockHitResult.getBlockPos()).is(FluidTags.WATER)) {
+                    && level().getFluidState(blockHitResult.getBlockPos()).is(FluidTags.WATER)) {
                 return true;
             }
         }
 
-        return this.moveTime > 100 && (blockPos.getY() < this.level().getMinBuildHeight() || blockPos.getY() > this.level().getMaxBuildHeight());
+        return moveTime > 100 && (blockPos.getY() < level().getMinBuildHeight() || blockPos.getY() > level().getMaxBuildHeight());
     }
 
     public void incubus_Concern$postTick() {
-        if (this.blockState.isAir()) {
-            this.discard();
+        if (blockState.isAir()) {
+            discard();
             return;
         }
 
-        this.xo = this.getX();
-        this.yo = this.getY();
-        this.zo = this.getZ();
+        xo = getX();
+        yo = getY();
+        zo = getZ();
 
-        if (this.moveTime++ == 0) {
-            BlockPos blockPos = this.blockPosition();
-            Block block = this.blockState.getBlock();
-            if (this.level().getBlockState(blockPos).is(block)) {
-                this.level().removeBlock(blockPos, false);
-            } else if (!this.level().isClientSide && !this.partOfSet) {
-                this.discard();
+        if (moveTime++ == 0) {
+            BlockPos blockPos = blockPosition();
+            Block block = blockState.getBlock();
+            if (level().getBlockState(blockPos).is(block)) {
+                level().removeBlock(blockPos, false);
+            } else if (!level().isClientSide && !partOfSet) {
+                discard();
                 return;
             }
         }
 
-        this.postTickMovement();
+        postTickMovement();
 
-        this.postTickMoveEntities();
+        postTickMoveEntities();
 
-        if (this.shouldCease()) this.cease();
+        if (shouldCease())
+            cease();
     }
 
     public void postTickMoveEntities() {
-        if (FallingBlock.isFree(this.blockState)) return;
+        if (FallingBlock.isFree(blockState))
+            return;
 
-        List<Entity> otherEntities = this.level().getEntities(this, getBoundingBox().minmax(getBoundingBox().move(0, 0.5, 0)));
+        List<Entity> otherEntities = level().getEntities(this, getBoundingBox().minmax(getBoundingBox().move(0, 0.5, 0)));
         for (var entity : otherEntities) {
             if (!(entity instanceof BlockLikeEntity) && !entity.noPhysics && collides) {
-                entity.move(MoverType.SHULKER_BOX, this.getDeltaMovement());
+                entity.move(MoverType.SHULKER_BOX, getDeltaMovement());
                 entity.setOnGround(true);
 
                 if (!entity.getBoundingBox().move(entity.getDeltaMovement().scale(2)).intersects(
-                        this.getBoundingBox().move(this.getDeltaMovement().scale(2)))) {
-                    entity.setDeltaMovement(entity.getDeltaMovement().add(this.getDeltaMovement()));
+                    getBoundingBox().move(getDeltaMovement().scale(2))
+                )) {
+                    entity.setDeltaMovement(entity.getDeltaMovement().add(getDeltaMovement()));
                 }
             }
-            this.postTickEntityCollision(entity);
+            postTickEntityCollision(entity);
         }
     }
 
     @Override
     public boolean causeFallDamage(float distance, float multiplier, DamageSource damageSource) {
-        boolean flagDripstone = this.blockState.is(Blocks.POINTED_DRIPSTONE) && this.blockState.getValue(PointedDripstoneBlock.TIP_DIRECTION) == Direction.DOWN;
+        boolean flagDripstone = blockState.is(Blocks.POINTED_DRIPSTONE) && blockState.getValue(PointedDripstoneBlock.TIP_DIRECTION) == Direction.DOWN;
 
         int i = flagDripstone ? Mth.ceil(distance - 2.0F) : Mth.ceil(distance - 1.0F);
-        if (!(this.hurtEntities || flagDripstone) || i <= 0) {
+        if (!(hurtEntities || flagDripstone) || i <= 0) {
             return false;
         }
 
-        DamageSource damageSource2 = this.blockState.getBlock() instanceof Fallable fallable
+        DamageSource damageSource2 = blockState.getBlock() instanceof Fallable fallable
                 ? fallable.getFallDamageSource(this)
-                : this.level().damageSources().fallingBlock(this);
-        float f = Math.min(Mth.floor((float) i * (flagDripstone ? 6 : this.fallHurtAmount)), this.fallHurtMax);
+                : level().damageSources().fallingBlock(this);
+        float f = Math.min(Mth.floor((float) i * (flagDripstone ? 6 : fallHurtAmount)), fallHurtMax);
 
-        this.level().getEntities(this, getBoundingBox().minmax(getBoundingBox().move(0, 1 + -2 * this.getDeltaMovement().y(), 0))).forEach(entity -> entity.hurt(damageSource2, f));
+        level().getEntities(this, getBoundingBox().minmax(getBoundingBox().move(0, 1 + -2 * getDeltaMovement().y(), 0)))
+                .forEach(entity -> entity.hurt(damageSource2, f));
 
-        if (this.blockState.is(BlockTags.ANVIL) && f > 0.0F && this.random.nextFloat() < 0.05F + i * 0.05F) {
-            BlockState blockstate = AnvilBlock.damage(this.blockState);
+        if (blockState.is(BlockTags.ANVIL) && f > 0.0F && random.nextFloat() < 0.05F + i * 0.05F) {
+            BlockState blockstate = AnvilBlock.damage(blockState);
             if (blockstate == null) {
-                this.canSetBlock = false;
-            } else this.blockState = blockstate;
+                canSetBlock = false;
+            } else
+                blockState = blockstate;
         }
         return false;
     }
 
     @Override
     protected void addAdditionalSaveData(CompoundTag compound) {
-        compound.put("BlockState", NbtUtils.writeBlockState(this.blockState));
-        compound.putInt("Time", this.moveTime);
-        compound.putBoolean("DropItem", this.dropItem);
-        compound.putBoolean("HurtEntities", this.hurtEntities);
-        compound.putFloat("FallHurtAmount", this.fallHurtAmount);
-        compound.putInt("FallHurtMax", this.fallHurtMax);
-        if (this.blockEntityData != null) {
-            compound.put("TileEntityData", this.blockEntityData);
+        compound.put("BlockState", NbtUtils.writeBlockState(blockState));
+        compound.putInt("Time", moveTime);
+        compound.putBoolean("DropItem", dropItem);
+        compound.putBoolean("HurtEntities", hurtEntities);
+        compound.putFloat("FallHurtAmount", fallHurtAmount);
+        compound.putInt("FallHurtMax", fallHurtMax);
+        if (blockEntityData != null) {
+            compound.put("TileEntityData", blockEntityData);
         }
     }
 
     @Override
     protected void readAdditionalSaveData(CompoundTag compound) {
-        this.blockState = NbtUtils.readBlockState(this.level().holderLookup(Registries.BLOCK), compound.getCompound("BlockState"));
-        this.moveTime = compound.getInt("Time");
+        blockState = NbtUtils.readBlockState(level().holderLookup(Registries.BLOCK), compound.getCompound("BlockState"));
+        moveTime = compound.getInt("Time");
         if (compound.contains("HurtEntities", 99)) {
-            this.hurtEntities = compound.getBoolean("HurtEntities");
-            this.fallHurtAmount = compound.getFloat("FallHurtAmount");
-            this.fallHurtMax = compound.getInt("FallHurtMax");
-        } else if (this.blockState.is(BlockTags.ANVIL)) {
-            this.hurtEntities = true;
+            hurtEntities = compound.getBoolean("HurtEntities");
+            fallHurtAmount = compound.getFloat("FallHurtAmount");
+            fallHurtMax = compound.getInt("FallHurtMax");
+        } else if (blockState.is(BlockTags.ANVIL)) {
+            hurtEntities = true;
         }
 
-        if (compound.contains("DropItem", 99)) this.dropItem = compound.getBoolean("DropItem");
+        if (compound.contains("DropItem", 99))
+            dropItem = compound.getBoolean("DropItem");
 
-        if (compound.contains("TileEntityData", 10)) this.blockEntityData = compound.getCompound("TileEntityData");
+        if (compound.contains("TileEntityData", 10))
+            blockEntityData = compound.getCompound("TileEntityData");
 
-        if (this.blockState.isAir()) this.blockState = Blocks.STONE.defaultBlockState();
+        if (blockState.isAir())
+            blockState = Blocks.STONE.defaultBlockState();
     }
 
     public Level getWorldObj() {
-        return this.level();
+        return level();
     }
 
     @Override
@@ -263,11 +279,11 @@ public abstract class BlockLikeEntity extends Entity implements PostTickEntity {
     @Override
     public void fillCrashReportCategory(CrashReportCategory section) {
         super.fillCrashReportCategory(section);
-        section.setDetail("Imitating BlockState", this.blockState.toString());
+        section.setDetail("Imitating BlockState", blockState.toString());
     }
 
     public BlockState getBlockState() {
-        return this.blockState;
+        return blockState;
     }
 
     public void setHurtEntities(boolean hurtEntities) {
@@ -275,76 +291,79 @@ public abstract class BlockLikeEntity extends Entity implements PostTickEntity {
     }
 
     public void cease() {
-        if (this.isRemoved()) {
+        if (isRemoved()) {
             return;
         }
-        BlockPos pos = this.blockPosition();
-        BlockState state = this.level().getBlockState(pos);
+        BlockPos pos = blockPosition();
+        BlockState state = level().getBlockState(pos);
 
         if (state.is(Blocks.MOVING_PISTON)) {
-            this.setDeltaMovement(this.getDeltaMovement().multiply(0.7, 0.5, 0.7));
+            setDeltaMovement(getDeltaMovement().multiply(0.7, 0.5, 0.7));
             return;
         }
-        if (!this.trySetBlock()) {
-            this.breakApart();
+        if (!trySetBlock()) {
+            breakApart();
         }
     }
 
     public boolean trySetBlock() {
         //get blockpos & blockstate
-        BlockPos blockPos = this.blockPosition();
-        BlockState blockState = this.level().getBlockState(blockPos);
+        BlockPos blockPos = blockPosition();
+        BlockState blockState = level().getBlockState(blockPos);
         //if this block could be placed from above at its current location
-        boolean canReplace = blockState.canBeReplaced(new DirectionalPlaceContext(this.level(), blockPos, Direction.UP, ItemStack.EMPTY, Direction.DOWN));
+        boolean canReplace = blockState.canBeReplaced(new DirectionalPlaceContext(level(), blockPos, Direction.UP, ItemStack.EMPTY, Direction.DOWN));
         // if this spot is a spot that won't kill the block (crops on stone)
-        boolean canPlace = this.blockState.canSurvive(this.level(), blockPos);
+        boolean canPlace = this.blockState.canSurvive(level(), blockPos);
 
         //if none are true, return false
-        if (!this.canSetBlock || !canPlace || !canReplace)
+        if (!canSetBlock || !canPlace || !canReplace)
             return false;
 
         //waterlogging logic
         if (this.blockState.hasProperty(BlockStateProperties.WATERLOGGED)) {
-            boolean water = this.level().getFluidState(blockPos).getType() == Fluids.WATER;
+            boolean water = level().getFluidState(blockPos).getType() == Fluids.WATER;
             this.blockState = this.blockState.setValue(BlockStateProperties.WATERLOGGED, water);
         }
 
         //if this can place a block, delete the entity
-        if (this.level().setBlock(blockPos, this.blockState, Block.UPDATE_ALL)) {
-            this.discard();
+        if (level().setBlock(blockPos, this.blockState, Block.UPDATE_ALL)) {
+            discard();
             // for each direction:
             for (Direction dir : Direction.stream().toList()) {
-                if (!this.level().getBlockState(blockPos).is(this.blockState.getBlock())) continue;
+                if (!level().getBlockState(blockPos).is(this.blockState.getBlock()))
+                    continue;
                 // update the blockstate of this block based on its neighbours
                 var newState = this.blockState.updateShape(
-                        dir,
-                        this.level().getBlockState(blockPos.relative(dir)),
-                        this.level(),
-                        blockPos,
-                        blockPos.relative(dir)
+                    dir,
+                    level().getBlockState(blockPos.relative(dir)),
+                    level(),
+                    blockPos,
+                    blockPos.relative(dir)
                 );
                 // if the blockstate has changed, update the block at this position
-                if (newState != this.blockState) this.level().setBlockAndUpdate(blockPos, newState);
+                if (newState != this.blockState)
+                    level().setBlockAndUpdate(blockPos, newState);
                 this.blockState = newState;
             }
             // schedule a tick
             level().scheduleTick(blockPos, this.blockState.getBlock(), 1);
 
-            this.postTickMoveEntities();
+            postTickMoveEntities();
             return true;
         }
         return false;
     }
 
     public void breakApart() {
-        if (this.isRemoved()) return;
+        if (isRemoved())
+            return;
 
-        this.discard();
-        if (this.dropItem && this.level().getGameRules().getBoolean(GameRules.RULE_DOENTITYDROPS)) {
-            Block.dropResources(this.blockState, this.level(), this.blockPosition());
+        discard();
+        if (dropItem && level().getGameRules().getBoolean(GameRules.RULE_DOENTITYDROPS)) {
+            Block.dropResources(blockState, level(), blockPosition());
         }
 
-        level().levelEvent(null, LevelEvent.PARTICLES_DESTROY_BLOCK, this.blockPosition(), Block.getId(blockState));
+        level().levelEvent(null, LevelEvent.PARTICLES_DESTROY_BLOCK, blockPosition(), Block.getId(blockState));
     }
 
     @Override
@@ -354,28 +373,29 @@ public abstract class BlockLikeEntity extends Entity implements PostTickEntity {
 
     @Override
     public Packet<ClientGamePacketListener> getAddEntityPacket(ServerEntity entityTrackerEntry) {
-        return new ClientboundAddEntityPacket(this, entityTrackerEntry, Block.getId(this.getBlockState()) * (this.partOfSet ? -1 : 1));
+        return new ClientboundAddEntityPacket(this, entityTrackerEntry, Block.getId(getBlockState()) * (partOfSet ? -1 : 1));
     }
 
     @Override
     public void recreateFromPacket(ClientboundAddEntityPacket packet) {
         super.recreateFromPacket(packet);
         int data = packet.getData();
-        this.partOfSet = data < 0;
-        this.blockState = Block.stateById(packet.getData() * (this.partOfSet ? -1 : 1));
-        this.blocksBuilding = true;
+        partOfSet = data < 0;
+        blockState = Block.stateById(packet.getData() * (partOfSet ? -1 : 1));
+        blocksBuilding = true;
         double d = packet.getX();
         double e = packet.getY();
         double f = packet.getZ();
-        this.setPos(d, e + (double) ((1.0F - this.getBbHeight()) / 2.0F), f);
-        this.setOrigin(this.blockPosition());
+        setPos(d, e + (double) ((1.0F - getBbHeight()) / 2.0F), f);
+        setOrigin(blockPosition());
     }
 
     public void alignWith(BlockLikeEntity other, Vec3i offset) {
-        if (this == other) return;
+        if (this == other)
+            return;
         Vec3 newPos = other.position().add(Vec3.atLowerCornerOf(offset));
-        this.setPosRaw(newPos.x, newPos.y, newPos.z);
-        this.setDeltaMovement(other.getDeltaMovement());
+        setPosRaw(newPos.x, newPos.y, newPos.z);
+        setDeltaMovement(other.getDeltaMovement());
     }
 
     @Override
@@ -384,16 +404,16 @@ public abstract class BlockLikeEntity extends Entity implements PostTickEntity {
     }
 
     public BlockPos getOrigin() {
-        return this.entityData.get(ORIGIN);
+        return entityData.get(ORIGIN);
     }
 
     public void setOrigin(BlockPos origin) {
-        this.entityData.set(ORIGIN, origin);
-        this.setPos(getX(), getY(), getZ());
+        entityData.set(ORIGIN, origin);
+        setPos(getX(), getY(), getZ());
     }
 
     public void markPartOfSet() {
-        this.partOfSet = true;
+        partOfSet = true;
     }
 
     @Override

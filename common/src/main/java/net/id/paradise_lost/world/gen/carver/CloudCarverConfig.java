@@ -48,7 +48,23 @@ public class CloudCarverConfig extends CarverConfiguration {
     public final IntProvider engorgementChance;
     public final BlockStateProvider cloudState;
 
-    public CloudCarverConfig(float probability, HeightProvider y, FloatProvider yScale, VerticalAnchor lavaLevel, CarverDebugSettings debugConfig, HolderSet<Block> replaceable, FloatProvider horizontalRadiusMultiplier, FloatProvider verticalRadiusMultiplier, BlockStateProvider cloudState, FloatProvider yawMultiplier, FloatProvider yawPitchRatio, IntProvider sizeMultiplier, FloatProvider maxYaw, IntProvider engorgementChance, FloatProvider widthMultiplier) {
+    public CloudCarverConfig(
+        float probability,
+        HeightProvider y,
+        FloatProvider yScale,
+        VerticalAnchor lavaLevel,
+        CarverDebugSettings debugConfig,
+        HolderSet<Block> replaceable,
+        FloatProvider horizontalRadiusMultiplier,
+        FloatProvider verticalRadiusMultiplier,
+        BlockStateProvider cloudState,
+        FloatProvider yawMultiplier,
+        FloatProvider yawPitchRatio,
+        IntProvider sizeMultiplier,
+        FloatProvider maxYaw,
+        IntProvider engorgementChance,
+        FloatProvider widthMultiplier
+    ) {
         super(probability, y, yScale, lavaLevel, debugConfig, replaceable);
         this.horizontalRadiusMultiplier = horizontalRadiusMultiplier;
         this.verticalRadiusMultiplier = verticalRadiusMultiplier;
@@ -61,7 +77,34 @@ public class CloudCarverConfig extends CarverConfiguration {
         this.cloudState = cloudState;
     }
 
-    public CloudCarverConfig(CarverConfiguration config, FloatProvider horizontalRadiusMultiplier, FloatProvider verticalRadiusMultiplier, BlockStateProvider cloudState, FloatProvider yawMultiplier, FloatProvider yawPitchRatio, IntProvider sizeMultiplier, FloatProvider maxYaw, IntProvider engorgementChance, FloatProvider widthMultiplier) {
-        this(config.probability, config.y, config.yScale, config.lavaLevel, config.debugSettings, config.replaceable, horizontalRadiusMultiplier, verticalRadiusMultiplier, cloudState, yawMultiplier, yawPitchRatio, sizeMultiplier, maxYaw, engorgementChance, widthMultiplier);
+    public CloudCarverConfig(
+        CarverConfiguration config,
+        FloatProvider horizontalRadiusMultiplier,
+        FloatProvider verticalRadiusMultiplier,
+        BlockStateProvider cloudState,
+        FloatProvider yawMultiplier,
+        FloatProvider yawPitchRatio,
+        IntProvider sizeMultiplier,
+        FloatProvider maxYaw,
+        IntProvider engorgementChance,
+        FloatProvider widthMultiplier
+    ) {
+        this(
+            config.probability,
+            config.y,
+            config.yScale,
+            config.lavaLevel,
+            config.debugSettings,
+            config.replaceable,
+            horizontalRadiusMultiplier,
+            verticalRadiusMultiplier,
+            cloudState,
+            yawMultiplier,
+            yawPitchRatio,
+            sizeMultiplier,
+            maxYaw,
+            engorgementChance,
+            widthMultiplier
+        );
     }
 }

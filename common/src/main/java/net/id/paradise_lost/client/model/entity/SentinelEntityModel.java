@@ -13,24 +13,24 @@ public class SentinelEntityModel<T extends Monster> extends HumanoidModel<T> {
     public void setupAnim(T livingEntity, float f, float g, float h, float i, float j) {
         boolean bl = livingEntity.getFallFlyingTicks() > 4;
         boolean bl2 = livingEntity.isVisuallySwimming();
-        this.head.yRot = i * (float) (Math.PI / 180.0);
+        head.yRot = i * (float) (Math.PI / 180.0);
         if (bl) {
-            this.head.xRot = (float) (-Math.PI / 4);
-        } else if (this.swimAmount > 0.0F) {
+            head.xRot = (float) (-Math.PI / 4);
+        } else if (swimAmount > 0.0F) {
             if (bl2) {
-                this.head.xRot = this.rotlerpRad(this.swimAmount, this.head.xRot, (float) (-Math.PI / 4));
+                head.xRot = rotlerpRad(swimAmount, head.xRot, (float) (-Math.PI / 4));
             } else {
-                this.head.xRot = this.rotlerpRad(this.swimAmount, this.head.xRot, j * (float) (Math.PI / 180.0));
+                head.xRot = rotlerpRad(swimAmount, head.xRot, j * (float) (Math.PI / 180.0));
             }
         } else {
-            this.head.xRot = j * (float) (Math.PI / 180.0);
+            head.xRot = j * (float) (Math.PI / 180.0);
         }
 
-        this.body.yRot = 0.0F;
-        this.rightArm.z = 0.0F;
-        this.rightArm.x = -5.0F;
-        this.leftArm.z = 0.0F;
-        this.leftArm.x = 5.0F;
+        body.yRot = 0.0F;
+        rightArm.z = 0.0F;
+        rightArm.x = -5.0F;
+        leftArm.z = 0.0F;
+        leftArm.x = 5.0F;
         float k = 1.0F;
         if (bl) {
             k = (float) livingEntity.getDeltaMovement().lengthSqr();
@@ -42,32 +42,32 @@ public class SentinelEntityModel<T extends Monster> extends HumanoidModel<T> {
             k = 1.0F;
         }
 
-        this.rightArm.xRot = Mth.cos(f * 0.6662F + (float) Math.PI) * 2.0F * g * 0.5F / k;
-        this.leftArm.xRot = Mth.cos(f * 0.6662F) * 2.0F * g * 0.5F / k;
-        this.rightArm.zRot = 0.0F;
-        this.leftArm.zRot = 0.0F;
-        this.rightLeg.xRot = Mth.cos(f * 0.6662F) * 1.4F * g / k;
-        this.leftLeg.xRot = Mth.cos(f * 0.6662F + (float) Math.PI) * 1.4F * g / k;
-        this.rightLeg.yRot = 0.005F;
-        this.leftLeg.yRot = -0.005F;
-        this.rightLeg.zRot = 0.005F;
-        this.leftLeg.zRot = -0.005F;
-        if (this.riding) {
-            this.rightArm.xRot += (float) (-Math.PI / 5);
-            this.leftArm.xRot += (float) (-Math.PI / 5);
-            this.rightLeg.xRot = -1.4137167F;
-            this.rightLeg.yRot = (float) (Math.PI / 10);
-            this.rightLeg.zRot = 0.07853982F;
-            this.leftLeg.xRot = -1.4137167F;
-            this.leftLeg.yRot = (float) (-Math.PI / 10);
-            this.leftLeg.zRot = -0.07853982F;
+        rightArm.xRot = Mth.cos(f * 0.6662F + (float) Math.PI) * 2.0F * g * 0.5F / k;
+        leftArm.xRot = Mth.cos(f * 0.6662F) * 2.0F * g * 0.5F / k;
+        rightArm.zRot = 0.0F;
+        leftArm.zRot = 0.0F;
+        rightLeg.xRot = Mth.cos(f * 0.6662F) * 1.4F * g / k;
+        leftLeg.xRot = Mth.cos(f * 0.6662F + (float) Math.PI) * 1.4F * g / k;
+        rightLeg.yRot = 0.005F;
+        leftLeg.yRot = -0.005F;
+        rightLeg.zRot = 0.005F;
+        leftLeg.zRot = -0.005F;
+        if (riding) {
+            rightArm.xRot += (float) (-Math.PI / 5);
+            leftArm.xRot += (float) (-Math.PI / 5);
+            rightLeg.xRot = -1.4137167F;
+            rightLeg.yRot = (float) (Math.PI / 10);
+            rightLeg.zRot = 0.07853982F;
+            leftLeg.xRot = -1.4137167F;
+            leftLeg.yRot = (float) (-Math.PI / 10);
+            leftLeg.zRot = -0.07853982F;
         }
 
-        this.rightArm.yRot = 0.0F;
-        this.leftArm.yRot = 0.0F;
+        rightArm.yRot = 0.0F;
+        leftArm.yRot = 0.0F;
 
-        this.setupAttackAnimation(livingEntity, h);
+        setupAttackAnimation(livingEntity, h);
 
-        this.hat.copyFrom(this.head);
+        hat.copyFrom(head);
     }
 }

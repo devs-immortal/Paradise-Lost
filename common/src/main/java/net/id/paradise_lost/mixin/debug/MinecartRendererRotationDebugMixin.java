@@ -19,13 +19,14 @@ public abstract class MinecartRendererRotationDebugMixin {
 
     @Inject(method = "render", at = @At("RETURN"))
     private void paradiseLost$logRender(
-            AbstractMinecart entity,
-            float entityYaw,
-            float partialTicks,
-            PoseStack poseStack,
-            MultiBufferSource buffer,
-            int packedLight,
-            CallbackInfo ci) {
+        AbstractMinecart entity,
+        float entityYaw,
+        float partialTicks,
+        PoseStack poseStack,
+        MultiBufferSource buffer,
+        int packedLight,
+        CallbackInfo ci
+    ) {
         if (!MinecartFloatStateHelper.isFloating(entity)) {
             return;
         }
@@ -37,14 +38,17 @@ public abstract class MinecartRendererRotationDebugMixin {
         if (!moved) {
             return;
         }
-        MinecartRotationDebug.log("Render", entity,
-                "partial=" + MinecartRotationDebug.deg(partialTicks)
-                        + " useFloatPose=" + floatPose
-                        + " wantedYaw=" + MinecartRotationDebug.deg(wanted)
-                        + " wantedDegrees=" + MinecartRotationDebug.deg(180.0F - wanted)
-                        + " drawnDegrees=" + MinecartRotationDebug.deg(drawnDegrees)
-                        + " drawnYaw=" + MinecartRotationDebug.deg(180.0F - drawnDegrees)
-                        + " lerpedEntityYaw=" + MinecartRotationDebug.deg(Mth.rotLerp(partialTicks, entity.yRotO, entity.getYRot()))
-                        + " " + MinecartRotationDebug.state(entity));
+        MinecartRotationDebug.log(
+            "Render",
+            entity,
+            "partial=" + MinecartRotationDebug.deg(partialTicks)
+                    + " useFloatPose=" + floatPose
+                    + " wantedYaw=" + MinecartRotationDebug.deg(wanted)
+                    + " wantedDegrees=" + MinecartRotationDebug.deg(180.0F - wanted)
+                    + " drawnDegrees=" + MinecartRotationDebug.deg(drawnDegrees)
+                    + " drawnYaw=" + MinecartRotationDebug.deg(180.0F - drawnDegrees)
+                    + " lerpedEntityYaw=" + MinecartRotationDebug.deg(Mth.rotLerp(partialTicks, entity.yRotO, entity.getYRot()))
+                    + " " + MinecartRotationDebug.state(entity)
+        );
     }
 }

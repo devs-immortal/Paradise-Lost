@@ -10,8 +10,17 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 
-public record LongFeatureConfig(IntProvider size, BlockStateProvider body, BlockStateProvider top, BlockStateProvider shell, float topChance, float shellChance, HolderSet<Block> validFloor) implements FeatureConfiguration {
-    public static final Codec<LongFeatureConfig> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+public record LongFeatureConfig(
+    IntProvider size,
+    BlockStateProvider body,
+    BlockStateProvider top,
+    BlockStateProvider shell,
+    float topChance,
+    float shellChance,
+    HolderSet<Block> validFloor
+) implements FeatureConfiguration {
+    public static final Codec<LongFeatureConfig> CODEC = RecordCodecBuilder.create(
+        instance -> instance.group(
             IntProvider.CODEC.fieldOf("size").forGetter(LongFeatureConfig::size),
             BlockStateProvider.CODEC.fieldOf("body").forGetter(LongFeatureConfig::body),
             BlockStateProvider.CODEC.fieldOf("top").forGetter(LongFeatureConfig::top),
@@ -19,5 +28,6 @@ public record LongFeatureConfig(IntProvider size, BlockStateProvider body, Block
             Codec.FLOAT.fieldOf("top_chance").forGetter(LongFeatureConfig::topChance),
             Codec.FLOAT.fieldOf("shell_chance").forGetter(LongFeatureConfig::shellChance),
             RegistryCodecs.homogeneousList(Registries.BLOCK).fieldOf("floor").forGetter(LongFeatureConfig::validFloor)
-    ).apply(instance, LongFeatureConfig::new));
+        ).apply(instance, LongFeatureConfig::new)
+    );
 }

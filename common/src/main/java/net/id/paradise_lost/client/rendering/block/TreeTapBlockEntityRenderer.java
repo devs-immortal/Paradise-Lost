@@ -13,8 +13,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 
 public class TreeTapBlockEntityRenderer implements BlockEntityRenderer<TreeTapBlockEntity> {
 
-    public TreeTapBlockEntityRenderer(BlockEntityRendererProvider.Context ctx) {
-    }
+    public TreeTapBlockEntityRenderer(BlockEntityRendererProvider.Context ctx) {}
 
     @Override
     public void render(TreeTapBlockEntity entity, float tickDelta, PoseStack matrices, MultiBufferSource vertexConsumers, int light, int overlay) {
@@ -24,7 +23,8 @@ public class TreeTapBlockEntityRenderer implements BlockEntityRenderer<TreeTapBl
             matrices.translate(0.5, 0.4, 0.5);
             matrices.mulPose(Axis.YP.rotationDegrees(-facing.toYRot() + 180F));
             matrices.scale(0.75F, 0.75F, 0.75F);
-            Minecraft.getInstance().getItemRenderer().renderStatic(entity.getItem(0), ItemDisplayContext.FIXED, light, overlay, matrices, vertexConsumers, null, 0);
+            Minecraft.getInstance().getItemRenderer()
+                    .renderStatic(entity.getItem(0), ItemDisplayContext.FIXED, light, overlay, matrices, vertexConsumers, null, 0);
             matrices.popPose();
         }
     }

@@ -26,9 +26,9 @@ public class EntityTrackerEntryMixin {
 
     @Inject(method = "sendPairingData", at = @At("HEAD"))
     private void sendPackets(ServerPlayer player, PacketAndPayloadAcceptor<ClientGamePacketListener> sender, CallbackInfo ci) {
-        if (this.entity instanceof LivingEntity) {
-            this.flipped = ((ParadiseLostEntityExtensions) this.entity).getFlipped();
-            this.gravFlippedTime = ((ParadiseLostEntityExtensions) this.entity).getFlipTime();
+        if (entity instanceof LivingEntity) {
+            flipped = ((ParadiseLostEntityExtensions) entity).getFlipped();
+            gravFlippedTime = ((ParadiseLostEntityExtensions) entity).getFlipTime();
         }
     }
 }

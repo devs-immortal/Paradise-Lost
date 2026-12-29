@@ -2,6 +2,7 @@ package net.id.paradise_lost.client.rendering.ui;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
@@ -19,6 +20,5 @@ public class ParadiseLostOverlayRegistrar {
         return OVERLAYS;
     }
 
-    public record Overlay(ResourceLocation path, Predicate<LivingEntity> renderPredicate, Function<LivingEntity, Float> opacityProvider) {
-    }
+    public record Overlay(ResourceLocation path, Predicate<LivingEntity> renderPredicate, Function<LivingEntity, Float> opacityProvider) {}
 }

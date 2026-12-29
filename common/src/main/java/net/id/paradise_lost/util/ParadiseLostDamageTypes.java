@@ -1,11 +1,11 @@
 package net.id.paradise_lost.util;
 
+import net.id.paradise_lost.ModConstants;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.level.Level;
-import net.id.paradise_lost.ModConstants;
 
 public class ParadiseLostDamageTypes {
 
@@ -15,7 +15,6 @@ public class ParadiseLostDamageTypes {
         return new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(key));
     }
 
-    public static void init() {
-    }
+    public static void init() {}
 
 }

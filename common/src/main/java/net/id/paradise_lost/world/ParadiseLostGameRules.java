@@ -13,7 +13,11 @@ public final class ParadiseLostGameRules {
             Services.REGISTRATION.registerBooleanGameRule("bloomedCalciteTransformation", GameRules.Category.UPDATES, true);
     public static final GameRules.Key<GameRules.BooleanValue> RUN_MIDAIR =
             Services.REGISTRATION.registerBooleanGameRule(
-                    "anchoredRunMidair", GameRules.Category.PLAYER, false, GameRuleHelper::onAnchoredRunChanged);
+                "anchoredRunMidair",
+                GameRules.Category.PLAYER,
+                false,
+                GameRuleHelper::onAnchoredRunChanged
+            );
 
     private ParadiseLostGameRules() {}
 

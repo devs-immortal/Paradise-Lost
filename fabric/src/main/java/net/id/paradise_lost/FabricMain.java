@@ -33,8 +33,7 @@ public class FabricMain implements ModInitializer {
         ModEntities.registerEntityAttributes(FabricDefaultAttributeRegistry::register);
 
         PacketHandler.registerPackets();
-        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
-                ParadiseLostCommands.registerAll(dispatcher));
+        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> ParadiseLostCommands.registerAll(dispatcher));
 
         EnchantmentEvents.ALLOW_ENCHANTING.register((enchantment, target, context) -> {
             if (target.is(ItemRegistry.FLOATY_BOOTS.get()) && enchantment.is(Enchantments.FEATHER_FALLING)) {

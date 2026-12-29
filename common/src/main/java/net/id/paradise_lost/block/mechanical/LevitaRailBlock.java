@@ -29,12 +29,12 @@ public class LevitaRailBlock extends PoweredRailBlock {
 
     public LevitaRailBlock(BlockBehaviour.Properties settings) {
         super(settings);
-        this.registerDefaultState(
-                this.stateDefinition.any()
-                        .setValue(SHAPE, RailShape.NORTH_SOUTH)
-                        .setValue(POWERED, Boolean.FALSE)
-                        .setValue(WATERLOGGED, Boolean.FALSE)
-                        .setValue(TRIGGERED, Boolean.FALSE)
+        registerDefaultState(
+            stateDefinition.any()
+                    .setValue(SHAPE, RailShape.NORTH_SOUTH)
+                    .setValue(POWERED, Boolean.FALSE)
+                    .setValue(WATERLOGGED, Boolean.FALSE)
+                    .setValue(TRIGGERED, Boolean.FALSE)
         );
     }
 
@@ -116,12 +116,13 @@ public class LevitaRailBlock extends PoweredRailBlock {
 
     private static AABB detectionBox(BlockPos pos) {
         return new AABB(
-                pos.getX() + DETECTION_INSET,
-                pos.getY(),
-                pos.getZ() + DETECTION_INSET,
-                pos.getX() + 1 - DETECTION_INSET,
-                pos.getY() + 1 - DETECTION_INSET,
-                pos.getZ() + 1 - DETECTION_INSET);
+            pos.getX() + DETECTION_INSET,
+            pos.getY(),
+            pos.getZ() + DETECTION_INSET,
+            pos.getX() + 1 - DETECTION_INSET,
+            pos.getY() + 1 - DETECTION_INSET,
+            pos.getZ() + 1 - DETECTION_INSET
+        );
     }
 
     @Override

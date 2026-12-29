@@ -49,8 +49,7 @@ public class PillarFeature extends Feature<LongFeatureConfig> {
 
                             if (shellState.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
                                 shellState = shellState.setValue(BlockStateProperties.HORIZONTAL_FACING, dir.getOpposite());
-                            }
-                            else if (shellState.hasProperty(BlockStateProperties.FACING)) {
+                            } else if (shellState.hasProperty(BlockStateProperties.FACING)) {
                                 shellState = shellState.setValue(BlockStateProperties.FACING, dir.getOpposite());
                             }
 

@@ -29,10 +29,11 @@ public class ParadiseLostConfiguredFeatures {
     }
 
     protected static <FC extends FeatureConfiguration, F extends Feature<FC>> void register(
-            BootstrapContext<ConfiguredFeature<?, ?>> context,
-            ResourceKey<ConfiguredFeature<?, ?>> key,
-            F feature,
-            FC configuration) {
+        BootstrapContext<ConfiguredFeature<?, ?>> context,
+        ResourceKey<ConfiguredFeature<?, ?>> key,
+        F feature,
+        FC configuration
+    ) {
         context.register(key, new ConfiguredFeature<>(feature, configuration));
     }
 }

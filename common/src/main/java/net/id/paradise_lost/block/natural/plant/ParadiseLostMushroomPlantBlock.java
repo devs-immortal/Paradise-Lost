@@ -19,16 +19,19 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+
 import java.util.Iterator;
 import java.util.Optional;
 
 public class ParadiseLostMushroomPlantBlock extends BushBlock implements BonemealableBlock {
 
-    public static final MapCodec<ParadiseLostMushroomPlantBlock> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(
+    public static final MapCodec<ParadiseLostMushroomPlantBlock> CODEC = RecordCodecBuilder.mapCodec(
+        (instance) -> instance.group(
             TagKey.hashedCodec(Registries.BLOCK).fieldOf("plantable_on").forGetter((block) -> block.plantableOn),
             ResourceKey.codec(Registries.CONFIGURED_FEATURE).fieldOf("feature").forGetter(block -> block.featureKey),
             propertiesCodec()
-    ).apply(instance, ParadiseLostMushroomPlantBlock::new));
+        ).apply(instance, ParadiseLostMushroomPlantBlock::new)
+    );
     protected final TagKey<Block> plantableOn;
     private final ResourceKey<ConfiguredFeature<?, ?>> featureKey;
 
@@ -111,7 +114,7 @@ public class ParadiseLostMushroomPlantBlock extends BushBlock implements Bonemea
     public void performBonemeal(ServerLevel world, RandomSource random, BlockPos pos, BlockState state) {
         Optional<? extends Holder<ConfiguredFeature<?, ?>>> optional = world.registryAccess()
                 .registryOrThrow(Registries.CONFIGURED_FEATURE)
-                .getHolder(this.featureKey);
+                .getHolder(featureKey);
         if (!optional.isEmpty()) {
             world.removeBlock(pos, false);
             if (!((ConfiguredFeature) ((Holder) optional.get()).value()).place(world, world.getChunkSource().getGenerator(), random, pos)) {

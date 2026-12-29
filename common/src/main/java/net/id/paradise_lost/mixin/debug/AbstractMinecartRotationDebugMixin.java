@@ -30,14 +30,18 @@ public abstract class AbstractMinecartRotationDebugMixin {
         MinecartFloatPoseAccess pose = (MinecartFloatPoseAccess) cart;
         boolean moved = MinecartRotationDebug.moved(cart, "tickEntityYaw", cart.getYRot(), THRESHOLD);
         moved |= MinecartRotationDebug.moved(cart, "tickSyncYaw", MinecartFloatStateHelper.getSyncedFloatYaw(cart), THRESHOLD);
-        moved |= MinecartRotationDebug.moved(cart, "tickRailPoseYaw",
-                pose.paradiseLost$hasRailRenderPose() ? pose.paradiseLost$getRailRenderYaw() : Float.NaN, THRESHOLD);
+        moved |= MinecartRotationDebug.moved(
+            cart,
+            "tickRailPoseYaw",
+            pose.paradiseLost$hasRailRenderPose() ? pose.paradiseLost$getRailRenderYaw() : Float.NaN,
+            THRESHOLD
+        );
         if (!moved && cart.tickCount % HEARTBEAT_TICKS != 0) {
             return;
         }
         String client = "";
         if (cart.level().isClientSide()) {
-            client = " lerpSteps=" + this.lerpSteps
+            client = " lerpSteps=" + lerpSteps
                     + " lerpTargetYRot=" + MinecartRotationDebug.deg(cart.lerpTargetYRot())
                     + " renderYaw=" + MinecartRotationDebug.deg(MinecartFloatRenderHelper.getFloatRenderYaw(cart))
                     + " useFloatPose=" + MinecartFloatRenderHelper.shouldUseFloatRenderPose(cart);
@@ -47,17 +51,27 @@ public abstract class AbstractMinecartRotationDebugMixin {
 
     @Inject(method = "lerpTo", at = @At("HEAD"))
     private void paradiseLost$logRotationTarget(
-            double x, double y, double z, float yRot, float xRot, int steps, CallbackInfo ci) {
+        double x,
+        double y,
+        double z,
+        float yRot,
+        float xRot,
+        int steps,
+        CallbackInfo ci
+    ) {
         AbstractMinecart cart = (AbstractMinecart) (Object) this;
         if (!cart.level().isClientSide() || !MinecartFloatStateHelper.isFloating(cart)) {
             return;
         }
-        MinecartRotationDebug.log("LerpTo", cart,
-                "packetYRot=" + MinecartRotationDebug.deg(yRot)
-                        + " steps=" + steps
-                        + " previousLerpSteps=" + this.lerpSteps
-                        + " previousTargetYRot=" + MinecartRotationDebug.deg(cart.lerpTargetYRot())
-                        + " target=(" + String.format(Locale.ROOT, "%.2f,%.2f,%.2f", x, y, z) + ")"
-                        + " " + MinecartRotationDebug.state(cart));
+        MinecartRotationDebug.log(
+            "LerpTo",
+            cart,
+            "packetYRot=" + MinecartRotationDebug.deg(yRot)
+                    + " steps=" + steps
+                    + " previousLerpSteps=" + lerpSteps
+                    + " previousTargetYRot=" + MinecartRotationDebug.deg(cart.lerpTargetYRot())
+                    + " target=(" + String.format(Locale.ROOT, "%.2f,%.2f,%.2f", x, y, z) + ")"
+                    + " " + MinecartRotationDebug.state(cart)
+        );
     }
 }

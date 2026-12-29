@@ -18,19 +18,19 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.JigsawBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
-import net.minecraft.world.level.levelgen.structure.pools.alias.PoolAliasLookup;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.pools.DimensionPadding;
 import net.minecraft.world.level.levelgen.structure.pools.JigsawPlacement;
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
-import net.minecraft.world.level.levelgen.structure.Structure;
-import net.minecraft.world.level.levelgen.structure.StructurePiece;
+import net.minecraft.world.level.levelgen.structure.pools.alias.PoolAliasLookup;
 import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList;
@@ -50,16 +50,21 @@ public final class BirdcageTests {
     private static final ResourceLocation SPAWNER_PIECE = ModConstants.locate("birdcage/spawner");
     private static final String MARKER = ModConstants.locate("spawner_marker").toString();
 
-    private BirdcageTests() {
-    }
+    private BirdcageTests() {}
 
     private static List<ResourceLocation> pieces() {
         List<ResourceLocation> pieces = new ArrayList<>();
         ServerTestRunner.server().getResourceManager()
                 .listResources("structure/birdcage", id -> id.getNamespace().equals(ModConstants.MOD_ID) && id.getPath().endsWith(".nbt"))
                 .keySet()
-                .forEach(id -> pieces.add(ResourceLocation.fromNamespaceAndPath(id.getNamespace(),
-                        id.getPath().substring("structure/".length(), id.getPath().length() - ".nbt".length()))));
+                .forEach(
+                    id -> pieces.add(
+                        ResourceLocation.fromNamespaceAndPath(
+                            id.getNamespace(),
+                            id.getPath().substring("structure/".length(), id.getPath().length() - ".nbt".length())
+                        )
+                    )
+                );
         return pieces;
     }
 
@@ -104,7 +109,8 @@ public final class BirdcageTests {
                     blocks.forEach((pos, state) -> expect(wrong, !state.is(Blocks.TRIAL_SPAWNER), id + " has a trial spawner at " + pos.toShortString()));
                 }
                 for (BlockPos jigsaw : jigsaws) {
-                    if (nbt.get(jigsaw).getString("name").equals(MARKER)) markers++;
+                    if (nbt.get(jigsaw).getString("name").equals(MARKER))
+                        markers++;
                 }
             }
             expect(wrong, markers >= 12, "only found " + markers + " spawner markers");
@@ -122,7 +128,8 @@ public final class BirdcageTests {
                 Map<BlockPos, BlockState> blocks = blocks(template(id), jigsaws, nbt);
                 for (BlockPos marker : jigsaws) {
                     CompoundTag tag = nbt.get(marker);
-                    if (!tag.getString("name").equals(MARKER)) continue;
+                    if (!tag.getString("name").equals(MARKER))
+                        continue;
                     String where = id + " marker " + marker.toShortString();
 
                     BlockState finalState;
@@ -136,7 +143,11 @@ public final class BirdcageTests {
 
                     BlockPos front = marker.relative(JigsawBlock.getFrontFacing(blocks.get(marker)));
                     BlockState inFront = blocks.get(front);
-                    expect(wrong, inFront != null && inFront.isAir(), where + " has " + (inFront == null ? "nothing" : inFront.getBlock()) + " in front at " + front.toShortString());
+                    expect(
+                        wrong,
+                        inFront != null && inFront.isAir(),
+                        where + " has " + (inFront == null ? "nothing" : inFront.getBlock()) + " in front at " + front.toShortString()
+                    );
                 }
             }
             checkAll(wrong);
@@ -156,14 +167,38 @@ public final class BirdcageTests {
             for (ResourceLocation id : pieces()) {
                 List<BlockPos> jigsaws = new ArrayList<>();
                 blocks(template(id), jigsaws, new HashMap<>());
-                if (jigsaws.isEmpty()) continue;
-                StructureTemplatePool pool = new StructureTemplatePool(fallback,
-                        List.of(Pair.of(StructurePoolElement.single(id.toString()), 1)), StructureTemplatePool.Projection.RIGID);
+                if (jigsaws.isEmpty())
+                    continue;
+                StructureTemplatePool pool = new StructureTemplatePool(
+                    fallback,
+                    List.of(Pair.of(StructurePoolElement.single(id.toString()), 1)),
+                    StructureTemplatePool.Projection.RIGID
+                );
                 for (int seed = 0; seed < 4; seed++) {
-                    var context = new Structure.GenerationContext(level.registryAccess(), generator, generator.getBiomeSource(),
-                            level.getChunkSource().randomState(), templates, seed, new ChunkPos(seed, seed), level, biome -> true);
-                    var stub = JigsawPlacement.addPieces(context, Holder.direct(pool), Optional.empty(), 1, new BlockPos(seed * 16, 64, seed * 16),
-                            false, Optional.empty(), 80, PoolAliasLookup.EMPTY, DimensionPadding.ZERO, LiquidSettings.IGNORE_WATERLOGGING);
+                    var context = new Structure.GenerationContext(
+                        level.registryAccess(),
+                        generator,
+                        generator.getBiomeSource(),
+                        level.getChunkSource().randomState(),
+                        templates,
+                        seed,
+                        new ChunkPos(seed, seed),
+                        level,
+                        biome -> true
+                    );
+                    var stub = JigsawPlacement.addPieces(
+                        context,
+                        Holder.direct(pool),
+                        Optional.empty(),
+                        1,
+                        new BlockPos(seed * 16, 64, seed * 16),
+                        false,
+                        Optional.empty(),
+                        80,
+                        PoolAliasLookup.EMPTY,
+                        DimensionPadding.ZERO,
+                        LiquidSettings.IGNORE_WATERLOGGING
+                    );
                     if (stub.isEmpty()) {
                         wrong.add(id + " produced no pieces");
                         continue;
@@ -172,7 +207,8 @@ public final class BirdcageTests {
                     PoolElementStructurePiece start = (PoolElementStructurePiece) pieces.getFirst();
                     for (StructureTemplate.StructureBlockInfo info : start.getElement()
                             .getShuffledJigsawBlocks(templates, start.getPosition(), start.getRotation(), RandomSource.create(seed))) {
-                        if (info.nbt() == null || !info.nbt().getString("name").equals(MARKER)) continue;
+                        if (info.nbt() == null || !info.nbt().getString("name").equals(MARKER))
+                            continue;
                         checked++;
                         BlockPos marker = info.pos();
                         BlockPos front = marker.relative(JigsawBlock.getFrontFacing(info.state()));
@@ -188,6 +224,7 @@ public final class BirdcageTests {
             checkAll(wrong);
         });
     }
+
     private static StructurePlaceSettings spawnerSettings() {
         StructureProcessorList processors = ServerTestRunner.server().registryAccess().registryOrThrow(Registries.PROCESSOR_LIST)
                 .getOrThrow(ParadiseLostProcessorLists.BIRDCAGE_SPAWNER_PROC);

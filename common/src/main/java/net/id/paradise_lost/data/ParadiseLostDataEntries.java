@@ -18,8 +18,7 @@ public final class ParadiseLostDataEntries {
     private static final Map<Item, Float> COMPOSTABLES = new LinkedHashMap<>();
     private static final Map<Block, Block> STRIPPABLES = new LinkedHashMap<>();
 
-    private ParadiseLostDataEntries() {
-    }
+    private ParadiseLostDataEntries() {}
 
     public static void registerFuel(ItemLike item, int burnTime) {
         FUELS.put(item.asItem(), burnTime);

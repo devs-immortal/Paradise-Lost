@@ -1,7 +1,7 @@
 package net.id.paradise_lost.test.client;
 
-import net.id.paradise_lost.test.Step;
 import net.id.paradise_lost.registry.EntityRegistry;
+import net.id.paradise_lost.test.Step;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -29,67 +29,68 @@ import static net.id.paradise_lost.test.server.BoatTests.*;
 public final class BoatTests {
     private static Entity entity;
 
-    private BoatTests() {
-    }
+    private BoatTests() {}
 
     @ClientTest("boats render")
     private static List<Step> boatsRender() {
         return List.of(
-                Step.run(0, () -> {
-                    List<String> wrong = new ArrayList<>();
-                    for (int i = 0; i < BOATS.size(); i++) {
-                        Entity boat = boat(i).create(client().level);
-                        String id = EntityType.getKey(boat(i)).toString();
+            Step.run(0, () -> {
+                List<String> wrong = new ArrayList<>();
+                for (int i = 0; i < BOATS.size(); i++) {
+                    Entity boat = boat(i).create(client().level);
+                    String id = EntityType.getKey(boat(i)).toString();
 
-                        EntityRenderer<? super Entity> renderer = client().getEntityRenderDispatcher().getRenderer(boat);
-                        if (renderer == null) {
-                            wrong.add("no renderer for " + id);
-                            continue;
-                        }
-
-                        ResourceLocation expected = ResourceLocation.fromNamespaceAndPath("paradise_lost",
-                                "textures/entity/" + (i < 4 ? "boat" : "chest_boat") + "/" + WOODS.get(i % 4) + ".png");
-                        ResourceLocation texture = renderer.getTextureLocation(boat);
-                        if (!texture.equals(expected)) {
-                            wrong.add(id + " uses " + texture + " expected " + expected);
-                        } else if (client().getResourceManager().getResource(texture).isEmpty()) {
-                            wrong.add("missing texture " + texture);
-                        }
+                    EntityRenderer<? super Entity> renderer = client().getEntityRenderDispatcher().getRenderer(boat);
+                    if (renderer == null) {
+                        wrong.add("no renderer for " + id);
+                        continue;
                     }
-                    checkAll(wrong);
-                }),
-                Step.run(0, () -> onServer(server -> {
-                    ServerPlayer player = player(server);
-                    ServerLevel world = player.serverLevel();
-                    Direction facing = player.getDirection();
-                    for (int i = 0; i < BOATS.size(); i++) {
-                        Entity boat = boat(i).create(world);
-                        Vec3 at = Vec3.atBottomCenterOf(ahead(player, i < 4 ? 6 : 9, (i % 4) * 2 - 3));
-                        boat.moveTo(at.x, at.y, at.z, facing.toYRot() + 90, 0);
-                        world.addFreshEntity(boat);
-                    }
-                })),
 
-                Step.run(20, () -> screenshot("boats.png"))
+                    ResourceLocation expected = ResourceLocation.fromNamespaceAndPath(
+                        "paradise_lost",
+                        "textures/entity/" + (i < 4 ? "boat" : "chest_boat") + "/" + WOODS.get(i % 4) + ".png"
+                    );
+                    ResourceLocation texture = renderer.getTextureLocation(boat);
+                    if (!texture.equals(expected)) {
+                        wrong.add(id + " uses " + texture + " expected " + expected);
+                    } else if (client().getResourceManager().getResource(texture).isEmpty()) {
+                        wrong.add("missing texture " + texture);
+                    }
+                }
+                checkAll(wrong);
+            }),
+            Step.run(0, () -> onServer(server -> {
+                ServerPlayer player = player(server);
+                ServerLevel world = player.serverLevel();
+                Direction facing = player.getDirection();
+                for (int i = 0; i < BOATS.size(); i++) {
+                    Entity boat = boat(i).create(world);
+                    Vec3 at = Vec3.atBottomCenterOf(ahead(player, i < 4 ? 6 : 9, (i % 4) * 2 - 3));
+                    boat.moveTo(at.x, at.y, at.z, facing.toYRot() + 90, 0);
+                    world.addFreshEntity(boat);
+                }
+            })),
+
+            Step.run(20, () -> screenshot("boats.png"))
         );
     }
 
     @ClientTest("player can ride")
     private static List<Step> boatRide() {
         return List.of(
-                Step.run(0, () -> onServer(server -> {
-                    ServerPlayer player = player(server);
-                    ServerLevel world = player.serverLevel();
-                    entity = EntityRegistry.MENTH_BOAT.get().create(world);
-                    Vec3 at = Vec3.atBottomCenterOf(ahead(player, 2, 0));
-                    entity.moveTo(at.x, at.y, at.z, 0, 0);
-                    world.addFreshEntity(entity);
-                })),
-                Step.run(5, () -> onServer(server -> check(player(server).startRiding(entity, true), "startRiding returned false"))),
-                Step.until("client player in the boat", 40, () -> {
-                    Entity vehicle = client().player.getVehicle();
-                    return vehicle != null && vehicle.getType() == EntityRegistry.MENTH_BOAT.get();
-                })
+            Step.run(0, () -> onServer(server -> {
+                ServerPlayer player = player(server);
+                ServerLevel world = player.serverLevel();
+                entity = EntityRegistry.MENTH_BOAT.get().create(world);
+                Vec3 at = Vec3.atBottomCenterOf(ahead(player, 2, 0));
+                entity.moveTo(at.x, at.y, at.z, 0, 0);
+                world.addFreshEntity(entity);
+            })),
+            Step.run(5, () -> onServer(server -> check(player(server).startRiding(entity, true), "startRiding returned false"))),
+            Step.until("client player in the boat", 40, () -> {
+                Entity vehicle = client().player.getVehicle();
+                return vehicle != null && vehicle.getType() == EntityRegistry.MENTH_BOAT.get();
+            })
         );
     }
 

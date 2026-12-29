@@ -1,7 +1,7 @@
 package net.id.paradise_lost.test.mixin;
 
-import net.id.paradise_lost.test.client.ClientTestRunner;
 import net.id.paradise_lost.test.TickEvents;
+import net.id.paradise_lost.test.client.ClientTestRunner;
 import net.minecraft.client.Minecraft;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -13,7 +13,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class MinecraftMixin {
     @Inject(method = "createTitle", at = @At("HEAD"), cancellable = true)
     private void testmod$showTest(CallbackInfoReturnable<String> cir) {
-        if (ClientTestRunner.title != null) cir.setReturnValue(ClientTestRunner.title);
+        if (ClientTestRunner.title != null)
+            cir.setReturnValue(ClientTestRunner.title);
     }
 
     @Inject(method = "tick", at = @At("RETURN"))

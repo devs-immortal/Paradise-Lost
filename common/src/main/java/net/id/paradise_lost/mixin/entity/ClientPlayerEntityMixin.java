@@ -37,7 +37,7 @@ public abstract class ClientPlayerEntityMixin {
     @Inject(method = "openTextEdit", at = @At("HEAD"), cancellable = true)
     public void openEditSignScreen(SignBlockEntity sign, boolean front, CallbackInfo ci) {
         if (sign instanceof ParadiseHangingSignBlockEntity hangingSignBlockEntity) {
-            this.minecraft.setScreen(new HangingSignEditScreen(hangingSignBlockEntity, front, this.minecraft.isTextFilteringEnabled()));
+            minecraft.setScreen(new HangingSignEditScreen(hangingSignBlockEntity, front, minecraft.isTextFilteringEnabled()));
             ci.cancel();
         }
     }
@@ -45,29 +45,29 @@ public abstract class ClientPlayerEntityMixin {
     @Inject(method = "aiStep", at = @At("HEAD"))
     private void paradiseLost$floatyDoubleJumpToggle(CallbackInfo ci) {
         LocalPlayer player = (LocalPlayer) (Object) this;
-        if (this.paradiseLost$floatyJumpToggleTimer > 0) {
-            this.paradiseLost$floatyJumpToggleTimer--;
+        if (paradiseLost$floatyJumpToggleTimer > 0) {
+            paradiseLost$floatyJumpToggleTimer--;
         }
 
-        boolean jumping = this.input != null && this.input.jumping;
+        boolean jumping = input != null && input.jumping;
         boolean wearing = FloatyLeggingsItem.isWearing(player);
         boolean canToggleAnchor = FloatyLeggingsItem.isSurvivalLike(player);
 
-        if (wearing && canToggleAnchor && !this.paradiseLost$floatyWasJumping && jumping) {
-            if (this.paradiseLost$floatyJumpToggleTimer == 0) {
-                this.paradiseLost$floatyJumpToggleTimer = FloatyLeggingsItem.JUMP_TOGGLE_TICKS;
+        if (wearing && canToggleAnchor && !paradiseLost$floatyWasJumping && jumping) {
+            if (paradiseLost$floatyJumpToggleTimer == 0) {
+                paradiseLost$floatyJumpToggleTimer = FloatyLeggingsItem.JUMP_TOGGLE_TICKS;
             } else if (FloatyLeggingsItem.canAnchor(player)) {
                 FloatyLeggingsItem.toggleAnchorFromClient(player);
-                this.paradiseLost$floatyJumpToggleTimer = 0;
+                paradiseLost$floatyJumpToggleTimer = 0;
             }
         }
 
-        this.paradiseLost$floatyWasJumping = jumping;
+        paradiseLost$floatyWasJumping = jumping;
     }
 
     @WrapOperation(
-            method = "aiStep",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;onGround()Z", ordinal = 0)
+        method = "aiStep",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;onGround()Z", ordinal = 0)
     )
     private boolean paradiseLost$anchoredCanStartRunning(LocalPlayer player, Operation<Boolean> onGround) {
         return onGround.call(player) || GameRuleHelper.clientAnchoredRun() && FloatyLeggingsItem.isAnchored(player);

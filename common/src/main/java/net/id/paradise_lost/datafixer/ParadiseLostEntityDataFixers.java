@@ -3,8 +3,7 @@ package net.id.paradise_lost.datafixer;
 import net.minecraft.nbt.CompoundTag;
 
 public final class ParadiseLostEntityDataFixers {
-    private ParadiseLostEntityDataFixers() {
-    }
+    private ParadiseLostEntityDataFixers() {}
 
     public static void fixEntityTag(CompoundTag entityTag) {
         if (entityTag == null) {

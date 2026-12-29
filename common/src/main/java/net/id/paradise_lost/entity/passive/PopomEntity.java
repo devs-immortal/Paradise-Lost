@@ -1,9 +1,9 @@
 package net.id.paradise_lost.entity.passive;
 
-import net.id.paradise_lost.registry.EntityRegistry;
 import net.id.paradise_lost.entity.ai.EatFlowersGoal;
-import net.id.paradise_lost.registry.ItemRegistry;
 import net.id.paradise_lost.loot.ParadiseLostLootTables;
+import net.id.paradise_lost.registry.EntityRegistry;
+import net.id.paradise_lost.registry.ItemRegistry;
 import net.id.paradise_lost.util.ParadiseLostSoundEvents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -55,15 +55,15 @@ public class PopomEntity extends Animal {
 
     @Override
     protected void registerGoals() {
-        this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(1, new PanicGoal(this, 1.1));
-        this.goalSelector.addGoal(2, new BreedGoal(this, 0.9));
-        this.goalSelector.addGoal(3, new TemptGoal(this, 0.8, stack -> stack.is(ItemTags.SMALL_FLOWERS), false));
-        this.goalSelector.addGoal(4, new FollowParentGoal(this, 1.05));
-        this.goalSelector.addGoal(5, new EatFlowersGoal(this, 0.9));
-        this.goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.6));
-        this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 8.0F));
-        this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
+        goalSelector.addGoal(0, new FloatGoal(this));
+        goalSelector.addGoal(1, new PanicGoal(this, 1.1));
+        goalSelector.addGoal(2, new BreedGoal(this, 0.9));
+        goalSelector.addGoal(3, new TemptGoal(this, 0.8, stack -> stack.is(ItemTags.SMALL_FLOWERS), false));
+        goalSelector.addGoal(4, new FollowParentGoal(this, 1.05));
+        goalSelector.addGoal(5, new EatFlowersGoal(this, 0.9));
+        goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.6));
+        goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 8.0F));
+        goalSelector.addGoal(8, new RandomLookAroundGoal(this));
 
         super.registerGoals();
     }
@@ -74,7 +74,7 @@ public class PopomEntity extends Animal {
     }
 
     protected void playHurtSound(DamageSource damageSource) {
-        this.playSound(ParadiseLostSoundEvents.ENTITY_POPOM_HURT, this.getSoundVolume(), this.getVoicePitch() + 0.3F);
+        playSound(ParadiseLostSoundEvents.ENTITY_POPOM_HURT, getSoundVolume(), getVoicePitch() + 0.3F);
     }
 
     @Override
@@ -97,25 +97,25 @@ public class PopomEntity extends Animal {
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack itemStack = player.getItemInHand(hand);
         if (itemStack.isEmpty()) {
-            int furSize = this.getFurSize();
-            if (!this.level().isClientSide && furSize > 1) {
-                this.level().playSound(null, this, ParadiseLostSoundEvents.ENTITY_POPOM_HARVEST, SoundSource.PLAYERS, 1.0F, 1.0F);
-                int i = furSize == 2 ? 1 + this.random.nextInt(2) : 2 + this.random.nextInt(3);
+            int furSize = getFurSize();
+            if (!level().isClientSide && furSize > 1) {
+                level().playSound(null, this, ParadiseLostSoundEvents.ENTITY_POPOM_HARVEST, SoundSource.PLAYERS, 1.0F, 1.0F);
+                int i = furSize == 2 ? 1 + random.nextInt(2) : 2 + random.nextInt(3);
 
                 for (int j = 0; j < i; j++) {
-                    ItemEntity itemEntity = this.spawnAtLocation(ItemRegistry.POPOM_JELLY.get());
+                    ItemEntity itemEntity = spawnAtLocation(ItemRegistry.POPOM_JELLY.get());
                     if (itemEntity != null) {
                         itemEntity.setDeltaMovement(
-                                itemEntity.getDeltaMovement()
-                                        .add(
-                                                ((this.random.nextFloat() - this.random.nextFloat()) * 0.1F),
-                                                (this.random.nextFloat() * 0.05F),
-                                                ((this.random.nextFloat() - this.random.nextFloat()) * 0.1F)
-                                        )
+                            itemEntity.getDeltaMovement()
+                                    .add(
+                                        ((random.nextFloat() - random.nextFloat()) * 0.1F),
+                                        (random.nextFloat() * 0.05F),
+                                        ((random.nextFloat() - random.nextFloat()) * 0.1F)
+                                    )
                         );
                     }
                 }
-                this.setFurSize(0);
+                setFurSize(0);
                 return InteractionResult.SUCCESS;
             }
         }
@@ -132,13 +132,13 @@ public class PopomEntity extends Animal {
     @Override
     public void addAdditionalSaveData(CompoundTag compound) {
         super.addAdditionalSaveData(compound);
-        compound.putInt("FurSize", this.entityData.get(FUR_SIZE));
+        compound.putInt("FurSize", entityData.get(FUR_SIZE));
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.entityData.set(FUR_SIZE, compound.getInt("FurSize"));
+        entityData.set(FUR_SIZE, compound.getInt("FurSize"));
     }
 
     @Override
@@ -148,8 +148,8 @@ public class PopomEntity extends Animal {
 
     @Override
     public void aiStep() {
-        if (this.level().isClientSide) {
-            this.eatingTimer = Math.max(0, this.eatingTimer - 1);
+        if (level().isClientSide) {
+            eatingTimer = Math.max(0, eatingTimer - 1);
         }
 
         super.aiStep();
@@ -158,36 +158,36 @@ public class PopomEntity extends Animal {
     @Override
     public void handleEntityEvent(byte status) {
         if (status == EntityEvent.EAT_GRASS) {
-            this.eatingTimer = 40;
+            eatingTimer = 40;
         } else {
             super.handleEntityEvent(status);
         }
     }
 
     public float getHeadAngle(float delta) {
-        if (this.eatingTimer > 4 && this.eatingTimer <= 36) {
-            float f = (this.eatingTimer - 4 - delta) / 32.0F;
+        if (eatingTimer > 4 && eatingTimer <= 36) {
+            float f = (eatingTimer - 4 - delta) / 32.0F;
             return (float) (Math.PI / 5) + 0.21991149F * Mth.sin(f * 28.7F);
         } else {
-            return this.eatingTimer > 0 ? (float) (Math.PI / 5) : this.getXRot() * (float) (Math.PI / 180.0);
+            return eatingTimer > 0 ? (float) (Math.PI / 5) : getXRot() * (float) (Math.PI / 180.0);
         }
     }
 
     public int getFurSize() {
-        return this.entityData.get(FUR_SIZE);
+        return entityData.get(FUR_SIZE);
     }
 
     public void setFurSize(int size) {
-        this.entityData.set(FUR_SIZE, size);
+        entityData.set(FUR_SIZE, size);
     }
 
     public void eat() {
-        this.setFurSize(getFurSize() + 1);
+        setFurSize(getFurSize() + 1);
     }
 
     @Override
     public ResourceKey<LootTable> getDefaultLootTable() {
-        return switch (this.getFurSize()) {
+        return switch (getFurSize()) {
             case 2 -> ParadiseLostLootTables.POPOM_JELLY_LEVEL_2;
             case 3 -> ParadiseLostLootTables.POPOM_JELLY_LEVEL_3;
             default -> ParadiseLostLootTables.POPOM_JELLY_LEVEL_0;

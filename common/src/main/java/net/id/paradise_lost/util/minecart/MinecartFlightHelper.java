@@ -12,8 +12,7 @@ import net.minecraft.world.phys.Vec3;
  * Takeoff, open-air climb and descent, noclip, and leveling into a solid barrier.
  */
 public final class MinecartFlightHelper {
-    private MinecartFlightHelper() {
-    }
+    private MinecartFlightHelper() {}
 
     public static void prepareTakeoff(AbstractMinecart cart) {
         // Remember slope state first, captureRailState can overwrite it with a floor flat underfoot.
@@ -186,8 +185,13 @@ public final class MinecartFlightHelper {
      * @param intended the motion the cart tried to make this tick. A wall zeroes the motion that is left on the cart
      *                 after the move, so only this tells whether the cart was going anywhere.
      */
-    public static boolean shouldLevelAgainstSolidBarrier(AbstractMinecart cart, boolean onGround, boolean verticalCollision,
-                                                         boolean horizontalCollision, Vec3 intended) {
+    public static boolean shouldLevelAgainstSolidBarrier(
+        AbstractMinecart cart,
+        boolean onGround,
+        boolean verticalCollision,
+        boolean horizontalCollision,
+        Vec3 intended
+    ) {
         if (!MinecartFloatStateHelper.isFloating(cart)) {
             return false;
         }
@@ -265,7 +269,8 @@ public final class MinecartFlightHelper {
         // not be turned onto it before it is over it: the rail is not under the cart yet, so the turn only drives it
         // sideways into the stair's pier and stops it dead.
         Vec3 heading = new Vec3(motion.x, 0.0D, motion.z);
-        if (heading.lengthSqr() > MinecartRailMotionHelper.MOTION_EPSILON * MinecartRailMotionHelper.MOTION_EPSILON && MinecartRailMotionHelper.horizontalDot(heading.normalize(), along) < 0.5D) {
+        if (heading.lengthSqr() > MinecartRailMotionHelper.MOTION_EPSILON * MinecartRailMotionHelper.MOTION_EPSILON
+                && MinecartRailMotionHelper.horizontalDot(heading.normalize(), along) < 0.5D) {
             return;
         }
         // Restore climb/descend Y too, pier friction often zeros the whole vector.

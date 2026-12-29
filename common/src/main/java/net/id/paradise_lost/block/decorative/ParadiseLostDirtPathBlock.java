@@ -1,12 +1,13 @@
 package net.id.paradise_lost.block.decorative;
 
-import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DirtPathBlock;
 import net.minecraft.world.level.block.state.BlockState;
+
+import java.util.function.Supplier;
 
 public class ParadiseLostDirtPathBlock extends DirtPathBlock {
 
@@ -19,6 +20,6 @@ public class ParadiseLostDirtPathBlock extends DirtPathBlock {
 
     @Override
     public void tick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random) {
-        world.setBlockAndUpdate(pos, pushEntitiesUp(state, this.returnTo.get().defaultBlockState(), world, pos));
+        world.setBlockAndUpdate(pos, pushEntitiesUp(state, returnTo.get().defaultBlockState(), world, pos));
     }
 }

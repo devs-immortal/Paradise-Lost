@@ -36,16 +36,21 @@ public abstract class FlowerPotBlockMixin extends Block {
             return drops;
         }
         return drops.stream()
-                .map(stack -> stack.is(Items.FLOWER_POT)
-                        ? new ItemStack(BlockRegistry.CALCITE_FLOWER_POT.get(), stack.getCount())
-                        : stack)
+                .map(
+                    stack -> stack.is(Items.FLOWER_POT)
+                            ? new ItemStack(BlockRegistry.CALCITE_FLOWER_POT.get(), stack.getCount())
+                            : stack
+                )
                 .toList();
     }
 
     @ModifyArg(
-            method = "useItemOn",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;I)Z"),
-            index = 1
+        method = "useItemOn",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/world/level/Level;setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;I)Z"
+        ),
+        index = 1
     )
     private BlockState paradiseLost$potIntoCalcite(BlockState newState, @Local(argsOnly = true) BlockState oldState) {
         if (oldState.hasProperty(PotMaterial.PROPERTY)
@@ -57,9 +62,12 @@ public abstract class FlowerPotBlockMixin extends Block {
     }
 
     @ModifyArg(
-            method = "useWithoutItem",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;I)Z"),
-            index = 1
+        method = "useWithoutItem",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/world/level/Level;setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;I)Z"
+        ),
+        index = 1
     )
     private BlockState paradiseLost$unpotToCalcite(BlockState newState, @Local(argsOnly = true) BlockState oldState) {
         if (oldState.hasProperty(PotMaterial.PROPERTY)

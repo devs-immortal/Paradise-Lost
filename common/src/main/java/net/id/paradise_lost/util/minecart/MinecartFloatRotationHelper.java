@@ -13,8 +13,7 @@ import org.jetbrains.annotations.Nullable;
  * Applies the float pose to the minecart and decides when a slope pose should stick.
  */
 public final class MinecartFloatRotationHelper {
-    private MinecartFloatRotationHelper() {
-    }
+    private MinecartFloatRotationHelper() {}
 
     public static void applyFloatingRotation(AbstractMinecart cart) {
         // Over a real flat landing, never publish 45 degrees again from a leftover incline.
@@ -165,7 +164,10 @@ public final class MinecartFloatRotationHelper {
      * normal track flats still seat.
      */
     public static boolean shouldDeferSlopeToCornerHardSeat(
-            AbstractMinecart cart, BlockPos pos, BlockState state) {
+        AbstractMinecart cart,
+        BlockPos pos,
+        BlockState state
+    ) {
         if (!(state.getBlock() instanceof BaseRailBlock rail)) {
             return false;
         }
@@ -195,7 +197,10 @@ public final class MinecartFloatRotationHelper {
      * are not intervening.
      */
     static boolean isInterveningFlatWhileClimbing(
-            AbstractMinecart cart, BlockPos pos, BlockState state) {
+        AbstractMinecart cart,
+        BlockPos pos,
+        BlockState state
+    ) {
         if (MinecartRailLookaheadHelper.isDeepFlatBelowClimb(cart, pos, state)) {
             return true;
         }
@@ -256,8 +261,8 @@ public final class MinecartFloatRotationHelper {
         return MinecartRailMotionHelper.isCornerRail(shape)
                 && poseHasSlopePitch(cart)
                 && (MinecartFloatStateHelper.isClimbMemory(cart)
-                || MinecartRailLookaheadHelper.hasContinuingAscendingRailAhead(cart)
-                || MinecartRailLookaheadHelper.hasContinuingSlopeSolidAhead(cart));
+                        || MinecartRailLookaheadHelper.hasContinuingAscendingRailAhead(cart)
+                        || MinecartRailLookaheadHelper.hasContinuingSlopeSolidAhead(cart));
     }
 
     static void snapEntityRotation(AbstractMinecart cart, float yaw, float pitch) {
@@ -309,9 +314,11 @@ public final class MinecartFloatRotationHelper {
         if (!pose.paradiseLost$hasRailRenderPose()) {
             return;
         }
-        MinecartFloatStateHelper.setSyncedFloatPose(cart,
-                pose.paradiseLost$getRailRenderYaw(),
-                pose.paradiseLost$getRailRenderPitch());
+        MinecartFloatStateHelper.setSyncedFloatPose(
+            cart,
+            pose.paradiseLost$getRailRenderYaw(),
+            pose.paradiseLost$getRailRenderPitch()
+        );
     }
 
     public static void clearFloatingPitch(AbstractMinecart cart) {

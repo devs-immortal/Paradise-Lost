@@ -112,7 +112,7 @@ public class CinnabarRoseBlock extends ParadiseLostMushroomBlock {
 
     @Override
     public boolean canSurvive(BlockState state, LevelReader world, BlockPos pos) {
-        return this.mayPlaceOn(world.getBlockState(pos.below()), world, pos.below());
+        return mayPlaceOn(world.getBlockState(pos.below()), world, pos.below());
     }
 
     @Override

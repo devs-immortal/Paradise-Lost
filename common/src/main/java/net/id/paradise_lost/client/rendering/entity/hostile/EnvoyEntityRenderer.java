@@ -14,7 +14,7 @@ public class EnvoyEntityRenderer extends SkeletonRenderer<EnvoyEntity> {
 
     public EnvoyEntityRenderer(EntityRendererProvider.Context renderManager) {
         super(renderManager, ParadiseLostModelLayers.ENVOY, ParadiseLostModelLayers.ENVOY_INNER_ARMOR, ParadiseLostModelLayers.ENVOY_OUTER_ARMOR);
-        this.addLayer(new EnvoyEyesFeatureRenderer(this));
+        addLayer(new EnvoyEyesFeatureRenderer(this));
     }
 
     public ResourceLocation getTextureLocation(EnvoyEntity entity) {

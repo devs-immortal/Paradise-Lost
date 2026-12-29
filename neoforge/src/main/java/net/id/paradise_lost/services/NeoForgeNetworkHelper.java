@@ -20,18 +20,25 @@ public class NeoForgeNetworkHelper implements INetworkHelper {
     private static PayloadRegistrar registrar() {
         if (registrar == null) {
             throw new IllegalStateException(
-                    "No payload registrar bound; call NeoForgeNetworkHelper.setRegistrar from RegisterPayloadHandlersEvent first");
+                "No payload registrar bound; call NeoForgeNetworkHelper.setRegistrar from RegisterPayloadHandlersEvent first"
+            );
         }
         return registrar;
     }
 
     @Override
-    public <MSG extends S2CModPacket<?>> void registerClientPlayPacket(CustomPacketPayload.Type<MSG> type, StreamCodec<RegistryFriendlyByteBuf, MSG> streamCodec) {
+    public <MSG extends S2CModPacket<?>> void registerClientPlayPacket(
+        CustomPacketPayload.Type<MSG> type,
+        StreamCodec<RegistryFriendlyByteBuf, MSG> streamCodec
+    ) {
         registrar().playToClient(type, streamCodec, (payload, context) -> payload.handleClient());
     }
 
     @Override
-    public <MSG extends C2SModPacket<?>> void registerServerPlayPacket(CustomPacketPayload.Type<MSG> type, StreamCodec<RegistryFriendlyByteBuf, MSG> streamCodec) {
+    public <MSG extends C2SModPacket<?>> void registerServerPlayPacket(
+        CustomPacketPayload.Type<MSG> type,
+        StreamCodec<RegistryFriendlyByteBuf, MSG> streamCodec
+    ) {
         registrar().playToServer(type, streamCodec, (payload, context) -> payload.handleServer((ServerPlayer) context.player()));
     }
 

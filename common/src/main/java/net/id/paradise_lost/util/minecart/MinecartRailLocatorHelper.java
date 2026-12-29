@@ -16,8 +16,7 @@ import org.jetbrains.annotations.Nullable;
  * Finds the rail under a floating cart and whether the cart is actually seated on it.
  */
 public final class MinecartRailLocatorHelper {
-    private MinecartRailLocatorHelper() {
-    }
+    private MinecartRailLocatorHelper() {}
 
     /**
      * Max Y above an ascending rail block while still on its seat curve (~0 at low end, ~1 at high).
@@ -106,8 +105,15 @@ public final class MinecartRailLocatorHelper {
     /**
      * Same check, using the position from before vanilla snapped us down onto the slope.
      */
-    public static boolean isGhostSlopeBelow(AbstractMinecart cart, BlockPos railPos, BlockState railState,
-                                            double x, double y, double z, Vec3 motion) {
+    public static boolean isGhostSlopeBelow(
+        AbstractMinecart cart,
+        BlockPos railPos,
+        BlockState railState,
+        double x,
+        double y,
+        double z,
+        Vec3 motion
+    ) {
         if (!MinecartFloatStateHelper.isFloating(cart)) {
             return false;
         }
@@ -174,8 +180,15 @@ public final class MinecartRailLocatorHelper {
         return !headingDown;
     }
 
-    private static boolean headingDownJoinedSlope(AbstractMinecart cart, BlockPos railPos, RailShape shape,
-                                                  double x, double y, double z, Vec3 motion) {
+    private static boolean headingDownJoinedSlope(
+        AbstractMinecart cart,
+        BlockPos railPos,
+        RailShape shape,
+        double x,
+        double y,
+        double z,
+        Vec3 motion
+    ) {
         if (!MinecartRailMotionHelper.headingDownSlope(shape, motion) && motion.y >= -0.05D) {
             return false;
         }
@@ -186,7 +199,11 @@ public final class MinecartRailLocatorHelper {
             return motion.y < -0.05D || joinedToRailAtHeight(cart.level(), railPos, shape, above.getY());
         }
         return MinecartRailMotionHelper.railsConnect(
-                above, aboveState.getValue(aboveRail.getShapeProperty()), railPos, shape);
+            above,
+            aboveState.getValue(aboveRail.getShapeProperty()),
+            railPos,
+            shape
+        );
     }
 
     private static boolean joinedToRailAtHeight(Level level, BlockPos slopePos, RailShape shape, int y) {
@@ -262,7 +279,7 @@ public final class MinecartRailLocatorHelper {
         // High above a through-flat with a higher target, ignore it. Otherwise it's the landing.
         if (BaseRailBlock.isRail(at) && !isGhostSlopeBelow(cart, pos, at)
                 && !(climbFloat && isFlatStraightRail(at) && cart.getY() - pos.getY() > 0.45D
-                && hasHigherClimbTarget(cart, pos))) {
+                        && hasHigherClimbTarget(cart, pos))) {
             return pos;
         }
         BlockPos below = pos.below();
@@ -351,7 +368,8 @@ public final class MinecartRailLocatorHelper {
         boolean ascendingUnder = railState.getBlock() instanceof BaseRailBlock rail
                 && railState.getValue(rail.getShapeProperty()).isAscending();
         // High above underfoot rail, treat as midair even if offRail hasn't synced.
-        boolean slopeFloat = MinecartFloatStateHelper.getIncline(cart) != 0 || MinecartFloatStateHelper.isClimbMemory(cart) || MinecartFloatRotationHelper.poseHasSlopePitch(cart);
+        boolean slopeFloat = MinecartFloatStateHelper.getIncline(cart) != 0 || MinecartFloatStateHelper.isClimbMemory(cart)
+                || MinecartFloatRotationHelper.poseHasSlopePitch(cart);
         if (!alreadyLeftRails && !slopeFloat) {
             return false;
         }

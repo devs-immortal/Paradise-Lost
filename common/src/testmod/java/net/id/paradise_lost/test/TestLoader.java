@@ -12,8 +12,7 @@ import java.util.Comparator;
 import java.util.List;
 
 public final class TestLoader {
-    private TestLoader() {
-    }
+    private TestLoader() {}
 
     @SuppressWarnings("unchecked")
     public static List<Test> load(Class<?> type) {

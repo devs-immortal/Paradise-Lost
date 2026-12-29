@@ -2,10 +2,10 @@ package net.id.paradise_lost.test.client;
 
 import net.id.paradise_lost.block.blockentity.FoodBowlBlockEntity;
 import net.id.paradise_lost.block.mechanical.FoodBowlBlock;
-import net.id.paradise_lost.test.Step;
 import net.id.paradise_lost.entity.passive.moa.MoaEntity;
 import net.id.paradise_lost.registry.BlockRegistry;
 import net.id.paradise_lost.registry.EntityRegistry;
+import net.id.paradise_lost.test.Step;
 import net.minecraft.client.server.IntegratedServer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -33,8 +33,7 @@ import static net.id.paradise_lost.test.client.ClientTestHelpers.*;
 public final class FoodBowlTests {
     private static BlockPos pos;
 
-    private FoodBowlTests() {
-    }
+    private FoodBowlTests() {}
 
     private static boolean clientBowlFull(boolean full) {
         BlockState state = client().level.getBlockState(pos);
@@ -61,83 +60,86 @@ public final class FoodBowlTests {
     @ClientTest("right click with meat fills it")
     private static List<Step> foodBowlFills() {
         return List.of(
-                Step.run(0, () -> onServer(server -> {
-                    ServerPlayer player = player(server);
-                    placeEmptyBowl(player);
-                    hold(player, Items.BEEF, 3);
-                })),
-                Step.run(10, () -> useOn(pos)),
-                Step.until("client bowl to look full", 20, () -> clientBowlFull(true)),
-                Step.run(5, () -> onServer(server -> {
-                    ItemStack stored = ((FoodBowlBlockEntity) world(server).getBlockEntity(pos)).getContainedItem();
-                    check(stored.is(Items.BEEF) && stored.getCount() == 1, "bowl holds " + stored);
+            Step.run(0, () -> onServer(server -> {
+                ServerPlayer player = player(server);
+                placeEmptyBowl(player);
+                hold(player, Items.BEEF, 3);
+            })),
+            Step.run(10, () -> useOn(pos)),
+            Step.until("client bowl to look full", 20, () -> clientBowlFull(true)),
+            Step.run(5, () -> onServer(server -> {
+                ItemStack stored = ((FoodBowlBlockEntity) world(server).getBlockEntity(pos)).getContainedItem();
+                check(stored.is(Items.BEEF) && stored.getCount() == 1, "bowl holds " + stored);
 
-                    int hand = player(server).getMainHandItem().getCount();
-                    check(hand == 2, "hand holds " + hand + " beef, expected 2");
-                }))
+                int hand = player(server).getMainHandItem().getCount();
+                check(hand == 2, "hand holds " + hand + " beef, expected 2");
+            }))
         );
     }
 
     @ClientTest("more of the same meat adds to the stack")
     private static List<Step> foodBowlTopsUp() {
         return List.of(
-                Step.run(0, () -> onServer(server -> {
-                    ServerPlayer player = player(server);
-                    placeEmptyBowl(player);
-                    hold(player, Items.BEEF, 3);
-                })),
-                Step.run(10, () -> useOn(pos)),
-                Step.run(10, () -> onServer(server -> hold(player(server), Items.BEEF, 5))),
-                Step.run(10, () -> useOn(pos)),
-                Step.run(10, () -> onServer(server -> {
-                    ItemStack stored = ((FoodBowlBlockEntity) world(server).getBlockEntity(pos)).getContainedItem();
-                    check(stored.is(Items.BEEF) && stored.getCount() == 2, "bowl holds " + stored + " after 2 clicks, expected 2");
-                }))
+            Step.run(0, () -> onServer(server -> {
+                ServerPlayer player = player(server);
+                placeEmptyBowl(player);
+                hold(player, Items.BEEF, 3);
+            })),
+            Step.run(10, () -> useOn(pos)),
+            Step.run(10, () -> onServer(server -> hold(player(server), Items.BEEF, 5))),
+            Step.run(10, () -> useOn(pos)),
+            Step.run(10, () -> onServer(server -> {
+                ItemStack stored = ((FoodBowlBlockEntity) world(server).getBlockEntity(pos)).getContainedItem();
+                check(stored.is(Items.BEEF) && stored.getCount() == 2, "bowl holds " + stored + " after 2 clicks, expected 2");
+            }))
         );
     }
 
     @ClientTest("topping up to 64 keeps the rest in the hand")
     private static List<Step> foodBowlOverflow() {
         return List.of(
-                Step.run(0, () -> onServer(server -> {
-                    ServerPlayer player = player(server);
-                    placeBowl(player, Items.BEEF, 63);
-                    hold(player, Items.BEEF, 10);
-                })),
-                Step.until("client to hold 10 beef", 20, () -> client().player.getMainHandItem().getCount() == 10),
-                Step.run(0, () -> useOn(pos)),
-                Step.run(10, () -> {
-                    int clientHand = client().player.getMainHandItem().getCount();
-                    onServer(server -> {
-                        ItemStack stored = serverBowl(server).getContainedItem();
-                        int hand = player(server).getMainHandItem().getCount();
-                        check(stored.getCount() == 64 && hand == 9, "bowl holds " + stored.getCount() + " and hand " + hand + " after adding 1 beef to 63, expected 64 and 9");
-                    });
-                    check(clientHand == 9, "client hand holds " + clientHand + " beef, expected 9");
-                })
+            Step.run(0, () -> onServer(server -> {
+                ServerPlayer player = player(server);
+                placeBowl(player, Items.BEEF, 63);
+                hold(player, Items.BEEF, 10);
+            })),
+            Step.until("client to hold 10 beef", 20, () -> client().player.getMainHandItem().getCount() == 10),
+            Step.run(0, () -> useOn(pos)),
+            Step.run(10, () -> {
+                int clientHand = client().player.getMainHandItem().getCount();
+                onServer(server -> {
+                    ItemStack stored = serverBowl(server).getContainedItem();
+                    int hand = player(server).getMainHandItem().getCount();
+                    check(
+                        stored.getCount() == 64 && hand == 9,
+                        "bowl holds " + stored.getCount() + " and hand " + hand + " after adding 1 beef to 63, expected 64 and 9"
+                    );
+                });
+                check(clientHand == 9, "client hand holds " + clientHand + " beef, expected 9");
+            })
         );
     }
 
     @ClientTest("other meat takes the stored food out")
     private static List<Step> foodBowlOtherMeat() {
         return List.of(
-                Step.run(0, () -> onServer(server -> {
-                    ServerPlayer player = player(server);
-                    placeEmptyBowl(player);
-                    hold(player, Items.BEEF, 3);
-                })),
-                Step.run(10, () -> useOn(pos)),
-                Step.run(10, () -> onServer(server -> hold(player(server), Items.PORKCHOP, 1))),
-                Step.run(10, () -> useOn(pos)),
-                Step.until("client bowl to look empty", 20, () -> clientBowlFull(false)),
-                Step.run(0, () -> onServer(server -> {
-                    ServerPlayer player = player(server);
-                    check(serverBowl(server).getContainedItem().isEmpty(), "bowl still holds " + serverBowl(server).getContainedItem());
+            Step.run(0, () -> onServer(server -> {
+                ServerPlayer player = player(server);
+                placeEmptyBowl(player);
+                hold(player, Items.BEEF, 3);
+            })),
+            Step.run(10, () -> useOn(pos)),
+            Step.run(10, () -> onServer(server -> hold(player(server), Items.PORKCHOP, 1))),
+            Step.run(10, () -> useOn(pos)),
+            Step.until("client bowl to look empty", 20, () -> clientBowlFull(false)),
+            Step.run(0, () -> onServer(server -> {
+                ServerPlayer player = player(server);
+                check(serverBowl(server).getContainedItem().isEmpty(), "bowl still holds " + serverBowl(server).getContainedItem());
 
-                    int beef = player.getInventory().countItem(Items.BEEF);
-                    check(beef == 1, "player got " + beef + " beef back, expected 1");
-                    check(player.getMainHandItem().is(Items.PORKCHOP), "hand holds " + player.getMainHandItem() + " expected the porkchop");
-                }))
+                int beef = player.getInventory().countItem(Items.BEEF);
+                check(beef == 1, "player got " + beef + " beef back, expected 1");
+                check(player.getMainHandItem().is(Items.PORKCHOP), "hand holds " + player.getMainHandItem() + " expected the porkchop");
+            }))
         );
     }
 
@@ -159,19 +161,18 @@ public final class FoodBowlTests {
     @ClientTest("client hand matches the server after topping up a bowl someone else filled")
     private static List<Step> foodBowlClientHand() {
         return List.of(
-                Step.run(0, () -> onServer(server -> {
-                    ServerPlayer player = player(server);
-                    placeBowl(player, Items.BEEF, 64);
-                    hold(player, Items.BEEF, 10);
-                })),
-                Step.until("client to see a full bowl and 10 beef in hand", 20, () ->
-                        clientBowlFull(true) && client().player.getMainHandItem().getCount() == 10),
-                Step.run(0, () -> useOn(pos)),
-                Step.run(20, () -> {
-                    int server = fromServer(s -> player(s).getMainHandItem().getCount());
-                    int client = client().player.getMainHandItem().getCount();
-                    check(server == client, "hand holds " + server + " beef on the server but " + client + " on the client");
-                })
+            Step.run(0, () -> onServer(server -> {
+                ServerPlayer player = player(server);
+                placeBowl(player, Items.BEEF, 64);
+                hold(player, Items.BEEF, 10);
+            })),
+            Step.until("client to see a full bowl and 10 beef in hand", 20, () -> clientBowlFull(true) && client().player.getMainHandItem().getCount() == 10),
+            Step.run(0, () -> useOn(pos)),
+            Step.run(20, () -> {
+                int server = fromServer(s -> player(s).getMainHandItem().getCount());
+                int client = client().player.getMainHandItem().getCount();
+                check(server == client, "hand holds " + server + " beef on the server but " + client + " on the client");
+            })
         );
     }
 
@@ -228,15 +229,15 @@ public final class FoodBowlTests {
     @ClientTest("a moa eating the last food empties the bowl")
     private static List<Step> foodBowlMoaEats() {
         return List.of(
-                Step.run(0, () -> onServer(server -> {
-                    ServerPlayer player = player(server);
-                    FoodBowlBlockEntity bowl = placeBowl(player, Items.BEEF, 1);
-                    moaEatsFromBowl(player, 40);
+            Step.run(0, () -> onServer(server -> {
+                ServerPlayer player = player(server);
+                FoodBowlBlockEntity bowl = placeBowl(player, Items.BEEF, 1);
+                moaEatsFromBowl(player, 40);
 
-                    check(bowl.getContainedItem().isEmpty(), "moa did not eat, bowl holds " + bowl.getContainedItem());
-                    check(!world(server).getBlockState(pos).getValue(FoodBowlBlock.FULL), "bowl is empty on the server but its block state is still full");
-                })),
-                Step.until("client bowl to look empty", 20, () -> clientBowlFull(false))
+                check(bowl.getContainedItem().isEmpty(), "moa did not eat, bowl holds " + bowl.getContainedItem());
+                check(!world(server).getBlockState(pos).getValue(FoodBowlBlock.FULL), "bowl is empty on the server but its block state is still full");
+            })),
+            Step.until("client bowl to look empty", 20, () -> clientBowlFull(false))
         );
     }
 
@@ -257,25 +258,26 @@ public final class FoodBowlTests {
     @ClientTest("meat in the off hand fills it when the main hand is empty")
     private static List<Step> foodBowlOffHand() {
         return List.of(
-                Step.run(0, () -> onServer(server -> {
-                    ServerPlayer player = player(server);
-                    placeEmptyBowl(player);
-                    player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.BEEF, 3));
-                })),
-                Step.run(10, () -> {
-                    for (InteractionHand hand : InteractionHand.values()) {
-                        InteractionResult result = client().gameMode.useItemOn(client().player, hand, topOf(pos));
-                        if (result.consumesAction() || result == InteractionResult.FAIL) break;
-                    }
-                }),
-                Step.until("client bowl to look full", 20, () -> clientBowlFull(true)),
-                Step.run(5, () -> onServer(server -> {
-                    ItemStack stored = serverBowl(server).getContainedItem();
-                    check(stored.is(Items.BEEF) && stored.getCount() == 1, "bowl holds " + stored);
-                    
-                    int offHand = player(server).getOffhandItem().getCount();
-                    check(offHand == 2, "off hand holds " + offHand + " beef, expected 2");
-                }))
+            Step.run(0, () -> onServer(server -> {
+                ServerPlayer player = player(server);
+                placeEmptyBowl(player);
+                player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.BEEF, 3));
+            })),
+            Step.run(10, () -> {
+                for (InteractionHand hand : InteractionHand.values()) {
+                    InteractionResult result = client().gameMode.useItemOn(client().player, hand, topOf(pos));
+                    if (result.consumesAction() || result == InteractionResult.FAIL)
+                        break;
+                }
+            }),
+            Step.until("client bowl to look full", 20, () -> clientBowlFull(true)),
+            Step.run(5, () -> onServer(server -> {
+                ItemStack stored = serverBowl(server).getContainedItem();
+                check(stored.is(Items.BEEF) && stored.getCount() == 1, "bowl holds " + stored);
+
+                int offHand = player(server).getOffhandItem().getCount();
+                check(offHand == 2, "off hand holds " + offHand + " beef, expected 2");
+            }))
         );
     }
 
@@ -287,7 +289,8 @@ public final class FoodBowlTests {
             FoodBowlBlockEntity bowl = placeBowl(player, Items.BEEF, 4);
             check(bowl.getContainedItem().getCount() == 4, "bowl did not take the beef");
 
-            BlockEntity loaded = BlockEntity.loadStatic(pos, world.getBlockState(pos), bowl.saveWithFullMetadata(world.registryAccess()), world.registryAccess());
+            BlockEntity loaded =
+                    BlockEntity.loadStatic(pos, world.getBlockState(pos), bowl.saveWithFullMetadata(world.registryAccess()), world.registryAccess());
             ItemStack stored = ((FoodBowlBlockEntity) loaded).getContainedItem();
             check(stored.is(Items.BEEF) && stored.getCount() == 4, "loaded bowl holds " + stored);
         }));

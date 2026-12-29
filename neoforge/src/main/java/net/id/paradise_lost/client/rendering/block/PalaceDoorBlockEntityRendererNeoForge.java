@@ -17,12 +17,12 @@ public class PalaceDoorBlockEntityRendererNeoForge extends PalaceDoorBlockEntity
         var pos = entity.getBlockPos();
 
         return new AABB(
-                pos.getX() + 0.5 - REACH,
-                pos.getY() + 0.5 - REACH,
-                pos.getZ() + 0.5 - REACH,
-                pos.getX() + 0.5 + REACH,
-                pos.getY() + 0.5 + REACH,
-                pos.getZ() + 0.5 + REACH
+            pos.getX() + 0.5 - REACH,
+            pos.getY() + 0.5 - REACH,
+            pos.getZ() + 0.5 - REACH,
+            pos.getX() + 0.5 + REACH,
+            pos.getY() + 0.5 + REACH,
+            pos.getZ() + 0.5 + REACH
         );
     }
 }

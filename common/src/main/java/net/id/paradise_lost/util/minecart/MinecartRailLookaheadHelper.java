@@ -22,8 +22,7 @@ import org.jetbrains.annotations.Nullable;
  * Looks along the cart's travel for rails, landings, stairs, walls, and ceilings.
  */
 public final class MinecartRailLookaheadHelper {
-    private MinecartRailLookaheadHelper() {
-    }
+    private MinecartRailLookaheadHelper() {}
 
     @Nullable
     static BlockPos findUnsettledFlatClimbTarget(AbstractMinecart cart) {
@@ -130,7 +129,7 @@ public final class MinecartRailLookaheadHelper {
         }
         return MinecartFloatStateHelper.getIncline(cart) < 0
                 || (!hasContinuingRailAhead(cart) && !hasNearUnsettledFlatLanding(cart)
-                && !isBelowContinuingFlatLanding(cart));
+                        && !isBelowContinuingFlatLanding(cart));
     }
 
     /**
@@ -191,9 +190,11 @@ public final class MinecartRailLookaheadHelper {
                     Pair<Vec3i, Vec3i> exits = MinecartRailMotionHelper.RAIL_EXITS.get(shape);
                     if (exits != null) {
                         Vec3i upper = exits.getFirst().getY() >= exits.getSecond().getY()
-                                ? exits.getFirst() : exits.getSecond();
+                                ? exits.getFirst()
+                                : exits.getSecond();
                         Vec3i lower = exits.getFirst().getY() < exits.getSecond().getY()
-                                ? exits.getFirst() : exits.getSecond();
+                                ? exits.getFirst()
+                                : exits.getSecond();
                         Vec3i pick = MinecartFloatStateHelper.getIncline(cart) < 0 ? lower : upper;
                         dx = Integer.signum(pick.getX());
                         dz = Integer.signum(pick.getZ());
@@ -278,8 +279,14 @@ public final class MinecartRailLookaheadHelper {
      * Ahead rail only counts if we can actually ride it. A slope buried in the ground or ceiling, or one we'd have
      * to noclip through a solid to reach, isn't a continuation.
      */
-    private static boolean countsAsContinuingRail(AbstractMinecart cart, BlockPos railPos, BlockState state,
-                                                  int step, int dx, int dz) {
+    private static boolean countsAsContinuingRail(
+        AbstractMinecart cart,
+        BlockPos railPos,
+        BlockState state,
+        int step,
+        int dx,
+        int dz
+    ) {
         if (buriedSlopeTarget(cart.level(), railPos, state, dx, dz)) {
             return false;
         }
@@ -294,7 +301,11 @@ public final class MinecartRailLookaheadHelper {
                 boolean joinedDown = hereState.getBlock() instanceof BaseRailBlock hereRail
                         && MinecartRailMotionHelper.headingDownSlope(shape, cart.getDeltaMovement())
                         && MinecartRailMotionHelper.railsConnect(
-                        here, hereState.getValue(hereRail.getShapeProperty()), railPos, shape);
+                            here,
+                            hereState.getValue(hereRail.getShapeProperty()),
+                            railPos,
+                            shape
+                        );
                 if (!joinedDown) {
                     return false;
                 }
@@ -596,7 +607,10 @@ public final class MinecartRailLookaheadHelper {
             return current != null && !MinecartRailMotionHelper.railsConnect(level, current, upper);
         }
         BlockPos chest = BlockPos.containing(
-                cart.getX() + motion.x, cart.getY() + cart.getBbHeight() * 0.5D, cart.getZ() + motion.z);
+            cart.getX() + motion.x,
+            cart.getY() + cart.getBbHeight() * 0.5D,
+            cart.getZ() + motion.z
+        );
         if (!next.equals(chest) && !isBlockingSolid(level, chest)) {
             return true;
         }
@@ -734,9 +748,10 @@ public final class MinecartRailLookaheadHelper {
             int foundY = 0;
             for (int yOff = -1; yOff <= 1; yOff++) {
                 BlockPos pier = BlockPos.containing(
-                        cart.getX() + dx * step,
-                        feetY + sign * step - 1.0D + yOff,
-                        cart.getZ() + dz * step);
+                    cart.getX() + dx * step,
+                    feetY + sign * step - 1.0D + yOff,
+                    cart.getZ() + dz * step
+                );
                 if (!isWalkableStairPier(level, pier)) {
                     continue;
                 }

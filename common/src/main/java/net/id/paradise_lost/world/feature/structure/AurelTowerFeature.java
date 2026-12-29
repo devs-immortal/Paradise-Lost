@@ -2,6 +2,7 @@ package net.id.paradise_lost.world.feature.structure;
 
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.MapCodec;
+import net.id.paradise_lost.ModConstants;
 import net.id.paradise_lost.world.feature.structure.generator.AurelTowerGenerator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.ChunkPos;
@@ -13,8 +14,8 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+
 import java.util.Optional;
-import net.id.paradise_lost.ModConstants;
 
 public class AurelTowerFeature extends Structure {
     public static final MapCodec<AurelTowerFeature> CODEC = simpleCodec(AurelTowerFeature::new);
@@ -32,7 +33,13 @@ public class AurelTowerFeature extends Structure {
         ChunkPos pos = context.chunkPos();
         BlockPos pivot = new BlockPos(structure.getSize().getX() / 2, 0, structure.getSize().getZ() / 2);
         BoundingBox boundingBox = structure.getBoundingBox(pos.getWorldPosition(), blockRotation, pivot, Mirror.NONE);
-        int y = context.chunkGenerator().getBaseHeight(pos.getWorldPosition().getX() - X_OFFSET, pos.getWorldPosition().getZ() - Z_OFFSET, Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(), context.randomState());
+        int y = context.chunkGenerator().getBaseHeight(
+            pos.getWorldPosition().getX() - X_OFFSET,
+            pos.getWorldPosition().getZ() - Z_OFFSET,
+            Heightmap.Types.WORLD_SURFACE_WG,
+            context.heightAccessor(),
+            context.randomState()
+        );
         if (y < 0) {
             return;
         }

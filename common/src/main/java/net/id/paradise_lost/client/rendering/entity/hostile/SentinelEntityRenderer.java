@@ -16,16 +16,28 @@ public class SentinelEntityRenderer extends HumanoidMobRenderer<SentinelEntity, 
 
     public SentinelEntityRenderer(EntityRendererProvider.Context renderManager) {
         this(renderManager, ParadiseLostModelLayers.SENTINEL, ParadiseLostModelLayers.SENTINEL_INNER_ARMOR, ParadiseLostModelLayers.SENTINEL_OUTER_ARMOR);
-        this.addLayer(new SentinelEyesFeatureRenderer<>(this));
+        addLayer(new SentinelEyesFeatureRenderer<>(this));
     }
 
     public ResourceLocation getTextureLocation(SentinelEntity entity) {
         return TEXTURE;
     }
 
-    public SentinelEntityRenderer(EntityRendererProvider.Context ctx, ModelLayerLocation layer, ModelLayerLocation legsArmorLayer, ModelLayerLocation bodyArmorLayer) {
+    public SentinelEntityRenderer(
+        EntityRendererProvider.Context ctx,
+        ModelLayerLocation layer,
+        ModelLayerLocation legsArmorLayer,
+        ModelLayerLocation bodyArmorLayer
+    ) {
         super(ctx, new SentinelEntityModel<>(ctx.bakeLayer(layer)), 0.5F);
-        this.addLayer(new HumanoidArmorLayer<>(this, new SentinelEntityModel<>(ctx.bakeLayer(legsArmorLayer)), new SentinelEntityModel<>(ctx.bakeLayer(bodyArmorLayer)), ctx.getModelManager()));
+        addLayer(
+            new HumanoidArmorLayer<>(
+                this,
+                new SentinelEntityModel<>(ctx.bakeLayer(legsArmorLayer)),
+                new SentinelEntityModel<>(ctx.bakeLayer(bodyArmorLayer)),
+                ctx.getModelManager()
+            )
+        );
     }
 
     protected float getShadowRadius(SentinelEntity sentinelEntity) {

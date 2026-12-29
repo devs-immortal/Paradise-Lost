@@ -37,7 +37,7 @@ public abstract class SaddleMountEntity extends MountableEntity implements Saddl
 
     @Override
     public boolean hurt(DamageSource damagesource, float i) {
-        if ((damagesource.getEntity() instanceof Player) && (!this.getPassengers().isEmpty() && this.getPassengers().get(0) == damagesource.getDirectEntity()))
+        if ((damagesource.getEntity() instanceof Player) && (!getPassengers().isEmpty() && getPassengers().get(0) == damagesource.getDirectEntity()))
             return false;
 
         return super.hurt(damagesource, i);
@@ -52,8 +52,8 @@ public abstract class SaddleMountEntity extends MountableEntity implements Saddl
     @Override
     protected void dropEquipment() {
         super.dropEquipment();
-        if (this.isSaddled()) {
-            this.spawnAtLocation(Items.SADDLE);
+        if (isSaddled()) {
+            spawnAtLocation(Items.SADDLE);
         }
     }
 
@@ -62,24 +62,26 @@ public abstract class SaddleMountEntity extends MountableEntity implements Saddl
         ItemStack heldItem = player.getItemInHand(hand);
         InteractionResult returnValue = super.mobInteract(player, hand);
 
-        if (!this.isSaddleable()) return returnValue;
+        if (!isSaddleable())
+            return returnValue;
 
-        if (!this.isSaddled()) {
-            if (heldItem.getItem() == Items.SADDLE && !this.isBaby()) {
+        if (!isSaddled()) {
+            if (heldItem.getItem() == Items.SADDLE && !isBaby()) {
                 if (player.level().isClientSide) {
                     player.level().playSound(player, player.blockPosition(), SoundEvents.PIG_SADDLE, SoundSource.AMBIENT, 1.0F, 1.0F);
                 } else {
-                    if (!player.isCreative()) player.setItemInHand(hand, ItemStack.EMPTY);
-                    this.setSaddled(true);
+                    if (!player.isCreative())
+                        player.setItemInHand(hand, ItemStack.EMPTY);
+                    setSaddled(true);
                 }
                 return InteractionResult.sidedSuccess(player.level().isClientSide);
             }
         } else {
-            if (this.getPassengers().isEmpty()) {
+            if (getPassengers().isEmpty()) {
                 if (!player.level().isClientSide) {
                     player.startRiding(this);
                     player.yRotO = player.getYRot();
-                    player.setYRot(this.getYRot());
+                    player.setYRot(getYRot());
                 }
 
                 return InteractionResult.SUCCESS;
@@ -90,25 +92,26 @@ public abstract class SaddleMountEntity extends MountableEntity implements Saddl
 
     @Override
     public boolean isInWall() {
-        if (!this.getPassengers().isEmpty()) return false;
+        if (!getPassengers().isEmpty())
+            return false;
         return super.isInWall();
     }
 
     @Override
     public void addAdditionalSaveData(CompoundTag nbt) {
         super.addAdditionalSaveData(nbt);
-        nbt.putBoolean("saddled", this.isSaddled());
+        nbt.putBoolean("saddled", isSaddled());
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag nbt) {
         super.readAdditionalSaveData(nbt);
-        this.setSaddled(nbt.getBoolean("saddled"));
+        setSaddled(nbt.getBoolean("saddled"));
     }
 
     @Override
     public boolean isSaddled() {
-        return this.entityData.get(SADDLED);
+        return entityData.get(SADDLED);
     }
 
     public void setSaddled(boolean saddled) {
@@ -123,7 +126,7 @@ public abstract class SaddleMountEntity extends MountableEntity implements Saddl
 
     @Override
     public boolean isSaddleable() {
-        return this.isAlive() && !this.isBaby();
+        return isAlive() && !isBaby();
     }
 
     @Override

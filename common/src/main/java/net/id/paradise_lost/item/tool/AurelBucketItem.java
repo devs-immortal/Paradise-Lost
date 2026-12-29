@@ -38,26 +38,27 @@ public class AurelBucketItem extends Item implements DispensibleContainerItem {
 
     public AurelBucketItem(Item.Properties settings) {
         super(settings);
-        this.containedFluid = Fluids.EMPTY;
-        this.containedBlock = null;
+        containedFluid = Fluids.EMPTY;
+        containedBlock = null;
     }
 
     public AurelBucketItem(Fluid containedFluidIn, Item.Properties settings) {
         super(settings);
-        this.containedFluid = containedFluidIn;
-        this.containedBlock = null;
+        containedFluid = containedFluidIn;
+        containedBlock = null;
     }
 
     public AurelBucketItem(Block containedBlockIn, Item.Properties settings) {
         super(settings);
-        this.containedFluid = null;
-        this.containedBlock = containedBlockIn;
+        containedFluid = null;
+        containedBlock = containedBlockIn;
     }
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level worldIn, Player playerIn, InteractionHand handIn) {
         ItemStack currentStack = playerIn.getItemInHand(handIn);
-        BlockHitResult hitResult = getPlayerPOVHitResult(worldIn, playerIn, this.containedFluid == Fluids.EMPTY ? ClipContext.Fluid.SOURCE_ONLY : ClipContext.Fluid.NONE);
+        BlockHitResult hitResult =
+                getPlayerPOVHitResult(worldIn, playerIn, containedFluid == Fluids.EMPTY ? ClipContext.Fluid.SOURCE_ONLY : ClipContext.Fluid.NONE);
 
         if (currentStack.getItem() == ItemRegistry.AUREL_MILK_BUCKET.get()) {
             playerIn.startUsingItem(handIn);
@@ -70,7 +71,7 @@ public class AurelBucketItem extends Item implements DispensibleContainerItem {
             BlockPos hitPos = hitResult.getBlockPos();
 
             if (worldIn.mayInteract(playerIn, hitPos) && playerIn.mayUseItemAt(hitPos, hitResult.getDirection(), currentStack)) {
-                if (this.containedFluid == Fluids.EMPTY) {
+                if (containedFluid == Fluids.EMPTY) {
                     BlockState hitState = worldIn.getBlockState(hitPos);
 
                     if (hitState.getBlock() instanceof BucketPickup) {
@@ -78,14 +79,14 @@ public class AurelBucketItem extends Item implements DispensibleContainerItem {
                             ((BucketPickup) hitState.getBlock()).pickupBlock(playerIn, worldIn, hitPos, hitState);
                             playerIn.awardStat(Stats.ITEM_USED.get(this));
                             playerIn.playSound(SoundEvents.BUCKET_FILL, 1.0F, 1.0F);
-                            ItemStack fillStack = this.fillBucket(currentStack, playerIn, ItemRegistry.AUREL_WATER_BUCKET.get());
+                            ItemStack fillStack = fillBucket(currentStack, playerIn, ItemRegistry.AUREL_WATER_BUCKET.get());
 
                             return new InteractionResultHolder<>(InteractionResult.SUCCESS, fillStack);
                         } else if (hitState.is(Blocks.POWDER_SNOW)) {
                             ((BucketPickup) hitState.getBlock()).pickupBlock(playerIn, worldIn, hitPos, hitState);
                             playerIn.awardStat(Stats.ITEM_USED.get(this));
                             playerIn.playSound(SoundEvents.BUCKET_FILL_POWDER_SNOW, 1.0F, 1.0F);
-                            ItemStack fillStack = this.fillBucket(currentStack, playerIn, ItemRegistry.AUREL_POWDER_SNOW_BUCKET.get());
+                            ItemStack fillStack = fillBucket(currentStack, playerIn, ItemRegistry.AUREL_POWDER_SNOW_BUCKET.get());
 
                             return new InteractionResultHolder<>(InteractionResult.SUCCESS, fillStack);
                         }
@@ -94,14 +95,15 @@ public class AurelBucketItem extends Item implements DispensibleContainerItem {
                     return new InteractionResultHolder<>(InteractionResult.FAIL, currentStack);
                 } else {
                     BlockState hitBlockState = worldIn.getBlockState(hitPos);
-                    BlockPos adjustedPos = hitBlockState.getBlock() instanceof LiquidBlockContainer && this.containedFluid == Fluids.WATER ? hitPos : hitPos.relative(hitResult.getDirection());
+                    BlockPos adjustedPos = hitBlockState.getBlock() instanceof LiquidBlockContainer && containedFluid == Fluids.WATER ? hitPos
+                            : hitPos.relative(hitResult.getDirection());
 
-                    if (!this.emptyContents(playerIn, worldIn, adjustedPos, hitResult)) {
+                    if (!emptyContents(playerIn, worldIn, adjustedPos, hitResult)) {
                         return new InteractionResultHolder<>(InteractionResult.FAIL, currentStack);
                     }
 
                     playerIn.awardStat(Stats.ITEM_USED.get(this));
-                    return new InteractionResultHolder<>(InteractionResult.SUCCESS, this.emptyBucket(currentStack, playerIn));
+                    return new InteractionResultHolder<>(InteractionResult.SUCCESS, emptyBucket(currentStack, playerIn));
                 }
             } else {
                 return new InteractionResultHolder<>(InteractionResult.FAIL, currentStack);
@@ -131,18 +133,18 @@ public class AurelBucketItem extends Item implements DispensibleContainerItem {
 
     @Override
     public boolean emptyContents(@Nullable Player player, Level world, BlockPos pos, @Nullable BlockHitResult hitResult) {
-        if (this.containedBlock != null) {
+        if (containedBlock != null) {
             if (!world.isInWorldBounds(pos) || !world.getBlockState(pos).canBeReplaced()) {
                 return false;
             }
             if (!world.isClientSide) {
-                world.setBlock(pos, this.containedBlock.defaultBlockState(), Block.UPDATE_ALL);
+                world.setBlock(pos, containedBlock.defaultBlockState(), Block.UPDATE_ALL);
             }
-            this.playEmptyingSound(player, world, pos, SoundEvents.BUCKET_EMPTY_POWDER_SNOW);
+            playEmptyingSound(player, world, pos, SoundEvents.BUCKET_EMPTY_POWDER_SNOW);
             return true;
         }
 
-        if (!(this.containedFluid instanceof FlowingFluid flowingFluid)) {
+        if (!(containedFluid instanceof FlowingFluid flowingFluid)) {
             return false;
         }
 
@@ -151,20 +153,35 @@ public class AurelBucketItem extends Item implements DispensibleContainerItem {
         boolean fillable = state.getBlock() instanceof LiquidBlockContainer container && container.canPlaceLiquid(player, world, pos, state, flowingFluid);
 
         if (!state.isAir() && !replaceable && !fillable) {
-            return hitResult != null && this.emptyContents(player, world, hitResult.getBlockPos().relative(hitResult.getDirection()), null);
+            return hitResult != null && emptyContents(player, world, hitResult.getBlockPos().relative(hitResult.getDirection()), null);
         }
 
         if (world.dimensionType().ultraWarm() && flowingFluid.is(FluidTags.WATER)) {
-            world.playSound(player, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.5F, 2.6F + (world.random.nextFloat() - world.random.nextFloat()) * 0.8F);
+            world.playSound(
+                player,
+                pos,
+                SoundEvents.FIRE_EXTINGUISH,
+                SoundSource.BLOCKS,
+                0.5F,
+                2.6F + (world.random.nextFloat() - world.random.nextFloat()) * 0.8F
+            );
             for (int i = 0; i < 8; ++i) {
-                world.addParticle(ParticleTypes.LARGE_SMOKE, pos.getX() + Math.random(), pos.getY() + Math.random(), pos.getZ() + Math.random(), 0.0D, 0.0D, 0.0D);
+                world.addParticle(
+                    ParticleTypes.LARGE_SMOKE,
+                    pos.getX() + Math.random(),
+                    pos.getY() + Math.random(),
+                    pos.getZ() + Math.random(),
+                    0.0D,
+                    0.0D,
+                    0.0D
+                );
             }
             return true;
         }
 
         if (fillable) {
             ((LiquidBlockContainer) state.getBlock()).placeLiquid(world, pos, state, flowingFluid.getSource(false));
-            this.playEmptyingSound(player, world, pos, SoundEvents.BUCKET_EMPTY);
+            playEmptyingSound(player, world, pos, SoundEvents.BUCKET_EMPTY);
             return true;
         }
 
@@ -176,7 +193,7 @@ public class AurelBucketItem extends Item implements DispensibleContainerItem {
             return false;
         }
 
-        this.playEmptyingSound(player, world, pos, SoundEvents.BUCKET_EMPTY);
+        playEmptyingSound(player, world, pos, SoundEvents.BUCKET_EMPTY);
         return true;
     }
 }

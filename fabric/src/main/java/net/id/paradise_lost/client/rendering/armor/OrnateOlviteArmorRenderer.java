@@ -21,7 +21,15 @@ public class OrnateOlviteArmorRenderer implements ArmorRenderer {
     private static OrnateOlviteArmorModel armorModel;
 
     @Override
-    public void render(PoseStack matrices, MultiBufferSource vertexConsumers, ItemStack stack, LivingEntity entity, EquipmentSlot slot, int light, HumanoidModel<LivingEntity> contextModel) {
+    public void render(
+        PoseStack matrices,
+        MultiBufferSource vertexConsumers,
+        ItemStack stack,
+        LivingEntity entity,
+        EquipmentSlot slot,
+        int light,
+        HumanoidModel<LivingEntity> contextModel
+    ) {
         if (armorModel == null) {
             armorModel = new OrnateOlviteArmorModel(Minecraft.getInstance().getEntityModels().bakeLayer(ParadiseLostModelLayers.ORNATE_OLVITE_ARMOR));
         }

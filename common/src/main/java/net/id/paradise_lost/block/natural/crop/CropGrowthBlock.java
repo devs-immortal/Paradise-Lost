@@ -18,7 +18,7 @@ public class CropGrowthBlock extends Block {
 
     public void randomTick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random) {
         BlockState upBlock = world.getBlockState(pos.above(2));
-        if (upBlock.getBlock() instanceof CropBlock && random.nextInt(this.boostChance) == 0) {
+        if (upBlock.getBlock() instanceof CropBlock && random.nextInt(boostChance) == 0) {
             upBlock.randomTick(world, pos.above(2), random);
         }
     }

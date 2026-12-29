@@ -17,7 +17,8 @@ public final class OrnateOlviteArmorClientExtensions implements IClientItemExten
     public HumanoidModel<?> getHumanoidArmorModel(LivingEntity livingEntity, ItemStack itemStack, EquipmentSlot equipmentSlot, HumanoidModel<?> original) {
         if (armorModel == null) {
             armorModel = new OrnateOlviteArmorModel(
-                    Minecraft.getInstance().getEntityModels().bakeLayer(ParadiseLostModelLayers.ORNATE_OLVITE_ARMOR));
+                Minecraft.getInstance().getEntityModels().bakeLayer(ParadiseLostModelLayers.ORNATE_OLVITE_ARMOR)
+            );
         }
         HumanoidModel rawOriginal = original;
         rawOriginal.copyPropertiesTo(armorModel);

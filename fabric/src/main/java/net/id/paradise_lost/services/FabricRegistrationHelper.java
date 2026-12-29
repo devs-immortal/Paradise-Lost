@@ -3,8 +3,8 @@ package net.id.paradise_lost.services;
 import net.fabricmc.fabric.api.gamerule.v1.GameRuleFactory;
 import net.fabricmc.fabric.api.gamerule.v1.GameRuleRegistry;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
-import net.fabricmc.fabric.api.registry.FlattenableBlockRegistry;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
+import net.fabricmc.fabric.api.registry.FlattenableBlockRegistry;
 import net.fabricmc.fabric.api.registry.TillableBlockRegistry;
 import net.id.paradise_lost.platform.services.IRegistrationHelper;
 import net.id.paradise_lost.registry.ItemRegistry;
@@ -40,13 +40,16 @@ public class FabricRegistrationHelper implements IRegistrationHelper {
 
     @Override
     public GameRules.Key<GameRules.BooleanValue> registerBooleanGameRule(
-            String name,
-            GameRules.Category category,
-            boolean defaultValue,
-            BiConsumer<MinecraftServer, GameRules.BooleanValue> onChanged
+        String name,
+        GameRules.Category category,
+        boolean defaultValue,
+        BiConsumer<MinecraftServer, GameRules.BooleanValue> onChanged
     ) {
         return GameRuleRegistry.register(
-                name, category, GameRuleFactory.createBooleanRule(defaultValue, onChanged));
+            name,
+            category,
+            GameRuleFactory.createBooleanRule(defaultValue, onChanged)
+        );
     }
 
     @Override

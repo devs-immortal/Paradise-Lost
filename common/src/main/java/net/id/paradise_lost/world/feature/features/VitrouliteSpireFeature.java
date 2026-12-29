@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -66,7 +67,8 @@ public class VitrouliteSpireFeature extends Feature<NoneFeatureConfiguration> {
                             for (Direction secDir : Direction.values()) {
                                 if (secDir.get2DDataValue() >= 0 && secDir.getAxis() != dir.getAxis()) {
 
-                                    var secState = random.nextBoolean() ? Blocks.SNOW_BLOCK.defaultBlockState() : BlockRegistry.COBBLED_FLOESTONE.get().defaultBlockState();
+                                    var secState = random.nextBoolean() ? Blocks.SNOW_BLOCK.defaultBlockState()
+                                            : BlockRegistry.COBBLED_FLOESTONE.get().defaultBlockState();
                                     var secOffset = offset.relative(secDir);
 
                                     if (world.getBlockState(secOffset).canBeReplaced()) {

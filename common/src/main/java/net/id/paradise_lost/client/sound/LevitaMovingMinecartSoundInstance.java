@@ -1,8 +1,8 @@
 package net.id.paradise_lost.client.sound;
 
+import net.id.paradise_lost.util.ParadiseLostSoundEvents;
 import net.id.paradise_lost.util.minecart.MinecartFloatStateHelper;
 import net.id.paradise_lost.util.minecart.MinecartRailLocatorHelper;
-import net.id.paradise_lost.util.ParadiseLostSoundEvents;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.sounds.SoundSource;
@@ -14,19 +14,23 @@ public class LevitaMovingMinecartSoundInstance extends AbstractTickableSoundInst
     private float distance = 0.0F;
 
     public LevitaMovingMinecartSoundInstance(AbstractMinecart minecart, boolean inside) {
-        super(inside ? ParadiseLostSoundEvents.ENTITY_MINECART_INSIDE_LEVITATING : ParadiseLostSoundEvents.ENTITY_MINECART_ROLLING_LEVITATING, SoundSource.NEUTRAL, SoundInstance.createUnseededRandom());
+        super(
+            inside ? ParadiseLostSoundEvents.ENTITY_MINECART_INSIDE_LEVITATING : ParadiseLostSoundEvents.ENTITY_MINECART_ROLLING_LEVITATING,
+            SoundSource.NEUTRAL,
+            SoundInstance.createUnseededRandom()
+        );
         this.minecart = minecart;
-        this.looping = true;
-        this.delay = 0;
-        this.volume = 0.0F;
-        this.x = ((float) minecart.getX());
-        this.y = ((float) minecart.getY());
-        this.z = ((float) minecart.getZ());
+        looping = true;
+        delay = 0;
+        volume = 0.0F;
+        x = ((float) minecart.getX());
+        y = ((float) minecart.getY());
+        z = ((float) minecart.getZ());
     }
 
     @Override
     public boolean canPlaySound() {
-        return !this.minecart.isSilent();
+        return !minecart.isSilent();
     }
 
     @Override
@@ -36,19 +40,20 @@ public class LevitaMovingMinecartSoundInstance extends AbstractTickableSoundInst
 
     @Override
     public void tick() {
-        if (this.minecart.isRemoved()) {
-            this.stop();
+        if (minecart.isRemoved()) {
+            stop();
         } else {
-            this.x = this.minecart.getX();
-            this.y = this.minecart.getY();
-            this.z = this.minecart.getZ();
-            float f = (float) this.minecart.getDeltaMovement().horizontalDistance();
-            if (f >= 0.01F && this.minecart.level().tickRateManager().runsNormally() && MinecartFloatStateHelper.isFloating(minecart) && !MinecartRailLocatorHelper.isCartOnRail(this.minecart)) {
-                this.distance = Mth.clamp(this.distance + 0.0025F, 0.0F, 1.0F);
-                this.volume = Mth.lerp(Mth.clamp(f, 0.0F, 0.5F), 0.0F, 0.7F);
+            x = minecart.getX();
+            y = minecart.getY();
+            z = minecart.getZ();
+            float f = (float) minecart.getDeltaMovement().horizontalDistance();
+            if (f >= 0.01F && minecart.level().tickRateManager().runsNormally() && MinecartFloatStateHelper.isFloating(minecart)
+                    && !MinecartRailLocatorHelper.isCartOnRail(minecart)) {
+                distance = Mth.clamp(distance + 0.0025F, 0.0F, 1.0F);
+                volume = Mth.lerp(Mth.clamp(f, 0.0F, 0.5F), 0.0F, 0.7F);
             } else {
-                this.distance = 0.0F;
-                this.volume = 0.0F;
+                distance = 0.0F;
+                volume = 0.0F;
             }
         }
     }

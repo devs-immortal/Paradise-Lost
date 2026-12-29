@@ -39,30 +39,34 @@ public class LevitaArrow extends AbstractArrow {
     @Override
     public void tick() {
         super.tick();
-        if (!this.inGround && this.level().isClientSide) {
-            this.level().addParticle(ParadiseLostParticleTypes.LEVITA_SPARKLE, this.getX(), this.getY(), this.getZ(), 0.0, 0.0, 0.0);
+        if (!inGround && level().isClientSide) {
+            level().addParticle(ParadiseLostParticleTypes.LEVITA_SPARKLE, getX(), getY(), getZ(), 0.0, 0.0, 0.0);
         }
     }
 
     private void impact(Vec3 pos, Entity hitEntity, double speed) {
-        if (!(this.level() instanceof ServerLevel server)) {
+        if (!(level() instanceof ServerLevel server)) {
             return;
         }
         server.sendParticles(ParadiseLostParticleTypes.LEVITA_BURST, pos.x, pos.y, pos.z, 1, 0.0, 0.0, 0.0, 0.0);
         double spread = CRIT_BURST_RADIUS * 0.45;
         server.sendParticles(ParticleTypes.POOF, pos.x, pos.y, pos.z, CRIT_BURST_PARTICLES, spread, spread, spread, 0.0);
-        Entity owner = this.getOwner();
+        Entity owner = getOwner();
         AABB area = new AABB(pos, pos).inflate(CRIT_BURST_RADIUS);
-        var source = this.damageSources().arrow(this, owner == null ? this : owner);
-        ItemStack weapon = this.getWeaponItem();
+        var source = damageSources().arrow(this, owner == null ? this : owner);
+        ItemStack weapon = getWeaponItem();
         double radiusSqr = CRIT_BURST_RADIUS * CRIT_BURST_RADIUS;
-        for (Entity entity : server.getEntities(this, area, candidate -> candidate != hitEntity
-                && candidate.canBeHitByProjectile()
-                && (owner == null || !owner.isPassengerOfSameVehicle(candidate)))) {
+        for (Entity entity : server.getEntities(
+            this,
+            area,
+            candidate -> candidate != hitEntity
+                    && candidate.canBeHitByProjectile()
+                    && (owner == null || !owner.isPassengerOfSameVehicle(candidate))
+        )) {
             if (entity.getBoundingBox().distanceToSqr(pos) > radiusSqr || Explosion.getSeenPercent(pos, entity) == 0.0F) {
                 continue;
             }
-            double damage = this.getBaseDamage();
+            double damage = getBaseDamage();
             if (weapon != null) {
                 damage = EnchantmentHelper.modifyDamage(server, weapon, entity, source, (float) damage);
             }
@@ -75,31 +79,31 @@ public class LevitaArrow extends AbstractArrow {
 
     @Override
     protected void onHitEntity(@NotNull EntityHitResult result) {
-        boolean crit = this.isCritArrow();
-        double speed = this.getDeltaMovement().length();
+        boolean crit = isCritArrow();
+        double speed = getDeltaMovement().length();
         Entity hitEntity = result.getEntity();
         Vec3 hitPos = null;
         if (crit) {
             AABB hitBox = hitEntity.getBoundingBox().inflate(0.3);
-            Vec3 start = this.position();
+            Vec3 start = position();
             hitPos = hitBox.contains(start)
                     ? start
-                    : hitBox.clip(start, start.add(this.getDeltaMovement())).orElseGet(() -> hitEntity.getBoundingBox().getCenter());
+                    : hitBox.clip(start, start.add(getDeltaMovement())).orElseGet(() -> hitEntity.getBoundingBox().getCenter());
         }
         super.onHitEntity(result);
-        if (this.getPierceLevel() <= 0) {
-            this.setCritArrow(false);
+        if (getPierceLevel() <= 0) {
+            setCritArrow(false);
         }
-        if (crit && (this.getPierceLevel() <= 0 || !this.isRemoved())) {
-            this.impact(hitPos, hitEntity, speed);
+        if (crit && (getPierceLevel() <= 0 || !isRemoved())) {
+            impact(hitPos, hitEntity, speed);
         }
     }
 
     @Override
     protected void onHitBlock(@NotNull BlockHitResult result) {
-        if (this.isCritArrow()) {
+        if (isCritArrow()) {
             Vec3 pos = result.getLocation().add(Vec3.atLowerCornerOf(result.getDirection().getNormal()).scale(0.05));
-            this.impact(pos, null, this.getDeltaMovement().length());
+            impact(pos, null, getDeltaMovement().length());
         }
         super.onHitBlock(result);
     }

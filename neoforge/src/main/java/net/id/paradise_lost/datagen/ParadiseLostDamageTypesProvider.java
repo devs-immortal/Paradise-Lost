@@ -24,8 +24,8 @@ public class ParadiseLostDamageTypesProvider extends DatapackBuiltinEntriesProvi
 
     public static void bootstrapDamageTypes(BootstrapContext<DamageType> context) {
         context.register(
-                ParadiseLostDamageTypes.FALL_FROM_PARADISE,
-                new DamageType("fall", DamageScaling.WHEN_CAUSED_BY_LIVING_NON_PLAYER, 0.0F)
+            ParadiseLostDamageTypes.FALL_FROM_PARADISE,
+            new DamageType("fall", DamageScaling.WHEN_CAUSED_BY_LIVING_NON_PLAYER, 0.0F)
         );
     }
 

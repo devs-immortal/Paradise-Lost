@@ -16,10 +16,12 @@ import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerTy
 
 public class PointedBallFoliagePlacer extends FoliagePlacer {
 
-    public static final MapCodec<PointedBallFoliagePlacer> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(
+    public static final MapCodec<PointedBallFoliagePlacer> CODEC = RecordCodecBuilder.mapCodec(
+        (instance) -> instance.group(
             IntProvider.codec(0, 16).fieldOf("offset").forGetter(placer -> placer.offset),
             IntProvider.codec(1, 4).fieldOf("count").forGetter(placer -> placer.count)
-    ).apply(instance, PointedBallFoliagePlacer::new));
+        ).apply(instance, PointedBallFoliagePlacer::new)
+    );
 
     protected final IntProvider count;
 
@@ -34,11 +36,21 @@ public class PointedBallFoliagePlacer extends FoliagePlacer {
     }
 
     @Override
-    protected void createFoliage(LevelSimulatedReader world, FoliageSetter placer, RandomSource random, TreeConfiguration config, int trunkHeight, FoliageAttachment treeNode, int foliageHeight, int radius, int offset) {
+    protected void createFoliage(
+        LevelSimulatedReader world,
+        FoliageSetter placer,
+        RandomSource random,
+        TreeConfiguration config,
+        int trunkHeight,
+        FoliageAttachment treeNode,
+        int foliageHeight,
+        int radius,
+        int offset
+    ) {
 
         BlockPos center = treeNode.pos().below(offset);
 
-        for (int blob = 0; blob < this.count.sample(random); blob++) {
+        for (int blob = 0; blob < count.sample(random); blob++) {
             BlockPos startBlock = center.below(blob * 4);
             if (blob == 0 && random.nextBoolean()) {
                 generateSquare(world, placer, random, config, startBlock.above(1), 1, false);
@@ -60,13 +72,22 @@ public class PointedBallFoliagePlacer extends FoliagePlacer {
         }
     }
 
-    private void generateSquare(LevelSimulatedReader world, FoliageSetter placer, RandomSource random, TreeConfiguration config, BlockPos center, int size, boolean corners) {
+    private void generateSquare(
+        LevelSimulatedReader world,
+        FoliageSetter placer,
+        RandomSource random,
+        TreeConfiguration config,
+        BlockPos center,
+        int size,
+        boolean corners
+    ) {
         for (int x = -size; x <= size; x++) {
             for (int z = -size; z <= size; z++) {
 
                 BlockPos iterPos = center.offset(x, 0, z);
 
-                if ((corners || x == 0 || Math.abs(x) != Math.abs(z)) && (world.isStateAtPosition(iterPos, BlockBehaviour.BlockStateBase::isAir) || TreeFeature.validTreePos(world, iterPos))) {
+                if ((corners || x == 0 || Math.abs(x) != Math.abs(z))
+                        && (world.isStateAtPosition(iterPos, BlockBehaviour.BlockStateBase::isAir) || TreeFeature.validTreePos(world, iterPos))) {
                     BlockState leafBlock = config.foliageProvider.getState(random, iterPos);
                     placer.set(iterPos, leafBlock);
                 }

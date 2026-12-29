@@ -25,8 +25,7 @@ public class FloatingBlockHelperImpls {
     public static class Any implements FloatingBlockHelper {
         private static final Any INSTANCE = new Any();
 
-        private Any() {
-        }
+        private Any() {}
 
         public static Any getInstance() {
             return INSTANCE;
@@ -54,8 +53,7 @@ public class FloatingBlockHelperImpls {
     public static class Standard implements FloatingBlockHelper {
         private static final Standard INSTANCE = new Standard();
 
-        private Standard() {
-        }
+        private Standard() {}
 
         public static Standard getInstance() {
             return INSTANCE;
@@ -75,7 +73,14 @@ public class FloatingBlockHelperImpls {
                     if (impact >= 0.8) {
                         BlockPos landingPos = entity.blockPosition();
                         world.destroyBlock(landingPos, false);
-                        world.explode(entity, landingPos.getX(), landingPos.getY(), landingPos.getZ(), (float) Mth.clamp(impact * 5.5, 0, 10), Level.ExplosionInteraction.BLOCK);
+                        world.explode(
+                            entity,
+                            landingPos.getX(),
+                            landingPos.getY(),
+                            landingPos.getZ(),
+                            (float) Mth.clamp(impact * 5.5, 0, 10),
+                            Level.ExplosionInteraction.BLOCK
+                        );
                     }
                 });
             }
@@ -112,8 +117,7 @@ public class FloatingBlockHelperImpls {
     public static class Double implements FloatingBlockHelper {
         private static final Double INSTANCE = new Double();
 
-        private Double() {
-        }
+        private Double() {}
 
         public static Double getInstance() {
             return INSTANCE;
@@ -172,8 +176,7 @@ public class FloatingBlockHelperImpls {
     public static final class Pusher implements FloatingBlockHelper {
         private static final Pusher INSTANCE = new Pusher();
 
-        private Pusher() {
-        }
+        private Pusher() {}
 
         public static Pusher getInstance() {
             return INSTANCE;
@@ -248,11 +251,11 @@ public class FloatingBlockHelperImpls {
             if (state.is(Blocks.SLIME_BLOCK) || state.is(Blocks.HONEY_BLOCK)) {
 
                 for (var newPos : new BlockPos[]{
-                        pos.north(),
-                        pos.east(),
-                        pos.south(),
-                        pos.west(),
-                        pos.below()
+                    pos.north(),
+                    pos.east(),
+                    pos.south(),
+                    pos.west(),
+                    pos.below()
 
                 }) {
                     BlockState adjacentState = world.getBlockState(newPos);
@@ -271,7 +274,8 @@ public class FloatingBlockHelperImpls {
             } else if (state.is(Blocks.SLIME_BLOCK) && adjacentState.is(Blocks.HONEY_BLOCK)) {
                 return false;
             } else {
-                return (state.is(Blocks.SLIME_BLOCK) || state.is(Blocks.HONEY_BLOCK)) || (adjacentState.is(Blocks.SLIME_BLOCK) || adjacentState.is(Blocks.HONEY_BLOCK));
+                return (state.is(Blocks.SLIME_BLOCK) || state.is(Blocks.HONEY_BLOCK))
+                        || (adjacentState.is(Blocks.SLIME_BLOCK) || adjacentState.is(Blocks.HONEY_BLOCK));
             }
         }
     }

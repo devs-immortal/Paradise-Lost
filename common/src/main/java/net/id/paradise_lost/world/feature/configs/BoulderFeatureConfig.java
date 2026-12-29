@@ -7,9 +7,11 @@ import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfigur
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 
 public record BoulderFeatureConfig(BlockStateProvider body, IntProvider tries, IntProvider size) implements FeatureConfiguration {
-    public static final Codec<BoulderFeatureConfig> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+    public static final Codec<BoulderFeatureConfig> CODEC = RecordCodecBuilder.create(
+        instance -> instance.group(
             BlockStateProvider.CODEC.fieldOf("body").forGetter(BoulderFeatureConfig::body),
             IntProvider.CODEC.fieldOf("tries").forGetter(BoulderFeatureConfig::tries),
             IntProvider.CODEC.fieldOf("size").forGetter(BoulderFeatureConfig::size)
-    ).apply(instance, BoulderFeatureConfig::new));
+        ).apply(instance, BoulderFeatureConfig::new)
+    );
 }

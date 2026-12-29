@@ -43,8 +43,8 @@ public class SoulSwordItem extends SwordItem {
     public void postHurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         if (target.isDeadOrDying()) {
             var current = stack.getOrDefault(
-                    ParadiseLostDataComponentTypes.COLLECTED_SOULS,
-                    new ParadiseLostDataComponentTypes.CollectedSoulsComponent(List.of())
+                ParadiseLostDataComponentTypes.COLLECTED_SOULS,
+                new ParadiseLostDataComponentTypes.CollectedSoulsComponent(List.of())
             );
             var newSouls = new LinkedList<>(current.soulIds());
             boolean gainedSoul = false;
@@ -62,8 +62,8 @@ public class SoulSwordItem extends SwordItem {
 
             if (gainedSoul) {
                 stack.set(
-                        ParadiseLostDataComponentTypes.COLLECTED_SOULS,
-                        new ParadiseLostDataComponentTypes.CollectedSoulsComponent(newSouls)
+                    ParadiseLostDataComponentTypes.COLLECTED_SOULS,
+                    new ParadiseLostDataComponentTypes.CollectedSoulsComponent(newSouls)
                 );
                 playCollectEffects(attacker.level(), attacker.blockPosition());
                 if (attacker instanceof ServerPlayer serverPlayer && newSouls.size() >= 50) {
@@ -80,7 +80,9 @@ public class SoulSwordItem extends SwordItem {
         if (soulCount == 1) {
             tooltip.addAll(ImmutableList.of(Component.translatable("info.paradise_lost.soul_blade.soul_count_1").withStyle(ChatFormatting.LIGHT_PURPLE)));
         } else {
-            tooltip.addAll(ImmutableList.of(Component.translatable("info.paradise_lost.soul_blade.soul_count_n", soulCount).withStyle(ChatFormatting.LIGHT_PURPLE)));
+            tooltip.addAll(
+                ImmutableList.of(Component.translatable("info.paradise_lost.soul_blade.soul_count_n", soulCount).withStyle(ChatFormatting.LIGHT_PURPLE))
+            );
         }
         super.appendHoverText(stack, context, tooltip, type);
     }
@@ -90,8 +92,8 @@ public class SoulSwordItem extends SwordItem {
             return 0;
         }
         return itemStack.getOrDefault(
-                ParadiseLostDataComponentTypes.COLLECTED_SOULS,
-                new ParadiseLostDataComponentTypes.CollectedSoulsComponent(List.of())
+            ParadiseLostDataComponentTypes.COLLECTED_SOULS,
+            new ParadiseLostDataComponentTypes.CollectedSoulsComponent(List.of())
         ).soulCount();
     }
 

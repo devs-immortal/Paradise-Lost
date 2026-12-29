@@ -11,12 +11,11 @@ public final class StructureProcessorsRegistry {
     private static final RegistrationProvider<StructureProcessorType<?>> STRUCTURE_PROCESSOR_REGISTRATION_PROVIDER =
             RegistrationProvider.get(BuiltInRegistries.STRUCTURE_PROCESSOR, ModConstants.MOD_ID);
 
+    public static final RegistryObject<StructureProcessorType<?>, StructureProcessorType<TrialSpawnerMarkerProcessor>> SUPPORT_CHECKER_PROCESSOR =
+            STRUCTURE_PROCESSOR_REGISTRATION_PROVIDER.register(
+                "support_checker",
+                () -> () -> TrialSpawnerMarkerProcessor.CODEC
+            );
 
-    public static final RegistryObject<StructureProcessorType<?>, StructureProcessorType<TrialSpawnerMarkerProcessor>>
-            SUPPORT_CHECKER_PROCESSOR = STRUCTURE_PROCESSOR_REGISTRATION_PROVIDER.register("support_checker",
-                () -> () -> TrialSpawnerMarkerProcessor.CODEC);
-
-
-    public static void init() {
-    }
+    public static void init() {}
 }

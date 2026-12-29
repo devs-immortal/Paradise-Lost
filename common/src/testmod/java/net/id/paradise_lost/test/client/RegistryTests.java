@@ -38,8 +38,7 @@ import static net.id.paradise_lost.test.client.ClientTestHelpers.*;
 public final class RegistryTests {
     private static final String MOD = "paradise_lost";
 
-    private RegistryTests() {
-    }
+    private RegistryTests() {}
 
     private static String missingTexture(BakedModel model, BlockState state) {
         if (isMissing(model.getParticleIcon().contents().name()))
@@ -90,7 +89,8 @@ public final class RegistryTests {
                 String problem = model == missingModel
                         ? "missing model"
                         : model.isCustomRenderer() ? null : missingTexture(model, null);
-                if (problem != null) wrong.add(BuiltInRegistries.ITEM.getKey(item) + ": " + problem);
+                if (problem != null)
+                    wrong.add(BuiltInRegistries.ITEM.getKey(item) + ": " + problem);
             });
 
             ModelResourceLocation spyglass = ModelResourceLocation.inventory(ResourceLocation.fromNamespaceAndPath(MOD, "olvite_spyglass"));
@@ -105,7 +105,8 @@ public final class RegistryTests {
         return Step.run(0, () -> {
             Set<WoodType> woodTypes = new LinkedHashSet<>();
             forEachOurs(BuiltInRegistries.BLOCK, block -> {
-                if (block instanceof SignBlock) woodTypes.add(SignBlock.getWoodType(block));
+                if (block instanceof SignBlock)
+                    woodTypes.add(SignBlock.getWoodType(block));
             });
             check(!woodTypes.isEmpty(), "found no Paradise Lost signs");
 
@@ -159,8 +160,10 @@ public final class RegistryTests {
     private static Step sounds() {
         return Step.run(0, () -> {
             List<String> wrong = new ArrayList<>();
-            forEachOurs(BuiltInRegistries.SOUND_EVENT, sound ->
-                    expect(wrong, client().getSoundManager().getSoundEvent(sound.getLocation()) != null, sound.getLocation().toString()));
+            forEachOurs(
+                BuiltInRegistries.SOUND_EVENT,
+                sound -> expect(wrong, client().getSoundManager().getSoundEvent(sound.getLocation()) != null, sound.getLocation().toString())
+            );
             check(wrong.isEmpty(), "no sounds.json entry for " + wrong);
         });
     }
@@ -172,8 +175,11 @@ public final class RegistryTests {
             List<String> wrong = new ArrayList<>();
             forEachOurs(BuiltInRegistries.PARTICLE_TYPE, type -> {
                 if (type instanceof SimpleParticleType simple) {
-                    expect(wrong, client().particleEngine.createParticle(simple, at.x, at.y + 1, at.z, 0, 0, 0) != null,
-                            BuiltInRegistries.PARTICLE_TYPE.getKey(type).toString());
+                    expect(
+                        wrong,
+                        client().particleEngine.createParticle(simple, at.x, at.y + 1, at.z, 0, 0, 0) != null,
+                        BuiltInRegistries.PARTICLE_TYPE.getKey(type).toString()
+                    );
                 }
             });
             check(wrong.isEmpty(), "no particle provider for " + wrong);

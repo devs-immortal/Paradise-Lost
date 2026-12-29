@@ -17,19 +17,19 @@ public class CherineFlameParticle extends RisingParticle {
 
     @Override
     public void move(double dx, double dy, double dz) {
-        this.setBoundingBox(this.getBoundingBox().move(dx, dy, dz));
-        this.setLocationFromBoundingbox();
+        setBoundingBox(getBoundingBox().move(dx, dy, dz));
+        setLocationFromBoundingbox();
     }
 
     @Override
     public float getQuadSize(float tickDelta) {
-        float f = ((float) this.age + tickDelta) / (float) this.lifetime;
-        return this.quadSize * (1.0F - f * f * 0.5F);
+        float f = ((float) age + tickDelta) / (float) lifetime;
+        return quadSize * (1.0F - f * f * 0.5F);
     }
 
     @Override
     public int getLightColor(float tint) {
-        float f = ((float) this.age + tint) / (float) this.lifetime;
+        float f = ((float) age + tint) / (float) lifetime;
         f = Mth.clamp(f, 0.0F, 1.0F);
         int i = super.getLightColor(tint);
         int j = i & 255;
@@ -50,9 +50,18 @@ public class CherineFlameParticle extends RisingParticle {
         }
 
         @Override
-        public Particle createParticle(SimpleParticleType defaultParticleType, ClientLevel clientWorld, double d, double e, double f, double g, double h, double i) {
+        public Particle createParticle(
+            SimpleParticleType defaultParticleType,
+            ClientLevel clientWorld,
+            double d,
+            double e,
+            double f,
+            double g,
+            double h,
+            double i
+        ) {
             CherineFlameParticle flameParticle = new CherineFlameParticle(clientWorld, d, e, f, g, h, i);
-            flameParticle.pickSprite(this.spriteProvider);
+            flameParticle.pickSprite(spriteProvider);
             return flameParticle;
         }
     }

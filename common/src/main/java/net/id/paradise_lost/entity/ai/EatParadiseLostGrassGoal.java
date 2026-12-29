@@ -9,6 +9,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.predicate.BlockStatePredicate;
+
 import java.util.EnumSet;
 import java.util.function.Predicate;
 
@@ -20,18 +21,18 @@ public class EatParadiseLostGrassGoal extends Goal {
     private int timer;
 
     public EatParadiseLostGrassGoal(Mob entity) {
-        this.owner = entity;
-        this.world = entity.level();
+        owner = entity;
+        world = entity.level();
 
-        this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK, Goal.Flag.JUMP));
+        setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK, Goal.Flag.JUMP));
     }
 
     @Override
     public boolean canUse() {
-        if (this.owner.getRandom().nextInt(this.owner.isBaby() ? 50 : 1000) != 0) {
+        if (owner.getRandom().nextInt(owner.isBaby() ? 50 : 1000) != 0) {
             return false;
         } else {
-            BlockPos pos = new BlockPos(this.owner.blockPosition());
+            BlockPos pos = new BlockPos(owner.blockPosition());
 
             if (grass.test(world.getBlockState(pos))) {
                 return true;
@@ -43,50 +44,50 @@ public class EatParadiseLostGrassGoal extends Goal {
 
     @Override
     public void start() {
-        this.timer = 40;
-        this.world.broadcastEntityEvent(this.owner, (byte) 10);
-        this.owner.getNavigation().stop();
+        timer = 40;
+        world.broadcastEntityEvent(owner, (byte) 10);
+        owner.getNavigation().stop();
     }
 
     @Override
     public void stop() {
-        this.timer = 0;
+        timer = 0;
     }
 
     @Override
     public boolean canContinueToUse() {
-        return this.timer > 0;
+        return timer > 0;
     }
 
     @Override
     public void tick() {
-        this.timer = Math.max(0, this.timer - 1);
+        timer = Math.max(0, timer - 1);
 
-        if (this.timer == 4) {
-            BlockPos pos = new BlockPos(this.owner.blockPosition());
+        if (timer == 4) {
+            BlockPos pos = new BlockPos(owner.blockPosition());
 
             if (grass.test(world.getBlockState(pos))) {
                 if (world.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) {
                     world.destroyBlock(pos, false);
                 }
 
-                this.owner.ate();
+                owner.ate();
             } else {
                 BlockPos downPos = pos.below();
 
-                if (this.world.getBlockState(downPos).getBlock() == BlockRegistry.HIGHLANDS_GRASS.get()) {
-                    if (this.world.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) {
-                        this.world.globalLevelEvent(2001, downPos, Block.getId(BlockRegistry.HIGHLANDS_GRASS.get().defaultBlockState()));
-                        this.world.setBlock(downPos, BlockRegistry.DIRT.get().defaultBlockState(), Block.UPDATE_CLIENTS);
+                if (world.getBlockState(downPos).getBlock() == BlockRegistry.HIGHLANDS_GRASS.get()) {
+                    if (world.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) {
+                        world.globalLevelEvent(2001, downPos, Block.getId(BlockRegistry.HIGHLANDS_GRASS.get().defaultBlockState()));
+                        world.setBlock(downPos, BlockRegistry.DIRT.get().defaultBlockState(), Block.UPDATE_CLIENTS);
                     }
 
-                    this.owner.ate();
+                    owner.ate();
                 }
             }
         }
     }
 
     public int getTimer() {
-        return this.timer;
+        return timer;
     }
 }

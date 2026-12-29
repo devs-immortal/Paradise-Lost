@@ -11,8 +11,7 @@ import static net.id.paradise_lost.test.TestHelpers.check;
 import static net.id.paradise_lost.test.server.ServerTestHelpers.level;
 
 public final class EntityTests {
-    private EntityTests() {
-    }
+    private EntityTests() {}
 
     @ServerTest(value = "keeps its fur loot table after save and load", group = "Popom")
     private static Step popomLootAfterLoad() {

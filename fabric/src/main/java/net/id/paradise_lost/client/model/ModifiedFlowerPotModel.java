@@ -59,7 +59,7 @@ public class ModifiedFlowerPotModel extends ForwardingBakedModel {
         for (int i = 0; i <= ModelHelper.NULL_FACE_ID; i++) {
             final Direction cullFace = ModelHelper.faceFromIndex(i);
 
-            for (BakedQuad q : this.getQuads(state, cullFace, randomSupplier.get())) {
+            for (BakedQuad q : getQuads(state, cullFace, randomSupplier.get())) {
                 emitter.fromVanilla(q, STANDARD_MATERIAL, cullFace);
                 ResourceLocation sprite = q.getSprite().contents().name();
                 if (sprite.equals(VANILLA_POT_TEXTURE)) {

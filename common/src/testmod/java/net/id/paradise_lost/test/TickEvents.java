@@ -10,6 +10,5 @@ public final class TickEvents {
     public static final List<Runnable> CLIENT_END = new CopyOnWriteArrayList<>();
     public static final List<Consumer<MinecraftServer>> SERVER_END = new CopyOnWriteArrayList<>();
 
-    private TickEvents() {
-    }
+    private TickEvents() {}
 }

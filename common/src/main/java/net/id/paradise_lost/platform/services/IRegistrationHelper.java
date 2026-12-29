@@ -13,15 +13,14 @@ public interface IRegistrationHelper {
     void registerFlattenable(Object block, Object pathResult);
 
     GameRules.Key<GameRules.BooleanValue> registerBooleanGameRule(
-            String name,
-            GameRules.Category category,
-            boolean defaultValue,
-            BiConsumer<MinecraftServer, GameRules.BooleanValue> onChanged
+        String name,
+        GameRules.Category category,
+        boolean defaultValue,
+        BiConsumer<MinecraftServer, GameRules.BooleanValue> onChanged
     );
 
     default GameRules.Key<GameRules.BooleanValue> registerBooleanGameRule(String name, GameRules.Category category, boolean defaultValue) {
-        return registerBooleanGameRule(name, category, defaultValue, (server, value) -> {
-        });
+        return registerBooleanGameRule(name, category, defaultValue, (server, value) -> {});
     }
 
     void registerCreativeTabEntries();

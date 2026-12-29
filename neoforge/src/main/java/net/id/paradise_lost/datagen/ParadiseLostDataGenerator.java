@@ -31,20 +31,23 @@ public final class ParadiseLostDataGenerator {
         var withDamage = generator.addProvider(event.includeServer(), new ParadiseLostDamageTypesProvider(packOutput, lookup)).getRegistryProvider();
         var withEnchantments = generator.addProvider(event.includeServer(), new ParadiseLostEnchantmentProvider(packOutput, withDamage)).getRegistryProvider();
 
-        generator.addProvider(event.includeServer(), new LootTableProvider(
+        generator.addProvider(
+            event.includeServer(),
+            new LootTableProvider(
                 packOutput,
                 Set.of(),
                 List.of(
-                        new LootTableProvider.SubProviderEntry(ParadiseLostBlockLootProvider::new, LootContextParamSets.BLOCK),
-                        new LootTableProvider.SubProviderEntry(ParadiseLostEntityLootProvider::new, LootContextParamSets.ENTITY),
-                        new LootTableProvider.SubProviderEntry(ParadiseLostChestLootProvider::new, LootContextParamSets.CHEST),
-                        new LootTableProvider.SubProviderEntry(ParadiseLostArchaeologyLootProvider::new, LootContextParamSets.ARCHAEOLOGY),
-                        new LootTableProvider.SubProviderEntry(ParadiseLostEquipmentLootProvider::new, LootContextParamSets.EQUIPMENT),
-                        new LootTableProvider.SubProviderEntry(ParadiseLostGameplayLootProvider::new, LootContextParamSets.BLOCK),
-                        new LootTableProvider.SubProviderEntry(ParadiseLostPopomLootProvider::new, LootContextParamSets.ENTITY)
+                    new LootTableProvider.SubProviderEntry(ParadiseLostBlockLootProvider::new, LootContextParamSets.BLOCK),
+                    new LootTableProvider.SubProviderEntry(ParadiseLostEntityLootProvider::new, LootContextParamSets.ENTITY),
+                    new LootTableProvider.SubProviderEntry(ParadiseLostChestLootProvider::new, LootContextParamSets.CHEST),
+                    new LootTableProvider.SubProviderEntry(ParadiseLostArchaeologyLootProvider::new, LootContextParamSets.ARCHAEOLOGY),
+                    new LootTableProvider.SubProviderEntry(ParadiseLostEquipmentLootProvider::new, LootContextParamSets.EQUIPMENT),
+                    new LootTableProvider.SubProviderEntry(ParadiseLostGameplayLootProvider::new, LootContextParamSets.BLOCK),
+                    new LootTableProvider.SubProviderEntry(ParadiseLostPopomLootProvider::new, LootContextParamSets.ENTITY)
                 ),
                 withEnchantments
-        ));
+            )
+        );
         generator.addProvider(event.includeServer(), new ParadiseLostCompostablesProvider(packOutput, withEnchantments));
         generator.addProvider(event.includeServer(), new ParadiseLostFuelsProvider(packOutput, withEnchantments));
         generator.addProvider(event.includeServer(), new ParadiseLostStrippablesProvider(packOutput, withEnchantments));

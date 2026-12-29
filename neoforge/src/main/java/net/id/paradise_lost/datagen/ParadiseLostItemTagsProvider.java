@@ -21,8 +21,12 @@ import static net.id.paradise_lost.registry.BlockRegistry.*;
 import static net.id.paradise_lost.registry.ItemRegistry.*;
 
 public class ParadiseLostItemTagsProvider extends ItemTagsProvider {
-    public ParadiseLostItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider,
-                                        CompletableFuture<TagLookup<Block>> blockTags, @Nullable ExistingFileHelper existingFileHelper) {
+    public ParadiseLostItemTagsProvider(
+        PackOutput output,
+        CompletableFuture<HolderLookup.Provider> lookupProvider,
+        CompletableFuture<TagLookup<Block>> blockTags,
+        @Nullable ExistingFileHelper existingFileHelper
+    ) {
         super(output, lookupProvider, blockTags, ModConstants.MOD_ID, existingFileHelper);
     }
 
@@ -71,8 +75,9 @@ public class ParadiseLostItemTagsProvider extends ItemTagsProvider {
         tag(Tags.Items.FOODS_BREAD).add(AMADRYS_BREAD.get());
         tag(Tags.Items.FOODS_COOKED_MEAT).add(COOKED_MOA_MEAT.get());
         tag(Tags.Items.FOODS_COOKIE).add(
-                BLACKCURRANT_COOKIE.get(),
-                AMADRYS_BREAD_GLAZED.get(), AMADRYS_BREAD_GLAZED_FILLED.get()
+            BLACKCURRANT_COOKIE.get(),
+            AMADRYS_BREAD_GLAZED.get(),
+            AMADRYS_BREAD_GLAZED_FILLED.get()
         );
         tag(Tags.Items.FOODS_FRUIT).add(BLACKCURRANT.get());
         tag(Tags.Items.FOODS_PIE).add(BLACKCURRANT_PIE.get());
@@ -92,8 +97,15 @@ public class ParadiseLostItemTagsProvider extends ItemTagsProvider {
         tag(ItemTags.LEG_ARMOR).add(GLAZED_GOLD_LEGGINGS.get(), OLVITE_LEGGINGS.get(), SURTRUM_LEGGINGS.get(), FLOATY_LEGGINGS.get());
         tag(ItemTags.PICKAXES).add(SURTRUM_PICKAXE.get(), GLAZED_GOLD_PICKAXE.get(), OLVITE_PICKAXE.get());
         tag(ItemTags.PIGLIN_LOVED).add(
-                GLAZED_GOLD_HELMET.get(), GLAZED_GOLD_CHESTPLATE.get(), GLAZED_GOLD_LEGGINGS.get(), GLAZED_GOLD_BOOTS.get(),
-                GLAZED_GOLD_SWORD.get(), GLAZED_GOLD_PICKAXE.get(), GLAZED_GOLD_SHOVEL.get(), GLAZED_GOLD_AXE.get(), GLAZED_GOLD_HOE.get()
+            GLAZED_GOLD_HELMET.get(),
+            GLAZED_GOLD_CHESTPLATE.get(),
+            GLAZED_GOLD_LEGGINGS.get(),
+            GLAZED_GOLD_BOOTS.get(),
+            GLAZED_GOLD_SWORD.get(),
+            GLAZED_GOLD_PICKAXE.get(),
+            GLAZED_GOLD_SHOVEL.get(),
+            GLAZED_GOLD_AXE.get(),
+            GLAZED_GOLD_HOE.get()
         );
         tag(ItemTags.SHOVELS).add(SURTRUM_SHOVEL.get(), GLAZED_GOLD_SHOVEL.get(), OLVITE_SHOVEL.get());
         tag(ItemTags.STONE_CRAFTING_MATERIALS).add(COBBLED_FLOESTONE.get().asItem());
@@ -102,7 +114,11 @@ public class ParadiseLostItemTagsProvider extends ItemTagsProvider {
         tag(ItemTags.TRIMMABLE_ARMOR).remove(FLOATY_LEGGINGS.get(), FLOATY_BOOTS.get());
 
         tag(ItemTags.FREEZE_IMMUNE_WEARABLES).add(
-                SURTRUM_BOOTS.get(), SURTRUM_LEGGINGS.get(), SURTRUM_CHESTPLATE.get(), SURTRUM_HELMET.get(), FLOATY_BOOTS.get()
+            SURTRUM_BOOTS.get(),
+            SURTRUM_LEGGINGS.get(),
+            SURTRUM_CHESTPLATE.get(),
+            SURTRUM_HELMET.get(),
+            FLOATY_BOOTS.get()
         );
         tag(ItemTags.HORSE_FOOD).add(AMADRYS_BUSHEL.get());
         tag(ItemTags.LLAMA_FOOD).add(AMADRYS_BUSHEL.get(), AMADRYS_BUNDLE.get().asItem());
@@ -118,17 +134,21 @@ public class ParadiseLostItemTagsProvider extends ItemTagsProvider {
                 .addTag(ItemTags.DECORATED_POT_SHERDS);
         tag(ParadiseLostItemTags.CALCITE_POT_SHERDS).add(SOL_POTTERY_SHERD.get(), COO_POTTERY_SHERD.get());
         tag(ParadiseLostItemTags.IGNITING_TOOLS).add(
-                SURTRUM_SHOVEL.get(), SURTRUM_PICKAXE.get(), SURTRUM_AXE.get(), SURTRUM_SWORD.get(), SURTRUM_HOE.get()
+            SURTRUM_SHOVEL.get(),
+            SURTRUM_PICKAXE.get(),
+            SURTRUM_AXE.get(),
+            SURTRUM_SWORD.get(),
+            SURTRUM_HOE.get()
         );
         tag(ParadiseLostItemTags.IRON_INTERCHANGABLE).add(Items.IRON_INGOT, OLVITE.get());
         tag(ParadiseLostItemTags.MOA_BREEDABLES).add(POPOM_JELLY.get(), ItemRegistry.SWEDROOT.get(), Items.SUGAR);
         tag(ParadiseLostItemTags.MOA_TEMPTABLES).addTag(Tags.Items.FOODS_RAW_MEAT);
         tag(ParadiseLostItemTags.MUSHROOMS).add(ROOTCAP.get().asItem(), BROWN_SPORECAP.get().asItem(), PINK_SPORECAP.get().asItem());
         tag(ParadiseLostItemTags.PARADISE_PLANKS).add(
-                AUREL_WOODSTUFF.plank().get().asItem(),
-                MOTHER_AUREL_WOODSTUFF.plank().get().asItem(),
-                MENTH_WOODSTUFF.plank().get().asItem(),
-                WISTERIA_WOODSTUFF.plank().get().asItem()
+            AUREL_WOODSTUFF.plank().get().asItem(),
+            MOTHER_AUREL_WOODSTUFF.plank().get().asItem(),
+            MENTH_WOODSTUFF.plank().get().asItem(),
+            WISTERIA_WOODSTUFF.plank().get().asItem()
         );
         tag(ParadiseLostItemTags.RIGHTEOUS_WEAPONS).add(Items.GOLDEN_SWORD, Items.NETHERITE_SWORD, GLAZED_GOLD_SWORD.get());
         tag(ParadiseLostItemTags.SACRED_WEAPONS);
@@ -145,7 +165,10 @@ public class ParadiseLostItemTagsProvider extends ItemTagsProvider {
     private void addSignTags() {
         tag(ItemTags.SIGNS).add(AUREL_SIGN.get(), MOTHER_AUREL_SIGN.get(), MENTH_SIGN.get(), WISTERIA_SIGN.get());
         tag(ItemTags.HANGING_SIGNS).add(
-                AUREL_HANGING_SIGN.get(), MOTHER_AUREL_HANGING_SIGN.get(), MENTH_HANGING_SIGN.get(), WISTERIA_HANGING_SIGN.get()
+            AUREL_HANGING_SIGN.get(),
+            MOTHER_AUREL_HANGING_SIGN.get(),
+            MENTH_HANGING_SIGN.get(),
+            WISTERIA_HANGING_SIGN.get()
         );
     }
 }

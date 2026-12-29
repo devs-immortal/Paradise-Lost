@@ -10,14 +10,17 @@ import java.util.Map;
 
 public final class CustomBoatDataFix {
     private static final Map<String, String> WOOD_BY_TYPE = Map.of(
-            "paradise_lost_aurel", "aurel",
-            "paradise_lost_mother_aurel", "mother_aurel",
-            "paradise_lost_menth", "menth",
-            "paradise_lost_wisteria", "wisteria"
+        "paradise_lost_aurel",
+        "aurel",
+        "paradise_lost_mother_aurel",
+        "mother_aurel",
+        "paradise_lost_menth",
+        "menth",
+        "paradise_lost_wisteria",
+        "wisteria"
     );
 
-    private CustomBoatDataFix() {
-    }
+    private CustomBoatDataFix() {}
 
     public static boolean migrate(CompoundTag entityTag) {
         if (entityTag == null || !entityTag.contains("id", Tag.TAG_STRING)) {

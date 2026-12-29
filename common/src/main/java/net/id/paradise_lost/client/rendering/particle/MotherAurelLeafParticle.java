@@ -5,6 +5,7 @@ import net.minecraft.client.particle.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.tags.FluidTags;
+
 import java.util.SplittableRandom;
 
 public class MotherAurelLeafParticle extends TextureSheetParticle {
@@ -16,47 +17,47 @@ public class MotherAurelLeafParticle extends TextureSheetParticle {
 
     protected MotherAurelLeafParticle(ClientLevel clientWorld, double d, double e, double f, double g, double h, double i, SpriteSet provider) {
         super(clientWorld, d, e, f);
-        this.pickSprite(provider);
+        pickSprite(provider);
 
-        this.hasPhysics = true;
-        this.gravity = 0.09F;
-        this.lifetime = 1200;
+        hasPhysics = true;
+        gravity = 0.09F;
+        lifetime = 1200;
 
-        this.xd *= 0.325F;
-        this.yd *= 0.0F;
-        this.zd *= 0.325F;
+        xd *= 0.325F;
+        yd *= 0.0F;
+        zd *= 0.325F;
 
-        this.velocityComposite = g / 50;
+        velocityComposite = g / 50;
         velocityDown = h;
 
-        this.rotateFactor = ((float) Math.random() - 0.5F) * 0.002F;
-        this.quadSize = (float) (0.06 + (random.nextDouble() / 14));
+        rotateFactor = ((float) Math.random() - 0.5F) * 0.002F;
+        quadSize = (float) (0.06 + (random.nextDouble() / 14));
     }
 
     public void tick() {
         yd = velocityDown;
         super.tick();
-        this.zd = velocityComposite / 2;
-        this.xd = velocityComposite / 2;
-        if (this.age < 2) {
-            this.yd = 0;
+        zd = velocityComposite / 2;
+        xd = velocityComposite / 2;
+        if (age < 2) {
+            yd = 0;
         }
-        if (this.age > this.lifetime - 1 / 0.06F) {
-            if (this.alpha > 0.06F) {
-                this.alpha -= 0.06F;
+        if (age > lifetime - 1 / 0.06F) {
+            if (alpha > 0.06F) {
+                alpha -= 0.06F;
             } else {
-                this.remove();
+                remove();
             }
         }
-        this.oRoll = this.roll;
-        if (!this.onGround && !this.level.getFluidState(new BlockPos((int) this.x, (int) this.y, (int) this.z)).is(FluidTags.WATER)) {
-            this.roll += (float) (Math.PI * Math.sin(this.rotateFactor * this.age) / 2);
+        oRoll = roll;
+        if (!onGround && !level.getFluidState(new BlockPos((int) x, (int) y, (int) z)).is(FluidTags.WATER)) {
+            roll += (float) (Math.PI * Math.sin(rotateFactor * age) / 2);
         }
-        if (this.level.getFluidState(new BlockPos((int) this.x, (int) this.y, (int) this.z)).is(FluidTags.WATER)) {
-            this.yd = 0;
-            this.gravity = 0;
+        if (level.getFluidState(new BlockPos((int) x, (int) y, (int) z)).is(FluidTags.WATER)) {
+            yd = 0;
+            gravity = 0;
         } else {
-            this.gravity = 0.1F;
+            gravity = 0.1F;
         }
     }
 
@@ -78,8 +79,17 @@ public class MotherAurelLeafParticle extends TextureSheetParticle {
         }
 
         @Override
-        public Particle createParticle(SimpleParticleType parameters, ClientLevel world, double x, double y, double z, double velocityX, double velocityY, double velocityZ) {
-            return new MotherAurelLeafParticle(world, x, y, z, velocityX, velocityY, velocityZ, this.provider);
+        public Particle createParticle(
+            SimpleParticleType parameters,
+            ClientLevel world,
+            double x,
+            double y,
+            double z,
+            double velocityX,
+            double velocityY,
+            double velocityZ
+        ) {
+            return new MotherAurelLeafParticle(world, x, y, z, velocityX, velocityY, velocityZ, provider);
         }
     }
 }

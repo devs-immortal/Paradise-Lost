@@ -15,19 +15,19 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class LocalPlayerPortalSoundMixin {
 
     @WrapOperation(
-            method = "handleConfusionTransitionEffect",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lnet/minecraft/client/resources/sounds/SimpleSoundInstance;"
-                            + "forLocalAmbience(Lnet/minecraft/sounds/SoundEvent;FF)"
-                            + "Lnet/minecraft/client/resources/sounds/SimpleSoundInstance;"
-            )
+        method = "handleConfusionTransitionEffect",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/client/resources/sounds/SimpleSoundInstance;"
+                    + "forLocalAmbience(Lnet/minecraft/sounds/SoundEvent;FF)"
+                    + "Lnet/minecraft/client/resources/sounds/SimpleSoundInstance;"
+        )
     )
     private SimpleSoundInstance paradiseLost$useParadisePortalTrigger(
-            SoundEvent sound,
-            float pitch,
-            float volume,
-            Operation<SimpleSoundInstance> original
+        SoundEvent sound,
+        float pitch,
+        float volume,
+        Operation<SimpleSoundInstance> original
     ) {
         LocalPlayer self = (LocalPlayer) (Object) this;
 

@@ -32,45 +32,89 @@ public class PopomEntityModel<T extends PopomEntity> extends AgeableListModel<T>
 
     public PopomEntityModel(ModelPart root) {
         super(true, 25.0F, 2.0F, 3.0F, 3.0F, 48.0F);
-        this.body0 = root.getChild("body0");
-        this.body1 = root.getChild("body1");
-        this.body2 = root.getChild("body2");
-        this.body3 = root.getChild("body3");
-        this.head = root.getChild("head");
-        this.frleg = root.getChild("frleg");
-        this.flleg = root.getChild("flleg");
-        this.brleg = root.getChild("brleg");
-        this.blleg = root.getChild("blleg");
-        this.mrleg = root.getChild("mrleg");
-        this.mlleg = root.getChild("mlleg");
+        body0 = root.getChild("body0");
+        body1 = root.getChild("body1");
+        body2 = root.getChild("body2");
+        body3 = root.getChild("body3");
+        head = root.getChild("head");
+        frleg = root.getChild("frleg");
+        flleg = root.getChild("flleg");
+        brleg = root.getChild("brleg");
+        blleg = root.getChild("blleg");
+        mrleg = root.getChild("mrleg");
+        mlleg = root.getChild("mlleg");
     }
 
     public static LayerDefinition getTexturedModelData() {
         MeshDefinition ModelData = new MeshDefinition();
         PartDefinition root = ModelData.getRoot();
 
-        root.addOrReplaceChild("body0", CubeListBuilder.create().texOffs(0, 78).addBox(-5.0F, -9.0F, -8.0F, 10.0F, 6.0F, 15.0F, new CubeDeformation(1F)), PartPose.offset(0.0F, 24.0F, 0.0F));
+        root.addOrReplaceChild(
+            "body0",
+            CubeListBuilder.create().texOffs(0, 78).addBox(-5.0F, -9.0F, -8.0F, 10.0F, 6.0F, 15.0F, new CubeDeformation(1F)),
+            PartPose.offset(0.0F, 24.0F, 0.0F)
+        );
 
-        root.addOrReplaceChild("body1", CubeListBuilder.create().texOffs(0, 54).addBox(-5.5F, -11.0F, -8.0F, 11.0F, 8.0F, 16.0F, new CubeDeformation(1.05F)), PartPose.offset(0.0F, 24.0F, 0.0F));
+        root.addOrReplaceChild(
+            "body1",
+            CubeListBuilder.create().texOffs(0, 54).addBox(-5.5F, -11.0F, -8.0F, 11.0F, 8.0F, 16.0F, new CubeDeformation(1.05F)),
+            PartPose.offset(0.0F, 24.0F, 0.0F)
+        );
 
-        root.addOrReplaceChild("body2", CubeListBuilder.create().texOffs(0, 28).addBox(-6.0F, -12.0F, -8.0F, 12.0F, 9.0F, 17.0F, new CubeDeformation(1.1F)), PartPose.offset(0.0F, 24.0F, 0.0F));
+        root.addOrReplaceChild(
+            "body2",
+            CubeListBuilder.create().texOffs(0, 28).addBox(-6.0F, -12.0F, -8.0F, 12.0F, 9.0F, 17.0F, new CubeDeformation(1.1F)),
+            PartPose.offset(0.0F, 24.0F, 0.0F)
+        );
 
-        root.addOrReplaceChild("body3", CubeListBuilder.create().texOffs(0, 0).addBox(-7.0F, -13.0F, -8.0F, 14.0F, 10.0F, 18.0F, new CubeDeformation(1.15F)), PartPose.offset(0.0F, 24.0F, 0.0F));
+        root.addOrReplaceChild(
+            "body3",
+            CubeListBuilder.create().texOffs(0, 0).addBox(-7.0F, -13.0F, -8.0F, 14.0F, 10.0F, 18.0F, new CubeDeformation(1.15F)),
+            PartPose.offset(0.0F, 24.0F, 0.0F)
+        );
 
-        root.addOrReplaceChild("head", CubeListBuilder.create().texOffs(38, 54).addBox(-4.0F, -2.0F, -4.0F, 8.0F, 4.0F, 4.0F)
-                .texOffs(38, 62).addBox(-3.0F, -5.0F, -5.0F, 6.0F, 3.0F, 3.0F), PartPose.offset(0.0F, 19.0F, -8.0F));
+        root.addOrReplaceChild(
+            "head",
+            CubeListBuilder.create().texOffs(38, 54).addBox(-4.0F, -2.0F, -4.0F, 8.0F, 4.0F, 4.0F)
+                    .texOffs(38, 62).addBox(-3.0F, -5.0F, -5.0F, 6.0F, 3.0F, 3.0F),
+            PartPose.offset(0.0F, 19.0F, -8.0F)
+        );
 
-        root.addOrReplaceChild("frleg", CubeListBuilder.create().texOffs(0, 116).addBox(-2.99F, 0.0F, -1.0F, 3.0F, 3.0F, 3.0F), PartPose.offset(-2.0F, 21.0F, -6.0F));
+        root.addOrReplaceChild(
+            "frleg",
+            CubeListBuilder.create().texOffs(0, 116).addBox(-2.99F, 0.0F, -1.0F, 3.0F, 3.0F, 3.0F),
+            PartPose.offset(-2.0F, 21.0F, -6.0F)
+        );
 
-        root.addOrReplaceChild("flleg", CubeListBuilder.create().texOffs(0, 122).addBox(-0.01F, 0.0F, -1.0F, 3.0F, 3.0F, 3.0F), PartPose.offset(2.0F, 21.0F, -6.0F));
+        root.addOrReplaceChild(
+            "flleg",
+            CubeListBuilder.create().texOffs(0, 122).addBox(-0.01F, 0.0F, -1.0F, 3.0F, 3.0F, 3.0F),
+            PartPose.offset(2.0F, 21.0F, -6.0F)
+        );
 
-        root.addOrReplaceChild("brleg", CubeListBuilder.create().texOffs(12, 116).addBox(-2.99F, 0.0F, -1.0F, 3.0F, 3.0F, 3.0F), PartPose.offset(-2.0F, 21.0F, 4.0F));
+        root.addOrReplaceChild(
+            "brleg",
+            CubeListBuilder.create().texOffs(12, 116).addBox(-2.99F, 0.0F, -1.0F, 3.0F, 3.0F, 3.0F),
+            PartPose.offset(-2.0F, 21.0F, 4.0F)
+        );
 
-        root.addOrReplaceChild("blleg", CubeListBuilder.create().texOffs(12, 122).addBox(-0.01F, 0.0F, -1.0F, 3.0F, 3.0F, 3.0F), PartPose.offset(2.0F, 21.0F, 4.0F));
+        root.addOrReplaceChild(
+            "blleg",
+            CubeListBuilder.create().texOffs(12, 122).addBox(-0.01F, 0.0F, -1.0F, 3.0F, 3.0F, 3.0F),
+            PartPose.offset(2.0F, 21.0F, 4.0F)
+        );
 
-        root.addOrReplaceChild("mrleg", CubeListBuilder.create().texOffs(12, 116).addBox(-2.99F, 0.0F, -1.0F, 3.0F, 3.0F, 3.0F), PartPose.offset(-2.0F, 21.0F, -1.0F));
+        root.addOrReplaceChild(
+            "mrleg",
+            CubeListBuilder.create().texOffs(12, 116).addBox(-2.99F, 0.0F, -1.0F, 3.0F, 3.0F, 3.0F),
+            PartPose.offset(-2.0F, 21.0F, -1.0F)
+        );
 
-        root.addOrReplaceChild("mlleg", CubeListBuilder.create().texOffs(12, 122).addBox(-0.01F, 0.0F, -1.0F, 3.0F, 3.0F, 3.0F), PartPose.offset(2.0F, 21.0F, -1.0F));
+        root.addOrReplaceChild(
+            "mlleg",
+            CubeListBuilder.create().texOffs(12, 122).addBox(-0.01F, 0.0F, -1.0F, 3.0F, 3.0F, 3.0F),
+            PartPose.offset(2.0F, 21.0F, -1.0F)
+        );
 
         return LayerDefinition.create(ModelData, 64, 128);
     }
@@ -78,50 +122,50 @@ public class PopomEntityModel<T extends PopomEntity> extends AgeableListModel<T>
     @Override
     public void renderToBuffer(PoseStack matrices, VertexConsumer vertices, int light, int overlay, int color) {
         super.renderToBuffer(matrices, vertices, light, overlay, color);
-        if (this.young) {
+        if (young) {
             matrices.pushPose();
             float f = 0.5F;
             matrices.scale(f, f, f);
             matrices.translate(0.0F, 1.6F, 0.0F);
-            this.getFurs()[1].render(matrices, vertices, light, overlay, color);
+            getFurs()[1].render(matrices, vertices, light, overlay, color);
             matrices.popPose();
         } else {
-            this.getFurs()[Math.min(3, furSize)].render(matrices, vertices, light, overlay, color);
+            getFurs()[Math.min(3, furSize)].render(matrices, vertices, light, overlay, color);
         }
     }
 
     @Override
     protected Iterable<ModelPart> headParts() {
-        return ImmutableList.of(this.head);
+        return ImmutableList.of(head);
     }
 
     @Override
     protected Iterable<ModelPart> bodyParts() {
-        return ImmutableList.of(this.frleg, this.flleg, this.brleg, this.blleg, this.mrleg, this.mlleg);
+        return ImmutableList.of(frleg, flleg, brleg, blleg, mrleg, mlleg);
     }
 
     protected ModelPart[] getFurs() {
-        return new ModelPart[]{this.body0, this.body1, this.body2, this.body3};
+        return new ModelPart[]{body0, body1, body2, body3};
     }
 
     @Override
     public void setupAnim(PopomEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
         if (entity.isBaby()) {
-            this.head.xRot = 0;
-            this.head.yRot = headYaw * (float) (Math.PI / 180.0) * 0.1F;
+            head.xRot = 0;
+            head.yRot = headYaw * (float) (Math.PI / 180.0) * 0.1F;
         } else {
-            this.head.xRot = headPitch * (float) (Math.PI / 180.0) * 0.3F + entity.getHeadAngle(animationProgress);
-            this.head.yRot = headYaw * (float) (Math.PI / 180.0) * 0.3F;
+            head.xRot = headPitch * (float) (Math.PI / 180.0) * 0.3F + entity.getHeadAngle(animationProgress);
+            head.yRot = headYaw * (float) (Math.PI / 180.0) * 0.3F;
         }
-        this.brleg.xRot = Mth.cos(limbAngle * 0.6662F) * 1.4F * limbDistance;
-        this.blleg.xRot = Mth.cos(limbAngle * 0.6662F + (float) Math.PI) * 1.4F * limbDistance;
-        this.frleg.xRot = Mth.cos(limbAngle * 0.6662F) * 1.4F * limbDistance;
-        this.flleg.xRot = Mth.cos(limbAngle * 0.6662F + (float) Math.PI) * 1.4F * limbDistance;
-        this.mrleg.xRot = Mth.cos(limbAngle * 0.6662F + (float) Math.PI) * 1.4F * limbDistance;
-        this.mlleg.xRot = Mth.cos(limbAngle * 0.6662F) * 1.4F * limbDistance;
-        this.body0.zRot = Mth.cos(limbAngle * 0.9F) * 0.3F * limbDistance;
-        this.body1.zRot = Mth.cos(limbAngle * 0.9F) * 0.3F * limbDistance;
-        this.body2.zRot = Mth.cos(limbAngle * 0.9F) * 0.3F * limbDistance;
-        this.body3.zRot = Mth.cos(limbAngle * 0.9F) * 0.3F * limbDistance;
+        brleg.xRot = Mth.cos(limbAngle * 0.6662F) * 1.4F * limbDistance;
+        blleg.xRot = Mth.cos(limbAngle * 0.6662F + (float) Math.PI) * 1.4F * limbDistance;
+        frleg.xRot = Mth.cos(limbAngle * 0.6662F) * 1.4F * limbDistance;
+        flleg.xRot = Mth.cos(limbAngle * 0.6662F + (float) Math.PI) * 1.4F * limbDistance;
+        mrleg.xRot = Mth.cos(limbAngle * 0.6662F + (float) Math.PI) * 1.4F * limbDistance;
+        mlleg.xRot = Mth.cos(limbAngle * 0.6662F) * 1.4F * limbDistance;
+        body0.zRot = Mth.cos(limbAngle * 0.9F) * 0.3F * limbDistance;
+        body1.zRot = Mth.cos(limbAngle * 0.9F) * 0.3F * limbDistance;
+        body2.zRot = Mth.cos(limbAngle * 0.9F) * 0.3F * limbDistance;
+        body3.zRot = Mth.cos(limbAngle * 0.9F) * 0.3F * limbDistance;
     }
 }

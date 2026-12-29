@@ -18,8 +18,8 @@ public abstract class MappedRegistryAliasMixin {
     }
 
     @ModifyReturnValue(
-            method = "get(Lnet/minecraft/resources/ResourceLocation;)Ljava/lang/Object;",
-            at = @At("RETURN")
+        method = "get(Lnet/minecraft/resources/ResourceLocation;)Ljava/lang/Object;",
+        at = @At("RETURN")
     )
     private Object paradiseLost$aliasGetByLocation(Object original, ResourceLocation id) {
         if (original != null) {
@@ -33,8 +33,8 @@ public abstract class MappedRegistryAliasMixin {
     }
 
     @ModifyReturnValue(
-            method = "getHolder(Lnet/minecraft/resources/ResourceLocation;)Ljava/util/Optional;",
-            at = @At("RETURN")
+        method = "getHolder(Lnet/minecraft/resources/ResourceLocation;)Ljava/util/Optional;",
+        at = @At("RETURN")
     )
     private Optional<?> paradiseLost$aliasGetHolderByLocation(Optional<?> original, ResourceLocation id) {
         if (original.isPresent()) {
@@ -48,8 +48,8 @@ public abstract class MappedRegistryAliasMixin {
     }
 
     @ModifyReturnValue(
-            method = "containsKey(Lnet/minecraft/resources/ResourceLocation;)Z",
-            at = @At("RETURN")
+        method = "containsKey(Lnet/minecraft/resources/ResourceLocation;)Z",
+        at = @At("RETURN")
     )
     private boolean paradiseLost$aliasContainsByLocation(boolean original, ResourceLocation id) {
         if (original) {
@@ -60,8 +60,8 @@ public abstract class MappedRegistryAliasMixin {
     }
 
     @ModifyReturnValue(
-            method = "get(Lnet/minecraft/resources/ResourceKey;)Ljava/lang/Object;",
-            at = @At("RETURN")
+        method = "get(Lnet/minecraft/resources/ResourceKey;)Ljava/lang/Object;",
+        at = @At("RETURN")
     )
     private Object paradiseLost$aliasGetByKey(Object original, ResourceKey<?> key) {
         if (original != null || key == null) {
@@ -75,8 +75,8 @@ public abstract class MappedRegistryAliasMixin {
     }
 
     @ModifyReturnValue(
-            method = "getHolder(Lnet/minecraft/resources/ResourceKey;)Ljava/util/Optional;",
-            at = @At("RETURN")
+        method = "getHolder(Lnet/minecraft/resources/ResourceKey;)Ljava/util/Optional;",
+        at = @At("RETURN")
     )
     private Optional<?> paradiseLost$aliasGetHolderByKey(Optional<?> original, ResourceKey<?> key) {
         if (original.isPresent() || key == null) {
@@ -90,8 +90,8 @@ public abstract class MappedRegistryAliasMixin {
     }
 
     @ModifyReturnValue(
-            method = "containsKey(Lnet/minecraft/resources/ResourceKey;)Z",
-            at = @At("RETURN")
+        method = "containsKey(Lnet/minecraft/resources/ResourceKey;)Z",
+        at = @At("RETURN")
     )
     private boolean paradiseLost$aliasContainsByKey(boolean original, ResourceKey<?> key) {
         if (original || key == null) {

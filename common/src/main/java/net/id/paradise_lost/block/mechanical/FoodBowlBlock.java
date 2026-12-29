@@ -49,7 +49,15 @@ public class FoodBowlBlock extends ParadiseLostBlockWithEntity {
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    protected ItemInteractionResult useItemOn(
+        ItemStack stack,
+        BlockState state,
+        Level world,
+        BlockPos pos,
+        Player player,
+        InteractionHand hand,
+        BlockHitResult hit
+    ) {
         ItemStack handStack = player.getItemInHand(hand);
         boolean canUse = state.getValue(FULL) || handStack.is(ItemTags.MEAT);
         if (!canUse) {

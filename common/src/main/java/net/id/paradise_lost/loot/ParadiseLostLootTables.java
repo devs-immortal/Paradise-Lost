@@ -1,10 +1,10 @@
 package net.id.paradise_lost.loot;
 
-import static net.id.paradise_lost.ModConstants.locate;
-
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.storage.loot.LootTable;
+
+import static net.id.paradise_lost.ModConstants.locate;
 
 public class ParadiseLostLootTables {
     public static final ResourceKey<LootTable> REMAINS_COMMON = register("archaeology/remains_common");
@@ -41,8 +41,7 @@ public class ParadiseLostLootTables {
     public static final ResourceKey<LootTable> POPOM_JELLY_LEVEL_2 = register("entities/popom/jelly_2");
     public static final ResourceKey<LootTable> POPOM_JELLY_LEVEL_3 = register("entities/popom/jelly_3");
 
-    public ParadiseLostLootTables() {
-    }
+    public ParadiseLostLootTables() {}
 
     private static ResourceKey<LootTable> register(String path) {
         return ResourceKey.create(Registries.LOOT_TABLE, locate(path));

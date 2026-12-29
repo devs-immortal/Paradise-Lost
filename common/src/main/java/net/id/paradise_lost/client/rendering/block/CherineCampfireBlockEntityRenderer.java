@@ -18,7 +18,7 @@ public class CherineCampfireBlockEntityRenderer implements BlockEntityRenderer<C
     private final ItemRenderer itemRenderer;
 
     public CherineCampfireBlockEntityRenderer(BlockEntityRendererProvider.Context ctx) {
-        this.itemRenderer = ctx.getItemRenderer();
+        itemRenderer = ctx.getItemRenderer();
     }
 
     @Override
@@ -38,7 +38,8 @@ public class CherineCampfireBlockEntityRenderer implements BlockEntityRenderer<C
                 matrixStack.mulPose(Axis.XP.rotationDegrees(90.0F));
                 matrixStack.translate(-0.3125D, -0.3125D, 0.0D);
                 matrixStack.scale(0.375F, 0.375F, 0.375F);
-                this.itemRenderer.renderStatic(itemStack, ItemDisplayContext.FIXED, i, j, matrixStack, vertexConsumerProvider, campfireBlockEntity.getLevel(), k + l);
+                itemRenderer
+                        .renderStatic(itemStack, ItemDisplayContext.FIXED, i, j, matrixStack, vertexConsumerProvider, campfireBlockEntity.getLevel(), k + l);
                 matrixStack.popPose();
             }
         }

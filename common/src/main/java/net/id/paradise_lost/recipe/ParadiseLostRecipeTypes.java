@@ -43,7 +43,8 @@ public class ParadiseLostRecipeTypes {
     public static void init() {
         TREE_TAP_RECIPE_SERIALIZER = registerSerializer(TREE_TAP_RECIPE_ID, new TreeTapRecipe.Serializer());
         TREE_TAP_RECIPE_TYPE = registerRecipeType(TREE_TAP_RECIPE_ID);
-        CALCITE_DECORATED_POT_RECIPE_SERIALIZER = registerSerializer(CALCITE_DECORATED_POT_RECIPE_ID, new SimpleCraftingRecipeSerializer<>(CraftingCalciteDecoratedPotRecipe::new));
+        CALCITE_DECORATED_POT_RECIPE_SERIALIZER =
+                registerSerializer(CALCITE_DECORATED_POT_RECIPE_ID, new SimpleCraftingRecipeSerializer<>(CraftingCalciteDecoratedPotRecipe::new));
         CALCITE_DECORATED_POT_RECIPE_TYPE = registerRecipeType(CALCITE_DECORATED_POT_RECIPE_ID);
     }
 }

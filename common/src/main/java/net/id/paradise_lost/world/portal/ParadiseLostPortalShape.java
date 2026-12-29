@@ -34,16 +34,18 @@ public class ParadiseLostPortalShape {
     private final int width;
 
     public static Optional<ParadiseLostPortalShape> findEmptyPortalShape(
-            LevelAccessor level, BlockPos bottomLeft, Direction.Axis axis
+        LevelAccessor level,
+        BlockPos bottomLeft,
+        Direction.Axis axis
     ) {
         return findPortalShape(level, bottomLeft, shape -> shape.isValid() && shape.numPortalBlocks == 0, axis);
     }
 
     public static Optional<ParadiseLostPortalShape> findPortalShape(
-            LevelAccessor level,
-            BlockPos bottomLeft,
-            Predicate<ParadiseLostPortalShape> predicate,
-            Direction.Axis axis
+        LevelAccessor level,
+        BlockPos bottomLeft,
+        Predicate<ParadiseLostPortalShape> predicate,
+        Direction.Axis axis
     ) {
 
         Direction.Axis plane = axis.isHorizontal() ? axis : Direction.Axis.X;
@@ -60,35 +62,35 @@ public class ParadiseLostPortalShape {
         this.level = level;
 
         this.axis = axis.isHorizontal() ? axis : Direction.Axis.X;
-        this.rightDir = this.axis == Direction.Axis.X ? Direction.WEST : Direction.SOUTH;
-        this.bottomLeft = this.calculateBottomLeft(bottomLeft);
+        rightDir = this.axis == Direction.Axis.X ? Direction.WEST : Direction.SOUTH;
+        this.bottomLeft = calculateBottomLeft(bottomLeft);
         if (this.bottomLeft == null) {
             this.bottomLeft = bottomLeft;
-            this.width = 1;
-            this.height = 1;
+            width = 1;
+            height = 1;
         } else {
-            this.width = this.calculateWidth();
-            if (this.width > 0) {
-                this.height = this.calculateHeight();
+            width = calculateWidth();
+            if (width > 0) {
+                height = calculateHeight();
             } else {
-                this.height = 0;
+                height = 0;
             }
         }
     }
 
     @Nullable
     private BlockPos calculateBottomLeft(BlockPos pos) {
-        int minY = Math.max(this.level.getMinBuildHeight(), pos.getY() - 21);
-        while (pos.getY() > minY && isEmpty(this.level.getBlockState(pos.below()))) {
+        int minY = Math.max(level.getMinBuildHeight(), pos.getY() - 21);
+        while (pos.getY() > minY && isEmpty(level.getBlockState(pos.below()))) {
             pos = pos.below();
         }
-        Direction direction = this.rightDir.getOpposite();
-        int j = this.getDistanceUntilEdgeAboveFrame(pos, direction) - 1;
+        Direction direction = rightDir.getOpposite();
+        int j = getDistanceUntilEdgeAboveFrame(pos, direction) - 1;
         return j < 0 ? null : pos.relative(direction, j);
     }
 
     private int calculateWidth() {
-        int i = this.getDistanceUntilEdgeAboveFrame(this.bottomLeft, this.rightDir);
+        int i = getDistanceUntilEdgeAboveFrame(bottomLeft, rightDir);
         return i >= 2 && i <= 21 ? i : 0;
     }
 
@@ -96,15 +98,15 @@ public class ParadiseLostPortalShape {
         BlockPos.MutableBlockPos mutablePos = new BlockPos.MutableBlockPos();
         for (int i = 0; i <= 21; ++i) {
             mutablePos.set(pos).move(direction, i);
-            BlockState blockState = this.level.getBlockState(mutablePos);
+            BlockState blockState = level.getBlockState(mutablePos);
             if (!isEmpty(blockState)) {
-                if (FRAME.test(blockState, this.level, mutablePos)) {
+                if (FRAME.test(blockState, level, mutablePos)) {
                     return i;
                 }
                 break;
             }
-            BlockState belowState = this.level.getBlockState(mutablePos.move(Direction.DOWN));
-            if (!FRAME.test(belowState, this.level, mutablePos)) {
+            BlockState belowState = level.getBlockState(mutablePos.move(Direction.DOWN));
+            if (!FRAME.test(belowState, level, mutablePos)) {
                 break;
             }
         }
@@ -113,14 +115,14 @@ public class ParadiseLostPortalShape {
 
     private int calculateHeight() {
         BlockPos.MutableBlockPos mutablePos = new BlockPos.MutableBlockPos();
-        int i = this.getDistanceUntilTop(mutablePos);
-        return i >= 3 && i <= 21 && this.hasTopFrame(mutablePos, i) ? i : 0;
+        int i = getDistanceUntilTop(mutablePos);
+        return i >= 3 && i <= 21 && hasTopFrame(mutablePos, i) ? i : 0;
     }
 
     private boolean hasTopFrame(BlockPos.MutableBlockPos mutablePos, int amount) {
-        for (int i = 0; i < this.width; ++i) {
-            BlockPos.MutableBlockPos movedPos = mutablePos.set(this.bottomLeft).move(Direction.UP, amount).move(this.rightDir, i);
-            if (!FRAME.test(this.level.getBlockState(movedPos), this.level, movedPos)) {
+        for (int i = 0; i < width; ++i) {
+            BlockPos.MutableBlockPos movedPos = mutablePos.set(bottomLeft).move(Direction.UP, amount).move(rightDir, i);
+            if (!FRAME.test(level.getBlockState(movedPos), level, movedPos)) {
                 return false;
             }
         }
@@ -129,24 +131,24 @@ public class ParadiseLostPortalShape {
 
     private int getDistanceUntilTop(BlockPos.MutableBlockPos mutablePos) {
         for (int i = 0; i < 21; ++i) {
-            mutablePos.set(this.bottomLeft).move(Direction.UP, i).move(this.rightDir, -1);
-            if (!FRAME.test(this.level.getBlockState(mutablePos), this.level, mutablePos)) {
+            mutablePos.set(bottomLeft).move(Direction.UP, i).move(rightDir, -1);
+            if (!FRAME.test(level.getBlockState(mutablePos), level, mutablePos)) {
                 return i;
             }
 
-            mutablePos.set(this.bottomLeft).move(Direction.UP, i).move(this.rightDir, this.width);
-            if (!FRAME.test(this.level.getBlockState(mutablePos), this.level, mutablePos)) {
+            mutablePos.set(bottomLeft).move(Direction.UP, i).move(rightDir, width);
+            if (!FRAME.test(level.getBlockState(mutablePos), level, mutablePos)) {
                 return i;
             }
 
-            for (int j = 0; j < this.width; ++j) {
-                mutablePos.set(this.bottomLeft).move(Direction.UP, i).move(this.rightDir, j);
-                BlockState blockState = this.level.getBlockState(mutablePos);
+            for (int j = 0; j < width; ++j) {
+                mutablePos.set(bottomLeft).move(Direction.UP, i).move(rightDir, j);
+                BlockState blockState = level.getBlockState(mutablePos);
                 if (!isEmpty(blockState)) {
                     return i;
                 }
                 if (blockState.is(BlockRegistry.BLUE_PORTAL.get())) {
-                    ++this.numPortalBlocks;
+                    ++numPortalBlocks;
                 }
             }
         }
@@ -160,18 +162,18 @@ public class ParadiseLostPortalShape {
     }
 
     public boolean isValid() {
-        return this.bottomLeft != null && this.width >= 2 && this.width <= 21 && this.height >= 3 && this.height <= 21;
+        return bottomLeft != null && width >= 2 && width <= 21 && height >= 3 && height <= 21;
     }
 
     public void createPortalBlocks() {
         BlockState blockState = BlockRegistry.BLUE_PORTAL.get().defaultBlockState()
-                .setValue(ParadiseLostPortalBlock.AXIS, this.axis);
+                .setValue(ParadiseLostPortalBlock.AXIS, axis);
         BlockPos.betweenClosed(
-                this.bottomLeft,
-                this.bottomLeft.relative(Direction.UP, this.height - 1).relative(this.rightDir, this.width - 1)
+            bottomLeft,
+            bottomLeft.relative(Direction.UP, height - 1).relative(rightDir, width - 1)
         ).forEach(pos -> {
-            this.level.setBlock(pos, blockState, 2 | 16);
-            if (this.level instanceof ServerLevel serverLevel) {
+            level.setBlock(pos, blockState, 2 | 16);
+            if (level instanceof ServerLevel serverLevel) {
                 serverLevel.getPoiManager().add(pos.immutable(), ParadiseLostPoi.BLUE_PORTAL.asHolder());
                 serverLevel.updateNeighborsAt(pos, Blocks.WATER);
             }
@@ -179,24 +181,24 @@ public class ParadiseLostPortalShape {
     }
 
     public boolean isComplete() {
-        return this.isValid() && this.numPortalBlocks == this.width * this.height;
+        return isValid() && numPortalBlocks == width * height;
     }
 
     public Direction.Axis getAxis() {
-        return this.axis;
+        return axis;
     }
 
     @Nullable
     public BlockPos getBottomLeft() {
-        return this.bottomLeft;
+        return bottomLeft;
     }
 
     public int getWidth() {
-        return this.width;
+        return width;
     }
 
     public int getHeight() {
-        return this.height;
+        return height;
     }
 
     public static Vec3 findCollisionFreePosition(Vec3 pos, ServerLevel level, Entity entity, EntityDimensions dimensions) {
@@ -204,10 +206,15 @@ public class ParadiseLostPortalShape {
             double y = (double) dimensions.height() / 2.0;
             Vec3 vec3 = pos.add(0.0, y, 0.0);
             VoxelShape shape = Shapes.create(
-                    AABB.ofSize(vec3, dimensions.width(), 0.0, dimensions.width()).expandTowards(0.0, 1.0, 0.0).inflate(1.0E-6)
+                AABB.ofSize(vec3, dimensions.width(), 0.0, dimensions.width()).expandTowards(0.0, 1.0, 0.0).inflate(1.0E-6)
             );
             Optional<Vec3> optional = level.findFreePosition(
-                    entity, shape, vec3, dimensions.width(), dimensions.height(), dimensions.width()
+                entity,
+                shape,
+                vec3,
+                dimensions.width(),
+                dimensions.height(),
+                dimensions.width()
             );
             return optional.map(vec -> vec.subtract(0.0, y, 0.0)).orElse(pos);
         }

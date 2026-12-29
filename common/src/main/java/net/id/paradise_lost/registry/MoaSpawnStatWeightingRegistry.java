@@ -32,14 +32,24 @@ public final class MoaSpawnStatWeightingRegistry {
     public static final ResourceKey<SpawnStatWeighting> MYTHICAL_ALL = key("mythical_all");
 
     public static final SpawnStatWeighting TANK_VALUE = SpawnStatWeighting.of(
-            0.0F, 0.07F, 0.01F, 0.02F, -0.025F, 0.02F, -0.02F, -0.01F, 4, 6, 0.4f, 0.02f);
+        0.0F,
+        0.07F,
+        0.01F,
+        0.02F,
+        -0.025F,
+        0.02F,
+        -0.02F,
+        -0.01F,
+        4,
+        6,
+        0.4f,
+        0.02f
+    );
     public static final Holder<SpawnStatWeighting> TANK_HOLDER = Holder.direct(TANK_VALUE);
 
-    private MoaSpawnStatWeightingRegistry() {
-    }
+    private MoaSpawnStatWeightingRegistry() {}
 
-    public static void init() {
-    }
+    public static void init() {}
 
     public static ResourceKey<SpawnStatWeighting> key(String path) {
         return ResourceKey.create(REGISTRY.key(), ModConstants.locate(path));

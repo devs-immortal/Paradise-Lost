@@ -7,8 +7,7 @@ import net.minecraft.server.level.ServerLevel;
 public final class ServerTestHelpers {
     public static final Direction FACING = Direction.SOUTH;
 
-    private ServerTestHelpers() {
-    }
+    private ServerTestHelpers() {}
 
     public static ServerLevel level() {
         return ServerTestRunner.server().overworld();

@@ -16,7 +16,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class SwedrootCropBlock extends CropBlock {
-    private static final VoxelShape[] AGE_TO_SHAPE = new VoxelShape[] {
+    private static final VoxelShape[] AGE_TO_SHAPE = new VoxelShape[]{
         Block.box(0, 14, 0, 16, 16, 16),
         Block.box(0, 12, 0, 16, 16, 16),
         Block.box(0, 10, 0, 16, 16, 16),
@@ -39,9 +39,9 @@ public class SwedrootCropBlock extends CropBlock {
     @Override
     public void randomTick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random) {
         if (world.getBlockState(pos.above().above()).is(Blocks.WATER) && world.getRawBrightness(pos, 0) >= 9) {
-            int i = this.getAge(state);
-            if (i < this.getMaxAge() && random.nextInt(4) == 0) {
-                world.setBlock(pos, this.getStateForAge(i + 1), 2);
+            int i = getAge(state);
+            if (i < getMaxAge() && random.nextInt(4) == 0) {
+                world.setBlock(pos, getStateForAge(i + 1), 2);
             }
         }
     }

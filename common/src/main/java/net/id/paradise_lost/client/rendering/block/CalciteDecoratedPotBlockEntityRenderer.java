@@ -1,7 +1,10 @@
 package net.id.paradise_lost.client.rendering.block;
 
-import net.id.paradise_lost.block.blockentity.CalciteDecoratedPotBlockEntity;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
 import net.id.paradise_lost.ModConstants;
+import net.id.paradise_lost.block.blockentity.CalciteDecoratedPotBlockEntity;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartNames;
@@ -33,10 +36,6 @@ import java.util.Optional;
 
 import static net.minecraft.client.renderer.Sheets.DECORATED_POT_SHEET;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.math.Axis;
-
 public class CalciteDecoratedPotBlockEntityRenderer implements BlockEntityRenderer<CalciteDecoratedPotBlockEntity> {
 
     public static final Material CALCITE_DECORATED_POT_BASE = createDecoratedPotPatternTextureId(ModConstants.locate("calcite_decorated_pot_base"));
@@ -64,14 +63,14 @@ public class CalciteDecoratedPotBlockEntityRenderer implements BlockEntityRender
 
     public CalciteDecoratedPotBlockEntityRenderer(BlockEntityRendererProvider.Context context) {
         ModelPart baseRoot = context.bakeLayer(ModelLayers.DECORATED_POT_BASE);
-        this.neck = baseRoot.getChild(PartNames.NECK);
-        this.top = baseRoot.getChild("top");
-        this.bottom = baseRoot.getChild("bottom");
+        neck = baseRoot.getChild(PartNames.NECK);
+        top = baseRoot.getChild("top");
+        bottom = baseRoot.getChild("bottom");
         ModelPart sidesRoot = context.bakeLayer(ModelLayers.DECORATED_POT_SIDES);
-        this.front = sidesRoot.getChild("front");
-        this.back = sidesRoot.getChild("back");
-        this.left = sidesRoot.getChild("left");
-        this.right = sidesRoot.getChild("right");
+        front = sidesRoot.getChild("front");
+        back = sidesRoot.getChild("back");
+        left = sidesRoot.getChild("left");
+        right = sidesRoot.getChild("right");
     }
 
     public static LayerDefinition getTopBottomNeckTexturedModelData() {
@@ -80,9 +79,10 @@ public class CalciteDecoratedPotBlockEntityRenderer implements BlockEntityRender
         CubeDeformation rimDeformation = new CubeDeformation(0.2F);
         CubeDeformation neckDeformation = new CubeDeformation(-0.1F);
         modelPartData.addOrReplaceChild(
-                PartNames.NECK,
-                CubeListBuilder.create().texOffs(0, 0).addBox(4.0F, 17.0F, 4.0F, 8.0F, 3.0F, 8.0F, neckDeformation).texOffs(0, 5).addBox(5.0F, 20.0F, 5.0F, 6.0F, 1.0F, 6.0F, rimDeformation),
-                PartPose.offsetAndRotation(0.0F, 37.0F, 16.0F, (float) Math.PI, 0.0F, 0.0F)
+            PartNames.NECK,
+            CubeListBuilder.create().texOffs(0, 0).addBox(4.0F, 17.0F, 4.0F, 8.0F, 3.0F, 8.0F, neckDeformation).texOffs(0, 5)
+                    .addBox(5.0F, 20.0F, 5.0F, 6.0F, 1.0F, 6.0F, rimDeformation),
+            PartPose.offsetAndRotation(0.0F, 37.0F, 16.0F, (float) Math.PI, 0.0F, 0.0F)
         );
         CubeListBuilder modelPartBuilder = CubeListBuilder.create().texOffs(-14, 13).addBox(0.0F, 0.0F, 0.0F, 14.0F, 0.0F, 14.0F);
         modelPartData.addOrReplaceChild("top", modelPartBuilder, PartPose.offsetAndRotation(1.0F, 16.0F, 1.0F, 0.0F, 0.0F, 0.0F));
@@ -96,7 +96,8 @@ public class CalciteDecoratedPotBlockEntityRenderer implements BlockEntityRender
         CubeListBuilder modelPartBuilder = CubeListBuilder.create().texOffs(1, 0).addBox(0.0F, 0.0F, 0.0F, 14.0F, 16.0F, 0.0F, EnumSet.of(Direction.NORTH));
         modelPartData.addOrReplaceChild("back", modelPartBuilder, PartPose.offsetAndRotation(15.0F, 16.0F, 1.0F, 0.0F, 0.0F, (float) Math.PI));
         modelPartData.addOrReplaceChild("left", modelPartBuilder, PartPose.offsetAndRotation(1.0F, 16.0F, 1.0F, 0.0F, (float) (-Math.PI / 2), (float) Math.PI));
-        modelPartData.addOrReplaceChild("right", modelPartBuilder, PartPose.offsetAndRotation(15.0F, 16.0F, 15.0F, 0.0F, (float) (Math.PI / 2), (float) Math.PI));
+        modelPartData
+                .addOrReplaceChild("right", modelPartBuilder, PartPose.offsetAndRotation(15.0F, 16.0F, 15.0F, 0.0F, (float) (Math.PI / 2), (float) Math.PI));
         modelPartData.addOrReplaceChild("front", modelPartBuilder, PartPose.offsetAndRotation(1.0F, 16.0F, 15.0F, (float) Math.PI, 0.0F, 0.0F));
         return LayerDefinition.create(modelData, 16, 16);
     }
@@ -109,20 +110,21 @@ public class CalciteDecoratedPotBlockEntityRenderer implements BlockEntityRender
                 var textureIdentifier = normalSprite.texture();
 
                 var calciteSprite = new Material(
-                        normalSprite.atlasLocation(),
-                        ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, textureIdentifier.getPath() + "_calcite")
+                    normalSprite.atlasLocation(),
+                    ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, textureIdentifier.getPath() + "_calcite")
                 );
                 return calciteSprite;
             }
             ResourceLocation patternId = ResourceLocation.fromNamespaceAndPath("sherdsapi", "sherd_pattern");
-            @SuppressWarnings("unchecked")
-            DataComponentType<ResourceLocation> patternType =
+            @SuppressWarnings("unchecked") DataComponentType<ResourceLocation> patternType =
                     (DataComponentType<ResourceLocation>) BuiltInRegistries.DATA_COMPONENT_TYPE.get(patternId);
             ItemStack stack = sherd.get().getDefaultInstance();
             ResourceLocation pattern = patternType != null ? stack.get(patternType) : null;
             if (pattern != null) {
-                return new Material(DECORATED_POT_SHEET,
-                        ResourceLocation.fromNamespaceAndPath(pattern.getNamespace(), "entity/decorated_pot/" + pattern.getPath() + "_calcite"));
+                return new Material(
+                    DECORATED_POT_SHEET,
+                    ResourceLocation.fromNamespaceAndPath(pattern.getNamespace(), "entity/decorated_pot/" + pattern.getPath() + "_calcite")
+                );
             }
         }
 
@@ -130,7 +132,12 @@ public class CalciteDecoratedPotBlockEntityRenderer implements BlockEntityRender
     }
 
     public void render(
-            CalciteDecoratedPotBlockEntity decoratedPotBlockEntity, float partialTick, PoseStack matrixStack, MultiBufferSource vertexConsumerProvider, int light, int overlay
+        CalciteDecoratedPotBlockEntity decoratedPotBlockEntity,
+        float partialTick,
+        PoseStack matrixStack,
+        MultiBufferSource vertexConsumerProvider,
+        int light,
+        int overlay
     ) {
         matrixStack.pushPose();
         Direction direction = decoratedPotBlockEntity.getDirection();
@@ -139,7 +146,8 @@ public class CalciteDecoratedPotBlockEntityRenderer implements BlockEntityRender
         matrixStack.translate(-0.5, 0.0, -0.5);
         DecoratedPotBlockEntity.WobbleStyle wobbleType = decoratedPotBlockEntity.lastWobbleStyle;
         if (wobbleType != null && decoratedPotBlockEntity.getLevel() != null) {
-            float wobbleProgress = ((float) (decoratedPotBlockEntity.getLevel().getGameTime() - decoratedPotBlockEntity.wobbleStartedAtTick) + partialTick) / (float) wobbleType.duration;
+            float wobbleProgress = ((float) (decoratedPotBlockEntity.getLevel().getGameTime() - decoratedPotBlockEntity.wobbleStartedAtTick) + partialTick)
+                    / (float) wobbleType.duration;
             if (wobbleProgress >= 0.0F && wobbleProgress <= 1.0F) {
                 if (wobbleType == DecoratedPotBlockEntity.WobbleStyle.POSITIVE) {
                     float angle = wobbleProgress * (float) (Math.PI * 2);
@@ -156,19 +164,24 @@ public class CalciteDecoratedPotBlockEntityRenderer implements BlockEntityRender
         }
 
         VertexConsumer vertexConsumer = CALCITE_DECORATED_POT_BASE.buffer(vertexConsumerProvider, RenderType::entitySolid);
-        this.neck.render(matrixStack, vertexConsumer, light, overlay);
-        this.top.render(matrixStack, vertexConsumer, light, overlay);
-        this.bottom.render(matrixStack, vertexConsumer, light, overlay);
+        neck.render(matrixStack, vertexConsumer, light, overlay);
+        top.render(matrixStack, vertexConsumer, light, overlay);
+        bottom.render(matrixStack, vertexConsumer, light, overlay);
         PotDecorations sherds = decoratedPotBlockEntity.getDecorations();
-        this.renderDecoratedSide(this.front, matrixStack, vertexConsumerProvider, light, overlay, getTextureIdFromSherd(sherds.front()));
-        this.renderDecoratedSide(this.back, matrixStack, vertexConsumerProvider, light, overlay, getTextureIdFromSherd(sherds.back()));
-        this.renderDecoratedSide(this.left, matrixStack, vertexConsumerProvider, light, overlay, getTextureIdFromSherd(sherds.left()));
-        this.renderDecoratedSide(this.right, matrixStack, vertexConsumerProvider, light, overlay, getTextureIdFromSherd(sherds.right()));
+        renderDecoratedSide(front, matrixStack, vertexConsumerProvider, light, overlay, getTextureIdFromSherd(sherds.front()));
+        renderDecoratedSide(back, matrixStack, vertexConsumerProvider, light, overlay, getTextureIdFromSherd(sherds.back()));
+        renderDecoratedSide(left, matrixStack, vertexConsumerProvider, light, overlay, getTextureIdFromSherd(sherds.left()));
+        renderDecoratedSide(right, matrixStack, vertexConsumerProvider, light, overlay, getTextureIdFromSherd(sherds.right()));
         matrixStack.popPose();
     }
 
     private void renderDecoratedSide(
-            ModelPart part, PoseStack matrices, MultiBufferSource vertexConsumers, int light, int overlay, Material textureId
+        ModelPart part,
+        PoseStack matrices,
+        MultiBufferSource vertexConsumers,
+        int light,
+        int overlay,
+        Material textureId
     ) {
         part.render(matrices, textureId.buffer(vertexConsumers, RenderType::entitySolid), light, overlay);
     }

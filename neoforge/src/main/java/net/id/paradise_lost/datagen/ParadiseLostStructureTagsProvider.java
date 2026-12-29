@@ -14,13 +14,17 @@ import org.jetbrains.annotations.Nullable;
 import java.util.concurrent.CompletableFuture;
 
 public class ParadiseLostStructureTagsProvider extends TagsProvider<Structure> {
-    public ParadiseLostStructureTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, @Nullable ExistingFileHelper existingFileHelper) {
+    public ParadiseLostStructureTagsProvider(
+        PackOutput output,
+        CompletableFuture<HolderLookup.Provider> lookupProvider,
+        @Nullable ExistingFileHelper existingFileHelper
+    ) {
         super(output, Registries.STRUCTURE, lookupProvider, ModConstants.MOD_ID, existingFileHelper);
     }
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-        this.tag(ParadiseLostStructureTags.VAULT).addOptional(ParadiseLostStructures.VAULT.location());
-        this.tag(ParadiseLostStructureTags.PALACE).addOptional(ParadiseLostStructures.PALACE.location());
+        tag(ParadiseLostStructureTags.VAULT).addOptional(ParadiseLostStructures.VAULT.location());
+        tag(ParadiseLostStructureTags.PALACE).addOptional(ParadiseLostStructures.PALACE.location());
     }
 }

@@ -24,8 +24,15 @@ public abstract class ModelLoaderMixin {
     @Shadow
     protected abstract void loadSpecialItemModelAndDependencies(ModelResourceLocation id);
 
-    @Inject(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/resources/model/ModelBakery;loadSpecialItemModelAndDependencies(Lnet/minecraft/client/resources/model/ModelResourceLocation;)V", ordinal = 0))
+    @Inject(
+        method = "<init>",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/client/resources/model/ModelBakery;loadSpecialItemModelAndDependencies(Lnet/minecraft/client/resources/model/ModelResourceLocation;)V",
+            ordinal = 0
+        )
+    )
     public void init(BlockColors blockColors, ProfilerFiller profiler, Map jsonUnbakedModels, Map blockStates, CallbackInfo ci) {
-        this.loadSpecialItemModelAndDependencies(OLVITE_SPYGLASS_IN_HAND);
+        loadSpecialItemModelAndDependencies(OLVITE_SPYGLASS_IN_HAND);
     }
 }

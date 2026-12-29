@@ -11,6 +11,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
+
 import java.util.UUID;
 
 public class BloodstoneCapturedData {
@@ -18,8 +19,7 @@ public class BloodstoneCapturedData {
     public ParadiseLostDataComponentTypes.MoaGeneComponent moaGeneComponent;
     public ParadiseLostDataComponentTypes.BloodstoneComponent bloodstoneComponent;
 
-    public BloodstoneCapturedData() {
-    }
+    public BloodstoneCapturedData() {}
 
     public static BloodstoneCapturedData fromComponents(ItemStack bs) {
         BloodstoneCapturedData bloodstoneCapturedData = new BloodstoneCapturedData();
@@ -40,30 +40,30 @@ public class BloodstoneCapturedData {
             bloodstoneCapturedData.isMoa = true;
             bloodstoneCapturedData.moaGeneComponent = new ParadiseLostDataComponentTypes.MoaGeneComponent(
 
-                    moa.getGenes().getRaceId(),
-                    moa.getGenes().getAffinity().getTranslationKey(),
-                    moa.isBaby(),
-                    moa.getGenes().getHunger(),
-                    moa.getOwner() == null ? UUID.fromString("00000000-0000-0000-0000-000000000000") : moa.getOwner().getUUID(),
+                moa.getGenes().getRaceId(),
+                moa.getGenes().getAffinity().getTranslationKey(),
+                moa.isBaby(),
+                moa.getGenes().getHunger(),
+                moa.getOwner() == null ? UUID.fromString("00000000-0000-0000-0000-000000000000") : moa.getOwner().getUUID(),
 
-                    new ParadiseLostDataComponentTypes.MoaAttributeComponent(
-                            moa.getGenes().getAttribute(MoaAttributes.GROUND_SPEED),
-                            moa.getGenes().getAttribute(MoaAttributes.GLIDING_SPEED),
-                            moa.getGenes().getAttribute(MoaAttributes.GLIDING_DECAY),
-                            moa.getGenes().getAttribute(MoaAttributes.JUMPING_STRENGTH),
-                            moa.getGenes().getAttribute(MoaAttributes.DROP_MULTIPLIER),
-                            moa.getGenes().getAttribute(MoaAttributes.MAX_HEALTH)
-                    )
+                new ParadiseLostDataComponentTypes.MoaAttributeComponent(
+                    moa.getGenes().getAttribute(MoaAttributes.GROUND_SPEED),
+                    moa.getGenes().getAttribute(MoaAttributes.GLIDING_SPEED),
+                    moa.getGenes().getAttribute(MoaAttributes.GLIDING_DECAY),
+                    moa.getGenes().getAttribute(MoaAttributes.JUMPING_STRENGTH),
+                    moa.getGenes().getAttribute(MoaAttributes.DROP_MULTIPLIER),
+                    moa.getGenes().getAttribute(MoaAttributes.MAX_HEALTH)
+                )
             );
         }
 
         bloodstoneCapturedData.bloodstoneComponent = new ParadiseLostDataComponentTypes.BloodstoneComponent(
-                entity.getUUID(),
-                entity.getName(),
-                String.format("%.1f", entity.getHealth()) + "/" + String.format("%.1f", entity.getMaxHealth()),
-                "" + entity.getArmorValue(),
-                "" + Mth.floor(entity.getAttributeValue(Attributes.ARMOR_TOUGHNESS)),
-                owner
+            entity.getUUID(),
+            entity.getName(),
+            String.format("%.1f", entity.getHealth()) + "/" + String.format("%.1f", entity.getMaxHealth()),
+            "" + entity.getArmorValue(),
+            "" + Mth.floor(entity.getAttributeValue(Attributes.ARMOR_TOUGHNESS)),
+            owner
         );
 
         return bloodstoneCapturedData;

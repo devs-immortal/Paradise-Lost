@@ -18,7 +18,7 @@ public class ParadiseLostMultiSaplingBlock extends SaplingBlock {
 
     public ParadiseLostMultiSaplingBlock(TreeGrower generator, Properties settings, List<Pair<Block, TreeGrower>> alts) {
         super(generator, settings);
-        this.altGenerators = alts;
+        altGenerators = alts;
     }
 
     @Override
@@ -39,7 +39,7 @@ public class ParadiseLostMultiSaplingBlock extends SaplingBlock {
                 }
             }
             if (!genned) {
-                this.treeGrower.growTree(world, world.getChunkSource().getGenerator(), pos, state, random);
+                treeGrower.growTree(world, world.getChunkSource().getGenerator(), pos, state, random);
             }
         }
     }

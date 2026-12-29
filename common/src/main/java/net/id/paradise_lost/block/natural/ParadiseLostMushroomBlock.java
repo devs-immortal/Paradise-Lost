@@ -35,7 +35,7 @@ public class ParadiseLostMushroomBlock extends MushroomBlock {
         if (blockState.is(BlockTags.MUSHROOM_GROW_BLOCK)) {
             return true;
         } else {
-            return world.getRawBrightness(pos, 0) < 13 && this.mayPlaceOn(blockState, world, blockPos);
+            return world.getRawBrightness(pos, 0) < 13 && mayPlaceOn(blockState, world, blockPos);
         }
     }
 
@@ -50,8 +50,8 @@ public class ParadiseLostMushroomBlock extends MushroomBlock {
     }
 
     public enum HangType {
-        FLOOR,
-        ROOF,
-        WALL
+            FLOOR,
+            ROOF,
+            WALL
     }
 }

@@ -2,8 +2,8 @@ package net.id.paradise_lost.api;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.id.paradise_lost.entity.passive.moa.MoaGenes;
 import net.id.paradise_lost.entity.passive.moa.MoaAttributes;
+import net.id.paradise_lost.entity.passive.moa.MoaGenes;
 import net.id.paradise_lost.registry.MoaBreedingRegistry;
 import net.id.paradise_lost.registry.MoaRaceRegistry;
 import net.id.paradise_lost.registry.MoaSpawnRegistry;
@@ -61,51 +61,60 @@ public class MoaAPI {
         return getMoaRaceIdFromBreeding(new MoaBreedingContext(parentA, parentB, world, pos));
     }
 
-    public record MoaBreedingContext(MoaGenes parentA, MoaGenes parentB, Level world, BlockPos pos) {
-    }
+    public record MoaBreedingContext(MoaGenes parentA, MoaGenes parentB, Level world, BlockPos pos) {}
 
     public record AttributeWeighting(float base, float variance) {
-        public static final Codec<AttributeWeighting> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+        public static final Codec<AttributeWeighting> CODEC = RecordCodecBuilder.create(
+            instance -> instance.group(
                 Codec.FLOAT.fieldOf("base").forGetter(AttributeWeighting::base),
                 Codec.FLOAT.fieldOf("variance").forGetter(AttributeWeighting::variance)
-        ).apply(instance, AttributeWeighting::new));
+            ).apply(instance, AttributeWeighting::new)
+        );
     }
 
     /**
      * Datapack-defined spawn-stat curve. Addons can register new profiles and point races at them.
      */
     public record SpawnStatWeighting(
-            AttributeWeighting groundSpeed,
-            AttributeWeighting glidingSpeed,
-            AttributeWeighting glidingDecay,
-            AttributeWeighting jumpingStrength,
-            AttributeWeighting maxHealth,
-            AttributeWeighting dropMultiplier
+        AttributeWeighting groundSpeed,
+        AttributeWeighting glidingSpeed,
+        AttributeWeighting glidingDecay,
+        AttributeWeighting jumpingStrength,
+        AttributeWeighting maxHealth,
+        AttributeWeighting dropMultiplier
     ) {
-        public static final Codec<SpawnStatWeighting> DIRECT_CODEC = RecordCodecBuilder.create(instance -> instance.group(
+        public static final Codec<SpawnStatWeighting> DIRECT_CODEC = RecordCodecBuilder.create(
+            instance -> instance.group(
                 AttributeWeighting.CODEC.fieldOf("ground_speed").forGetter(SpawnStatWeighting::groundSpeed),
                 AttributeWeighting.CODEC.fieldOf("gliding_speed").forGetter(SpawnStatWeighting::glidingSpeed),
                 AttributeWeighting.CODEC.fieldOf("gliding_decay").forGetter(SpawnStatWeighting::glidingDecay),
                 AttributeWeighting.CODEC.fieldOf("jumping_strength").forGetter(SpawnStatWeighting::jumpingStrength),
                 AttributeWeighting.CODEC.fieldOf("max_health").forGetter(SpawnStatWeighting::maxHealth),
                 AttributeWeighting.CODEC.fieldOf("drop_multiplier").forGetter(SpawnStatWeighting::dropMultiplier)
-        ).apply(instance, SpawnStatWeighting::new));
+            ).apply(instance, SpawnStatWeighting::new)
+        );
 
         public static SpawnStatWeighting of(
-                float groundSpeedBase, float groundSpeedVariance,
-                float glidingSpeedBase, float glidingSpeedVariance,
-                float glidingDecayBase, float glidingDecayVariance,
-                float jumpingStrengthBase, float jumpingStrengthVariance,
-                float maxHealthBase, float maxHealthVariance,
-                float dropMultiplierBase, float dropMultiplierVariance
+            float groundSpeedBase,
+            float groundSpeedVariance,
+            float glidingSpeedBase,
+            float glidingSpeedVariance,
+            float glidingDecayBase,
+            float glidingDecayVariance,
+            float jumpingStrengthBase,
+            float jumpingStrengthVariance,
+            float maxHealthBase,
+            float maxHealthVariance,
+            float dropMultiplierBase,
+            float dropMultiplierVariance
         ) {
             return new SpawnStatWeighting(
-                    new AttributeWeighting(groundSpeedBase, groundSpeedVariance),
-                    new AttributeWeighting(glidingSpeedBase, glidingSpeedVariance),
-                    new AttributeWeighting(glidingDecayBase, glidingDecayVariance),
-                    new AttributeWeighting(jumpingStrengthBase, jumpingStrengthVariance),
-                    new AttributeWeighting(maxHealthBase, maxHealthVariance),
-                    new AttributeWeighting(dropMultiplierBase, dropMultiplierVariance)
+                new AttributeWeighting(groundSpeedBase, groundSpeedVariance),
+                new AttributeWeighting(glidingSpeedBase, glidingSpeedVariance),
+                new AttributeWeighting(glidingDecayBase, glidingDecayVariance),
+                new AttributeWeighting(jumpingStrengthBase, jumpingStrengthVariance),
+                new AttributeWeighting(maxHealthBase, maxHealthVariance),
+                new AttributeWeighting(dropMultiplierBase, dropMultiplierVariance)
             );
         }
 
@@ -135,24 +144,26 @@ public class MoaAPI {
      * unless {@code texture} is set explicitly — addons can ship races under their own namespace.
      */
     public record MoaRace(
-            MoaAttributes defaultAffinity,
-            Holder<SpawnStatWeighting> statWeighting,
-            boolean glowing,
-            boolean legendary,
-            ParticleType<?> particles,
-            Optional<ResourceLocation> texture
+        MoaAttributes defaultAffinity,
+        Holder<SpawnStatWeighting> statWeighting,
+        boolean glowing,
+        boolean legendary,
+        ParticleType<?> particles,
+        Optional<ResourceLocation> texture
     ) {
-        public static final Codec<MoaRace> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+        public static final Codec<MoaRace> CODEC = RecordCodecBuilder.create(
+            instance -> instance.group(
                 MoaAttributes.CODEC.fieldOf("default_affinity").forGetter(MoaRace::defaultAffinity),
                 RegistryFileCodec.create(
-                        MoaSpawnStatWeightingRegistry.REGISTRY.key(),
-                        SpawnStatWeighting.DIRECT_CODEC
+                    MoaSpawnStatWeightingRegistry.REGISTRY.key(),
+                    SpawnStatWeighting.DIRECT_CODEC
                 ).fieldOf("stat_weighting").forGetter(MoaRace::statWeighting),
                 Codec.BOOL.optionalFieldOf("glowing", false).forGetter(MoaRace::glowing),
                 Codec.BOOL.optionalFieldOf("legendary", false).forGetter(MoaRace::legendary),
                 BuiltInRegistries.PARTICLE_TYPE.byNameCodec().optionalFieldOf("particles", ParticleTypes.ENCHANT).forGetter(MoaRace::particles),
                 ResourceLocation.CODEC.optionalFieldOf("texture").forGetter(MoaRace::texture)
-        ).apply(instance, MoaRace::new));
+            ).apply(instance, MoaRace::new)
+        );
 
         public MoaRace(MoaAttributes defaultAffinity, Holder<SpawnStatWeighting> statWeighting) {
             this(defaultAffinity, statWeighting, false, false, ParticleTypes.ENCHANT, Optional.empty());
@@ -171,8 +182,12 @@ public class MoaAPI {
          * Default: {@code namespace:textures/entity/moa/path.png}
          */
         public ResourceLocation textureFor(ResourceLocation raceId) {
-            return texture.orElseGet(() -> ResourceLocation.fromNamespaceAndPath(
-                    raceId.getNamespace(), "textures/entity/moa/" + raceId.getPath() + ".png"));
+            return texture.orElseGet(
+                () -> ResourceLocation.fromNamespaceAndPath(
+                    raceId.getNamespace(),
+                    "textures/entity/moa/" + raceId.getPath() + ".png"
+                )
+            );
         }
 
         public String translationKey(ResourceLocation raceId) {

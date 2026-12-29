@@ -9,7 +9,6 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import org.spongepowered.asm.mixin.Mixin;
 
-
 @Mixin(FloatyBootsItem.class)
 public abstract class FloatyBootsItemMixin extends ArmorItem {
     protected FloatyBootsItemMixin(Holder<ArmorMaterial> material, Type type, Properties properties) {
@@ -18,7 +17,8 @@ public abstract class FloatyBootsItemMixin extends ArmorItem {
 
     @Override
     public boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
-        if (enchantment.is(Enchantments.FEATHER_FALLING)) return false;
+        if (enchantment.is(Enchantments.FEATHER_FALLING))
+            return false;
         return super.supportsEnchantment(stack, enchantment);
     }
 }

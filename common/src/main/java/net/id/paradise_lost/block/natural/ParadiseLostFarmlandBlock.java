@@ -24,7 +24,7 @@ public class ParadiseLostFarmlandBlock extends FarmBlock {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
-        return !this.defaultBlockState().canSurvive(ctx.getLevel(), ctx.getClickedPos())
+        return !defaultBlockState().canSurvive(ctx.getLevel(), ctx.getClickedPos())
                 ? DIRT.get().defaultBlockState()
                 : super.getStateForPlacement(ctx);
     }

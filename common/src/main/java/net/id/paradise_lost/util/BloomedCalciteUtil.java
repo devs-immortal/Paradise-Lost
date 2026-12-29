@@ -16,7 +16,8 @@ import static net.id.paradise_lost.world.ParadiseLostGameRules.BLOOMED_CALCITE_T
 public class BloomedCalciteUtil {
 
     public static void applyHealing(Entity applier, Level world, BlockPos blockPos, RandomSource random, ItemStack itemStack) {
-        if (!world.getGameRules().getBoolean(BLOOMED_CALCITE_TRANSFORMATION)) return;
+        if (!world.getGameRules().getBoolean(BLOOMED_CALCITE_TRANSFORMATION))
+            return;
         if (applier instanceof ServerPlayer) {
             CriteriaTriggers.ITEM_USED_ON_BLOCK.trigger((ServerPlayer) applier, blockPos, itemStack);
         }
@@ -27,7 +28,15 @@ public class BloomedCalciteUtil {
             double xOffset = random.nextDouble();
             double yOffset = random.nextDouble();
             double zOffset = random.nextDouble();
-            world.addParticle(ColorParticleOption.create(ParticleTypes.ENTITY_EFFECT, 0.97F, 0.15F, 0.14F), blockPos.getX() + xOffset, blockPos.getY() + yOffset, blockPos.getZ() + zOffset, 0, 0, 0);
+            world.addParticle(
+                ColorParticleOption.create(ParticleTypes.ENTITY_EFFECT, 0.97F, 0.15F, 0.14F),
+                blockPos.getX() + xOffset,
+                blockPos.getY() + yOffset,
+                blockPos.getZ() + zOffset,
+                0,
+                0,
+                0
+            );
         }
     }
 

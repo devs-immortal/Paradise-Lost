@@ -10,8 +10,7 @@ import net.minecraft.world.level.Level;
 public final class ParadiseLostEnchantmentHelper {
     private static final float EXTRA_SOUL_CHANCE_PER_LEVEL = 0.30F;
 
-    private ParadiseLostEnchantmentHelper() {
-    }
+    private ParadiseLostEnchantmentHelper() {}
 
     public static int getRendingLevel(ItemStack stack, Level level) {
         return level.registryAccess()

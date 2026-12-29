@@ -18,21 +18,23 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(Mob.class)
 public abstract class MobMixin extends LivingEntity {
 
-
     protected MobMixin(EntityType<? extends LivingEntity> entityType, Level level) {
         super(entityType, level);
     }
 
     @WrapOperation(
-            method = "interact(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResult;",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lnet/minecraft/world/entity/Mob;mobInteract(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResult;"
-            )
+        method = "interact(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResult;",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/world/entity/Mob;mobInteract(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResult;"
+        )
     )
     private InteractionResult paradiselost$wrapMobInteract(
-            Mob instance, Player player, InteractionHand hand,
-            Operation<InteractionResult> original) {
+        Mob instance,
+        Player player,
+        InteractionHand hand,
+        Operation<InteractionResult> original
+    ) {
 
         ItemStack stack = player.getItemInHand(hand);
 

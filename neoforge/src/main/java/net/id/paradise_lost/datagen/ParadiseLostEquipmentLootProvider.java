@@ -32,72 +32,142 @@ public class ParadiseLostEquipmentLootProvider implements LootTableSubProvider {
     public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
         HolderLookup.RegistryLookup<Enchantment> enchantments = registries.lookupOrThrow(Registries.ENCHANTMENT);
 
-        output.accept(ParadiseLostLootTables.BIRDCAGE_ENVOY, LootTable.lootTable()
-                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).setBonusRolls(ConstantValue.exactly(0))
-                        .add(NestedLootTable.inlineLootTable(LootTable.lootTable()
-                                        .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).setBonusRolls(ConstantValue.exactly(0))
-                                                .when(LootItemRandomChanceCondition.randomChance(0.5F))
-                                                .add(LootItem.lootTableItem(ItemRegistry.OLVITE_HELMET.get())))
-                                        .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).setBonusRolls(ConstantValue.exactly(0))
-                                                .when(LootItemRandomChanceCondition.randomChance(0.5F))
-                                                .add(LootItem.lootTableItem(ItemRegistry.OLVITE_CHESTPLATE.get())))
-                                        .build()).setWeight(4))
-                        .add(NestedLootTable.inlineLootTable(LootTable.lootTable()
-                                        .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).setBonusRolls(ConstantValue.exactly(0))
-                                                .when(LootItemRandomChanceCondition.randomChance(0.5F))
-                                                .add(LootItem.lootTableItem(ItemRegistry.OLVITE_HELMET.get())))
-                                        .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).setBonusRolls(ConstantValue.exactly(0))
-                                                .when(LootItemRandomChanceCondition.randomChance(0.5F))
-                                                .add(LootItem.lootTableItem(ItemRegistry.OLVITE_CHESTPLATE.get())))
-                                        .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).setBonusRolls(ConstantValue.exactly(0))
-                                                .when(LootItemRandomChanceCondition.randomChance(0.5F))
-                                                .add(LootItem.lootTableItem(ItemRegistry.OLVITE_LEGGINGS.get())))
-                                        .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).setBonusRolls(ConstantValue.exactly(0))
-                                                .when(LootItemRandomChanceCondition.randomChance(0.5F))
-                                                .add(LootItem.lootTableItem(ItemRegistry.OLVITE_BOOTS.get())))
-                                        .build()).setWeight(1)))
-                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).setBonusRolls(ConstantValue.exactly(0))
-                        .add(item(ItemRegistry.OLVITE_SWORD.get(), 4))
-                        .add(LootItem.lootTableItem(ItemRegistry.OLVITE_SWORD.get())
-                                .apply(new SetEnchantmentsFunction.Builder(false)
-                                        .withEnchantment(enchantments.getOrThrow(Enchantments.SHARPNESS), ConstantValue.exactly(1.0F))))
-                        .add(LootItem.lootTableItem(ItemRegistry.OLVITE_AXE.get())
-                                .apply(new SetEnchantmentsFunction.Builder(false)
-                                        .withEnchantment(enchantments.getOrThrow(Enchantments.KNOCKBACK), ConstantValue.exactly(1.0F))))
-                        .add(LootItem.lootTableItem(ItemRegistry.OLVITE_AXE.get())))
-                .setRandomSequence(ModConstants.locate("equipment/birdcage_envoy")));
+        output.accept(
+            ParadiseLostLootTables.BIRDCAGE_ENVOY,
+            LootTable.lootTable()
+                    .withPool(
+                        LootPool.lootPool().setRolls(ConstantValue.exactly(1)).setBonusRolls(ConstantValue.exactly(0))
+                                .add(
+                                    NestedLootTable.inlineLootTable(
+                                        LootTable.lootTable()
+                                                .withPool(
+                                                    LootPool.lootPool().setRolls(ConstantValue.exactly(1)).setBonusRolls(ConstantValue.exactly(0))
+                                                            .when(LootItemRandomChanceCondition.randomChance(0.5F))
+                                                            .add(LootItem.lootTableItem(ItemRegistry.OLVITE_HELMET.get()))
+                                                )
+                                                .withPool(
+                                                    LootPool.lootPool().setRolls(ConstantValue.exactly(1)).setBonusRolls(ConstantValue.exactly(0))
+                                                            .when(LootItemRandomChanceCondition.randomChance(0.5F))
+                                                            .add(LootItem.lootTableItem(ItemRegistry.OLVITE_CHESTPLATE.get()))
+                                                )
+                                                .build()
+                                    ).setWeight(4)
+                                )
+                                .add(
+                                    NestedLootTable.inlineLootTable(
+                                        LootTable.lootTable()
+                                                .withPool(
+                                                    LootPool.lootPool().setRolls(ConstantValue.exactly(1)).setBonusRolls(ConstantValue.exactly(0))
+                                                            .when(LootItemRandomChanceCondition.randomChance(0.5F))
+                                                            .add(LootItem.lootTableItem(ItemRegistry.OLVITE_HELMET.get()))
+                                                )
+                                                .withPool(
+                                                    LootPool.lootPool().setRolls(ConstantValue.exactly(1)).setBonusRolls(ConstantValue.exactly(0))
+                                                            .when(LootItemRandomChanceCondition.randomChance(0.5F))
+                                                            .add(LootItem.lootTableItem(ItemRegistry.OLVITE_CHESTPLATE.get()))
+                                                )
+                                                .withPool(
+                                                    LootPool.lootPool().setRolls(ConstantValue.exactly(1)).setBonusRolls(ConstantValue.exactly(0))
+                                                            .when(LootItemRandomChanceCondition.randomChance(0.5F))
+                                                            .add(LootItem.lootTableItem(ItemRegistry.OLVITE_LEGGINGS.get()))
+                                                )
+                                                .withPool(
+                                                    LootPool.lootPool().setRolls(ConstantValue.exactly(1)).setBonusRolls(ConstantValue.exactly(0))
+                                                            .when(LootItemRandomChanceCondition.randomChance(0.5F))
+                                                            .add(LootItem.lootTableItem(ItemRegistry.OLVITE_BOOTS.get()))
+                                                )
+                                                .build()
+                                    ).setWeight(1)
+                                )
+                    )
+                    .withPool(
+                        LootPool.lootPool().setRolls(ConstantValue.exactly(1)).setBonusRolls(ConstantValue.exactly(0))
+                                .add(item(ItemRegistry.OLVITE_SWORD.get(), 4))
+                                .add(
+                                    LootItem.lootTableItem(ItemRegistry.OLVITE_SWORD.get())
+                                            .apply(
+                                                new SetEnchantmentsFunction.Builder(false)
+                                                        .withEnchantment(enchantments.getOrThrow(Enchantments.SHARPNESS), ConstantValue.exactly(1.0F))
+                                            )
+                                )
+                                .add(
+                                    LootItem.lootTableItem(ItemRegistry.OLVITE_AXE.get())
+                                            .apply(
+                                                new SetEnchantmentsFunction.Builder(false)
+                                                        .withEnchantment(enchantments.getOrThrow(Enchantments.KNOCKBACK), ConstantValue.exactly(1.0F))
+                                            )
+                                )
+                                .add(LootItem.lootTableItem(ItemRegistry.OLVITE_AXE.get()))
+                    )
+                    .setRandomSequence(ModConstants.locate("equipment/birdcage_envoy"))
+        );
 
-        output.accept(ParadiseLostLootTables.BIRDCAGE_ENVOY_OMINOUS, LootTable.lootTable()
-                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).setBonusRolls(ConstantValue.exactly(0))
-                        .add(NestedLootTable.inlineLootTable(LootTable.lootTable()
-                                        .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).setBonusRolls(ConstantValue.exactly(0))
-                                                .when(LootItemRandomChanceCondition.randomChance(0.5F))
-                                                .add(LootItem.lootTableItem(ItemRegistry.OLVITE_HELMET.get())))
-                                        .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).setBonusRolls(ConstantValue.exactly(0))
-                                                .add(LootItem.lootTableItem(ItemRegistry.OLVITE_CHESTPLATE.get())))
-                                        .build()).setWeight(4))
-                        .add(NestedLootTable.inlineLootTable(LootTable.lootTable()
-                                        .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).setBonusRolls(ConstantValue.exactly(0))
-                                                .when(LootItemRandomChanceCondition.randomChance(0.5F))
-                                                .add(LootItem.lootTableItem(ItemRegistry.OLVITE_HELMET.get())))
-                                        .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).setBonusRolls(ConstantValue.exactly(0))
-                                                .add(LootItem.lootTableItem(ItemRegistry.OLVITE_CHESTPLATE.get())))
-                                        .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).setBonusRolls(ConstantValue.exactly(0))
-                                                .add(LootItem.lootTableItem(ItemRegistry.OLVITE_LEGGINGS.get())))
-                                        .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).setBonusRolls(ConstantValue.exactly(0))
-                                                .add(LootItem.lootTableItem(ItemRegistry.OLVITE_BOOTS.get())))
-                                        .build()).setWeight(1)))
-                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).setBonusRolls(ConstantValue.exactly(0))
-                        .add(item(ItemRegistry.OLVITE_SWORD.get(), 2))
-                        .add(LootItem.lootTableItem(ItemRegistry.OLVITE_SWORD.get())
-                                .apply(new SetEnchantmentsFunction.Builder(false)
-                                        .withEnchantment(enchantments.getOrThrow(Enchantments.SHARPNESS), ConstantValue.exactly(4.0F))))
-                        .add(LootItem.lootTableItem(ItemRegistry.OLVITE_AXE.get())
-                                .apply(new SetEnchantmentsFunction.Builder(false)
-                                        .withEnchantment(enchantments.getOrThrow(Enchantments.KNOCKBACK), ConstantValue.exactly(1.0F))
-                                        .withEnchantment(enchantments.getOrThrow(Enchantments.SHARPNESS), ConstantValue.exactly(2.0F))))
-                        .add(LootItem.lootTableItem(ItemRegistry.OLVITE_AXE.get())))
-                .setRandomSequence(ModConstants.locate("equipment/birdcage_envoy_ominous")));
+        output.accept(
+            ParadiseLostLootTables.BIRDCAGE_ENVOY_OMINOUS,
+            LootTable.lootTable()
+                    .withPool(
+                        LootPool.lootPool().setRolls(ConstantValue.exactly(1)).setBonusRolls(ConstantValue.exactly(0))
+                                .add(
+                                    NestedLootTable.inlineLootTable(
+                                        LootTable.lootTable()
+                                                .withPool(
+                                                    LootPool.lootPool().setRolls(ConstantValue.exactly(1)).setBonusRolls(ConstantValue.exactly(0))
+                                                            .when(LootItemRandomChanceCondition.randomChance(0.5F))
+                                                            .add(LootItem.lootTableItem(ItemRegistry.OLVITE_HELMET.get()))
+                                                )
+                                                .withPool(
+                                                    LootPool.lootPool().setRolls(ConstantValue.exactly(1)).setBonusRolls(ConstantValue.exactly(0))
+                                                            .add(LootItem.lootTableItem(ItemRegistry.OLVITE_CHESTPLATE.get()))
+                                                )
+                                                .build()
+                                    ).setWeight(4)
+                                )
+                                .add(
+                                    NestedLootTable.inlineLootTable(
+                                        LootTable.lootTable()
+                                                .withPool(
+                                                    LootPool.lootPool().setRolls(ConstantValue.exactly(1)).setBonusRolls(ConstantValue.exactly(0))
+                                                            .when(LootItemRandomChanceCondition.randomChance(0.5F))
+                                                            .add(LootItem.lootTableItem(ItemRegistry.OLVITE_HELMET.get()))
+                                                )
+                                                .withPool(
+                                                    LootPool.lootPool().setRolls(ConstantValue.exactly(1)).setBonusRolls(ConstantValue.exactly(0))
+                                                            .add(LootItem.lootTableItem(ItemRegistry.OLVITE_CHESTPLATE.get()))
+                                                )
+                                                .withPool(
+                                                    LootPool.lootPool().setRolls(ConstantValue.exactly(1)).setBonusRolls(ConstantValue.exactly(0))
+                                                            .add(LootItem.lootTableItem(ItemRegistry.OLVITE_LEGGINGS.get()))
+                                                )
+                                                .withPool(
+                                                    LootPool.lootPool().setRolls(ConstantValue.exactly(1)).setBonusRolls(ConstantValue.exactly(0))
+                                                            .add(LootItem.lootTableItem(ItemRegistry.OLVITE_BOOTS.get()))
+                                                )
+                                                .build()
+                                    ).setWeight(1)
+                                )
+                    )
+                    .withPool(
+                        LootPool.lootPool().setRolls(ConstantValue.exactly(1)).setBonusRolls(ConstantValue.exactly(0))
+                                .add(item(ItemRegistry.OLVITE_SWORD.get(), 2))
+                                .add(
+                                    LootItem.lootTableItem(ItemRegistry.OLVITE_SWORD.get())
+                                            .apply(
+                                                new SetEnchantmentsFunction.Builder(false)
+                                                        .withEnchantment(enchantments.getOrThrow(Enchantments.SHARPNESS), ConstantValue.exactly(4.0F))
+                                            )
+                                )
+                                .add(
+                                    LootItem.lootTableItem(ItemRegistry.OLVITE_AXE.get())
+                                            .apply(
+                                                new SetEnchantmentsFunction.Builder(false)
+                                                        .withEnchantment(enchantments.getOrThrow(Enchantments.KNOCKBACK), ConstantValue.exactly(1.0F))
+                                                        .withEnchantment(enchantments.getOrThrow(Enchantments.SHARPNESS), ConstantValue.exactly(2.0F))
+                                            )
+                                )
+                                .add(LootItem.lootTableItem(ItemRegistry.OLVITE_AXE.get()))
+                    )
+                    .setRandomSequence(ModConstants.locate("equipment/birdcage_envoy_ominous"))
+        );
     }
 
     private static LootPoolSingletonContainer.Builder<?> item(ItemLike item, int weight) {

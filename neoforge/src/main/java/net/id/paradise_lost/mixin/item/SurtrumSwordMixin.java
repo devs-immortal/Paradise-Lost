@@ -17,7 +17,8 @@ public abstract class SurtrumSwordMixin extends SwordItem {
 
     @Override
     public boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
-        if (enchantment.is(Enchantments.FIRE_ASPECT)) return false;
+        if (enchantment.is(Enchantments.FIRE_ASPECT))
+            return false;
         return super.supportsEnchantment(stack, enchantment);
     }
 }

@@ -1,8 +1,8 @@
 package net.id.paradise_lost.entity.projectile;
 
-import net.id.paradise_lost.util.ParadiseLostEvents;
 import net.id.paradise_lost.registry.EntityRegistry;
 import net.id.paradise_lost.registry.ItemRegistry;
+import net.id.paradise_lost.util.ParadiseLostEvents;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityEvent;
 import net.minecraft.world.entity.EntityType;
@@ -26,30 +26,30 @@ public class ThrownNitraEntity extends ThrowableItemProjectile {
 
     protected void onHit(HitResult hitResult) {
         super.onHit(hitResult);
-        if (!this.level().isClientSide) {
-            this.doDamage();
-            this.level().broadcastEntityEvent(this, (byte) 3);
-            this.discard();
+        if (!level().isClientSide) {
+            doDamage();
+            level().broadcastEntityEvent(this, (byte) 3);
+            discard();
         }
     }
 
     public void handleEntityEvent(byte status) {
         if (status == EntityEvent.DEATH) {
-            this.level().levelEvent(ParadiseLostEvents.NITRA_EXPLODE, this.blockPosition(), 0);
+            level().levelEvent(ParadiseLostEvents.NITRA_EXPLODE, blockPosition(), 0);
         }
 
     }
 
     private void doDamage() {
-        var hit = this.level().getEntities(this, new AABB(this.getX() - 1.5, this.getY() - 1.5, this.getZ() - 1.5, this.getX() + 1.5, this.getY() + 1.5, this.getZ() + 1.5));
+        var hit = level().getEntities(this, new AABB(getX() - 1.5, getY() - 1.5, getZ() - 1.5, getX() + 1.5, getY() + 1.5, getZ() + 1.5));
         for (Entity e : hit) {
             if (e.getType() == EntityType.TNT) {
                 continue;
             }
-            Vec3 diff = this.position().subtract(e.position()).reverse().normalize();
+            Vec3 diff = position().subtract(e.position()).reverse().normalize();
             e.push(diff.x, diff.y, diff.z);
             e.hurtMarked = true;
-            e.hurt(this.level().damageSources().explosion(this, this.getOwner()), 4);
+            e.hurt(level().damageSources().explosion(this, getOwner()), 4);
         }
     }
 

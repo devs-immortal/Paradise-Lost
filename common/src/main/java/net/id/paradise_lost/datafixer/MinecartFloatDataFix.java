@@ -7,8 +7,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.world.entity.vehicle.AbstractMinecart;
 
 public final class MinecartFloatDataFix {
-    private MinecartFloatDataFix() {
-    }
+    private MinecartFloatDataFix() {}
 
     public static boolean migrateCardinal(AbstractMinecart cart, CompoundTag entityTag) {
         CompoundTag legacy = LegacyCardinalComponents.get(entityTag, LegacyCardinalComponents.MINECART_FLOAT);

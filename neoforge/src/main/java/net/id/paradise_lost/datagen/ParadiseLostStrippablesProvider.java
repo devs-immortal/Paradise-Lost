@@ -17,8 +17,7 @@ public class ParadiseLostStrippablesProvider extends DataMapProvider {
     @Override
     protected void gather(HolderLookup.Provider provider) {
         var builder = builder(NeoForgeDataMaps.STRIPPABLES);
-        ParadiseLostDataEntries.strippables().forEach((log, stripped) ->
-                builder.add(log.builtInRegistryHolder(), new Strippable(stripped), false));
+        ParadiseLostDataEntries.strippables().forEach((log, stripped) -> builder.add(log.builtInRegistryHolder(), new Strippable(stripped), false));
     }
 
     @Override

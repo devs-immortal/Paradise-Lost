@@ -1,11 +1,12 @@
 package net.id.paradise_lost.entity.passive.moa;
 
-import java.util.EnumSet;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.util.DefaultRandomPos;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.EnumSet;
 
 public class MoaWanderAroundGoal extends Goal {
     public static final int DEFAULT_CHANCE = 120;
@@ -27,24 +28,24 @@ public class MoaWanderAroundGoal extends Goal {
     }
 
     public MoaWanderAroundGoal(PathfinderMob entity, double speed, int chance, boolean canDespawn) {
-        this.mob = entity;
+        mob = entity;
         this.speed = speed;
         this.chance = chance;
         this.canDespawn = canDespawn;
-        this.setFlags(EnumSet.of(Goal.Flag.MOVE));
+        setFlags(EnumSet.of(Goal.Flag.MOVE));
     }
 
     @Override
     public boolean canUse() {
-        if (this.mob.hasControllingPassenger()) {
+        if (mob.hasControllingPassenger()) {
             return false;
         } else {
-            if (!this.ignoringChance) {
-                if (this.canDespawn && this.mob.getNoActionTime() >= 100) {
+            if (!ignoringChance) {
+                if (canDespawn && mob.getNoActionTime() >= 100) {
                     return false;
                 }
 
-                if (this.mob.getRandom().nextInt(reducedTickDelay(this.chance)) != 0) {
+                if (mob.getRandom().nextInt(reducedTickDelay(chance)) != 0) {
                     return false;
                 }
             }
@@ -53,7 +54,7 @@ public class MoaWanderAroundGoal extends Goal {
             double highestY = Double.NEGATIVE_INFINITY;
 
             for (int i = 0; i < 2; i++) {
-                Vec3 sampleTarget = this.getWanderTarget();
+                Vec3 sampleTarget = getWanderTarget();
                 if (sampleTarget != null && sampleTarget.y > highestY) {
                     highestY = sampleTarget.y;
                     bestTarget = sampleTarget;
@@ -64,10 +65,10 @@ public class MoaWanderAroundGoal extends Goal {
                 return false;
             } else {
 
-                this.targetX = bestTarget.x;
-                this.targetY = bestTarget.y;
-                this.targetZ = bestTarget.z;
-                this.ignoringChance = false;
+                targetX = bestTarget.x;
+                targetY = bestTarget.y;
+                targetZ = bestTarget.z;
+                ignoringChance = false;
                 return true;
             }
         }
@@ -75,27 +76,27 @@ public class MoaWanderAroundGoal extends Goal {
 
     @Nullable
     protected Vec3 getWanderTarget() {
-        return DefaultRandomPos.getPos(this.mob, 9, 8);
+        return DefaultRandomPos.getPos(mob, 9, 8);
     }
 
     @Override
     public boolean canContinueToUse() {
-        return !this.mob.getNavigation().isDone() && !this.mob.hasControllingPassenger();
+        return !mob.getNavigation().isDone() && !mob.hasControllingPassenger();
     }
 
     @Override
     public void start() {
-        this.mob.getNavigation().moveTo(this.targetX, this.targetY, this.targetZ, this.speed);
+        mob.getNavigation().moveTo(targetX, targetY, targetZ, speed);
     }
 
     @Override
     public void stop() {
-        this.mob.getNavigation().stop();
+        mob.getNavigation().stop();
         super.stop();
     }
 
     public void ignoreChanceOnce() {
-        this.ignoringChance = true;
+        ignoringChance = true;
     }
 
     public void setChance(int chance) {

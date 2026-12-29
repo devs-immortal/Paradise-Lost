@@ -1,7 +1,7 @@
 package net.id.paradise_lost.block.blockentity;
 
-import net.id.paradise_lost.registry.BlockRegistry;
 import net.id.paradise_lost.block.mechanical.PalaceDoorBlock;
+import net.id.paradise_lost.registry.BlockRegistry;
 import net.id.paradise_lost.util.ParadiseLostSoundEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -35,25 +35,43 @@ public class PalaceDoorBlockEntity extends BlockEntity {
     }
 
     public void open() {
-        if (this.level != null && !this.level.isClientSide()) {
-            this.level.blockEvent(this.getBlockPos(), this.getBlockState().getBlock(), 1, 1);
+        if (level != null && !level.isClientSide()) {
+            level.blockEvent(getBlockPos(), getBlockState().getBlock(), 1, 1);
         }
     }
 
     @Override
     public boolean triggerEvent(int type, int data) {
-        if (this.level != null && type == 1 && data == 0) {
-            this.doorFullyOpened = true;
-            var openDirection = this.level.getBlockState(this.getBlockPos()).getValue(PalaceDoorBlock.FACING);
+        if (level != null && type == 1 && data == 0) {
+            doorFullyOpened = true;
+            var openDirection = level.getBlockState(getBlockPos()).getValue(PalaceDoorBlock.FACING);
             addFinishOpenParticles(openDirection, openDirection.getClockWise(Direction.Axis.Y));
             addFinishOpenParticles(openDirection, openDirection.getCounterClockWise(Direction.Axis.Y));
             setChanged();
             return true;
-        } else if (this.level != null && type == 1 && data == 1) {
-            this.doorOpened = true;
-            this.doorOpenTime = this.level.getGameTime();
-            this.level.playLocalSound(this.worldPosition.getX(), this.worldPosition.getY() - 2, this.worldPosition.getZ(), ParadiseLostSoundEvents.BLOCK_PALACE_DOOR_OPEN, SoundSource.BLOCKS, 2.0F, 1.0F, true);
-            this.level.playLocalSound(this.worldPosition.getX(), this.worldPosition.getY() - 2, this.worldPosition.getZ(), ParadiseLostSoundEvents.BLOCK_PALACE_DOOR_UNLOCK, SoundSource.BLOCKS, 2.0F, 1.0F, true);
+        } else if (level != null && type == 1 && data == 1) {
+            doorOpened = true;
+            doorOpenTime = level.getGameTime();
+            level.playLocalSound(
+                worldPosition.getX(),
+                worldPosition.getY() - 2,
+                worldPosition.getZ(),
+                ParadiseLostSoundEvents.BLOCK_PALACE_DOOR_OPEN,
+                SoundSource.BLOCKS,
+                2.0F,
+                1.0F,
+                true
+            );
+            level.playLocalSound(
+                worldPosition.getX(),
+                worldPosition.getY() - 2,
+                worldPosition.getZ(),
+                ParadiseLostSoundEvents.BLOCK_PALACE_DOOR_UNLOCK,
+                SoundSource.BLOCKS,
+                2.0F,
+                1.0F,
+                true
+            );
             setChanged();
             return true;
         } else {
@@ -62,14 +80,14 @@ public class PalaceDoorBlockEntity extends BlockEntity {
     }
 
     private void addFinishOpenParticles(Direction openDirection, Direction offset) {
-        var random = this.level.getRandom();
+        var random = level.getRandom();
         var particleEffect = new BlockParticleOption(ParticleTypes.FALLING_DUST, BlockRegistry.FLOESTONE.get().defaultBlockState());
-        var basePos = this.getBlockPos().relative(openDirection);
+        var basePos = getBlockPos().relative(openDirection);
         var x = basePos.getX() + 0.5F + offset.getStepX() * 1.3F;
         var z = basePos.getZ() + 0.5F + offset.getStepZ() * 1.3F;
         for (int i = 0; i < 10; i++) {
             var y = ((random.nextFloat() * 4) - 1F) + basePos.getY();
-            this.level.addParticle(particleEffect, x + randomlyOffset(random, offset.getStepZ()), y, z + randomlyOffset(random, offset.getStepX()), 0.0, -1.0, 0.0);
+            level.addParticle(particleEffect, x + randomlyOffset(random, offset.getStepZ()), y, z + randomlyOffset(random, offset.getStepX()), 0.0, -1.0, 0.0);
         }
     }
 
@@ -79,14 +97,15 @@ public class PalaceDoorBlockEntity extends BlockEntity {
     }
 
     public float getDoorAngle() {
-        if (this.getLevel() == null) return 0;
-        var time = this.getLevel().getGameTime() - this.doorOpenTime;
-        if (this.doorFullyOpened) {
+        if (getLevel() == null)
+            return 0;
+        var time = getLevel().getGameTime() - doorOpenTime;
+        if (doorFullyOpened) {
             return MAX_DOOR_ANGLE;
-        } else if (this.doorOpened) {
+        } else if (doorOpened) {
             var doorAngle = time / DOOR_OPEN_SPEED;
             if (doorAngle > MAX_DOOR_ANGLE) {
-                this.level.blockEvent(this.getBlockPos(), this.getBlockState().getBlock(), 1, 0);
+                level.blockEvent(getBlockPos(), getBlockState().getBlock(), 1, 0);
                 return MAX_DOOR_ANGLE;
             }
             return doorAngle;
@@ -96,36 +115,38 @@ public class PalaceDoorBlockEntity extends BlockEntity {
     }
 
     public float getConstantAngle() {
-        if (this.getLevel() == null) return 0;
-        return this.getLevel().getGameTime() - this.doorOpenTime;
+        if (getLevel() == null)
+            return 0;
+        return getLevel().getGameTime() - doorOpenTime;
     }
 
     public float getRotation() {
-        if (this.getLevel() == null) return 0.0F;
-        return PalaceDoorBlock.getRotation(this.getLevel().getBlockState(this.worldPosition)).toYRot();
+        if (getLevel() == null)
+            return 0.0F;
+        return PalaceDoorBlock.getRotation(getLevel().getBlockState(worldPosition)).toYRot();
     }
 
     public boolean isOpen() {
-        return this.doorOpened;
+        return doorOpened;
     }
 
     @Override
     public void saveAdditional(CompoundTag nbt, HolderLookup.Provider registryLookup) {
         super.saveAdditional(nbt, registryLookup);
-        nbt.putBoolean("doorOpened", this.doorOpened);
+        nbt.putBoolean("doorOpened", doorOpened);
     }
 
     @Override
     public void loadAdditional(CompoundTag nbt, HolderLookup.Provider registryLookup) {
         super.loadAdditional(nbt, registryLookup);
-        this.doorOpened = nbt.getBoolean("doorOpened");
-        this.doorFullyOpened = nbt.getBoolean("doorOpened");
+        doorOpened = nbt.getBoolean("doorOpened");
+        doorFullyOpened = nbt.getBoolean("doorOpened");
     }
 
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registryLookup) {
         CompoundTag nbtCompound = new CompoundTag();
-        this.saveAdditional(nbtCompound, registryLookup);
+        saveAdditional(nbtCompound, registryLookup);
         return nbtCompound;
     }
 

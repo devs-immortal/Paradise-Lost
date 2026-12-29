@@ -26,11 +26,11 @@ public abstract class CowEntityMixin extends Animal {
     @Inject(method = "mobInteract", at = @At("HEAD"), cancellable = true)
     public void interactMob(Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
         ItemStack itemStack = player.getItemInHand(hand);
-        if (itemStack.getItem() == ItemRegistry.AUREL_BUCKET.get() && !this.isBaby()) {
+        if (itemStack.getItem() == ItemRegistry.AUREL_BUCKET.get() && !isBaby()) {
             player.playSound(SoundEvents.COW_MILK, 1.0F, 1.0F);
             ItemStack itemStack2 = ItemUtils.createFilledResult(itemStack, player, ItemRegistry.AUREL_MILK_BUCKET.get().getDefaultInstance());
             player.setItemInHand(hand, itemStack2);
-            cir.setReturnValue(InteractionResult.sidedSuccess(this.level().isClientSide));
+            cir.setReturnValue(InteractionResult.sidedSuccess(level().isClientSide));
         }
     }
 }

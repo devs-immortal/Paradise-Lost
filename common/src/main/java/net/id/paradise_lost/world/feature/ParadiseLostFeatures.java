@@ -24,7 +24,8 @@ public class ParadiseLostFeatures {
 
     public static final ParadiseLostDeltaFeature DELTA_FEATURE = register("delta_feature", new ParadiseLostDeltaFeature(DeltaFeatureConfiguration.CODEC));
     public static final ParadiseLostBoulderFeature BOULDER = register("boulder", new ParadiseLostBoulderFeature(BoulderFeatureConfig.CODEC));
-    public static final VitrouliteSpireFeature VITROULITE_SPIRE_FEATURE = register("vitroulite_spire", new VitrouliteSpireFeature(NoneFeatureConfiguration.CODEC));
+    public static final VitrouliteSpireFeature VITROULITE_SPIRE_FEATURE =
+            register("vitroulite_spire", new VitrouliteSpireFeature(NoneFeatureConfiguration.CODEC));
 
     public static final HoneyNettleFeature HONEY_NETTLE_FEATURE = register("honey_nettle", new HoneyNettleFeature(NoneFeatureConfiguration.CODEC));
 
@@ -32,9 +33,11 @@ public class ParadiseLostFeatures {
     public static final FallenPillarFeature FALLEN_PILLAR_FEATURE = register("fallen_pillar_feature", new FallenPillarFeature(LongFeatureConfig.CODEC));
 
     public static final JaggedOreFeature JAGGED_ORE = register("jagged_ore", new JaggedOreFeature(JaggedOreConfig.CODEC));
-    public static final SurtrumMeteoriteFeature SURTRUM_METEORITE_FEATURE = register("surtrum_meteorite", new SurtrumMeteoriteFeature(NoneFeatureConfiguration.CODEC));
+    public static final SurtrumMeteoriteFeature SURTRUM_METEORITE_FEATURE =
+            register("surtrum_meteorite", new SurtrumMeteoriteFeature(NoneFeatureConfiguration.CODEC));
 
-    public static final HugeBrownSporecapFeature BROWN_SPORECAP_FEATURE = register("huge_brown_sporecap", new HugeBrownSporecapFeature(HugeMushroomFeatureConfiguration.CODEC));
+    public static final HugeBrownSporecapFeature BROWN_SPORECAP_FEATURE =
+            register("huge_brown_sporecap", new HugeBrownSporecapFeature(HugeMushroomFeatureConfiguration.CODEC));
 
     private static <C extends FeatureConfiguration, F extends Feature<C>> F register(String id, F feature) {
         FEATURES.register(id, () -> feature);

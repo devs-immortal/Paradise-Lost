@@ -1,7 +1,5 @@
 package net.id.paradise_lost.util;
 
-import static net.id.paradise_lost.ModConstants.locate;
-
 import net.id.paradise_lost.ModConstants;
 import net.id.paradise_lost.registration.RegistrationProvider;
 import net.minecraft.core.Holder;
@@ -9,6 +7,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.Music;
 import net.minecraft.sounds.SoundEvent;
+
+import static net.id.paradise_lost.ModConstants.locate;
 
 public final class ParadiseLostSoundEvents {
     private static final RegistrationProvider<SoundEvent> SOUND_EVENTS =
@@ -70,8 +70,7 @@ public final class ParadiseLostSoundEvents {
 
     public static final Music PARADISE_MUSIC_SOUND = new Music(Holder.direct(MUSIC_PARADISE_LOST), 6000, 24000, true);
 
-    public static void init() {
-    }
+    public static void init() {}
 
     private static SoundEvent register(String location) {
         ResourceLocation resourceId = locate(location);

@@ -1,8 +1,5 @@
 package net.id.paradise_lost.block.blockentity;
 
-import org.jetbrains.annotations.Nullable;
-
-import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -30,6 +27,9 @@ import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.Optional;
 
 public class CherineCampfireBlockEntity extends BlockEntity implements Clearable {
     private final NonNullList<ItemStack> itemsBeingCooked;
@@ -39,10 +39,10 @@ public class CherineCampfireBlockEntity extends BlockEntity implements Clearable
 
     public CherineCampfireBlockEntity(BlockPos pos, BlockState state) {
         super(ParadiseLostBlockEntityTypes.CHERINE_CAMPFIRE.get(), pos, state);
-        this.itemsBeingCooked = NonNullList.withSize(4, ItemStack.EMPTY);
-        this.cookingTimes = new int[4];
-        this.cookingTotalTimes = new int[4];
-        this.matchGetter = RecipeManager.createCheck(RecipeType.CAMPFIRE_COOKING);
+        itemsBeingCooked = NonNullList.withSize(4, ItemStack.EMPTY);
+        cookingTimes = new int[4];
+        cookingTotalTimes = new int[4];
+        matchGetter = RecipeManager.createCheck(RecipeType.CAMPFIRE_COOKING);
     }
 
     public static void litServerTick(Level world, BlockPos pos, BlockState state, CherineCampfireBlockEntity campfire) {
@@ -117,31 +117,31 @@ public class CherineCampfireBlockEntity extends BlockEntity implements Clearable
     }
 
     public NonNullList<ItemStack> getItemsBeingCooked() {
-        return this.itemsBeingCooked;
+        return itemsBeingCooked;
     }
 
     protected void loadAdditional(CompoundTag nbt, HolderLookup.Provider registryLookup) {
         super.loadAdditional(nbt, registryLookup);
-        this.itemsBeingCooked.clear();
-        ContainerHelper.loadAllItems(nbt, this.itemsBeingCooked, registryLookup);
+        itemsBeingCooked.clear();
+        ContainerHelper.loadAllItems(nbt, itemsBeingCooked, registryLookup);
         int[] is;
         if (nbt.contains("CookingTimes", 11)) {
             is = nbt.getIntArray("CookingTimes");
-            System.arraycopy(is, 0, this.cookingTimes, 0, Math.min(this.cookingTotalTimes.length, is.length));
+            System.arraycopy(is, 0, cookingTimes, 0, Math.min(cookingTotalTimes.length, is.length));
         }
 
         if (nbt.contains("CookingTotalTimes", 11)) {
             is = nbt.getIntArray("CookingTotalTimes");
-            System.arraycopy(is, 0, this.cookingTotalTimes, 0, Math.min(this.cookingTotalTimes.length, is.length));
+            System.arraycopy(is, 0, cookingTotalTimes, 0, Math.min(cookingTotalTimes.length, is.length));
         }
 
     }
 
     protected void saveAdditional(CompoundTag nbt, HolderLookup.Provider registryLookup) {
         super.saveAdditional(nbt, registryLookup);
-        ContainerHelper.saveAllItems(nbt, this.itemsBeingCooked, true, registryLookup);
-        nbt.putIntArray("CookingTimes", this.cookingTimes);
-        nbt.putIntArray("CookingTotalTimes", this.cookingTotalTimes);
+        ContainerHelper.saveAllItems(nbt, itemsBeingCooked, true, registryLookup);
+        nbt.putIntArray("CookingTimes", cookingTimes);
+        nbt.putIntArray("CookingTotalTimes", cookingTotalTimes);
     }
 
     public ClientboundBlockEntityDataPacket getUpdatePacket() {
@@ -150,23 +150,23 @@ public class CherineCampfireBlockEntity extends BlockEntity implements Clearable
 
     public CompoundTag getUpdateTag(HolderLookup.Provider registryLookup) {
         CompoundTag nbtCompound = new CompoundTag();
-        ContainerHelper.saveAllItems(nbtCompound, this.itemsBeingCooked, true, registryLookup);
+        ContainerHelper.saveAllItems(nbtCompound, itemsBeingCooked, true, registryLookup);
         return nbtCompound;
     }
 
     public Optional<RecipeHolder<CampfireCookingRecipe>> getRecipeFor(ItemStack stack) {
-        return this.itemsBeingCooked.stream().noneMatch(ItemStack::isEmpty) ? Optional.empty() : this.matchGetter.getRecipeFor(new SingleRecipeInput(stack), this.level);
+        return itemsBeingCooked.stream().noneMatch(ItemStack::isEmpty) ? Optional.empty() : matchGetter.getRecipeFor(new SingleRecipeInput(stack), level);
     }
 
     public boolean addItem(@Nullable LivingEntity user, ItemStack stack, int cookTime) {
-        for (int i = 0; i < this.itemsBeingCooked.size(); ++i) {
-            ItemStack itemStack = this.itemsBeingCooked.get(i);
+        for (int i = 0; i < itemsBeingCooked.size(); ++i) {
+            ItemStack itemStack = itemsBeingCooked.get(i);
             if (itemStack.isEmpty()) {
-                this.cookingTotalTimes[i] = cookTime;
-                this.cookingTimes[i] = 0;
-                this.itemsBeingCooked.set(i, stack.consumeAndReturn(1, user));
-                this.level.gameEvent(GameEvent.BLOCK_CHANGE, this.getBlockPos(), GameEvent.Context.of(user, this.getBlockState()));
-                this.updateListeners();
+                cookingTotalTimes[i] = cookTime;
+                cookingTimes[i] = 0;
+                itemsBeingCooked.set(i, stack.consumeAndReturn(1, user));
+                level.gameEvent(GameEvent.BLOCK_CHANGE, getBlockPos(), GameEvent.Context.of(user, getBlockState()));
+                updateListeners();
                 return true;
             }
         }
@@ -175,22 +175,22 @@ public class CherineCampfireBlockEntity extends BlockEntity implements Clearable
     }
 
     private void updateListeners() {
-        this.setChanged();
-        this.getLevel().sendBlockUpdated(this.getBlockPos(), this.getBlockState(), this.getBlockState(), 3);
+        setChanged();
+        getLevel().sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 3);
     }
 
     public void clearContent() {
-        this.itemsBeingCooked.clear();
+        itemsBeingCooked.clear();
     }
 
     protected void applyImplicitComponents(BlockEntity.DataComponentInput components) {
         super.applyImplicitComponents(components);
-        (components.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY)).copyInto(this.getItemsBeingCooked());
+        (components.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY)).copyInto(getItemsBeingCooked());
     }
 
     protected void collectImplicitComponents(DataComponentMap.Builder componentMapBuilder) {
         super.collectImplicitComponents(componentMapBuilder);
-        componentMapBuilder.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(this.getItemsBeingCooked()));
+        componentMapBuilder.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(getItemsBeingCooked()));
     }
 
     public void removeComponentsFromTag(CompoundTag nbt) {

@@ -9,8 +9,7 @@ import net.fabricmc.fabric.api.registry.StrippableBlockRegistry;
  * NeoForge uses the same entries via DataMapProvider datagen instead.
  */
 public final class FabricDataEntries {
-    private FabricDataEntries() {
-    }
+    private FabricDataEntries() {}
 
     public static void apply() {
         ParadiseLostDataEntries.fuels().forEach(FuelRegistry.INSTANCE::add);

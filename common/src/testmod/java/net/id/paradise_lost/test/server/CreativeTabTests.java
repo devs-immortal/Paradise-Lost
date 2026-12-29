@@ -1,8 +1,8 @@
 package net.id.paradise_lost.test.server;
 
-import net.id.paradise_lost.test.Step;
 import net.id.paradise_lost.registry.BlockRegistry.WoodBlockSet;
 import net.id.paradise_lost.registry.CreativeTabRegistry;
+import net.id.paradise_lost.test.Step;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.item.CreativeModeTab;
@@ -19,16 +19,15 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import static net.id.paradise_lost.test.TestHelpers.*;
 import static net.id.paradise_lost.registry.BlockRegistry.*;
+import static net.id.paradise_lost.test.TestHelpers.*;
 
 public final class CreativeTabTests {
     private static final String MOD = "paradise_lost";
     private static final Set<String> NOT_IN_TABS = Set.of("moa_egg");
     private static final List<WoodBlockSet> WOODS = List.of(AUREL_WOODSTUFF, MOTHER_AUREL_WOODSTUFF, MENTH_WOODSTUFF, WISTERIA_WOODSTUFF);
 
-    private CreativeTabTests() {
-    }
+    private CreativeTabTests() {}
 
     private static Set<Item> items(CreativeModeTab tab) {
         MinecraftServer server = ServerTestRunner.server();
@@ -83,7 +82,8 @@ public final class CreativeTabTests {
             List<String> wrong = new ArrayList<>();
             for (Item item : BuiltInRegistries.ITEM) {
                 var key = BuiltInRegistries.ITEM.getKey(item);
-                if (key.getNamespace().equals(MOD) && !NOT_IN_TABS.contains(key.getPath())) expect(wrong, listed.contains(item), key.toString());
+                if (key.getNamespace().equals(MOD) && !NOT_IN_TABS.contains(key.getPath()))
+                    expect(wrong, listed.contains(item), key.toString());
             }
             check(wrong.isEmpty(), "not in any creative tab: " + wrong);
         });

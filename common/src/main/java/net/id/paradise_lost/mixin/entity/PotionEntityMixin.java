@@ -33,8 +33,8 @@ public class PotionEntityMixin extends ThrowableItemProjectile {
 
     @Inject(method = "onHitBlock", at = @At("TAIL"), cancellable = true)
     protected void onBlockHit(BlockHitResult blockHitResult, CallbackInfo ci) {
-        if (!this.level().isClientSide) {
-            ItemStack itemStack = this.getItem();
+        if (!level().isClientSide) {
+            ItemStack itemStack = getItem();
             PotionContents potionContentsComponent = itemStack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
             boolean healingPotion = potionContentsComponent.is(Potions.HEALING) || potionContentsComponent.is(Potions.STRONG_HEALING);
             Direction direction = blockHitResult.getDirection();
@@ -55,15 +55,16 @@ public class PotionEntityMixin extends ThrowableItemProjectile {
                     addIfValid(landBlock.above().relative(dir), affected);
                     addIfValid(landBlock.below().relative(dir), affected);
                 }
-                for (BlockPos pos : new BlockPos[] {landBlock, landBlock.north(), landBlock.south()}) {
+                for (BlockPos pos : new BlockPos[]{landBlock, landBlock.north(), landBlock.south()}) {
                     addIfValid(pos, affected);
                     addIfValid(pos.east(), affected);
                     addIfValid(pos.west(), affected);
                 }
                 if (!affected.isEmpty()) {
                     Collections.shuffle(affected);
-                    BloomedCalciteUtil.applyHealing(this.getOwner(), level(), affected.get(0), this.level().random, itemStack);
-                    if (affected.size() > 1 && this.level().random.nextBoolean()) BloomedCalciteUtil.applyHealing(this.getOwner(), level(), affected.get(1), this.level().random, itemStack);
+                    BloomedCalciteUtil.applyHealing(getOwner(), level(), affected.get(0), level().random, itemStack);
+                    if (affected.size() > 1 && level().random.nextBoolean())
+                        BloomedCalciteUtil.applyHealing(getOwner(), level(), affected.get(1), level().random, itemStack);
                 }
             }
 

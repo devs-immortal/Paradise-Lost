@@ -17,8 +17,7 @@ public class ParadiseLostFuelsProvider extends DataMapProvider {
     @Override
     protected void gather(HolderLookup.Provider provider) {
         var builder = builder(NeoForgeDataMaps.FURNACE_FUELS);
-        ParadiseLostDataEntries.fuels().forEach((item, burnTime) ->
-                builder.add(item.builtInRegistryHolder(), new FurnaceFuel(burnTime), false));
+        ParadiseLostDataEntries.fuels().forEach((item, burnTime) -> builder.add(item.builtInRegistryHolder(), new FurnaceFuel(burnTime), false));
     }
 
     @Override

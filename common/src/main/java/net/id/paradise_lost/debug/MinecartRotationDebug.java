@@ -21,8 +21,7 @@ public final class MinecartRotationDebug {
     private static final long START_NANOS = System.nanoTime();
     private static final Map<Entity, Map<String, Float>> LAST_VALUES = new WeakHashMap<>();
 
-    private MinecartRotationDebug() {
-    }
+    private MinecartRotationDebug() {}
 
     public static void log(String source, AbstractMinecart cart, String message) {
         long millis = (System.nanoTime() - START_NANOS) / 1_000_000L;
@@ -65,8 +64,8 @@ public final class MinecartRotationDebug {
                 + " sync=" + deg(MinecartFloatStateHelper.getSyncedFloatYaw(cart))
                 + "/" + deg(MinecartFloatStateHelper.getSyncedFloatPitch(cart))
                 + " railPose=" + (pose.paradiseLost$hasRailRenderPose()
-                ? deg(pose.paradiseLost$getRailRenderYaw()) + "/" + deg(pose.paradiseLost$getRailRenderPitch())
-                : "none")
+                        ? deg(pose.paradiseLost$getRailRenderYaw()) + "/" + deg(pose.paradiseLost$getRailRenderPitch())
+                        : "none")
                 + " floatT=" + MinecartFloatStateHelper.getFloatTime(cart)
                 + " offRail=" + MinecartFloatStateHelper.isOffRail(cart)
                 + " incline=" + MinecartFloatStateHelper.getIncline(cart)
