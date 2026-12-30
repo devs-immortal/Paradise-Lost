@@ -198,8 +198,7 @@ public class MoaScreenHandler extends AbstractContainerMenu {
 
         static {
             PACKET_CODEC = StreamCodec.composite(
-                ByteBufCodecs.INT,
-                MoaScreenData::entityId,
+                ByteBufCodecs.INT, MoaScreenData::entityId,
                 MoaScreenData::new
             );
         }

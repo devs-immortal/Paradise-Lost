@@ -113,18 +113,12 @@ public class FloatyMinecartAttachment extends CommonDataAttachment<FloatyMinecar
         );
 
         public static final StreamCodec<ByteBuf, State> STREAM_CODEC = StreamCodec.composite(
-            ByteBufCodecs.VAR_INT,
-            State::floatTicks,
-            ByteBufCodecs.VAR_INT,
-            State::incline,
-            ByteBufCodecs.STRING_UTF8,
-            State::railShape,
-            ByteBufCodecs.BOOL,
-            State::offRail,
-            ByteBufCodecs.FLOAT,
-            State::poseYaw,
-            ByteBufCodecs.FLOAT,
-            State::posePitch,
+            ByteBufCodecs.VAR_INT, State::floatTicks,
+            ByteBufCodecs.VAR_INT, State::incline,
+            ByteBufCodecs.STRING_UTF8, State::railShape,
+            ByteBufCodecs.BOOL, State::offRail,
+            ByteBufCodecs.FLOAT, State::poseYaw,
+            ByteBufCodecs.FLOAT, State::posePitch,
             State::new
         );
 

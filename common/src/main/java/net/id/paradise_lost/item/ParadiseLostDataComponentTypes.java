@@ -59,18 +59,12 @@ public class ParadiseLostDataComponentTypes {
 
         static {
             PACKET_CODEC = StreamCodec.composite(
-                ResourceLocation.STREAM_CODEC,
-                MoaGeneComponent::race,
-                ByteBufCodecs.STRING_UTF8,
-                MoaGeneComponent::affinity,
-                ByteBufCodecs.BOOL,
-                MoaGeneComponent::isBaby,
-                ByteBufCodecs.FLOAT,
-                MoaGeneComponent::hunger,
-                UUIDUtil.STREAM_CODEC,
-                MoaGeneComponent::ownerId,
-                MoaAttributeComponent.PACKET_CODEC,
-                MoaGeneComponent::attributes,
+                ResourceLocation.STREAM_CODEC, MoaGeneComponent::race,
+                ByteBufCodecs.STRING_UTF8, MoaGeneComponent::affinity,
+                ByteBufCodecs.BOOL, MoaGeneComponent::isBaby,
+                ByteBufCodecs.FLOAT, MoaGeneComponent::hunger,
+                UUIDUtil.STREAM_CODEC, MoaGeneComponent::ownerId,
+                MoaAttributeComponent.PACKET_CODEC, MoaGeneComponent::attributes,
                 MoaGeneComponent::new
             );
         }
@@ -93,18 +87,12 @@ public class ParadiseLostDataComponentTypes {
 
         static {
             PACKET_CODEC = StreamCodec.composite(
-                ByteBufCodecs.FLOAT,
-                MoaAttributeComponent::groundSpeed,
-                ByteBufCodecs.FLOAT,
-                MoaAttributeComponent::glidingSpeed,
-                ByteBufCodecs.FLOAT,
-                MoaAttributeComponent::glidingDecay,
-                ByteBufCodecs.FLOAT,
-                MoaAttributeComponent::jumpStrength,
-                ByteBufCodecs.FLOAT,
-                MoaAttributeComponent::dropMultiplier,
-                ByteBufCodecs.FLOAT,
-                MoaAttributeComponent::maxHealth,
+                ByteBufCodecs.FLOAT, MoaAttributeComponent::groundSpeed,
+                ByteBufCodecs.FLOAT, MoaAttributeComponent::glidingSpeed,
+                ByteBufCodecs.FLOAT, MoaAttributeComponent::glidingDecay,
+                ByteBufCodecs.FLOAT, MoaAttributeComponent::jumpStrength,
+                ByteBufCodecs.FLOAT, MoaAttributeComponent::dropMultiplier,
+                ByteBufCodecs.FLOAT, MoaAttributeComponent::maxHealth,
                 MoaAttributeComponent::new
             );
         }
@@ -127,18 +115,12 @@ public class ParadiseLostDataComponentTypes {
 
         static {
             PACKET_CODEC = StreamCodec.composite(
-                UUIDUtil.STREAM_CODEC,
-                BloodstoneComponent::uuid,
-                ComponentSerialization.TRUSTED_CONTEXT_FREE_STREAM_CODEC,
-                BloodstoneComponent::name,
-                ByteBufCodecs.STRING_UTF8,
-                BloodstoneComponent::health,
-                ByteBufCodecs.STRING_UTF8,
-                BloodstoneComponent::defense,
-                ByteBufCodecs.STRING_UTF8,
-                BloodstoneComponent::toughness,
-                ByteBufCodecs.STRING_UTF8,
-                BloodstoneComponent::owner,
+                UUIDUtil.STREAM_CODEC, BloodstoneComponent::uuid,
+                ComponentSerialization.TRUSTED_CONTEXT_FREE_STREAM_CODEC, BloodstoneComponent::name,
+                ByteBufCodecs.STRING_UTF8, BloodstoneComponent::health,
+                ByteBufCodecs.STRING_UTF8, BloodstoneComponent::defense,
+                ByteBufCodecs.STRING_UTF8, BloodstoneComponent::toughness,
+                ByteBufCodecs.STRING_UTF8, BloodstoneComponent::owner,
                 BloodstoneComponent::new
             );
         }
@@ -156,8 +138,7 @@ public class ParadiseLostDataComponentTypes {
 
         static {
             PACKET_CODEC = StreamCodec.composite(
-                ByteBufCodecs.INT,
-                XpCircletChargeComponent::storedXp,
+                ByteBufCodecs.INT, XpCircletChargeComponent::storedXp,
                 XpCircletChargeComponent::new
             );
         }
@@ -179,8 +160,7 @@ public class ParadiseLostDataComponentTypes {
 
         static {
             PACKET_CODEC = StreamCodec.composite(
-                ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()),
-                CollectedSoulsComponent::soulIds,
+                ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()), CollectedSoulsComponent::soulIds,
                 CollectedSoulsComponent::new
             );
         }

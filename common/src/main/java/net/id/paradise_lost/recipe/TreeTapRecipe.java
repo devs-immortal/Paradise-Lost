@@ -110,18 +110,12 @@ public class TreeTapRecipe implements Recipe<RecipeInput> {
         );
 
         private static final StreamCodec<RegistryFriendlyByteBuf, TreeTapRecipe> PACKET_CODEC = StreamCodec.composite(
-            Ingredient.CONTENTS_STREAM_CODEC,
-            recipe -> recipe.ingredient,
-            ByteBufCodecs.registry(Registries.BLOCK),
-            recipe -> recipe.tappedBlock,
-            ByteBufCodecs.registry(Registries.BLOCK),
-            recipe -> recipe.resultBlock,
-            ItemStack.STREAM_CODEC,
-            recipe -> recipe.result,
-            ByteBufCodecs.optional(PotionContents.STREAM_CODEC),
-            Serializer::potionContents,
-            ByteBufCodecs.VAR_INT,
-            recipe -> recipe.chance,
+            Ingredient.CONTENTS_STREAM_CODEC, recipe -> recipe.ingredient,
+            ByteBufCodecs.registry(Registries.BLOCK), recipe -> recipe.tappedBlock,
+            ByteBufCodecs.registry(Registries.BLOCK), recipe -> recipe.resultBlock,
+            ItemStack.STREAM_CODEC, recipe -> recipe.result,
+            ByteBufCodecs.optional(PotionContents.STREAM_CODEC), Serializer::potionContents,
+            ByteBufCodecs.VAR_INT, recipe -> recipe.chance,
             TreeTapRecipe::new
         );
 

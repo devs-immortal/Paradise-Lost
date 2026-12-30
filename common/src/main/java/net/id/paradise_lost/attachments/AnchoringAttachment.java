@@ -68,10 +68,8 @@ public class AnchoringAttachment extends CommonDataAttachment<AnchoringAttachmen
         );
 
         public static final StreamCodec<ByteBuf, State> STREAM_CODEC = StreamCodec.composite(
-            ByteBufCodecs.BOOL,
-            State::anchored,
-            ByteBufCodecs.BOOL,
-            State::anchoredBeforeLeavingSurvival,
+            ByteBufCodecs.BOOL, State::anchored,
+            ByteBufCodecs.BOOL, State::anchoredBeforeLeavingSurvival,
             State::new
         );
 

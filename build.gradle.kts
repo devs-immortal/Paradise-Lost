@@ -47,6 +47,12 @@ spotless {
         removeUnusedImports()
         importOrder("", "javax|java", "\\#")
         eclipse("4.41").configFile(rootProject.file("config/spotless/eclipse-formatter.xml"))
+        // a bit of custom formatting. I hate regex
+        replaceRegex(
+            "StreamCodec.composite pairs",
+            "(StreamCodec\\.(?:<[^\\n;()]+>)?composite\\(|(?!\\A)\\G)(\\n( +)(?! )(?:(?!/[/*])[^\\n])+,)\\n\\3((?:[\\w.]+::\\w+|\\w+ -> \\w+(?:\\.\\w+(?:\\(\\))?)*),)(?=\\n)",
+            "$1$2 $4"
+        )
         trimTrailingWhitespace()
         endWithNewline()
     }
