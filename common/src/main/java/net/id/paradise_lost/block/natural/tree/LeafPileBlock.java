@@ -37,7 +37,7 @@ public class LeafPileBlock extends FallingBlock {
     public void entityInside(BlockState state, Level world, BlockPos pos, Entity entity) {
         if (isFree(world.getBlockState(pos.below()))) {
             FallingBlockEntity fallingBlockEntity = FallingBlockEntity.fall(world, pos, state);
-            this.falling(fallingBlockEntity);
+            falling(fallingBlockEntity);
         }
     }
 
@@ -64,6 +64,5 @@ public class LeafPileBlock extends FallingBlock {
     }
 
     @Override
-    public void animateTick(BlockState state, Level world, BlockPos pos, RandomSource random) {
-    }
+    public void animateTick(BlockState state, Level world, BlockPos pos, RandomSource random) {}
 }

@@ -14,14 +14,13 @@ import java.util.concurrent.ConcurrentHashMap;
 public record FoodBowlCtrlC2SPacket(boolean dumpStack) implements C2SModPacket<RegistryFriendlyByteBuf> {
     public static final Type<FoodBowlCtrlC2SPacket> TYPE = new Type<>(ModConstants.locate("food_bowl_ctrl"));
     public static final StreamCodec<RegistryFriendlyByteBuf, FoodBowlCtrlC2SPacket> CODEC = StreamCodec.composite(
-            ByteBufCodecs.BOOL, FoodBowlCtrlC2SPacket::dumpStack,
-            FoodBowlCtrlC2SPacket::new
+        ByteBufCodecs.BOOL, FoodBowlCtrlC2SPacket::dumpStack,
+        FoodBowlCtrlC2SPacket::new
     );
 
     private static final Map<UUID, Pending> PENDING = new ConcurrentHashMap<>();
 
-    private record Pending(boolean dumpStack, long gameTime) {
-    }
+    private record Pending(boolean dumpStack, long gameTime) {}
 
     @Override
     public Type<? extends CustomPacketPayload> type() {

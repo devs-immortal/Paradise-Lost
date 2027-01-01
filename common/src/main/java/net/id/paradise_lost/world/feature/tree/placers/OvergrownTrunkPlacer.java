@@ -17,6 +17,7 @@ import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
+
 import java.util.List;
 import java.util.function.BiConsumer;
 
@@ -52,7 +53,14 @@ public class OvergrownTrunkPlacer extends TrunkPlacer {
     }
 
     @Override
-    public List<FoliagePlacer.FoliageAttachment> placeTrunk(LevelSimulatedReader world, BiConsumer<BlockPos, BlockState> replacer, RandomSource random, int height, BlockPos startPos, TreeConfiguration config) {
+    public List<FoliagePlacer.FoliageAttachment> placeTrunk(
+        LevelSimulatedReader world,
+        BiConsumer<BlockPos, BlockState> replacer,
+        RandomSource random,
+        int height,
+        BlockPos startPos,
+        TreeConfiguration config
+    ) {
         setDirtAt(world, replacer, random, startPos.below(), config);
 
         for (int i = 0; i < height; ++i) {

@@ -14,14 +14,14 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.gameevent.GameEvent;
+
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 
 public final class MiscUtil {
-    private MiscUtil() {
-    }
+    private MiscUtil() {}
 
     @SuppressWarnings("unchecked")
     public static <T> T dummyObject() {

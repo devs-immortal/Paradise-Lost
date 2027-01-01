@@ -14,18 +14,15 @@ public interface ParadiseLostEntityExtensions {
         return false;
     }
 
-    default void setParadiseLostFallen(boolean value) {
-    }
+    default void setParadiseLostFallen(boolean value) {}
 
     default boolean isFloatyAnchored() {
         return false;
     }
 
-    default void setFloatyAnchored(boolean anchored) {
-    }
+    default void setFloatyAnchored(boolean anchored) {}
 
     void setFlipped();
 
-    default void tick() {
-    }
+    default void tick() {}
 }

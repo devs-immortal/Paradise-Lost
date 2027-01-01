@@ -1,8 +1,8 @@
 package net.id.paradise_lost.client.rendering.entity;
 
+import com.google.common.collect.ImmutableMap;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.google.common.collect.ImmutableMap;
 import com.mojang.datafixers.util.Pair;
 import com.mojang.math.Axis;
 import net.id.paradise_lost.entity.vehicle.ParadiseLostBoatEntity;
@@ -32,15 +32,19 @@ public class ParadiseLostBoatRenderer extends EntityRenderer<Boat> {
 
     public ParadiseLostBoatRenderer(EntityRendererProvider.Context context, boolean chestBoat) {
         super(context);
-        this.shadowRadius = 0.8F;
+        shadowRadius = 0.8F;
         ImmutableMap.Builder<ParadiseLostBoatType, Pair<ResourceLocation, ListModel<Boat>>> resources =
                 ImmutableMap.builder();
         for (ParadiseLostBoatType type : ParadiseLostBoatType.values()) {
-            resources.put(type, Pair.of(
+            resources.put(
+                type,
+                Pair.of(
                     chestBoat ? type.chestBoatTexture() : type.boatTexture(),
-                    createBoatModel(context, type, chestBoat)));
+                    createBoatModel(context, type, chestBoat)
+                )
+            );
         }
-        this.boatResources = resources.buildOrThrow();
+        boatResources = resources.buildOrThrow();
     }
 
     private static ListModel<Boat> createBoatModel(EntityRendererProvider.Context context, ParadiseLostBoatType type, boolean chestBoat) {

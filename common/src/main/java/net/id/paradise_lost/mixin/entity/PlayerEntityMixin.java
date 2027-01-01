@@ -1,15 +1,15 @@
 package net.id.paradise_lost.mixin.entity;
 
-import net.id.paradise_lost.particle.ParadiseLostParticleTypes;
-import net.id.paradise_lost.util.ParadiseLostEvents;
 import net.id.paradise_lost.attachments.CommonDataAttachments;
 import net.id.paradise_lost.entity.ParadiseLostEntityExtensions;
-import net.id.paradise_lost.registry.ItemRegistry;
 import net.id.paradise_lost.item.armor.FloatyLeggingsItem;
 import net.id.paradise_lost.item.armor.XpCircletItem;
+import net.id.paradise_lost.particle.ParadiseLostParticleTypes;
+import net.id.paradise_lost.registry.ItemRegistry;
 import net.id.paradise_lost.util.MiscUtil;
 import net.id.paradise_lost.util.ParadiseLostCriteria;
 import net.id.paradise_lost.util.ParadiseLostDamageTypes;
+import net.id.paradise_lost.util.ParadiseLostEvents;
 import net.id.paradise_lost.util.ParadiseLostVoidEscape;
 import net.id.paradise_lost.world.dimension.ParadiseLostDimension;
 import net.minecraft.resources.ResourceLocation;
@@ -69,9 +69,9 @@ public abstract class PlayerEntityMixin extends LivingEntity implements Paradise
     public abstract Iterable<ItemStack> getArmorSlots();
 
     @Inject(
-            method = "hurt",
-            at = @At("HEAD"),
-            cancellable = true
+        method = "hurt",
+        at = @At("HEAD"),
+        cancellable = true
     )
     public void damage(DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
         if (level().isClientSide() || level().dimension() != ParadiseLostDimension.PARADISE_LOST_WORLD_KEY) {
@@ -83,7 +83,7 @@ public abstract class PlayerEntityMixin extends LivingEntity implements Paradise
         }
         if (MiscUtil.useLevitationTotem(this)) {
             level().broadcastEntityEvent(this, ParadiseLostEvents.LEVITATION_TOTEM_USED);
-            setDeltaMovement(this.getDeltaMovement().x, 0.6d, this.getDeltaMovement().z);
+            setDeltaMovement(getDeltaMovement().x, 0.6d, getDeltaMovement().z);
             hurtMarked = true;
             addEffect(new MobEffectInstance(MobEffects.LEVITATION, 120, 50));
             addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 320, 1));
@@ -134,8 +134,8 @@ public abstract class PlayerEntityMixin extends LivingEntity implements Paradise
             // double dx = player.getX() - player.xo;
             // double dy = player.getY() - player.yo;
             // double dz = player.getZ() - player.zo;
-            float swing = this.walkAnimation.position();
-            float amount = Math.min(this.walkAnimation.speed(), 1.0F);
+            float swing = walkAnimation.position();
+            float amount = Math.min(walkAnimation.speed(), 1.0F);
             var leg1 = paradiseLost$legPosition(player, 0.3, Mth.cos(swing * 0.6662F + (float) Math.PI) * 1.4F * amount);
             var leg2 = paradiseLost$legPosition(player, -0.3, Mth.cos(swing * 0.6662F) * 1.4F * amount);
             player.level().addParticle(ParadiseLostParticleTypes.LEVITA_SPARKLE, leg1.x(), leg1.y(), leg1.z(), 0.0, 0.0, 0.0);
@@ -154,7 +154,7 @@ public abstract class PlayerEntityMixin extends LivingEntity implements Paradise
     @Inject(method = "updateSwimming", at = @At("HEAD"), cancellable = true)
     private void paradiseLost$anchoredDoesNotSwim(CallbackInfo ci) {
         if (FloatyLeggingsItem.isAnchored((Player) (Object) this)) {
-            this.setSwimming(false);
+            setSwimming(false);
             ci.cancel();
         }
     }
@@ -172,7 +172,7 @@ public abstract class PlayerEntityMixin extends LivingEntity implements Paradise
         if (!isFloatyAnchored() || !FloatyLeggingsItem.canUseFloaty(player)) {
             return;
         }
-        FloatyLeggingsItem.travelAnchored(player, this.xxa, this.zza);
+        FloatyLeggingsItem.travelAnchored(player, xxa, zza);
         paradiseLost$floatyHoldingNoGravity = true;
         ci.cancel();
     }
@@ -193,7 +193,7 @@ public abstract class PlayerEntityMixin extends LivingEntity implements Paradise
         Player player = (Player) (Object) this;
         CommonDataAttachments.ANCHORING.setAnchored(player, anchored);
         if (!anchored) {
-            this.paradiseLost$floatyDamageTicker = 0;
+            paradiseLost$floatyDamageTicker = 0;
             paradiseLost$clearFloatyHover(player);
         } else {
             FloatyLeggingsItem.onAnchorStarted(player);
@@ -203,8 +203,7 @@ public abstract class PlayerEntityMixin extends LivingEntity implements Paradise
     }
 
     @Inject(method = "die", at = @At("HEAD"), cancellable = true)
-    public void onDeath(DamageSource source, CallbackInfo ci) {
-    }
+    public void onDeath(DamageSource source, CallbackInfo ci) {}
 
     @Override
     public boolean isParadiseLostFallen() {
@@ -217,9 +216,9 @@ public abstract class PlayerEntityMixin extends LivingEntity implements Paradise
     }
 
     @Inject(
-            method = "causeFallDamage",
-            at = @At("HEAD"),
-            cancellable = true
+        method = "causeFallDamage",
+        at = @At("HEAD"),
+        cancellable = true
     )
     public void handleFallDamage(float fallDistance, float damageMultiplier, DamageSource damageSource, CallbackInfoReturnable<Boolean> cir) {
         if (isParadiseLostFallen()) {
@@ -230,7 +229,9 @@ public abstract class PlayerEntityMixin extends LivingEntity implements Paradise
                 if (fallDistance >= 2.0F) {
                     awardStat(Stats.FALL_ONE_CM, (int) Math.round(fallDistance * 100.0D));
                 }
-                cir.setReturnValue(super.causeFallDamage(fallDistance, damageMultiplier, ParadiseLostDamageTypes.of(level(), ParadiseLostDamageTypes.FALL_FROM_PARADISE)));
+                cir.setReturnValue(
+                    super.causeFallDamage(fallDistance, damageMultiplier, ParadiseLostDamageTypes.of(level(), ParadiseLostDamageTypes.FALL_FROM_PARADISE))
+                );
             }
             cir.cancel();
         }
@@ -238,14 +239,14 @@ public abstract class PlayerEntityMixin extends LivingEntity implements Paradise
 
     @Inject(method = "isScoping", at = @At("TAIL"), cancellable = true)
     public void isUsingSpyglass(CallbackInfoReturnable<Boolean> cir) {
-        if (this.isUsingItem() && this.getUseItem().is(ItemRegistry.OLVITE_SPYGLASS.get())) {
+        if (isUsingItem() && getUseItem().is(ItemRegistry.OLVITE_SPYGLASS.get())) {
             cir.setReturnValue(true);
         }
     }
 
     @Inject(method = "destroyVanishingCursedItems", at = @At("TAIL"))
     public void vanishCursedItems(CallbackInfo ci) {
-        for (ItemStack stack : this.getArmorSlots()) {
+        for (ItemStack stack : getArmorSlots()) {
             if (!stack.isEmpty() && stack.is(ItemRegistry.XP_CIRCLET.get())) {
                 XpCircletItem.chargeCirclet(stack, (Player) (Object) this);
                 if ((Object) this instanceof ServerPlayer player) {
@@ -254,8 +255,8 @@ public abstract class PlayerEntityMixin extends LivingEntity implements Paradise
                         ParadiseLostCriteria.XP_CIRCLET_CHARGED_30.trigger(player, player.blockPosition(), stack);
                     }
                 }
-                this.experienceLevel = 0;
-                this.experienceProgress = 0;
+                experienceLevel = 0;
+                experienceProgress = 0;
                 break;
             }
         }

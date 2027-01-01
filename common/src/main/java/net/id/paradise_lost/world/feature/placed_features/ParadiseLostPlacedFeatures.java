@@ -26,11 +26,11 @@ public class ParadiseLostPlacedFeatures {
 
     static final BlockPredicate IN_AIR = BlockPredicate.matchesBlocks(BlockPos.ZERO, Blocks.AIR);
     public static final BlockPredicate IN_OR_ON_GROUND = BlockPredicate.allOf(
-            BlockPredicate.hasSturdyFace(Vec3i.ZERO.below(), Direction.UP),
-            BlockPredicate.solid(Vec3i.ZERO.below()),
-            BlockPredicate.matchesFluids(Vec3i.ZERO.below(), Fluids.EMPTY),
-            BlockPredicate.matchesFluids(Fluids.EMPTY),
-            BlockPredicate.matchesBlocks(Vec3i.ZERO.above(), Blocks.AIR)
+        BlockPredicate.hasSturdyFace(Vec3i.ZERO.below(), Direction.UP),
+        BlockPredicate.solid(Vec3i.ZERO.below()),
+        BlockPredicate.matchesFluids(Vec3i.ZERO.below(), Fluids.EMPTY),
+        BlockPredicate.matchesFluids(Fluids.EMPTY),
+        BlockPredicate.matchesBlocks(Vec3i.ZERO.above(), Blocks.AIR)
     );
 
     public static final PlacementModifier ON_SOLID_GROUND = BlockPredicateFilter.forPredicate(BlockPredicate.allOf(IN_OR_ON_GROUND, IN_AIR));
@@ -54,18 +54,20 @@ public class ParadiseLostPlacedFeatures {
     }
 
     protected static void register(
-            BootstrapContext<PlacedFeature> context,
-            ResourceKey<PlacedFeature> key,
-            Holder<ConfiguredFeature<?, ?>> configuration,
-            List<PlacementModifier> modifiers) {
+        BootstrapContext<PlacedFeature> context,
+        ResourceKey<PlacedFeature> key,
+        Holder<ConfiguredFeature<?, ?>> configuration,
+        List<PlacementModifier> modifiers
+    ) {
         context.register(key, new PlacedFeature(configuration, List.copyOf(modifiers)));
     }
 
     protected static void register(
-            BootstrapContext<PlacedFeature> context,
-            ResourceKey<PlacedFeature> key,
-            Holder<ConfiguredFeature<?, ?>> configuration,
-            PlacementModifier... modifiers) {
+        BootstrapContext<PlacedFeature> context,
+        ResourceKey<PlacedFeature> key,
+        Holder<ConfiguredFeature<?, ?>> configuration,
+        PlacementModifier... modifiers
+    ) {
         register(context, key, configuration, List.of(modifiers));
     }
 }

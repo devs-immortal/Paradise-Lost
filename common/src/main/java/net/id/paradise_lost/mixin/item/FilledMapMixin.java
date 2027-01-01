@@ -18,24 +18,22 @@ import org.spongepowered.asm.mixin.injection.Slice;
 public abstract class FilledMapMixin {
 
     @Redirect(
-            method = "update",
-            slice = @Slice(
-                from = @At(
-                    value = "INVOKE",
-                    target = "Lnet/minecraft/world/level/saveddata/maps/MapItemSavedData;checkBanners(Lnet/minecraft/world/level/BlockGetter;II)V"
-                )
-            ),
-            at = @At(
+        method = "update",
+        slice = @Slice(
+            from = @At(
                 value = "INVOKE",
-                target = "Lnet/minecraft/world/level/block/state/BlockState;getMapColor(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/material/MapColor;"
+                target = "Lnet/minecraft/world/level/saveddata/maps/MapItemSavedData;checkBanners(Lnet/minecraft/world/level/BlockGetter;II)V"
             )
+        ),
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/world/level/block/state/BlockState;getMapColor(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/material/MapColor;"
+        )
     )
     private MapColor updateColors(BlockState instance, BlockGetter world, BlockPos pos) {
-        if (
-                ((Level) world).dimension().equals(ParadiseLostDimension.PARADISE_LOST_WORLD_KEY)
-                        && pos.getY() == 0
-                        && instance.is(Blocks.BEDROCK)
-        ) {
+        if (((Level) world).dimension().equals(ParadiseLostDimension.PARADISE_LOST_WORLD_KEY)
+                && pos.getY() == 0
+                && instance.is(Blocks.BEDROCK)) {
             return ParadiseLostMapColorUtil.PARADISE_LOST_BACKGROUND;
         } else {
             return instance.getMapColor(world, pos);

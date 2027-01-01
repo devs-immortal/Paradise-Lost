@@ -21,7 +21,7 @@ public class MinecraftClientMixin {
 
     @Inject(method = "getSituationalMusic", at = @At(value = "RETURN"), cancellable = true)
     void getMusicType(CallbackInfoReturnable<Music> cir) {
-        if (this.player != null && this.player.level().dimension() == ParadiseLostDimension.PARADISE_LOST_WORLD_KEY) {
+        if (player != null && player.level().dimension() == ParadiseLostDimension.PARADISE_LOST_WORLD_KEY) {
             cir.setReturnValue(ParadiseLostSoundEvents.PARADISE_MUSIC_SOUND);
         }
     }

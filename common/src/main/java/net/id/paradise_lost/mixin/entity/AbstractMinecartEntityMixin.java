@@ -1,7 +1,9 @@
 package net.id.paradise_lost.mixin.entity;
 
-import net.id.paradise_lost.util.minecart.MinecartFloatDebugHelper;
+import net.id.paradise_lost.entity.MinecartFloatPoseAccess;
+import net.id.paradise_lost.particle.ParadiseLostParticleTypes;
 import net.id.paradise_lost.util.minecart.MinecartFlightHelper;
+import net.id.paradise_lost.util.minecart.MinecartFloatDebugHelper;
 import net.id.paradise_lost.util.minecart.MinecartFloatPoseHelper;
 import net.id.paradise_lost.util.minecart.MinecartFloatRenderHelper;
 import net.id.paradise_lost.util.minecart.MinecartFloatRotationHelper;
@@ -10,8 +12,6 @@ import net.id.paradise_lost.util.minecart.MinecartRailConnectHelper;
 import net.id.paradise_lost.util.minecart.MinecartRailLocatorHelper;
 import net.id.paradise_lost.util.minecart.MinecartRailLookaheadHelper;
 import net.id.paradise_lost.util.minecart.MinecartRailMotionHelper;
-import net.id.paradise_lost.entity.MinecartFloatPoseAccess;
-import net.id.paradise_lost.particle.ParadiseLostParticleTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
@@ -105,41 +105,41 @@ public abstract class AbstractMinecartEntityMixin extends VehicleEntity implemen
 
     @Override
     public void paradiseLost$setRailRenderPose(float yaw, float pitch) {
-        this.paradiseLost$railRenderYaw = yaw;
-        this.paradiseLost$railRenderPitch = pitch;
-        this.paradiseLost$hasRailRenderPose = true;
+        paradiseLost$railRenderYaw = yaw;
+        paradiseLost$railRenderPitch = pitch;
+        paradiseLost$hasRailRenderPose = true;
     }
 
     @Override
     public float paradiseLost$getRailRenderYaw() {
-        return this.paradiseLost$railRenderYaw;
+        return paradiseLost$railRenderYaw;
     }
 
     @Override
     public float paradiseLost$getRailRenderPitch() {
-        return this.paradiseLost$railRenderPitch;
+        return paradiseLost$railRenderPitch;
     }
 
     @Override
     public boolean paradiseLost$hasRailRenderPose() {
-        return this.paradiseLost$hasRailRenderPose;
+        return paradiseLost$hasRailRenderPose;
     }
 
     @Override
     public void paradiseLost$clearRailRenderPose() {
-        this.paradiseLost$hasRailRenderPose = false;
-        this.paradiseLost$railRenderYaw = 0.0F;
-        this.paradiseLost$railRenderPitch = 0.0F;
+        paradiseLost$hasRailRenderPose = false;
+        paradiseLost$railRenderYaw = 0.0F;
+        paradiseLost$railRenderPitch = 0.0F;
     }
 
     @Override
     public void paradiseLost$setOpenAirClimbGrace(int ticks) {
-        this.paradiseLost$openAirClimbGrace = Math.max(0, ticks);
+        paradiseLost$openAirClimbGrace = Math.max(0, ticks);
     }
 
     @Override
     public int paradiseLost$getOpenAirClimbGrace() {
-        return this.paradiseLost$openAirClimbGrace;
+        return paradiseLost$openAirClimbGrace;
     }
 
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
@@ -161,7 +161,12 @@ public abstract class AbstractMinecartEntityMixin extends VehicleEntity implemen
 
     @Inject(method = "getPosOffs(DDDD)Lnet/minecraft/world/phys/Vec3;", at = @At("HEAD"), cancellable = true)
     private void paradiseLost$skipFloatingRailOffs(
-            double x, double y, double z, double offset, CallbackInfoReturnable<Vec3> cir) {
+        double x,
+        double y,
+        double z,
+        double offset,
+        CallbackInfoReturnable<Vec3> cir
+    ) {
         if (MinecartFloatRenderHelper.shouldSkipRailRenderSnap((AbstractMinecart) (Object) this)) {
             cir.setReturnValue(null);
         }
@@ -172,7 +177,7 @@ public abstract class AbstractMinecartEntityMixin extends VehicleEntity implemen
         AbstractMinecart cart = (AbstractMinecart) (Object) this;
         MinecartRailLocatorHelper.noteApproachPitch(cart);
         try {
-            this.paradiseLost$beforeTrack(cart, pos, state, ci);
+            paradiseLost$beforeTrack(cart, pos, state, ci);
         } finally {
             if (ci.isCancelled()) {
                 MinecartRailLocatorHelper.clearApproachPitch();
@@ -182,52 +187,52 @@ public abstract class AbstractMinecartEntityMixin extends VehicleEntity implemen
 
     @Unique
     private void paradiseLost$beforeTrack(AbstractMinecart cart, BlockPos pos, BlockState state, CallbackInfo ci) {
-        this.paradiseLost$vanillaTrack = false;
-        this.paradiseLost$enterX = this.getX();
-        this.paradiseLost$enterY = this.getY();
-        this.paradiseLost$enterZ = this.getZ();
-        this.paradiseLost$enterMotion = this.getDeltaMovement();
-        boolean leftRails = this.level().isClientSide()
+        paradiseLost$vanillaTrack = false;
+        paradiseLost$enterX = getX();
+        paradiseLost$enterY = getY();
+        paradiseLost$enterZ = getZ();
+        paradiseLost$enterMotion = getDeltaMovement();
+        boolean leftRails = level().isClientSide()
                 ? MinecartFloatStateHelper.isOffRail(cart)
-                : this.paradiseLost$wasOffRail;
-        if (!this.level().isClientSide()
-                && this.paradiseLost$wasOffRail
+                : paradiseLost$wasOffRail;
+        if (!level().isClientSide()
+                && paradiseLost$wasOffRail
                 && MinecartFloatStateHelper.isFloating(cart)
                 && !MinecartRailLocatorHelper.isMidairAboveRail(cart, pos, true)) {
             // Still climbing past a floor/corner, don't seat yet or the tilt drops out.
             if (MinecartFloatRotationHelper.shouldDeferSlopeToCornerHardSeat(cart, pos, state)) {
                 MinecartFloatRotationHelper.keepSlopeFloatThroughCorner(cart, pos, state);
                 MinecartFloatDebugHelper.deferSeat(cart, "keep slope over corner/flat", pos);
-                this.paradiseLost$moveFloating(cart, false);
+                paradiseLost$moveFloating(cart, false);
                 ci.cancel();
                 return;
             }
             if (MinecartRailConnectHelper.shouldWaitToEnterRail(cart, pos, state)) {
                 // Just clipping the corner. Keep the heading we had.
-                this.paradiseLost$moveFloating(cart, false);
+                paradiseLost$moveFloating(cart, false);
                 ci.cancel();
                 return;
             }
             // Close enough: snap onto the rail and hand off to vanilla.
-            this.paradiseLost$exitGrace = 0;
+            paradiseLost$exitGrace = 0;
             MinecartRailConnectHelper.prepareReconnect(cart);
             if (MinecartFloatStateHelper.isOffRail(cart)) {
                 // prepareReconnect decided this isn't a real landing yet.
-                this.paradiseLost$wasOffRail = true;
+                paradiseLost$wasOffRail = true;
                 MinecartFloatDebugHelper.deferSeat(cart, "reconnect kept float", pos);
-                this.paradiseLost$moveFloating(cart, false);
+                paradiseLost$moveFloating(cart, false);
                 ci.cancel();
                 return;
             }
-            this.paradiseLost$wasOffRail = false;
-            this.paradiseLost$beginCornerNoclip(state);
+            paradiseLost$wasOffRail = false;
+            paradiseLost$beginCornerNoclip(state);
             MinecartFloatDebugHelper.hardSeat(cart, pos);
             return;
         }
         if (MinecartRailConnectHelper.shouldCancelTrackWhileFloating(cart, pos, state, leftRails)) {
             // Too high to seat, keep floating. Also catches client desync where offRail is already false.
             if (MinecartRailConnectHelper.isFlatRailConnectTooEarly(cart, pos, state)) {
-                this.paradiseLost$moveFloating(cart, false);
+                paradiseLost$moveFloating(cart, false);
                 ci.cancel();
                 return;
             }
@@ -236,44 +241,48 @@ public abstract class AbstractMinecartEntityMixin extends VehicleEntity implemen
             boolean tooHighToAdopt = state.getBlock() instanceof BaseRailBlock slopeRail
                     && state.getValue(slopeRail.getShapeProperty()).isAscending()
                     && MinecartRailLocatorHelper.isAboveAscendingSeat(cart, pos);
-            if (!this.level().isClientSide() && !tooHighToAdopt
+            if (!level().isClientSide() && !tooHighToAdopt
                     && !MinecartRailLocatorHelper.isGhostSlopeBelow(cart, pos, state)) {
                 MinecartRailConnectHelper.adaptFloatWhileGhosting(cart, state);
             }
-            MinecartFloatDebugHelper.skipTrack(cart, pos, leftRails,
-                    MinecartRailLocatorHelper.isUnsettledAboveFlatRail(cart));
-            this.paradiseLost$moveFloating(cart, false);
+            MinecartFloatDebugHelper.skipTrack(
+                cart,
+                pos,
+                leftRails,
+                MinecartRailLocatorHelper.isUnsettledAboveFlatRail(cart)
+            );
+            paradiseLost$moveFloating(cart, false);
             ci.cancel();
         } else if (MinecartRailConnectHelper.shouldWaitToEnterRail(cart, pos, state)) {
-            this.paradiseLost$moveFloating(cart, false);
+            paradiseLost$moveFloating(cart, false);
             ci.cancel();
         } else if (MinecartRailLocatorHelper.isGhostSlopeBelow(cart, pos, state)) {
             // Slope under the rail we're on. Ride that rail instead of dropping, or keep floating if there isn't one.
             BlockPos above = pos.above();
-            BlockState aboveState = this.level().getBlockState(above);
-            if (!this.paradiseLost$ghostRedirect
+            BlockState aboveState = level().getBlockState(above);
+            if (!paradiseLost$ghostRedirect
                     && aboveState.getBlock() instanceof BaseRailBlock
                     && !MinecartRailLocatorHelper.isGhostSlopeBelow(cart, above, aboveState)) {
-                this.paradiseLost$ghostRedirect = true;
+                paradiseLost$ghostRedirect = true;
                 // Same inject runs again for the rail above. Clear the flag if that throws,
                 // or every later slope skips the redirect and the cart floats off.
                 try {
-                    this.moveAlongTrack(above, aboveState);
+                    moveAlongTrack(above, aboveState);
                 } finally {
-                    this.paradiseLost$ghostRedirect = false;
+                    paradiseLost$ghostRedirect = false;
                 }
             } else {
-                this.paradiseLost$moveFloating(cart, false);
+                paradiseLost$moveFloating(cart, false);
             }
             ci.cancel();
         } else if (MinecartRailLookaheadHelper.shouldRefuseTrackPhase(cart, pos, state)) {
             // Descent pointed at a block. Don't let the track move set us inside it.
             MinecartRailLookaheadHelper.pullBackFromFloor(cart);
-            this.paradiseLost$moveFloating(cart, false);
+            paradiseLost$moveFloating(cart, false);
             ci.cancel();
         } else {
-            this.paradiseLost$vanillaTrack = true;
-            this.paradiseLost$beginCornerNoclip(state);
+            paradiseLost$vanillaTrack = true;
+            paradiseLost$beginCornerNoclip(state);
             MinecartRailMotionHelper.resolveSidewaysSlopeEntry(cart, state);
         }
     }
@@ -285,11 +294,11 @@ public abstract class AbstractMinecartEntityMixin extends VehicleEntity implemen
      */
     @Unique
     private void paradiseLost$beginCornerNoclip(BlockState state) {
-        if (this.noPhysics || !MinecartFloatStateHelper.isFloating((AbstractMinecart) (Object) this) || !MinecartRailConnectHelper.isCornerShape(state)) {
+        if (noPhysics || !MinecartFloatStateHelper.isFloating((AbstractMinecart) (Object) this) || !MinecartRailConnectHelper.isCornerShape(state)) {
             return;
         }
-        this.noPhysics = true;
-        this.paradiseLost$cornerNoclip = true;
+        noPhysics = true;
+        paradiseLost$cornerNoclip = true;
     }
 
     @Inject(method = "moveAlongTrack", at = @At("RETURN"))
@@ -297,25 +306,29 @@ public abstract class AbstractMinecartEntityMixin extends VehicleEntity implemen
         // Pitch was saved for this thread at the start of the move. The return below still has to clear it,
         // or the next cart on this thread keeps the old pose and the ghost check reads the wrong tilt.
         try {
-            if (this.paradiseLost$cornerNoclip) {
-                this.noPhysics = false;
-                this.paradiseLost$cornerNoclip = false;
+            if (paradiseLost$cornerNoclip) {
+                noPhysics = false;
+                paradiseLost$cornerNoclip = false;
             }
             // Normal carts never get a float incline, so the descent stop has to run after vanilla places them.
-            if (!this.level().isClientSide()) {
+            if (!level().isClientSide()) {
                 AbstractMinecart cart = (AbstractMinecart) (Object) this;
                 if (MinecartRailLookaheadHelper.stopDeadEndDescent(cart)
                         && MinecartFloatStateHelper.isFloating(cart)) {
                     MinecartFlightHelper.levelOpenAirFlight(cart);
                 }
             }
-            if (!this.paradiseLost$vanillaTrack) {
+            if (!paradiseLost$vanillaTrack) {
                 return;
             }
-            this.paradiseLost$vanillaTrack = false;
-            MinecartRailConnectHelper.correctVanillaTrackSnap((AbstractMinecart) (Object) this,
-                    this.paradiseLost$enterX, this.paradiseLost$enterY, this.paradiseLost$enterZ,
-                    this.paradiseLost$enterMotion);
+            paradiseLost$vanillaTrack = false;
+            MinecartRailConnectHelper.correctVanillaTrackSnap(
+                (AbstractMinecart) (Object) this,
+                paradiseLost$enterX,
+                paradiseLost$enterY,
+                paradiseLost$enterZ,
+                paradiseLost$enterMotion
+            );
         } finally {
             MinecartRailLocatorHelper.clearApproachPitch();
         }
@@ -327,18 +340,18 @@ public abstract class AbstractMinecartEntityMixin extends VehicleEntity implemen
         if (!MinecartFloatStateHelper.isFloating(cart) || MinecartFloatStateHelper.getFloatTime(cart) <= 0) {
             return;
         }
-        if (!this.level().isClientSide()) {
-            boolean alreadyOff = this.paradiseLost$wasOffRail;
-            this.paradiseLost$beginFloatTakeoff(cart, "comeOff");
-            this.paradiseLost$moveFloating(cart, true);
-            if (!alreadyOff && !this.paradiseLost$wasOffRail) {
+        if (!level().isClientSide()) {
+            boolean alreadyOff = paradiseLost$wasOffRail;
+            paradiseLost$beginFloatTakeoff(cart, "comeOff");
+            paradiseLost$moveFloating(cart, true);
+            if (!alreadyOff && !paradiseLost$wasOffRail) {
                 // Takeoff was held; don't leave a stale offRail flag.
                 MinecartFloatStateHelper.setOffRail(cart, false);
             }
             ci.cancel();
         } else if (MinecartFloatStateHelper.isOffRail(cart) || MinecartFloatStateHelper.isFloating(cart)) {
             // Client: kill vanilla come-off even if offRail hasn't synced yet.
-            this.paradiseLost$moveFloating(cart, false);
+            paradiseLost$moveFloating(cart, false);
             ci.cancel();
         }
     }
@@ -349,11 +362,11 @@ public abstract class AbstractMinecartEntityMixin extends VehicleEntity implemen
      */
     @Unique
     private void paradiseLost$beginFloatTakeoff(AbstractMinecart cart, String reason) {
-        if (this.paradiseLost$wasOffRail) {
+        if (paradiseLost$wasOffRail) {
             return;
         }
         // A cart that has basically stopped isn't taking off, so don't lock in a flat takeoff.
-        Vec3 exitMotion = this.getDeltaMovement();
+        Vec3 exitMotion = getDeltaMovement();
         if (exitMotion.horizontalDistanceSqr() <= 0.0025D) {
             MinecartFloatDebugHelper.holdTakeoff(cart, reason);
             return;
@@ -365,22 +378,22 @@ public abstract class AbstractMinecartEntityMixin extends VehicleEntity implemen
         int grace = inclineAtExit < 0
                 ? MinecartRailConnectHelper.slopeDescentExitGraceTicks()
                 : EXIT_GRACE_TICKS;
-        this.paradiseLost$exitGrace = grace;
-        this.paradiseLost$wasOffRail = true;
+        paradiseLost$exitGrace = grace;
+        paradiseLost$wasOffRail = true;
         MinecartFloatStateHelper.setOffRail(cart, true);
         MinecartFloatDebugHelper.airTakeoff(cart, reason, grace, inclineAtExit);
     }
 
     @Unique
     private void paradiseLost$moveFloating(AbstractMinecart cart, boolean tickFloatTime) {
-        if (this.paradiseLost$openAirClimbGrace > 0) {
-            this.paradiseLost$openAirClimbGrace--;
+        if (paradiseLost$openAirClimbGrace > 0) {
+            paradiseLost$openAirClimbGrace--;
         }
         // Stair collision can zero xz; nudge enough to keep the diagonal.
         MinecartFlightHelper.assistOpenAirSlopeTravel(cart);
         MinecartFlightHelper.maintainClimbTowardFlatLanding(cart);
-        double d = this.getMaxSpeed();
-        Vec3 vec3d = this.getDeltaMovement();
+        double d = getMaxSpeed();
+        Vec3 vec3d = getDeltaMovement();
         double x = Mth.clamp(vec3d.x, -d, d);
         double z = Mth.clamp(vec3d.z, -d, d);
         double y = 0.0D;
@@ -390,76 +403,81 @@ public abstract class AbstractMinecartEntityMixin extends VehicleEntity implemen
             // Descending into empty air, hold height a bit, then level if nothing shows up.
             if (incline < 0 && openAir && !MinecartRailLookaheadHelper.shouldKeepOpenAirDescent(cart)) {
                 y = 0.0D;
-                if (++this.paradiseLost$noDescentPathTicks >= 4) {
+                if (++paradiseLost$noDescentPathTicks >= 4) {
                     MinecartFlightHelper.levelOpenAirFlight(cart);
                     incline = 0;
-                    this.paradiseLost$noDescentPathTicks = 0;
+                    paradiseLost$noDescentPathTicks = 0;
                 }
             } else if (incline > 0 && openAir && !MinecartRailLookaheadHelper.shouldKeepOpenAirClimb(cart)) {
                 // Past the last slope/solid stair: the climb is over, so let the cart drop
                 // instead of coasting level for the rest of the float.
                 y = 0.0D;
-                if (++this.paradiseLost$noDescentPathTicks >= 2) {
+                if (++paradiseLost$noDescentPathTicks >= 2) {
                     MinecartFlightHelper.levelOpenAirFlight(cart);
                     MinecartFloatStateHelper.stopFloating(cart);
                     incline = 0;
-                    this.paradiseLost$noDescentPathTicks = 0;
+                    paradiseLost$noDescentPathTicks = 0;
                 }
             } else {
-                this.paradiseLost$noDescentPathTicks = 0;
+                paradiseLost$noDescentPathTicks = 0;
                 y = incline * Math.sqrt(x * x + z * z);
                 y = MinecartRailConnectHelper.softenSlopeDescentOntoFlat(cart, y);
                 y = MinecartRailConnectHelper.softenSlopeAscentOntoFlat(cart, y);
             }
         } else {
-            this.paradiseLost$noDescentPathTicks = 0;
+            paradiseLost$noDescentPathTicks = 0;
             BlockPos railPos = MinecartRailLocatorHelper.findRailPos(cart);
             if (railPos != null) {
                 y = MinecartRailConnectHelper.descentSpeedOntoFlatRail(cart, railPos);
             }
         }
-        this.setDeltaMovement(x, y, z);
+        setDeltaMovement(x, y, z);
         if (MinecartFloatStateHelper.getIncline(cart) < 0) {
             // Stopped against a dead-end block. Don't lift onto its top, that bounce carries the cart over it.
             if (MinecartRailLookaheadHelper.stopDeadEndDescent(cart)) {
                 MinecartFlightHelper.levelOpenAirFlight(cart);
-                this.paradiseLost$exitGrace = 0;
-                this.setDeltaMovement(0.0D, 0.0D, 0.0D);
+                paradiseLost$exitGrace = 0;
+                setDeltaMovement(0.0D, 0.0D, 0.0D);
             } else if (MinecartRailLookaheadHelper.liftOutOfSolid(cart)) {
                 MinecartFlightHelper.levelOpenAirFlight(cart);
                 // The lift put us on the block. Grace noclip would then slide us into the next one.
-                this.paradiseLost$exitGrace = 0;
-                Vec3 lifted = this.getDeltaMovement();
-                this.setDeltaMovement(lifted.x, 0.0D, lifted.z);
+                paradiseLost$exitGrace = 0;
+                Vec3 lifted = getDeltaMovement();
+                setDeltaMovement(lifted.x, 0.0D, lifted.z);
             }
         }
 
-        Vec3 intended = this.getDeltaMovement();
+        Vec3 intended = getDeltaMovement();
         boolean noclip = MinecartRailConnectHelper.shouldUseSlopeNoclip(cart)
-                || (this.paradiseLost$exitGrace > 0 && MinecartRailConnectHelper.shouldUseExitGraceNoclip(cart));
-        if (this.paradiseLost$exitGrace > 0) {
-            this.paradiseLost$exitGrace--;
+                || (paradiseLost$exitGrace > 0 && MinecartRailConnectHelper.shouldUseExitGraceNoclip(cart));
+        if (paradiseLost$exitGrace > 0) {
+            paradiseLost$exitGrace--;
         }
         if (noclip) {
-            boolean previousNoPhysics = this.noPhysics;
-            this.noPhysics = true;
+            boolean previousNoPhysics = noPhysics;
+            noPhysics = true;
             // One move with collision off. Put noPhysics back if move throws, or the cart keeps phasing.
             try {
-                this.move(MoverType.SELF, this.getDeltaMovement());
+                move(MoverType.SELF, getDeltaMovement());
             } finally {
-                this.noPhysics = previousNoPhysics;
+                noPhysics = previousNoPhysics;
             }
         } else {
-            this.move(MoverType.SELF, this.getDeltaMovement());
+            move(MoverType.SELF, getDeltaMovement());
         }
 
         // Hit a floor, ceiling or wall with nothing to land on, level out and coast.
-        if (!this.level().isClientSide()
-                && MinecartFlightHelper.shouldLevelAgainstSolidBarrier(cart, this.onGround(), this.verticalCollision,
-                this.horizontalCollision, intended)) {
+        if (!level().isClientSide()
+                && MinecartFlightHelper.shouldLevelAgainstSolidBarrier(
+                    cart,
+                    onGround(),
+                    verticalCollision,
+                    horizontalCollision,
+                    intended
+                )) {
             MinecartFlightHelper.levelOpenAirFlight(cart);
-            this.paradiseLost$exitGrace = 0;
-            MinecartFloatDebugHelper.solidBarrier(cart, this.onGround(), this.verticalCollision, this.horizontalCollision);
+            paradiseLost$exitGrace = 0;
+            MinecartFloatDebugHelper.solidBarrier(cart, onGround(), verticalCollision, horizontalCollision);
         }
 
         if (tickFloatTime) {
@@ -471,11 +489,11 @@ public abstract class AbstractMinecartEntityMixin extends VehicleEntity implemen
     public void tick(CallbackInfo ci) {
         AbstractMinecart cart = (AbstractMinecart) (Object) this;
         if (!MinecartFloatStateHelper.isFloating(cart)) {
-            this.paradiseLost$exitGrace = 0;
-            this.paradiseLost$noDescentPathTicks = 0;
-            this.paradiseLost$wasOffRail = false;
+            paradiseLost$exitGrace = 0;
+            paradiseLost$noDescentPathTicks = 0;
+            paradiseLost$wasOffRail = false;
             MinecartFloatStateHelper.setOffRail(cart, false);
-            this.paradiseLost$clearRailRenderPose();
+            paradiseLost$clearRailRenderPose();
             return;
         }
 
@@ -484,12 +502,12 @@ public abstract class AbstractMinecartEntityMixin extends VehicleEntity implemen
         boolean offRailNow = MinecartFloatStateHelper.isOffRail(cart);
 
         if (MinecartRailLocatorHelper.isCartOnRail(cart)) {
-            boolean leftRails = this.level().isClientSide()
+            boolean leftRails = level().isClientSide()
                     ? offRailNow
-                    : (this.paradiseLost$wasOffRail || offRailNow);
+                    : (paradiseLost$wasOffRail || offRailNow);
             BlockPos railPos = MinecartRailLocatorHelper.findRailPos(cart);
-            if (!this.level().isClientSide() && railPos != null) {
-                MinecartRailMotionHelper.assistFloatingSlopeTravel(cart, this.level().getBlockState(railPos));
+            if (!level().isClientSide() && railPos != null) {
+                MinecartRailMotionHelper.assistFloatingSlopeTravel(cart, level().getBlockState(railPos));
             }
             boolean midair = railPos != null && MinecartRailLocatorHelper.isMidairAboveRail(cart, railPos, leftRails);
             // Client can clear offRail while still a block or two above the pier.
@@ -498,8 +516,8 @@ public abstract class AbstractMinecartEntityMixin extends VehicleEntity implemen
 
             if (offRailNow) {
                 boolean settled = railPos != null && MinecartRailLocatorHelper.isSettledOnRail(cart, railPos);
-                if (settled && !this.level().isClientSide()) {
-                    BlockState seatState = this.level().getBlockState(railPos);
+                if (settled && !level().isClientSide()) {
+                    BlockState seatState = level().getBlockState(railPos);
                     boolean deferToCorner = MinecartFloatRotationHelper.shouldDeferSlopeToCornerHardSeat(cart, railPos, seatState);
                     if (deferToCorner || MinecartRailConnectHelper.shouldWaitToEnterRail(cart, railPos, seatState)) {
                         if (deferToCorner) {
@@ -508,45 +526,53 @@ public abstract class AbstractMinecartEntityMixin extends VehicleEntity implemen
                         MinecartFloatRotationHelper.applyFloatingRotation(cart);
                         MinecartFloatDebugHelper.debugTick(cart, leftRails, midair, "deferSeatTick");
                     } else {
-                        this.paradiseLost$exitGrace = 0;
+                        paradiseLost$exitGrace = 0;
                         MinecartRailConnectHelper.prepareReconnect(cart);
                         if (MinecartFloatStateHelper.isOffRail(cart)) {
-                            this.paradiseLost$wasOffRail = true;
+                            paradiseLost$wasOffRail = true;
                             MinecartFloatRotationHelper.applyFloatingRotation(cart);
                             MinecartFloatDebugHelper.debugTick(cart, leftRails, midair, "deferSeatTick");
                         } else {
-                            this.paradiseLost$wasOffRail = false;
+                            paradiseLost$wasOffRail = false;
                             MinecartFloatDebugHelper.debugTick(cart, false, false, "reconnect");
                         }
                     }
                 } else {
-                    if (!this.level().isClientSide()) {
+                    if (!level().isClientSide()) {
                         if (railPos != null) {
-                            MinecartRailConnectHelper.adaptFloatToFlatRailBelow(cart, this.level().getBlockState(railPos));
+                            MinecartRailConnectHelper.adaptFloatToFlatRailBelow(cart, level().getBlockState(railPos));
                         }
                         MinecartFloatRotationHelper.applyFloatingRotation(cart);
                     } else {
                         paradiseLost$applyClientFloatPose(cart);
                     }
-                    MinecartFloatDebugHelper.debugTick(cart, leftRails, midair,
-                            midair && !settled ? "ghostRail" : "ghostRailLerp");
+                    MinecartFloatDebugHelper.debugTick(
+                        cart,
+                        leftRails,
+                        midair,
+                        midair && !settled ? "ghostRail" : "ghostRailLerp"
+                    );
                 }
             } else if (keepFloat) {
                 // Still high even though offRail is already false, keep the float pose.
-                if (!this.level().isClientSide()) {
+                if (!level().isClientSide()) {
                     if (railPos != null) {
-                        MinecartRailConnectHelper.adaptFloatToFlatRailBelow(cart, this.level().getBlockState(railPos));
+                        MinecartRailConnectHelper.adaptFloatToFlatRailBelow(cart, level().getBlockState(railPos));
                     }
                     MinecartFloatRotationHelper.applyFloatingRotation(cart);
                 } else {
                     paradiseLost$applyClientFloatPose(cart);
                 }
-                MinecartFloatDebugHelper.debugTick(cart, leftRails, true,
-                        unsettledFlat ? "ghostRailDesync" : "ghostRailPending");
+                MinecartFloatDebugHelper.debugTick(
+                    cart,
+                    leftRails,
+                    true,
+                    unsettledFlat ? "ghostRailDesync" : "ghostRailPending"
+                );
             } else {
-                this.paradiseLost$exitGrace = 0;
-                this.paradiseLost$wasOffRail = false;
-                if (!this.level().isClientSide()) {
+                paradiseLost$exitGrace = 0;
+                paradiseLost$wasOffRail = false;
+                if (!level().isClientSide()) {
                     MinecartFloatPoseHelper.captureRailState(cart);
                     if (MinecartFloatStateHelper.getIncline(cart) != 0) {
                         MinecartFloatPoseHelper.captureRailRenderPose(cart);
@@ -565,48 +591,48 @@ public abstract class AbstractMinecartEntityMixin extends VehicleEntity implemen
                 }
                 MinecartFloatDebugHelper.debugTick(cart, false, false, "onRail");
             }
-            if (!this.level().isClientSide()) {
+            if (!level().isClientSide()) {
                 MinecartFloatStateHelper.tick(cart);
             }
             return;
         }
 
         // Open air. Client still applies float pose when offRail sync is late.
-        if (!this.level().isClientSide()) {
-            boolean firstExit = !this.paradiseLost$wasOffRail;
-            this.paradiseLost$beginFloatTakeoff(cart, "airTakeoff");
-            if (firstExit && this.paradiseLost$wasOffRail) {
-                Vec3 motion = this.getDeltaMovement();
+        if (!level().isClientSide()) {
+            boolean firstExit = !paradiseLost$wasOffRail;
+            paradiseLost$beginFloatTakeoff(cart, "airTakeoff");
+            if (firstExit && paradiseLost$wasOffRail) {
+                Vec3 motion = getDeltaMovement();
                 int incline = MinecartFloatStateHelper.getIncline(cart);
                 if (incline > 0
                         || (incline < 0 && (MinecartRailLocatorHelper.findRailPos(cart) != null
-                        || MinecartRailLookaheadHelper.shouldKeepOpenAirDescent(cart)))) {
-                    this.setDeltaMovement(motion.x, incline * motion.horizontalDistance(), motion.z);
+                                || MinecartRailLookaheadHelper.shouldKeepOpenAirDescent(cart)))) {
+                    setDeltaMovement(motion.x, incline * motion.horizontalDistance(), motion.z);
                 } else if (incline < 0) {
                     // No landing in sight, hold height, keep incline for the next look-ahead tick.
-                    this.setDeltaMovement(motion.x, 0.0D, motion.z);
+                    setDeltaMovement(motion.x, 0.0D, motion.z);
                 }
             }
-            if (this.paradiseLost$wasOffRail) {
+            if (paradiseLost$wasOffRail) {
                 MinecartFloatRotationHelper.applyFloatingRotation(cart);
                 if (firstExit) {
                     // comeOffTrack was skipped this tick (left during moveAlongTrack).
                     // Move now with slope noclip so we don't stick on the next stair pier.
-                    this.paradiseLost$moveFloating(cart, true);
+                    paradiseLost$moveFloating(cart, true);
                 }
             }
         } else if (MinecartFloatStateHelper.isOffRail(cart) || MinecartFloatStateHelper.isFloating(cart)) {
             paradiseLost$applyClientFloatPose(cart);
         }
-        MinecartFloatDebugHelper.debugTick(cart, this.paradiseLost$wasOffRail, false, "air");
-        if (this.level().isClientSide()) {
-            Vec3 motion = this.getDeltaMovement();
+        MinecartFloatDebugHelper.debugTick(cart, paradiseLost$wasOffRail, false, "air");
+        if (level().isClientSide()) {
+            Vec3 motion = getDeltaMovement();
             if (motion.lengthSqr() > 1.0E-4) {
-                var pos = this.position();
+                var pos = position();
                 var rightParticlePos = pos.add(motion.normalize().scale(0.35F).yRot(1.57F));
                 var leftParticlePos = pos.add(motion.normalize().scale(0.35F).yRot(-1.57F));
-                this.level().addParticle(ParadiseLostParticleTypes.LEVITA_BLOOP, rightParticlePos.x(), this.getY(), rightParticlePos.z(), 0, 0, 0);
-                this.level().addParticle(ParadiseLostParticleTypes.LEVITA_BLOOP, leftParticlePos.x(), this.getY(), leftParticlePos.z(), 0, 0, 0);
+                level().addParticle(ParadiseLostParticleTypes.LEVITA_BLOOP, rightParticlePos.x(), getY(), rightParticlePos.z(), 0, 0, 0);
+                level().addParticle(ParadiseLostParticleTypes.LEVITA_BLOOP, leftParticlePos.x(), getY(), leftParticlePos.z(), 0, 0, 0);
             }
         }
     }

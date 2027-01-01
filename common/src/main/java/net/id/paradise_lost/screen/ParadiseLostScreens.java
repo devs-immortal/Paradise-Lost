@@ -19,8 +19,7 @@ public final class ParadiseLostScreens {
 
     @SuppressWarnings("unchecked")
     public static void registerMoa(Supplier<MenuType<MoaScreenHandler>> factory) {
-        MOA = (RegistryObject<MenuType<?>, MenuType<MoaScreenHandler>>) (RegistryObject<?, ?>)
-                MENUS.register("moa", factory);
+        MOA = (RegistryObject<MenuType<?>, MenuType<MoaScreenHandler>>) (RegistryObject<?, ?>) MENUS.register("moa", factory);
     }
 
     public static void init() {}

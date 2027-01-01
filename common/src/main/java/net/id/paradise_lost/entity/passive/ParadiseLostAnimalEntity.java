@@ -26,7 +26,13 @@ public abstract class ParadiseLostAnimalEntity extends Animal {
         this(null, world);
     }
 
-    public static boolean isValidNaturalParadiseLostSpawn(EntityType<? extends ParadiseLostAnimalEntity> type, LevelAccessor world, MobSpawnType spawnReason, BlockPos pos, RandomSource random) {
+    public static boolean isValidNaturalParadiseLostSpawn(
+        EntityType<? extends ParadiseLostAnimalEntity> type,
+        LevelAccessor world,
+        MobSpawnType spawnReason,
+        BlockPos pos,
+        RandomSource random
+    ) {
         return world.getBlockState(pos.below()).is(ParadiseLostBlockTags.ANIMALS_PREFERRED) && world.getRawBrightness(pos, 0) > 8;
     }
 
@@ -51,10 +57,10 @@ public abstract class ParadiseLostAnimalEntity extends Animal {
 
     public void produceParticles(ParticleOptions parameters, int amount, float yOffset) {
         for (int i = 0; i < amount; ++i) {
-            double d = this.random.nextGaussian() * 0.02D;
-            double e = this.random.nextGaussian() * 0.02D;
-            double f = this.random.nextGaussian() * 0.02D;
-            this.level().addParticle(parameters, this.getRandomX(1.0D), this.getRandomY() + yOffset, this.getRandomZ(1.0D), d, e, f);
+            double d = random.nextGaussian() * 0.02D;
+            double e = random.nextGaussian() * 0.02D;
+            double f = random.nextGaussian() * 0.02D;
+            level().addParticle(parameters, getRandomX(1.0D), getRandomY() + yOffset, getRandomZ(1.0D), d, e, f);
         }
     }
 
@@ -62,10 +68,10 @@ public abstract class ParadiseLostAnimalEntity extends Animal {
         if (level() instanceof ServerLevel server) {
             maxAmount = maxAmount + 1;
             for (int i = 0; i < rolls; ++i) {
-                double d = this.random.nextGaussian() * 0.02D;
-                double e = this.random.nextGaussian() * 0.02D;
-                double f = this.random.nextGaussian() * 0.02D;
-                server.sendParticles(parameters, this.getRandomX(1.0D), this.getRandomY() + yOffset, this.getRandomZ(1.0D), 1 + random.nextInt(maxAmount), d, e, f, 0);
+                double d = random.nextGaussian() * 0.02D;
+                double e = random.nextGaussian() * 0.02D;
+                double f = random.nextGaussian() * 0.02D;
+                server.sendParticles(parameters, getRandomX(1.0D), getRandomY() + yOffset, getRandomZ(1.0D), 1 + random.nextInt(maxAmount), d, e, f, 0);
             }
         }
     }

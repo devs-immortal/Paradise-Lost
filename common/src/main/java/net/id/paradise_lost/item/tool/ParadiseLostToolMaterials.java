@@ -8,16 +8,28 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Block;
+
 import java.util.function.Supplier;
 
 @SuppressWarnings("unused")
 public class ParadiseLostToolMaterials {
-    public static final Tier OLVITE = create(ParadiseLostBlockTags.INCORRECT_FOR_OLVITE_TOOL, 250, 4.5f, 2f, 14, () -> Ingredient.of(ItemRegistry.OLVITE.get()));
-    public static final Tier SURTRUM = create(ParadiseLostBlockTags.INCORRECT_FOR_SURTRUM_TOOL, 827, 7.0f, 3f, 16, () -> Ingredient.of(ItemRegistry.REFINED_SURTRUM.get()));
-    public static final Tier GLAZED_GOLD = create(ParadiseLostBlockTags.INCORRECT_FOR_GLAZED_GOLD_TOOL, 131, 12f, 2f, 22, () -> Ingredient.of(ItemRegistry.GOLDEN_AMBER.get()));
-    public static final Tier SOUL_BLADE = create(ParadiseLostBlockTags.INCORRECT_FOR_SOUL_TOOL, 636, 6.5f, 1.5f, 17, () -> Ingredient.of(BlockRegistry.BLOOMED_CALCITE.get()));
+    public static final Tier OLVITE =
+            create(ParadiseLostBlockTags.INCORRECT_FOR_OLVITE_TOOL, 250, 4.5f, 2f, 14, () -> Ingredient.of(ItemRegistry.OLVITE.get()));
+    public static final Tier SURTRUM =
+            create(ParadiseLostBlockTags.INCORRECT_FOR_SURTRUM_TOOL, 827, 7.0f, 3f, 16, () -> Ingredient.of(ItemRegistry.REFINED_SURTRUM.get()));
+    public static final Tier GLAZED_GOLD =
+            create(ParadiseLostBlockTags.INCORRECT_FOR_GLAZED_GOLD_TOOL, 131, 12f, 2f, 22, () -> Ingredient.of(ItemRegistry.GOLDEN_AMBER.get()));
+    public static final Tier SOUL_BLADE =
+            create(ParadiseLostBlockTags.INCORRECT_FOR_SOUL_TOOL, 636, 6.5f, 1.5f, 17, () -> Ingredient.of(BlockRegistry.BLOOMED_CALCITE.get()));
 
-    public static Tier create(final TagKey<Block> incorrect, int itemDurability, float miningSpeed, float attackDamage, int enchantability, Supplier<Ingredient> repairIngredient) {
+    public static Tier create(
+        final TagKey<Block> incorrect,
+        int itemDurability,
+        float miningSpeed,
+        float attackDamage,
+        int enchantability,
+        Supplier<Ingredient> repairIngredient
+    ) {
         return new ParadiseToolMaterial(incorrect, itemDurability, miningSpeed, attackDamage, enchantability, repairIngredient);
     }
 
@@ -30,8 +42,15 @@ public class ParadiseLostToolMaterials {
         private final int enchantability;
         private final Supplier<Ingredient> repairIngredient;
 
-        ParadiseToolMaterial(final TagKey<Block> incorrect, int itemDurability, float miningSpeed, float attackDamage, int enchantability, final Supplier<Ingredient> repairIngredient) {
-            this.incorrectTag = incorrect;
+        ParadiseToolMaterial(
+            final TagKey<Block> incorrect,
+            int itemDurability,
+            float miningSpeed,
+            float attackDamage,
+            int enchantability,
+            final Supplier<Ingredient> repairIngredient
+        ) {
+            incorrectTag = incorrect;
             this.itemDurability = itemDurability;
             this.miningSpeed = miningSpeed;
             this.attackDamage = attackDamage;
@@ -40,28 +59,28 @@ public class ParadiseLostToolMaterials {
         }
 
         public int getUses() {
-            return this.itemDurability;
+            return itemDurability;
         }
 
         public float getSpeed() {
-            return this.miningSpeed;
+            return miningSpeed;
         }
 
         public float getAttackDamageBonus() {
-            return this.attackDamage;
+            return attackDamage;
         }
 
         @Override
         public TagKey<Block> getIncorrectBlocksForDrops() {
-            return this.incorrectTag;
+            return incorrectTag;
         }
 
         public int getEnchantmentValue() {
-            return this.enchantability;
+            return enchantability;
         }
 
         public Ingredient getRepairIngredient() {
-            return this.repairIngredient.get();
+            return repairIngredient.get();
         }
     }
 

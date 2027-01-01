@@ -37,7 +37,7 @@ public abstract class MountableEntity extends ParadiseLostAnimalEntity {
 
     @Override
     public float getSpeed() {
-        return this.getMountedMoveSpeed();
+        return getMountedMoveSpeed();
     }
 
     public float getMountedMoveSpeed() {
@@ -49,7 +49,7 @@ public abstract class MountableEntity extends ParadiseLostAnimalEntity {
     }
 
     protected boolean isMountJumping() {
-        return this.mountJumping;
+        return mountJumping;
     }
 
     protected void setMountJumping(boolean mountJumping) {
@@ -57,7 +57,7 @@ public abstract class MountableEntity extends ParadiseLostAnimalEntity {
     }
 
     public void onMountedJump(Vec3 motion) {
-        this.jumpPower = 0.4F;
+        jumpPower = 0.4F;
     }
 
 }

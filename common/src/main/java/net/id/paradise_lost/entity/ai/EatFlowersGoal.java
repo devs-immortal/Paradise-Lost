@@ -23,25 +23,25 @@ public class EatFlowersGoal extends MoveToBlockGoal {
     public EatFlowersGoal(PopomEntity goober, double speed) {
         super(goober, speed, 8, 3);
         this.goober = goober;
-        this.world = goober.level();
-        this.eating = false;
+        world = goober.level();
+        eating = false;
     }
 
     @Override
     public boolean canUse() {
-        return this.goober.getFurSize() < 3 && !this.goober.isBaby() && super.canUse();
+        return goober.getFurSize() < 3 && !goober.isBaby() && super.canUse();
     }
 
     @Override
     public void start() {
         super.start();
-        this.timer = -1;
+        timer = -1;
     }
 
     @Override
     public void stop() {
         super.stop();
-        this.eating = false;
+        eating = false;
     }
 
     @Override
@@ -52,18 +52,19 @@ public class EatFlowersGoal extends MoveToBlockGoal {
     @Override
     public void tick() {
         super.tick();
-        if (timer > 0) this.timer = Math.max(0, this.timer - 1);
-        if (this.timer == this.adjustedTickDelay(0) && this.eating) {
-            if (this.world.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) {
-                this.world.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, blockPos.above(), Block.getId(world.getBlockState(blockPos.above())));
-                this.world.setBlock(blockPos.above(), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+        if (timer > 0)
+            timer = Math.max(0, timer - 1);
+        if (timer == adjustedTickDelay(0) && eating) {
+            if (world.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) {
+                world.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, blockPos.above(), Block.getId(world.getBlockState(blockPos.above())));
+                world.setBlock(blockPos.above(), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
             }
-            this.goober.eat();
-            this.stop();
-        } else if (this.isReachedTarget() && !this.eating && this.timer == -1) {
-            this.world.broadcastEntityEvent(this.mob, EntityEvent.EAT_GRASS);
-            this.timer = this.adjustedTickDelay(40);
-            this.eating = true;
+            goober.eat();
+            stop();
+        } else if (isReachedTarget() && !eating && timer == -1) {
+            world.broadcastEntityEvent(mob, EntityEvent.EAT_GRASS);
+            timer = adjustedTickDelay(40);
+            eating = true;
             goober.lookAt(EntityAnchorArgument.Anchor.EYES, blockPos.above().getCenter());
         }
     }

@@ -9,7 +9,6 @@ public class DummyInventory extends SimpleContainer {
         super(0);
     }
 
-    public void setItem(int slot, ItemStack stack) {
-    }
+    public void setItem(int slot, ItemStack stack) {}
 
 }

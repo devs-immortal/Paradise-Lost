@@ -35,8 +35,7 @@ public final class ParadiseLostEveryCompat {
             mapLeaves.invoke(leafReg, mod + ":rose_wisteria", mod + ":wisteria");
             mapLeaves.invoke(leafReg, mod + ":frost_wisteria", mod + ":wisteria");
             mapLeaves.invoke(leafReg, mod + ":lavender_wisteria", mod + ":wisteria");
-        } catch (ReflectiveOperationException ignored) {
-        }
+        } catch (ReflectiveOperationException ignored) {}
     }
 
     public static void registerStoneTypes() {
@@ -66,7 +65,6 @@ public final class ParadiseLostEveryCompat {
 
             Object levita = addSimpleFinder.invoke(stoneReg, ModConstants.MOD_ID, "levita");
             childBlock.invoke(levita, polished, "levita_brick");
-        } catch (ReflectiveOperationException ignored) {
-        }
+        } catch (ReflectiveOperationException ignored) {}
     }
 }

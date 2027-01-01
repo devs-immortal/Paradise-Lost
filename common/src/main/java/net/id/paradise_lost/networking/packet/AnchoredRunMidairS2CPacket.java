@@ -10,8 +10,8 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 public record AnchoredRunMidairS2CPacket(boolean enabled) implements S2CModPacket<RegistryFriendlyByteBuf> {
     public static final Type<AnchoredRunMidairS2CPacket> TYPE = new Type<>(ModConstants.locate("anchored_run_midair"));
     public static final StreamCodec<RegistryFriendlyByteBuf, AnchoredRunMidairS2CPacket> CODEC = StreamCodec.composite(
-            ByteBufCodecs.BOOL, AnchoredRunMidairS2CPacket::enabled,
-            AnchoredRunMidairS2CPacket::new
+        ByteBufCodecs.BOOL, AnchoredRunMidairS2CPacket::enabled,
+        AnchoredRunMidairS2CPacket::new
     );
 
     @Override
@@ -21,6 +21,6 @@ public record AnchoredRunMidairS2CPacket(boolean enabled) implements S2CModPacke
 
     @Override
     public void handleClient() {
-        GameRuleHelper.setClientAnchoredRun(this.enabled);
+        GameRuleHelper.setClientAnchoredRun(enabled);
     }
 }

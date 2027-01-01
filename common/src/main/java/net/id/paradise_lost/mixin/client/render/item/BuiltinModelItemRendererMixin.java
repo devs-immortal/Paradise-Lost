@@ -28,15 +28,18 @@ public abstract class BuiltinModelItemRendererMixin {
         return original || state.getBlock() instanceof CalciteDecoratedPotBlock;
     }
 
-    @Definition(id = "decoratedPot", field = "Lnet/minecraft/client/renderer/BlockEntityWithoutLevelRenderer;decoratedPot:Lnet/minecraft/world/level/block/entity/DecoratedPotBlockEntity;")
+    @Definition(
+        id = "decoratedPot",
+        field = "Lnet/minecraft/client/renderer/BlockEntityWithoutLevelRenderer;decoratedPot:Lnet/minecraft/world/level/block/entity/DecoratedPotBlockEntity;"
+    )
     @Expression("this.decoratedPot")
     @ModifyExpressionValue(method = "renderByItem", at = @At("MIXINEXTRAS:EXPRESSION"))
     private DecoratedPotBlockEntity paradiseLost$swapPotEntity(DecoratedPotBlockEntity original, @Local BlockState state) {
         if (state.getBlock() instanceof CalciteDecoratedPotBlock) {
-            if (this.paradiseLost$calcitePot == null) {
-                this.paradiseLost$calcitePot = new CalciteDecoratedPotBlockEntity(BlockPos.ZERO, state);
+            if (paradiseLost$calcitePot == null) {
+                paradiseLost$calcitePot = new CalciteDecoratedPotBlockEntity(BlockPos.ZERO, state);
             }
-            return this.paradiseLost$calcitePot;
+            return paradiseLost$calcitePot;
         }
         return original;
     }

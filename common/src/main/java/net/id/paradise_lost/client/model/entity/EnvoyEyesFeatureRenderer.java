@@ -16,7 +16,18 @@ public class EnvoyEyesFeatureRenderer<T extends EnvoyEntity> extends EyesLayer<T
         super(featureRendererContext);
     }
 
-    public void render(PoseStack matrices, MultiBufferSource vertexConsumers, int light, T entity, float limbAngle, float limbDistance, float tickDelta, float animationProgress, float headYaw, float headPitch) {
+    public void render(
+        PoseStack matrices,
+        MultiBufferSource vertexConsumers,
+        int light,
+        T entity,
+        float limbAngle,
+        float limbDistance,
+        float tickDelta,
+        float animationProgress,
+        float headYaw,
+        float headPitch
+    ) {
         if (entity.getEnlightened()) {
             super.render(matrices, vertexConsumers, light, entity, limbAngle, limbDistance, tickDelta, animationProgress, headYaw, headPitch);
         }

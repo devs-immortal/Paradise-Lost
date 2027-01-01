@@ -32,12 +32,12 @@ public class FluidRendererMixin {
     }
 
     @ModifyArg(
-            method = "vertex",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lcom/mojang/blaze3d/vertex/VertexConsumer;setColor(FFFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;"
-            ),
-            index = 3
+        method = "vertex",
+        at = @At(
+            value = "INVOKE",
+            target = "Lcom/mojang/blaze3d/vertex/VertexConsumer;setColor(FFFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;"
+        ),
+        index = 3
     )
     private float adjustAlphaForUplandsFadeOut(float a) {
         return fadeAlpha;

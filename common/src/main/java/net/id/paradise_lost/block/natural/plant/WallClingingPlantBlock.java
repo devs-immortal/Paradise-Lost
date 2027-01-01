@@ -35,10 +35,14 @@ public class WallClingingPlantBlock extends BushBlock implements BonemealableBlo
         }), propertiesCodec()).apply(instance, WallClingingPlantBlock::new);
     });
     protected static final Map<Direction, VoxelShape> SHAPES = Map.of(
-            Direction.NORTH, Block.box(0, 4, 0, 16, 12, 6),
-            Direction.EAST, Block.box(10, 4, 0, 16, 12, 16),
-            Direction.SOUTH, Block.box(0, 4, 10, 16, 12, 16),
-            Direction.WEST, Block.box(0, 4, 0, 6, 12, 16)
+        Direction.NORTH,
+        Block.box(0, 4, 0, 16, 12, 6),
+        Direction.EAST,
+        Block.box(10, 4, 0, 16, 12, 16),
+        Direction.SOUTH,
+        Block.box(0, 4, 10, 16, 12, 16),
+        Direction.WEST,
+        Block.box(0, 4, 0, 6, 12, 16)
     );
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     private final @Nullable TagKey<Block> clingableBlocks;

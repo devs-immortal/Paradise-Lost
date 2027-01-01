@@ -1,20 +1,19 @@
 package net.id.paradise_lost.mixin.entity;
 
-import net.id.paradise_lost.util.ParadiseLostEvents;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import net.id.paradise_lost.entity.ParadiseLostEntityExtensions;
 import net.id.paradise_lost.entity.passive.moa.MoaAttributes;
 import net.id.paradise_lost.entity.passive.moa.MoaEntity;
-import net.id.paradise_lost.registry.ItemRegistry;
 import net.id.paradise_lost.item.armor.FloatyBootsItem;
 import net.id.paradise_lost.item.armor.FloatyLeggingsItem;
 import net.id.paradise_lost.item.armor.XpCircletItem;
+import net.id.paradise_lost.registry.ItemRegistry;
 import net.id.paradise_lost.tag.ParadiseLostItemTags;
 import net.id.paradise_lost.util.MiscUtil;
+import net.id.paradise_lost.util.ParadiseLostEvents;
 import net.id.paradise_lost.util.ParadiseLostVoidEscape;
 import net.id.paradise_lost.world.dimension.ParadiseLostDimension;
 import net.minecraft.core.Holder;
-import net.minecraft.world.entity.ai.attributes.Attribute;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.CombatRules;
@@ -26,6 +25,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -43,7 +44,6 @@ import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
-import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArgs;
@@ -142,11 +142,11 @@ public abstract class LivingEntityMixin extends Entity implements ParadiseLostEn
             paradiseLost$gravFlipTime++;
             if (paradiseLost$gravFlipTime > 20) {
                 paradiseLost$flipped = false;
-                this.fallDistance = 0;
+                fallDistance = 0;
             }
-            if (!this.isNoGravity()) {
+            if (!isNoGravity()) {
                 Vec3 antiGravity = new Vec3(0, 0.12D, 0);
-                this.setDeltaMovement(this.getDeltaMovement().add(antiGravity));
+                setDeltaMovement(getDeltaMovement().add(antiGravity));
             }
         }
     }
@@ -162,11 +162,11 @@ public abstract class LivingEntityMixin extends Entity implements ParadiseLostEn
     }
 
     @ModifyArgs(
-            method = "dropFromLootTable",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lnet/minecraft/world/level/storage/loot/LootTable;getRandomItems(Lnet/minecraft/world/level/storage/loot/LootParams;JLjava/util/function/Consumer;)V"
-            )
+        method = "dropFromLootTable",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/world/level/storage/loot/LootTable;getRandomItems(Lnet/minecraft/world/level/storage/loot/LootParams;JLjava/util/function/Consumer;)V"
+        )
     )
     private void dropSmeltedLoot(Args args) {
         LootParams lootParams = args.get(0);
@@ -178,10 +178,10 @@ public abstract class LivingEntityMixin extends Entity implements ParadiseLostEn
 
     @Inject(method = "onBelowWorld", at = @At("HEAD"), cancellable = true)
     private void paradiseLost$customVoidDamage(CallbackInfo ci) {
-        if (this.level().isClientSide() || this.level().dimension() != ParadiseLostDimension.PARADISE_LOST_WORLD_KEY) {
+        if (level().isClientSide() || level().dimension() != ParadiseLostDimension.PARADISE_LOST_WORLD_KEY) {
             return;
         }
-        if (this.hasEffect(MobEffects.LEVITATION)) {
+        if (hasEffect(MobEffects.LEVITATION)) {
             ci.cancel();
             return;
         }
@@ -197,22 +197,22 @@ public abstract class LivingEntityMixin extends Entity implements ParadiseLostEn
 
     @Inject(method = "hurt", at = @At("HEAD"), cancellable = true)
     public void damage(DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
-        if (!this.isInvulnerableTo(source) && !this.level().isClientSide && !this.isDeadOrDying()) {
+        if (!isInvulnerableTo(source) && !level().isClientSide && !isDeadOrDying()) {
             if (source.is(DamageTypeTags.IS_FALL)) {
                 float modified = paradiseLost$previewMagicAbsorb(source, amount);
                 if ((modified >= 10.0 || modified >= getHealth()) && MiscUtil.useLevitationTotem((LivingEntity) (Object) this)) {
                     level().broadcastEntityEvent(this, ParadiseLostEvents.LEVITATION_TOTEM_USED);
-                    setDeltaMovement(this.getDeltaMovement().x, 0.6d, this.getDeltaMovement().z);
+                    setDeltaMovement(getDeltaMovement().x, 0.6d, getDeltaMovement().z);
                     hurtMarked = true;
                     addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 15, 1));
                     cir.setReturnValue(false);
                 }
-            } else if (this.level().dimension() == ParadiseLostDimension.PARADISE_LOST_WORLD_KEY
+            } else if (level().dimension() == ParadiseLostDimension.PARADISE_LOST_WORLD_KEY
                     && (ParadiseLostVoidEscape.isOutOfWorldDamage(source)
-                    || source == level().damageSources().fellOutOfWorld())) {
+                            || source == level().damageSources().fellOutOfWorld())) {
                 if (MiscUtil.useLevitationTotem((LivingEntity) (Object) this)) {
                     level().broadcastEntityEvent(this, ParadiseLostEvents.LEVITATION_TOTEM_USED);
-                    setDeltaMovement(this.getDeltaMovement().x, 0.6d, this.getDeltaMovement().z);
+                    setDeltaMovement(getDeltaMovement().x, 0.6d, getDeltaMovement().z);
                     hurtMarked = true;
                     addEffect(new MobEffectInstance(MobEffects.LEVITATION, 110, 30));
                     addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 320, 1));
@@ -231,7 +231,7 @@ public abstract class LivingEntityMixin extends Entity implements ParadiseLostEn
             return damageAmount;
         }
         if (hasEffect(MobEffects.DAMAGE_RESISTANCE) && !source.is(DamageTypeTags.BYPASSES_RESISTANCE)) {
-            MobEffectInstance resistance = this.getEffect(MobEffects.DAMAGE_RESISTANCE);
+            MobEffectInstance resistance = getEffect(MobEffects.DAMAGE_RESISTANCE);
             if (resistance != null) {
                 int reduction = (resistance.getAmplifier() + 1) * 5;
                 damageAmount = Math.max(damageAmount * (25 - reduction) / 25.0F, 0.0F);
@@ -241,7 +241,7 @@ public abstract class LivingEntityMixin extends Entity implements ParadiseLostEn
             return damageAmount;
         }
         float protection = 0.0F;
-        if (this.level() instanceof ServerLevel serverLevel) {
+        if (level() instanceof ServerLevel serverLevel) {
             protection = EnchantmentHelper.getDamageProtection(serverLevel, (LivingEntity) (Object) this, source);
         }
         if (protection > 0.0F) {
@@ -260,14 +260,17 @@ public abstract class LivingEntityMixin extends Entity implements ParadiseLostEn
     @Unique
     @Nullable
     private ItemEntity dropStackInternal(ItemStack stack) {
-        Optional<RecipeHolder<SmeltingRecipe>> optional = this.level().getRecipeManager().getRecipeFor(
-                RecipeType.SMELTING, new SingleRecipeInput(stack), level());
+        Optional<RecipeHolder<SmeltingRecipe>> optional = level().getRecipeManager().getRecipeFor(
+            RecipeType.SMELTING,
+            new SingleRecipeInput(stack),
+            level()
+        );
         if (optional.isPresent()) {
             ItemStack itemStack = ((optional.get()).value()).getResultItem(level().registryAccess());
             if (!itemStack.isEmpty()) {
-                return this.spawnAtLocation(itemStack.copyWithCount(stack.getCount()), 0.0F);
+                return spawnAtLocation(itemStack.copyWithCount(stack.getCount()), 0.0F);
             }
         }
-        return this.spawnAtLocation(stack);
+        return spawnAtLocation(stack);
     }
 }

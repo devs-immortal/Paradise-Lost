@@ -49,44 +49,62 @@ public final class EntityRegistry {
     private static final List<AttributeRegistration> ATTRIBUTE_REGISTRATIONS = new ArrayList<>();
     private static final List<Runnable> SPAWN_REGISTRATIONS = new ArrayList<>();
 
-    public static final RegistryObject<EntityType<?>, EntityType<FloatingBlockEntity>> FLOATING_BLOCK = add("floating_block",
-            EntityType.Builder.<FloatingBlockEntity>of((type, level) -> new FloatingBlockEntity(type, level), MISC)
-                    .sized(0.98F, 0.98F)
-                    .clientTrackingRange(10)
-                    .updateInterval(20));
-    public static final RegistryObject<EntityType<?>, EntityType<SliderEntity>> SLIDER = add("slider",
-            EntityType.Builder.<SliderEntity>of((type, level) -> new SliderEntity(type, level), MISC)
-                    .sized(0.98F, 0.98F)
-                    .clientTrackingRange(10)
-                    .updateInterval(20));
+    public static final RegistryObject<EntityType<?>, EntityType<FloatingBlockEntity>> FLOATING_BLOCK = add(
+        "floating_block",
+        EntityType.Builder.<FloatingBlockEntity>of((type, level) -> new FloatingBlockEntity(type, level), MISC)
+                .sized(0.98F, 0.98F)
+                .clientTrackingRange(10)
+                .updateInterval(20)
+    );
+    public static final RegistryObject<EntityType<?>, EntityType<SliderEntity>> SLIDER = add(
+        "slider",
+        EntityType.Builder.<SliderEntity>of((type, level) -> new SliderEntity(type, level), MISC)
+                .sized(0.98F, 0.98F)
+                .clientTrackingRange(10)
+                .updateInterval(20)
+    );
 
-    public static final RegistryObject<EntityType<?>, EntityType<EnvoyEntity>> ENVOY = add("envoy",
-            of(EnvoyEntity::new, MONSTER, scalable(0.6F, 1.95F), 10),
-            attributes(EnvoyEntity::createEnvoyAttributes),
-            spawnRestrictions(Monster::checkMonsterSpawnRules));
-    public static final RegistryObject<EntityType<?>, EntityType<SentinelEntity>> SENTINEL = add("sentinel",
-            of(SentinelEntity::new, MONSTER, scalable(0.6F, 2.25F), 16),
-            attributes(SentinelEntity::createSentinelAttributes),
-            spawnRestrictions(SentinelEntity::noSpawn));
-    public static final RegistryObject<EntityType<?>, EntityType<MoaEntity>> MOA = add("moa",
-            of(MoaEntity::new, CREATURE, scalable(0.8F, 1.9F), 5),
-            attributes(MoaEntity::createMoaAttributes),
-            spawnRestrictions(ParadiseLostAnimalEntity::isValidNaturalParadiseLostSpawn));
-    public static final RegistryObject<EntityType<?>, EntityType<PopomEntity>> POPOM = add("popom",
-            of(PopomEntity::new, CREATURE, scalable(1.1F, 1.0F), 5),
-            attributes(PopomEntity::createPopomAttributes),
-            spawnRestrictions(PopomEntity::checkMobSpawnRules));
-    public static final RegistryObject<EntityType<?>, EntityType<QuintEntity>> QUINT = add("quint",
-            of(QuintEntity::new, MONSTER, scalable(0.65F, 0.65F), 16),
-            attributes(QuintEntity::createQuintAttributes),
-            spawnRestrictions(QuintEntity::checkMobSpawnRules));
-    public static final RegistryObject<EntityType<?>, EntityType<ThrownNitraEntity>> THROWN_NITRA = add("thrown_nitra",
-            of(ThrownNitraEntity::new, MISC, scalable(0.5F, 0.5F), 5));
-    public static final RegistryObject<EntityType<?>, EntityType<LevitaArrow>> LEVITA_ARROW = add("levita_arrow",
-            EntityType.Builder.<LevitaArrow>of(LevitaArrow::new, MISC)
-                    .sized(0.5F, 0.5F)
-                    .clientTrackingRange(4)
-                    .updateInterval(20));
+    public static final RegistryObject<EntityType<?>, EntityType<EnvoyEntity>> ENVOY = add(
+        "envoy",
+        of(EnvoyEntity::new, MONSTER, scalable(0.6F, 1.95F), 10),
+        attributes(EnvoyEntity::createEnvoyAttributes),
+        spawnRestrictions(Monster::checkMonsterSpawnRules)
+    );
+    public static final RegistryObject<EntityType<?>, EntityType<SentinelEntity>> SENTINEL = add(
+        "sentinel",
+        of(SentinelEntity::new, MONSTER, scalable(0.6F, 2.25F), 16),
+        attributes(SentinelEntity::createSentinelAttributes),
+        spawnRestrictions(SentinelEntity::noSpawn)
+    );
+    public static final RegistryObject<EntityType<?>, EntityType<MoaEntity>> MOA = add(
+        "moa",
+        of(MoaEntity::new, CREATURE, scalable(0.8F, 1.9F), 5),
+        attributes(MoaEntity::createMoaAttributes),
+        spawnRestrictions(ParadiseLostAnimalEntity::isValidNaturalParadiseLostSpawn)
+    );
+    public static final RegistryObject<EntityType<?>, EntityType<PopomEntity>> POPOM = add(
+        "popom",
+        of(PopomEntity::new, CREATURE, scalable(1.1F, 1.0F), 5),
+        attributes(PopomEntity::createPopomAttributes),
+        spawnRestrictions(PopomEntity::checkMobSpawnRules)
+    );
+    public static final RegistryObject<EntityType<?>, EntityType<QuintEntity>> QUINT = add(
+        "quint",
+        of(QuintEntity::new, MONSTER, scalable(0.65F, 0.65F), 16),
+        attributes(QuintEntity::createQuintAttributes),
+        spawnRestrictions(QuintEntity::checkMobSpawnRules)
+    );
+    public static final RegistryObject<EntityType<?>, EntityType<ThrownNitraEntity>> THROWN_NITRA = add(
+        "thrown_nitra",
+        of(ThrownNitraEntity::new, MISC, scalable(0.5F, 0.5F), 5)
+    );
+    public static final RegistryObject<EntityType<?>, EntityType<LevitaArrow>> LEVITA_ARROW = add(
+        "levita_arrow",
+        EntityType.Builder.<LevitaArrow>of(LevitaArrow::new, MISC)
+                .sized(0.5F, 0.5F)
+                .clientTrackingRange(4)
+                .updateInterval(20)
+    );
 
     public static final RegistryObject<EntityType<?>, EntityType<ParadiseLostBoatEntity>> AUREL_BOAT =
             add("aurel_boat", boat(ParadiseLostBoatType.AUREL));
@@ -153,9 +171,10 @@ public final class EntityRegistry {
 
     @SafeVarargs
     private static <E extends Entity> RegistryObject<EntityType<?>, EntityType<E>> add(
-            String id,
-            EntityType.Builder<E> builder,
-            Consumer<? super RegistryObject<EntityType<?>, EntityType<E>>>... additionalActions) {
+        String id,
+        EntityType.Builder<E> builder,
+        Consumer<? super RegistryObject<EntityType<?>, EntityType<E>>>... additionalActions
+    ) {
         RegistryObject<EntityType<?>, EntityType<E>> type = ENTITY_TYPES.register(id, () -> builder.build(id));
         for (var action : additionalActions) {
             action.accept(type);
@@ -164,35 +183,45 @@ public final class EntityRegistry {
     }
 
     private static <E extends LivingEntity> Consumer<RegistryObject<EntityType<?>, EntityType<E>>> attributes(
-            Supplier<AttributeSupplier.Builder> builder) {
+        Supplier<AttributeSupplier.Builder> builder
+    ) {
         return type -> ATTRIBUTE_REGISTRATIONS.add(new AttributeRegistration(type, builder));
     }
 
     private static <T extends Mob> Consumer<RegistryObject<EntityType<?>, EntityType<T>>> spawnRestrictions(
-            SpawnPlacementType location, Heightmap.Types heightmapType, SpawnPlacements.SpawnPredicate<T> predicate) {
+        SpawnPlacementType location,
+        Heightmap.Types heightmapType,
+        SpawnPlacements.SpawnPredicate<T> predicate
+    ) {
         return type -> SPAWN_REGISTRATIONS.add(() -> SpawnPlacements.register(type.get(), location, heightmapType, predicate));
     }
 
     private static <T extends Mob> Consumer<RegistryObject<EntityType<?>, EntityType<T>>> spawnRestrictions(
-            SpawnPlacementType location, SpawnPlacements.SpawnPredicate<T> predicate) {
+        SpawnPlacementType location,
+        SpawnPlacements.SpawnPredicate<T> predicate
+    ) {
         return spawnRestrictions(location, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, predicate);
     }
 
     private static <T extends Mob> Consumer<RegistryObject<EntityType<?>, EntityType<T>>> spawnRestrictions(
-            SpawnPlacements.SpawnPredicate<T> predicate) {
+        SpawnPlacements.SpawnPredicate<T> predicate
+    ) {
         return spawnRestrictions(SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, predicate);
     }
 
     private static <T extends Entity> EntityType.Builder<T> of(
-            EntityType.EntityFactory<T> factory, MobCategory category, EntityDimensions dimensions, int trackingRange) {
+        EntityType.EntityFactory<T> factory,
+        MobCategory category,
+        EntityDimensions dimensions,
+        int trackingRange
+    ) {
         return EntityType.Builder.of(factory, category)
                 .sized(dimensions.width(), dimensions.height())
                 .clientTrackingRange(trackingRange);
     }
 
     public record AttributeRegistration(
-            Supplier<? extends EntityType<? extends LivingEntity>> type,
-            Supplier<AttributeSupplier.Builder> builder
-    ) {
-    }
+        Supplier<? extends EntityType<? extends LivingEntity>> type,
+        Supplier<AttributeSupplier.Builder> builder
+    ) {}
 }

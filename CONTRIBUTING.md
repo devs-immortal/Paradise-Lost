@@ -22,7 +22,7 @@
 
 * Ensure the PR description clearly describes the problem (or a link to the relevant issue, if applicable) and solution. Use the PR template.
 
-* Before submitting, please check that your code matches our code style. The repo contains a checkstyle, which you should try to follow.
+* Before submitting, please format your code with `./gradlew spotlessApply` and verify `./gradlew checkstyleMain spotlessCheck` pass.
 
 #### **Do you have write access to the repo and want to make a change?**
 

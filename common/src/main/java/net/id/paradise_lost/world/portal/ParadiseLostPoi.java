@@ -2,9 +2,9 @@ package net.id.paradise_lost.world.portal;
 
 import com.google.common.collect.ImmutableSet;
 import net.id.paradise_lost.ModConstants;
-import net.id.paradise_lost.registry.BlockRegistry;
 import net.id.paradise_lost.registration.RegistrationProvider;
 import net.id.paradise_lost.registration.RegistryObject;
+import net.id.paradise_lost.registry.BlockRegistry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
@@ -21,8 +21,8 @@ public final class ParadiseLostPoi {
             RegistrationProvider.get(Registries.POINT_OF_INTEREST_TYPE, ModConstants.MOD_ID);
 
     public static final RegistryObject<PoiType, PoiType> BLUE_PORTAL = POI.register(
-            "blue_portal",
-            () -> new PoiType(getBlockStates(BlockRegistry.BLUE_PORTAL.get()), 0, 1)
+        "blue_portal",
+        () -> new PoiType(getBlockStates(BlockRegistry.BLUE_PORTAL.get()), 0, 1)
     );
 
     private ParadiseLostPoi() {}

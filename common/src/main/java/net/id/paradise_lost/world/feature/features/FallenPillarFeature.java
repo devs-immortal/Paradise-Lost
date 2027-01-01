@@ -37,7 +37,7 @@ public class FallenPillarFeature extends Feature<LongFeatureConfig> {
 
                 var placement = origin.relative(axis, i);
 
-                adjust: {
+                adjust : {
                     var placementState = world.getBlockState(placement);
 
                     if (!placementState.canBeReplaced()) {
@@ -80,8 +80,7 @@ public class FallenPillarFeature extends Feature<LongFeatureConfig> {
                         var shellState = config.shell().getState(random, shell);
                         if (shellState.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
                             shellState = shellState.setValue(BlockStateProperties.HORIZONTAL_FACING, dir.getOpposite());
-                        }
-                        else if (shellState.hasProperty(BlockStateProperties.FACING)) {
+                        } else if (shellState.hasProperty(BlockStateProperties.FACING)) {
                             shellState = shellState.setValue(BlockStateProperties.FACING, dir.getOpposite());
                         }
                         world.setBlock(shell, shellState, Block.UPDATE_ALL);

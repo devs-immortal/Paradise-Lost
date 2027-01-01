@@ -35,30 +35,33 @@ public abstract class ServerEntityRotationDebugMixin {
 
     @Inject(method = "sendChanges", at = @At("HEAD"))
     private void paradiseLost$rememberLastSent(CallbackInfo ci) {
-        this.paradiseLost$lastSentBefore = this.lastSentYRot;
+        paradiseLost$lastSentBefore = lastSentYRot;
     }
 
     @Inject(method = "sendChanges", at = @At("RETURN"))
     private void paradiseLost$logRotation(CallbackInfo ci) {
-        if (!(this.entity instanceof AbstractMinecart cart) || !MinecartFloatStateHelper.isFloating(cart)) {
+        if (!(entity instanceof AbstractMinecart cart) || !MinecartFloatStateHelper.isFloating(cart)) {
             return;
         }
         int entityByte = Mth.floor(cart.getYRot() * 256.0F / 360.0F);
-        boolean sent = this.lastSentYRot != this.paradiseLost$lastSentBefore;
-        boolean pending = Math.abs(entityByte - this.lastSentYRot) >= 1;
-        boolean intervalTick = (this.tickCount - 1) % this.updateInterval == 0;
+        boolean sent = lastSentYRot != paradiseLost$lastSentBefore;
+        boolean pending = Math.abs(entityByte - lastSentYRot) >= 1;
+        boolean intervalTick = (tickCount - 1) % updateInterval == 0;
         if (!sent && !pending && !MinecartRotationDebug.moved(cart, "serverEntityYaw", cart.getYRot(), 0.5F)) {
             return;
         }
-        MinecartRotationDebug.log("ServerEntity", cart,
-                "rotSent=" + sent
-                        + " pendingRot=" + pending
-                        + " intervalTick=" + intervalTick
-                        + " interval=" + this.updateInterval
-                        + " hasImpulse=" + cart.hasImpulse
-                        + " lastSentByte=" + this.paradiseLost$lastSentBefore + "->" + this.lastSentYRot
-                        + " (" + MinecartRotationDebug.deg(this.lastSentYRot * 360.0F / 256.0F) + " deg)"
-                        + " entityByte=" + entityByte
-                        + " " + MinecartRotationDebug.state(cart));
+        MinecartRotationDebug.log(
+            "ServerEntity",
+            cart,
+            "rotSent=" + sent
+                    + " pendingRot=" + pending
+                    + " intervalTick=" + intervalTick
+                    + " interval=" + updateInterval
+                    + " hasImpulse=" + cart.hasImpulse
+                    + " lastSentByte=" + paradiseLost$lastSentBefore + "->" + lastSentYRot
+                    + " (" + MinecartRotationDebug.deg(lastSentYRot * 360.0F / 256.0F) + " deg)"
+                    + " entityByte=" + entityByte
+                    + " " + MinecartRotationDebug.state(cart)
+        );
     }
 }

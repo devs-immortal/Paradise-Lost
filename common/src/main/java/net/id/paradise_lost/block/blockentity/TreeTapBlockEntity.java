@@ -45,11 +45,11 @@ public class TreeTapBlockEntity extends RandomizableContainerBlockEntity impleme
 
     public TreeTapBlockEntity(BlockPos pos, BlockState state) {
         super(ParadiseLostBlockEntityTypes.TREE_TAP.get(), pos, state);
-        this.inventory = NonNullList.withSize(1, ItemStack.EMPTY);
-        this.matchGetter = RecipeManager.createCheck(ParadiseLostRecipeTypes.TREE_TAP_RECIPE_TYPE);
+        inventory = NonNullList.withSize(1, ItemStack.EMPTY);
+        matchGetter = RecipeManager.createCheck(ParadiseLostRecipeTypes.TREE_TAP_RECIPE_TYPE);
     }
 
-	public boolean handleUse(Player player, InteractionHand hand, ItemStack handStack) {
+    public boolean handleUse(Player player, InteractionHand hand, ItemStack handStack) {
         ItemStack stored = inventory.getFirst();
         if (!handStack.isEmpty() && stored.isEmpty()) {
             inventory.set(0, handStack.split(1));
@@ -61,7 +61,7 @@ public class TreeTapBlockEntity extends RandomizableContainerBlockEntity impleme
         }
         inventoryChanged();
         return true;
-	}
+    }
 
     public int[] getSlotsForFace(Direction side) {
         return new int[1];
@@ -69,7 +69,7 @@ public class TreeTapBlockEntity extends RandomizableContainerBlockEntity impleme
 
     @Override
     public boolean canPlaceItemThroughFace(int slot, ItemStack stack, @Nullable Direction dir) {
-        return dir != Direction.DOWN && this.inventory.get(0).isEmpty();
+        return dir != Direction.DOWN && inventory.get(0).isEmpty();
     }
 
     @Override
@@ -97,21 +97,22 @@ public class TreeTapBlockEntity extends RandomizableContainerBlockEntity impleme
 
     private void inventoryChanged() {
         setChanged();
-        if (level != null && !level.isClientSide) updateInClientWorld();
+        if (level != null && !level.isClientSide)
+            updateInClientWorld();
     }
 
-	@Override
-	public void loadAdditional(CompoundTag nbt, HolderLookup.Provider registryLookup) {
-		super.loadAdditional(nbt, registryLookup);
-        this.inventory.clear();
-		ContainerHelper.loadAllItems(nbt, inventory, registryLookup);
-	}
+    @Override
+    public void loadAdditional(CompoundTag nbt, HolderLookup.Provider registryLookup) {
+        super.loadAdditional(nbt, registryLookup);
+        inventory.clear();
+        ContainerHelper.loadAllItems(nbt, inventory, registryLookup);
+    }
 
-	@Override
-	public void saveAdditional(CompoundTag nbt, HolderLookup.Provider registryLookup) {
-		super.saveAdditional(nbt, registryLookup);
-		ContainerHelper.saveAllItems(nbt, inventory, registryLookup);
-	}
+    @Override
+    public void saveAdditional(CompoundTag nbt, HolderLookup.Provider registryLookup) {
+        super.saveAdditional(nbt, registryLookup);
+        ContainerHelper.saveAllItems(nbt, inventory, registryLookup);
+    }
 
     @Override
     protected Component getDefaultName() {
@@ -134,23 +135,23 @@ public class TreeTapBlockEntity extends RandomizableContainerBlockEntity impleme
     }
 
     public BlockState getTappedState() {
-		return this.level.getBlockState(this.worldPosition.relative(getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING).getOpposite()));
-	}
+        return level.getBlockState(worldPosition.relative(getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING).getOpposite()));
+    }
 
-	public void tryCraft() {
-		ItemStack stack = getItem(0);
-		if (stack.isEmpty()) {
-			return;
-		}
+    public void tryCraft() {
+        ItemStack stack = getItem(0);
+        if (stack.isEmpty()) {
+            return;
+        }
 
-		RecipeInput input = asRecipeInput();
-		BlockState tappedState = this.getTappedState();
-		Optional<RecipeHolder<TreeTapRecipe>> recipe = this.matchGetter.getRecipeFor(input, this.getLevel())
-				.filter(holder -> holder.value().matches(input, tappedState));
-		if (recipe.isPresent() && level.random.nextInt(recipe.get().value().getChance()) == 0) {
-			ItemStack output = recipe.get().value().assemble(input, level.registryAccess());
+        RecipeInput input = asRecipeInput();
+        BlockState tappedState = getTappedState();
+        Optional<RecipeHolder<TreeTapRecipe>> recipe = matchGetter.getRecipeFor(input, getLevel())
+                .filter(holder -> holder.value().matches(input, tappedState));
+        if (recipe.isPresent() && level.random.nextInt(recipe.get().value().getChance()) == 0) {
+            ItemStack output = recipe.get().value().assemble(input, level.registryAccess());
             Block convertBlock = recipe.get().value().getOutputBlock();
-            BlockPos attachedPos = this.worldPosition.relative(level.getBlockState(this.worldPosition).getValue(TreeTapBlock.FACING).getOpposite());
+            BlockPos attachedPos = worldPosition.relative(level.getBlockState(worldPosition).getValue(TreeTapBlock.FACING).getOpposite());
             BlockState attachedBlock = level.getBlockState(attachedPos);
             if (convertBlock != Blocks.BEE_NEST) {
                 stack.shrink(1);
@@ -158,23 +159,25 @@ public class TreeTapBlockEntity extends RandomizableContainerBlockEntity impleme
                 if (convertBlock != level.getBlockState(attachedPos).getBlock()) {
                     level.setBlockAndUpdate(attachedPos, convertBlock.defaultBlockState());
                 }
-                if (!level.isClientSide) level.playSound(null, worldPosition, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.5f, level.getRandom().nextFloat() * 0.4f + 0.8f);
+                if (!level.isClientSide)
+                    level.playSound(null, worldPosition, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.5f, level.getRandom().nextFloat() * 0.4f + 0.8f);
 
-                this.inventory.set(0, output);
+                inventory.set(0, output);
                 inventoryChanged();
             } else if (attachedBlock.getValue(BeehiveBlock.HONEY_LEVEL) == 5) {
                 stack.shrink(1);
 
                 level.setBlockAndUpdate(attachedPos, attachedBlock.setValue(BeehiveBlock.HONEY_LEVEL, 0));
 
-                if (!level.isClientSide) level.playSound(null, worldPosition, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.5f, level.getRandom().nextFloat() * 0.4f + 0.8f);
+                if (!level.isClientSide)
+                    level.playSound(null, worldPosition, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.5f, level.getRandom().nextFloat() * 0.4f + 0.8f);
 
-                this.inventory.set(0, output);
+                inventory.set(0, output);
                 inventoryChanged();
             }
-		}
+        }
         tryTansferItemsOut();
-	}
+    }
 
     public void tryTansferItemsOut() {
         ItemStack stack = getItem(0);
@@ -182,31 +185,31 @@ public class TreeTapBlockEntity extends RandomizableContainerBlockEntity impleme
             return;
         }
 
-        ItemStack contents = this.inventory.get(0);
+        ItemStack contents = inventory.get(0);
         BlockEntity possibleHopper = level.getBlockEntity(worldPosition.below());
         if (possibleHopper instanceof Container) {
             contents = HopperBlockEntity.addItem(this, (Container) possibleHopper, contents, Direction.UP);
         }
-        this.inventory.set(0, contents);
+        inventory.set(0, contents);
         inventoryChanged();
     }
 
-	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider registryLookup) {
-		CompoundTag nbtCompound = new CompoundTag();
-		this.saveAdditional(nbtCompound, registryLookup);
-		return nbtCompound;
-	}
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registryLookup) {
+        CompoundTag nbtCompound = new CompoundTag();
+        saveAdditional(nbtCompound, registryLookup);
+        return nbtCompound;
+    }
 
-	@Nullable
-	@Override
-	public Packet<ClientGamePacketListener> getUpdatePacket() {
-		return ClientboundBlockEntityDataPacket.create(this);
-	}
+    @Nullable
+    @Override
+    public Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
 
-	public void updateInClientWorld() {
-		((ServerLevel) level).getChunkSource().blockChanged(worldPosition);
-	}
+    public void updateInClientWorld() {
+        ((ServerLevel) level).getChunkSource().blockChanged(worldPosition);
+    }
 
     @Override
     public ItemStack getItem(int slot) {

@@ -1,8 +1,8 @@
 package net.id.paradise_lost.block.mechanical;
 
 import com.mojang.serialization.MapCodec;
-import net.id.paradise_lost.registry.BlockRegistry;
 import net.id.paradise_lost.block.blockentity.PalaceDoorBlockEntity;
+import net.id.paradise_lost.registry.BlockRegistry;
 import net.id.paradise_lost.registry.ItemRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -47,7 +47,7 @@ public class PalaceDoorBlock extends BaseEntityBlock implements LiquidBlockConta
 
     public PalaceDoorBlock(Properties settings) {
         super(settings);
-        this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(OPEN, false));
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(OPEN, false));
     }
 
     @Override
@@ -74,8 +74,17 @@ public class PalaceDoorBlock extends BaseEntityBlock implements LiquidBlockConta
     }
 
     @Override
-    public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (!player.isShiftKeyDown() && stack.is(ItemRegistry.PALACE_KEY.get()) && world.getBlockEntity(pos) instanceof PalaceDoorBlockEntity be && !be.isOpen()) {
+    public ItemInteractionResult useItemOn(
+        ItemStack stack,
+        BlockState state,
+        Level world,
+        BlockPos pos,
+        Player player,
+        InteractionHand hand,
+        BlockHitResult hit
+    ) {
+        if (!player.isShiftKeyDown() && stack.is(ItemRegistry.PALACE_KEY.get()) && world.getBlockEntity(pos) instanceof PalaceDoorBlockEntity be
+                && !be.isOpen()) {
             stack.consume(1, player);
             be.open();
             world.setBlockAndUpdate(pos, state.setValue(OPEN, true));
@@ -134,7 +143,13 @@ public class PalaceDoorBlock extends BaseEntityBlock implements LiquidBlockConta
     }
 
     @Override
-    public boolean canPlaceLiquid(@org.jspecify.annotations.Nullable Player player, BlockGetter blockGetter, BlockPos blockPos, BlockState blockState, Fluid fluid) {
+    public boolean canPlaceLiquid(
+        @org.jspecify.annotations.Nullable Player player,
+        BlockGetter blockGetter,
+        BlockPos blockPos,
+        BlockState blockState,
+        Fluid fluid
+    ) {
         return false;
     }
 

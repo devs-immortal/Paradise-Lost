@@ -19,7 +19,7 @@ public class PopomEntityRenderer extends MobRenderer<PopomEntity, PopomEntityMod
 
     public void render(PopomEntity popomEntity, float f, float g, PoseStack matrixStack, MultiBufferSource vertexConsumerProvider, int i) {
         matrixStack.pushPose();
-        this.model.furSize = popomEntity.getFurSize();
+        model.furSize = popomEntity.getFurSize();
         matrixStack.popPose();
         super.render(popomEntity, f, g, matrixStack, vertexConsumerProvider, i);
     }

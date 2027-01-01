@@ -22,7 +22,6 @@ public class ParadiseLostCompostablesProvider extends DataMapProvider {
     @Override
     protected void gather(HolderLookup.Provider provider) {
         var builder = builder(NeoForgeDataMaps.COMPOSTABLES);
-        ParadiseLostDataEntries.compostables().forEach((item, chance) ->
-                builder.add(item.builtInRegistryHolder(), new Compostable(chance), false));
+        ParadiseLostDataEntries.compostables().forEach((item, chance) -> builder.add(item.builtInRegistryHolder(), new Compostable(chance), false));
     }
 }

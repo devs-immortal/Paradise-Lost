@@ -34,10 +34,10 @@ public final class ParadiseLostPortalHelper {
     @Nullable
     public static ParadiseLostPortalShape findCompleteFrame(LevelAccessor level, BlockPos around) {
         return ParadiseLostPortalShape.findPortalShape(
-                level,
-                around,
-                ParadiseLostPortalShape::isComplete,
-                Direction.Axis.X
+            level,
+            around,
+            ParadiseLostPortalShape::isComplete,
+            Direction.Axis.X
         ).orElse(null);
     }
 

@@ -28,17 +28,20 @@ public class PalaceDoorBlockEntityRenderer implements BlockEntityRenderer<Palace
 
     public PalaceDoorBlockEntityRenderer(BlockEntityRendererProvider.Context context) {
         ModelPart modelPart = context.bakeLayer(ParadiseLostModelLayers.PALACE_DOOR);
-        this.door = modelPart.getChild("door");
+        door = modelPart.getChild("door");
     }
 
     public static LayerDefinition getTexturedModelData() {
         MeshDefinition modelData = new MeshDefinition();
         PartDefinition modelPartData = modelData.getRoot();
 
-        modelPartData.addOrReplaceChild("door", CubeListBuilder.create()
-                        .texOffs(0, 116).addBox(0.0F, -51.0F, -0.5F, 24.0F, 32.0F, 1.0F, CubeDeformation.NONE)
-                        .texOffs(0, 0).addBox(0.0F, -112.0F, -2.0F, 24.0F, 112.0F, 4.0F, CubeDeformation.NONE),
-                PartPose.offset(-24.0F, 24.0F, 0.0F));
+        modelPartData.addOrReplaceChild(
+            "door",
+            CubeListBuilder.create()
+                    .texOffs(0, 116).addBox(0.0F, -51.0F, -0.5F, 24.0F, 32.0F, 1.0F, CubeDeformation.NONE)
+                    .texOffs(0, 0).addBox(0.0F, -112.0F, -2.0F, 24.0F, 112.0F, 4.0F, CubeDeformation.NONE),
+            PartPose.offset(-24.0F, 24.0F, 0.0F)
+        );
 
         return LayerDefinition.create(modelData, 64, 160);
     }

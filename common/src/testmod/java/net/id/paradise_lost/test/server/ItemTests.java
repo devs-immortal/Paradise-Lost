@@ -38,8 +38,7 @@ public final class ItemTests {
     private static BlockPos pos;
     private static int entityId;
 
-    private ItemTests() {
-    }
+    private ItemTests() {}
 
     @ServerTest(value = "armor and tools keep their stats, repair items and tags", group = "Items")
     private static Step armorAndTools() {
@@ -47,7 +46,11 @@ public final class ItemTests {
             List<String> wrong = new ArrayList<>();
 
             expect(wrong, new ItemStack(OLVITE_HELMET.get()).getMaxDamage() == ArmorItem.Type.HELMET.getDurability(15), "olvite helmet durability");
-            expect(wrong, new ItemStack(SURTRUM_CHESTPLATE.get()).getMaxDamage() == ArmorItem.Type.CHESTPLATE.getDurability(27), "surtrum chestplate durability");
+            expect(
+                wrong,
+                new ItemStack(SURTRUM_CHESTPLATE.get()).getMaxDamage() == ArmorItem.Type.CHESTPLATE.getDurability(27),
+                "surtrum chestplate durability"
+            );
             expect(wrong, new ItemStack(FLOATY_BOOTS.get()).getMaxDamage() == ArmorItem.Type.BOOTS.getDurability(66), "floaty boots durability");
 
             expect(wrong, new ItemStack(SURTRUM_CHESTPLATE.get()).has(DataComponents.FIRE_RESISTANT), "surtrum armor is not fire resistant");
@@ -65,9 +68,17 @@ public final class ItemTests {
             expect(wrong, repairs(SURTRUM_SWORD.get(), REFINED_SURTRUM.get()), "surtrum tool repair");
             expect(wrong, repairs(SOUL_BLADE.get(), BlockRegistry.BLOOMED_CALCITE.get().asItem()), "soul blade repair");
 
-            expect(wrong, new ItemStack(OLVITE_PICKAXE.get()).isCorrectToolForDrops(Blocks.IRON_ORE.defaultBlockState()), "olvite pickaxe cannot mine iron ore");
+            expect(
+                wrong,
+                new ItemStack(OLVITE_PICKAXE.get()).isCorrectToolForDrops(Blocks.IRON_ORE.defaultBlockState()),
+                "olvite pickaxe cannot mine iron ore"
+            );
             expect(wrong, !new ItemStack(OLVITE_PICKAXE.get()).isCorrectToolForDrops(Blocks.OBSIDIAN.defaultBlockState()), "olvite pickaxe mines obsidian");
-            expect(wrong, new ItemStack(SURTRUM_PICKAXE.get()).isCorrectToolForDrops(Blocks.OBSIDIAN.defaultBlockState()), "surtrum pickaxe cannot mine obsidian");
+            expect(
+                wrong,
+                new ItemStack(SURTRUM_PICKAXE.get()).isCorrectToolForDrops(Blocks.OBSIDIAN.defaultBlockState()),
+                "surtrum pickaxe cannot mine obsidian"
+            );
 
             ArmorStand stand = new ArmorStand(level(), 0, 0, 0);
             stand.setItemSlot(EquipmentSlot.HEAD, new ItemStack(GLAZED_GOLD_HELMET.get()));
@@ -117,18 +128,21 @@ public final class ItemTests {
     @ServerTest(value = "dispenser puts it on an armor stand", group = "XP circlet")
     private static List<Step> xpCircletDispenser() {
         return List.of(
-                Step.run(0, () -> {
-                    ServerLevel world = level();
-                    pos = ahead(3, 0);
+            Step.run(0, () -> {
+                ServerLevel world = level();
+                pos = ahead(3, 0);
 
-                    world.setBlockAndUpdate(pos, Blocks.DISPENSER.defaultBlockState().setValue(DispenserBlock.FACING, FACING));
-                    ((DispenserBlockEntity) world.getBlockEntity(pos)).setItem(0, new ItemStack(XP_CIRCLET.get()));
+                world.setBlockAndUpdate(pos, Blocks.DISPENSER.defaultBlockState().setValue(DispenserBlock.FACING, FACING));
+                ((DispenserBlockEntity) world.getBlockEntity(pos)).setItem(0, new ItemStack(XP_CIRCLET.get()));
 
-                    entityId = EntityType.ARMOR_STAND.spawn(world, pos.relative(FACING), MobSpawnType.COMMAND).getId();
-                }),
-                Step.run(5, () -> level().setBlockAndUpdate(pos.relative(FACING.getOpposite()), Blocks.REDSTONE_BLOCK.defaultBlockState())),
-                Step.until("armor stand to wear the circlet", 20, () ->
-                        ((LivingEntity) level().getEntity(entityId)).getItemBySlot(EquipmentSlot.HEAD).is(XP_CIRCLET.get()))
+                entityId = EntityType.ARMOR_STAND.spawn(world, pos.relative(FACING), MobSpawnType.COMMAND).getId();
+            }),
+            Step.run(5, () -> level().setBlockAndUpdate(pos.relative(FACING.getOpposite()), Blocks.REDSTONE_BLOCK.defaultBlockState())),
+            Step.until(
+                "armor stand to wear the circlet",
+                20,
+                () -> ((LivingEntity) level().getEntity(entityId)).getItemBySlot(EquipmentSlot.HEAD).is(XP_CIRCLET.get())
+            )
         );
     }
 
@@ -144,18 +158,23 @@ public final class ItemTests {
 
     private static List<Step> dispenseAurelBucket(Item bucket, Block placed) {
         return List.of(
-                Step.run(0, () -> {
-                    ServerLevel world = level();
-                    BlockPos dispenser = ahead(3, 0);
-                    pos = dispenser.relative(FACING);
+            Step.run(0, () -> {
+                ServerLevel world = level();
+                BlockPos dispenser = ahead(3, 0);
+                pos = dispenser.relative(FACING);
 
-                    world.setBlockAndUpdate(dispenser, Blocks.DISPENSER.defaultBlockState().setValue(DispenserBlock.FACING, FACING));
-                    ((DispenserBlockEntity) world.getBlockEntity(dispenser)).setItem(0, new ItemStack(bucket));
-                    world.setBlockAndUpdate(dispenser.relative(FACING.getOpposite()), Blocks.REDSTONE_BLOCK.defaultBlockState());
-                }),
-                Step.until("block in front of the dispenser", 20, () -> level().getBlockState(pos).is(placed)),
-                Step.run(0, () -> check(((DispenserBlockEntity) level().getBlockEntity(pos.relative(FACING.getOpposite()))).getItem(0).is(AUREL_BUCKET.get()),
-                        "dispenser does not hold an empty aurel bucket"))
+                world.setBlockAndUpdate(dispenser, Blocks.DISPENSER.defaultBlockState().setValue(DispenserBlock.FACING, FACING));
+                ((DispenserBlockEntity) world.getBlockEntity(dispenser)).setItem(0, new ItemStack(bucket));
+                world.setBlockAndUpdate(dispenser.relative(FACING.getOpposite()), Blocks.REDSTONE_BLOCK.defaultBlockState());
+            }),
+            Step.until("block in front of the dispenser", 20, () -> level().getBlockState(pos).is(placed)),
+            Step.run(
+                0,
+                () -> check(
+                    ((DispenserBlockEntity) level().getBlockEntity(pos.relative(FACING.getOpposite()))).getItem(0).is(AUREL_BUCKET.get()),
+                    "dispenser does not hold an empty aurel bucket"
+                )
+            )
         );
     }
 
@@ -211,31 +230,31 @@ public final class ItemTests {
 
     private static List<Step> landOnFarmland(Block farmland, boolean boots) {
         return List.of(
-                Step.run(0, () -> {
-                    ServerLevel world = level();
-                    pos = ahead(3, 0).below();
-                    world.setBlockAndUpdate(pos, farmland.defaultBlockState().setValue(FarmBlock.MOISTURE, 7));
-                    Pig pig = EntityType.PIG.spawn(world, pos.above(6), MobSpawnType.COMMAND);
-                    if (boots) {
-                        pig.setItemSlot(EquipmentSlot.FEET, new ItemStack(FLOATY_BOOTS.get()));
-                    }
-                    entityId = pig.getId();
-                }),
-                Step.until("pig to land", 100, () -> {
-                    Entity pig = level().getEntity(entityId);
-                    check(pig != null, "pig is gone");
-                    // the farmland of an unprotected pig is gone the tick it lands
-                    return pig.onGround() || !level().getBlockState(pos).is(farmland);
-                }),
-                Step.run(5, () -> {
-                    BlockState state = level().getBlockState(pos);
-                    if (boots) {
-                        check(state.is(farmland), "farmland was trampled into " + state);
-                    } else {
-                        Block dirt = farmland == Blocks.FARMLAND ? Blocks.DIRT : BlockRegistry.DIRT.get();
-                        check(state.is(dirt), "trampled into " + state + ", expected " + dirt);
-                    }
-                })
+            Step.run(0, () -> {
+                ServerLevel world = level();
+                pos = ahead(3, 0).below();
+                world.setBlockAndUpdate(pos, farmland.defaultBlockState().setValue(FarmBlock.MOISTURE, 7));
+                Pig pig = EntityType.PIG.spawn(world, pos.above(6), MobSpawnType.COMMAND);
+                if (boots) {
+                    pig.setItemSlot(EquipmentSlot.FEET, new ItemStack(FLOATY_BOOTS.get()));
+                }
+                entityId = pig.getId();
+            }),
+            Step.until("pig to land", 100, () -> {
+                Entity pig = level().getEntity(entityId);
+                check(pig != null, "pig is gone");
+                // the farmland of an unprotected pig is gone the tick it lands
+                return pig.onGround() || !level().getBlockState(pos).is(farmland);
+            }),
+            Step.run(5, () -> {
+                BlockState state = level().getBlockState(pos);
+                if (boots) {
+                    check(state.is(farmland), "farmland was trampled into " + state);
+                } else {
+                    Block dirt = farmland == Blocks.FARMLAND ? Blocks.DIRT : BlockRegistry.DIRT.get();
+                    check(state.is(dirt), "trampled into " + state + ", expected " + dirt);
+                }
+            })
         );
     }
 

@@ -24,7 +24,7 @@ public class BlockLikeEntityRenderer extends EntityRenderer<BlockLikeEntity> {
 
     public BlockLikeEntityRenderer(EntityRendererProvider.Context renderManager) {
         super(renderManager);
-        this.shadowRadius = 0.5F;
+        shadowRadius = 0.5F;
     }
 
     @Override
@@ -40,7 +40,18 @@ public class BlockLikeEntityRenderer extends EntityRenderer<BlockLikeEntity> {
                 BlockPos blockpos = new BlockPos(new BlockPos(entity.blockPosition()));
                 matrices.translate(-0.5, 0.0, -0.5);
                 BlockRenderDispatcher blockRenderManager = Minecraft.getInstance().getBlockRenderer();
-                blockRenderManager.getModelRenderer().tesselateBlock(world, blockRenderManager.getBlockModel(blockState), blockState, blockpos, matrices, vertexConsumers.getBuffer(ItemBlockRenderTypes.getMovingBlockRenderType(blockState)), false, random, blockState.getSeed(entity.getOrigin()), OverlayTexture.NO_OVERLAY);
+                blockRenderManager.getModelRenderer().tesselateBlock(
+                    world,
+                    blockRenderManager.getBlockModel(blockState),
+                    blockState,
+                    blockpos,
+                    matrices,
+                    vertexConsumers.getBuffer(ItemBlockRenderTypes.getMovingBlockRenderType(blockState)),
+                    false,
+                    random,
+                    blockState.getSeed(entity.getOrigin()),
+                    OverlayTexture.NO_OVERLAY
+                );
                 matrices.popPose();
                 super.render(entity, yaw, tickDelta, matrices, vertexConsumers, light);
             }

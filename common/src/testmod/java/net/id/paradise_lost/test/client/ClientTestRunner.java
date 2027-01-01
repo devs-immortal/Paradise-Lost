@@ -17,19 +17,19 @@ public final class ClientTestRunner implements TestRun.Hooks {
     private static final int WORLD_SETTLE_TICKS = 40;
     private static final int RESET_SETTLE_TICKS = 20;
     private static final List<Class<?>> TEST_CLASSES = List.of(
-            FoodTests.class,
-            BoatTests.class,
-            NitraTests.class,
-            BlockTests.class,
-            CompatTests.class,
-            DimensionTests.class,
-            EntityTests.class,
-            FoodBowlTests.class,
-            ItemTests.class,
-            LevitaTests.class,
-            MoaTests.class,
-            PotTests.class,
-            RegistryTests.class
+        FoodTests.class,
+        BoatTests.class,
+        NitraTests.class,
+        BlockTests.class,
+        CompatTests.class,
+        DimensionTests.class,
+        EntityTests.class,
+        FoodBowlTests.class,
+        ItemTests.class,
+        LevitaTests.class,
+        MoaTests.class,
+        PotTests.class,
+        RegistryTests.class
     );
 
     public static String title;
@@ -53,13 +53,15 @@ public final class ClientTestRunner implements TestRun.Hooks {
         Minecraft client = client();
         switch (phase) {
             case CREATE_WORLD -> {
-                if (client.getOverlay() != null) return;
+                if (client.getOverlay() != null)
+                    return;
                 client.options.pauseOnLostFocus = false;
                 TestWorld.create(dataConfiguration.get());
                 phase = Phase.WAIT_FOR_WORLD;
             }
             case WAIT_FOR_WORLD -> {
-                if (client.level == null || client.player == null || client.screen != null) return;
+                if (client.level == null || client.player == null || client.screen != null)
+                    return;
                 run = new TestRun("ClientTest", TEST_CLASSES, WORLD_SETTLE_TICKS, this);
                 phase = Phase.RUN;
             }
@@ -93,6 +95,6 @@ public final class ClientTestRunner implements TestRun.Hooks {
     }
 
     private enum Phase {
-        CREATE_WORLD, WAIT_FOR_WORLD, RUN
+            CREATE_WORLD, WAIT_FOR_WORLD, RUN
     }
 }

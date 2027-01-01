@@ -31,7 +31,7 @@ public class ParadiseLostDispenserBehaviors {
                 fluidModificationItem.checkExtraContent(null, world, stack, blockPos);
                 return new ItemStack(ItemRegistry.AUREL_BUCKET.get());
             } else {
-                return this.fallbackBehavior.dispense(pointer, stack);
+                return fallbackBehavior.dispense(pointer, stack);
             }
         }
     };
@@ -46,12 +46,12 @@ public class ParadiseLostDispenserBehaviors {
             FluidState fluidState = world.getFluidState(blockPos);
             if (fluidState.is(Fluids.WATER) && fluidState.isSource()) {
                 world.setBlockAndUpdate(blockPos, Blocks.AIR.defaultBlockState());
-                return this.consumeWithRemainder(pointer, stack, new ItemStack(ItemRegistry.AUREL_WATER_BUCKET.get()));
+                return consumeWithRemainder(pointer, stack, new ItemStack(ItemRegistry.AUREL_WATER_BUCKET.get()));
             } else if (world.getBlockState(blockPos).is(Blocks.POWDER_SNOW)) {
                 world.setBlockAndUpdate(blockPos, Blocks.AIR.defaultBlockState());
-                return this.consumeWithRemainder(pointer, stack, new ItemStack(ItemRegistry.AUREL_POWDER_SNOW_BUCKET.get()));
+                return consumeWithRemainder(pointer, stack, new ItemStack(ItemRegistry.AUREL_POWDER_SNOW_BUCKET.get()));
             } else {
-                return this.fallbackBehavior.dispense(pointer, stack);
+                return fallbackBehavior.dispense(pointer, stack);
             }
         }
     };

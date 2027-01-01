@@ -9,63 +9,19 @@
     <property name="tabWidth" value="4"/>
     <module name="NewlineAtEndOfFile"/>
     <module name="TreeWalker">
-        <module name="AnnotationLocation"/>
         <module name="AnnotationUseStyle"/>
         <module name="PackageAnnotation"/>
         <module name="EmptyBlock"/>
         <module name="EmptyCatchBlock">
             <property name="exceptionVariableName" value="ignored"/>
         </module>
-        <module name="LeftCurly">
-            <property name="ignoreEnums" value="false"/>
-        </module>
-        <module name="RightCurly">
-            <property name="option" value="alone"/>
-            <property name="tokens" value="LITERAL_ELSE"/>
-        </module>
-        <module name="RightCurly">
-            <property name="option" value="alone_or_singleline"/>
-            <property name="tokens" value="METHOD_DEF"/>
-        </module>
         <module name="OneTopLevelClass"/>
         <module name="RequireThis"/>
         <module name="ArrayTypeStyle"/>
         <module name="UpperEll"/>
         <module name="ModifierOrder"/>
-        <module name="EmptyForInitializerPad"/>
-        <module name="EmptyForIteratorPad"/>
-        <module name="GenericWhitespace"/>
-        <module name="MethodParamPad"/>
-        <module name="NoWhitespaceAfter">
-            <property name="tokens" value="AT,INC,DEC,UNARY_MINUS,UNARY_PLUS,BNOT,LNOT,DOT,ARRAY_DECLARATOR,INDEX_OP"/>
-        </module>
-        <module name="NoWhitespaceBefore"/>
-        <module name="OperatorWrap"/>
-        <module name="ParenPad"/>
-        <module name="SingleSpaceSeparator"/>
-        <module name="TypecastParenPad"/>
-        <module name="WhitespaceAfter"/>
-        <module name="WhitespaceAround">
-            <property name="allowEmptyConstructors" value="true"/>
-            <property name="allowEmptyMethods" value="true"/>
-        </module>
         <module name="RedundantImport"/>
         <module name="UnusedImports"/>
-        <module name="SeparatorWrap">
-            <property name="tokens" value="DOT,ELLIPSIS,AT"/>
-            <property name="option" value="nl"/>
-        </module>
-        <module name="SeparatorWrap">
-            <property name="tokens" value="COMMA,SEMI"/>
-            <property name="option" value="eol"/>
-        </module>
-        <module name="Indentation">
-            <property name="basicOffset" value="4"/>
-            <property name="caseIndent" value="4"/>
-            <property name="throwsIndent" value="4"/>
-            <property name="arrayInitIndent" value="4"/>
-            <property name="lineWrappingIndentation" value="8"/>
-        </module>
         <module name="SimplifyBooleanExpression"/>
         <module name="SimplifyBooleanReturn"/>
         <module name="StringLiteralEquality"/>

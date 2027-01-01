@@ -16,7 +16,18 @@ public class SentinelEyesFeatureRenderer<T extends SentinelEntity> extends EyesL
         super(featureRendererContext);
     }
 
-    public void render(PoseStack matrices, MultiBufferSource vertexConsumers, int light, T entity, float limbAngle, float limbDistance, float tickDelta, float animationProgress, float headYaw, float headPitch) {
+    public void render(
+        PoseStack matrices,
+        MultiBufferSource vertexConsumers,
+        int light,
+        T entity,
+        float limbAngle,
+        float limbDistance,
+        float tickDelta,
+        float animationProgress,
+        float headYaw,
+        float headPitch
+    ) {
         if (entity.getEnlightened()) {
             super.render(matrices, vertexConsumers, light, entity, limbAngle, limbDistance, tickDelta, animationProgress, headYaw, headPitch);
         }

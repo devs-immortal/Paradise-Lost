@@ -26,31 +26,42 @@ public abstract class WorldRendererMixin {
     private ClientLevel level;
 
     @Shadow
-    protected abstract <T extends ParticleOptions> void addParticle(T parameters, double x, double y, double z, double velocityX, double velocityY, double velocityZ);
+    protected abstract <T extends ParticleOptions> void addParticle(
+        T parameters,
+        double x,
+        double y,
+        double z,
+        double velocityX,
+        double velocityY,
+        double velocityZ
+    );
 
     @Inject(method = "levelEvent(ILnet/minecraft/core/BlockPos;I)V", at = @At("TAIL"), cancellable = true)
     public void processWorldEvent(int eventId, BlockPos pos, int data, CallbackInfo ci) {
-        RandomSource random = this.level.random;
+        RandomSource random = level.random;
         if (eventId == ParadiseLostEvents.NITRA_EXPLODE) {
-            this.level.playLocalSound(pos, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.NEUTRAL, 0.2F, 1.0F + random.nextFloat() * 0.4F, false);
-            this.level.playLocalSound(pos, ParadiseLostSoundEvents.ENTITY_NITRA_EXPLODE, SoundSource.NEUTRAL, 2.0F, 0.5F + random.nextFloat() * 0.4F, false);
+            level.playLocalSound(pos, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.NEUTRAL, 0.2F, 1.0F + random.nextFloat() * 0.4F, false);
+            level.playLocalSound(pos, ParadiseLostSoundEvents.ENTITY_NITRA_EXPLODE, SoundSource.NEUTRAL, 2.0F, 0.5F + random.nextFloat() * 0.4F, false);
             for (int i = 0; i < 4; i++) {
-                this.addParticle(ParticleTypes.CLOUD,
-                        pos.getX() + random.nextDouble(), pos.getY() + random.nextDouble(), pos.getZ() + random.nextDouble(),
-                        random.nextDouble() * 0.05,
-                        random.nextDouble() * 0.05,
-                        random.nextDouble() * 0.05
+                addParticle(
+                    ParticleTypes.CLOUD,
+                    pos.getX() + random.nextDouble(),
+                    pos.getY() + random.nextDouble(),
+                    pos.getZ() + random.nextDouble(),
+                    random.nextDouble() * 0.05,
+                    random.nextDouble() * 0.05,
+                    random.nextDouble() * 0.05
                 );
             }
             for (int i = 0; i < 8; i++) {
-                this.addParticle(
-                        new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(ItemRegistry.NITRA_BULB.get())),
-                        pos.getX() + 0.5,
-                        pos.getY(),
-                        pos.getZ() + 0.5,
-                        random.nextGaussian() * 0.15,
-                        random.nextDouble() * 0.2,
-                        random.nextGaussian() * 0.15
+                addParticle(
+                    new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(ItemRegistry.NITRA_BULB.get())),
+                    pos.getX() + 0.5,
+                    pos.getY(),
+                    pos.getZ() + 0.5,
+                    random.nextGaussian() * 0.15,
+                    random.nextDouble() * 0.2,
+                    random.nextGaussian() * 0.15
                 );
             }
             ci.cancel();

@@ -13,9 +13,9 @@ import java.util.concurrent.CompletableFuture;
 
 public class ParadiseLostEnchantmentTagsProvider extends EnchantmentTagsProvider {
     public ParadiseLostEnchantmentTagsProvider(
-            PackOutput output,
-            CompletableFuture<HolderLookup.Provider> lookupProvider,
-            @Nullable ExistingFileHelper existingFileHelper
+        PackOutput output,
+        CompletableFuture<HolderLookup.Provider> lookupProvider,
+        @Nullable ExistingFileHelper existingFileHelper
     ) {
         super(output, lookupProvider, ModConstants.MOD_ID, existingFileHelper);
     }

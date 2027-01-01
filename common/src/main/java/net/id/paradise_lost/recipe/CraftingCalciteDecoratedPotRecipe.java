@@ -21,26 +21,26 @@ public class CraftingCalciteDecoratedPotRecipe extends CustomRecipe {
     }
 
     public boolean matches(CraftingInput craftingRecipeInput, Level world) {
-        if (!this.canCraftInDimensions(craftingRecipeInput.width(), craftingRecipeInput.height())) {
+        if (!canCraftInDimensions(craftingRecipeInput.width(), craftingRecipeInput.height())) {
             return false;
         } else {
             for (int i = 0; i < craftingRecipeInput.size(); i++) {
                 ItemStack itemStack = craftingRecipeInput.getItem(i);
                 switch (i) {
-                    case 1:
-                    case 3:
-                    case 5:
-                    case 7:
+                    case 1 :
+                    case 3 :
+                    case 5 :
+                    case 7 :
                         if (!itemStack.is(ParadiseLostItemTags.CALCITE_DECORATED_POT_INGREDIENTS)) {
                             return false;
                         }
                         break;
-                    case 4:
+                    case 4 :
                         if (!itemStack.is(Items.CALCITE)) {
                             return false;
                         }
                         break;
-                    default:
+                    default :
                         if (!itemStack.is(Items.AIR)) {
                             return false;
                         }
@@ -54,10 +54,10 @@ public class CraftingCalciteDecoratedPotRecipe extends CustomRecipe {
     @Override
     public ItemStack assemble(CraftingInput craftingRecipeInput, HolderLookup.Provider wrapperLookup) {
         PotDecorations sherds = new PotDecorations(
-                side(craftingRecipeInput.getItem(1)),
-                side(craftingRecipeInput.getItem(3)),
-                side(craftingRecipeInput.getItem(5)),
-                side(craftingRecipeInput.getItem(7))
+            side(craftingRecipeInput.getItem(1)),
+            side(craftingRecipeInput.getItem(3)),
+            side(craftingRecipeInput.getItem(5)),
+            side(craftingRecipeInput.getItem(7))
         );
         return CalciteDecoratedPotBlockEntity.getStackWith(sherds);
     }

@@ -10,10 +10,10 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 public class ItemStackMixin {
 
     @ModifyVariable(
-            method = "hurtAndBreak(ILnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/EquipmentSlot;)V",
-            at = @At("HEAD"),
-            argsOnly = true,
-            ordinal = 0
+        method = "hurtAndBreak(ILnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/EquipmentSlot;)V",
+        at = @At("HEAD"),
+        argsOnly = true,
+        ordinal = 0
     )
     private int paradiseLost$capFloatyLeggingsWearDamage(int amount) {
         ItemStack stack = (ItemStack) (Object) this;

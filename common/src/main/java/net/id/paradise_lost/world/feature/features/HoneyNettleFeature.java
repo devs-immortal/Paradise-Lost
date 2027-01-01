@@ -30,8 +30,18 @@ public class HoneyNettleFeature extends Feature<NoneFeatureConfiguration> {
         var adjustedPos = origin.atY(k);
 
         if (world.getBlockState(adjustedPos).is(Blocks.WATER) && world.getBlockState(adjustedPos.above()).isAir()) {
-            world.setBlock(adjustedPos, BlockRegistry.HONEY_NETTLE.get().defaultBlockState().setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.LOWER).setValue(BlockStateProperties.WATERLOGGED, true), Block.UPDATE_ALL);
-            world.setBlock(adjustedPos.above(), BlockRegistry.HONEY_NETTLE.get().defaultBlockState().setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.UPPER).setValue(BlockStateProperties.WATERLOGGED, false), Block.UPDATE_ALL);
+            world.setBlock(
+                adjustedPos,
+                BlockRegistry.HONEY_NETTLE.get().defaultBlockState().setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.LOWER)
+                        .setValue(BlockStateProperties.WATERLOGGED, true),
+                Block.UPDATE_ALL
+            );
+            world.setBlock(
+                adjustedPos.above(),
+                BlockRegistry.HONEY_NETTLE.get().defaultBlockState().setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.UPPER)
+                        .setValue(BlockStateProperties.WATERLOGGED, false),
+                Block.UPDATE_ALL
+            );
 
             return true;
         }

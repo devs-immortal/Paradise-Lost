@@ -40,30 +40,54 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
 
     @Override
     protected void buildRecipes(RecipeOutput output) {
-        woodSet(output, BlockRegistry.AUREL_WOODSTUFF, ParadiseLostItemTags.AUREL_LOGS,
-                ItemRegistry.AUREL_SIGN.get(), ItemRegistry.AUREL_HANGING_SIGN.get(),
-                ItemRegistry.AUREL_BOATS.boat().get(), ItemRegistry.AUREL_BOATS.chestBoat().get());
-        woodSet(output, BlockRegistry.MOTHER_AUREL_WOODSTUFF, ParadiseLostItemTags.MOTHER_AUREL_LOGS,
-                ItemRegistry.MOTHER_AUREL_SIGN.get(), ItemRegistry.MOTHER_AUREL_HANGING_SIGN.get(),
-                ItemRegistry.MOTHER_AUREL_BOATS.boat().get(), ItemRegistry.MOTHER_AUREL_BOATS.chestBoat().get());
-        woodSet(output, BlockRegistry.MENTH_WOODSTUFF, ParadiseLostItemTags.MENTH_LOGS,
-                ItemRegistry.MENTH_SIGN.get(), ItemRegistry.MENTH_HANGING_SIGN.get(),
-                ItemRegistry.MENTH_BOATS.boat().get(), ItemRegistry.MENTH_BOATS.chestBoat().get());
-        woodSet(output, BlockRegistry.WISTERIA_WOODSTUFF, ParadiseLostItemTags.WISTERIA_LOGS,
-                ItemRegistry.WISTERIA_SIGN.get(), ItemRegistry.WISTERIA_HANGING_SIGN.get(),
-                ItemRegistry.WISTERIA_BOATS.boat().get(), ItemRegistry.WISTERIA_BOATS.chestBoat().get());
+        woodSet(
+            output,
+            BlockRegistry.AUREL_WOODSTUFF,
+            ParadiseLostItemTags.AUREL_LOGS,
+            ItemRegistry.AUREL_SIGN.get(),
+            ItemRegistry.AUREL_HANGING_SIGN.get(),
+            ItemRegistry.AUREL_BOATS.boat().get(),
+            ItemRegistry.AUREL_BOATS.chestBoat().get()
+        );
+        woodSet(
+            output,
+            BlockRegistry.MOTHER_AUREL_WOODSTUFF,
+            ParadiseLostItemTags.MOTHER_AUREL_LOGS,
+            ItemRegistry.MOTHER_AUREL_SIGN.get(),
+            ItemRegistry.MOTHER_AUREL_HANGING_SIGN.get(),
+            ItemRegistry.MOTHER_AUREL_BOATS.boat().get(),
+            ItemRegistry.MOTHER_AUREL_BOATS.chestBoat().get()
+        );
+        woodSet(
+            output,
+            BlockRegistry.MENTH_WOODSTUFF,
+            ParadiseLostItemTags.MENTH_LOGS,
+            ItemRegistry.MENTH_SIGN.get(),
+            ItemRegistry.MENTH_HANGING_SIGN.get(),
+            ItemRegistry.MENTH_BOATS.boat().get(),
+            ItemRegistry.MENTH_BOATS.chestBoat().get()
+        );
+        woodSet(
+            output,
+            BlockRegistry.WISTERIA_WOODSTUFF,
+            ParadiseLostItemTags.WISTERIA_LOGS,
+            ItemRegistry.WISTERIA_SIGN.get(),
+            ItemRegistry.WISTERIA_HANGING_SIGN.get(),
+            ItemRegistry.WISTERIA_BOATS.boat().get(),
+            ItemRegistry.WISTERIA_BOATS.chestBoat().get()
+        );
 
         buildExtraRecipes(output);
     }
 
     private void woodSet(
-            RecipeOutput output,
-            BlockRegistry.WoodBlockSet wood,
-            TagKey<Item> logs,
-            ItemLike sign,
-            ItemLike hangingSign,
-            ItemLike boat,
-            ItemLike chestBoat
+        RecipeOutput output,
+        BlockRegistry.WoodBlockSet wood,
+        TagKey<Item> logs,
+        ItemLike sign,
+        ItemLike hangingSign,
+        ItemLike boat,
+        ItemLike chestBoat
     ) {
         ItemLike planks = wood.plank().get();
         ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, planks, 4)
@@ -244,7 +268,13 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(ItemRegistry.BLACKCURRANT.get()))
                 .save(output, ModConstants.locate("blackcurrant_pie"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.BLOOMED_CALCITE.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.BLOOMED_CALCITE_TILES_SET.block().get(), 1)
+        SingleItemRecipeBuilder
+                .stonecutting(
+                    Ingredient.of(BlockRegistry.BLOOMED_CALCITE.get()),
+                    RecipeCategory.BUILDING_BLOCKS,
+                    BlockRegistry.BLOOMED_CALCITE_TILES_SET.block().get(),
+                    1
+                )
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.BLOOMED_CALCITE.get()))
                 .save(output, ModConstants.locate("bloomed_calcite_tiles"));
 
@@ -254,11 +284,23 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.BLOOMED_CALCITE_TILES_SET.block().get()))
                 .save(output, ModConstants.locate("bloomed_calcite_tiles_slab"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.BLOOMED_CALCITE.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.BLOOMED_CALCITE_TILES_SET.slab().get(), 2)
+        SingleItemRecipeBuilder
+                .stonecutting(
+                    Ingredient.of(BlockRegistry.BLOOMED_CALCITE.get()),
+                    RecipeCategory.BUILDING_BLOCKS,
+                    BlockRegistry.BLOOMED_CALCITE_TILES_SET.slab().get(),
+                    2
+                )
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.BLOOMED_CALCITE.get()))
                 .save(output, ModConstants.locate("bloomed_calcite_tiles_slab_from_bloomed_calcite_stonecutting"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.BLOOMED_CALCITE_TILES_SET.block().get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.BLOOMED_CALCITE_TILES_SET.slab().get(), 2)
+        SingleItemRecipeBuilder
+                .stonecutting(
+                    Ingredient.of(BlockRegistry.BLOOMED_CALCITE_TILES_SET.block().get()),
+                    RecipeCategory.BUILDING_BLOCKS,
+                    BlockRegistry.BLOOMED_CALCITE_TILES_SET.slab().get(),
+                    2
+                )
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.BLOOMED_CALCITE_TILES_SET.block().get()))
                 .save(output, ModConstants.locate("bloomed_calcite_tiles_slab_from_bloomed_calcite_tiles_stonecutting"));
 
@@ -270,11 +312,23 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.BLOOMED_CALCITE_TILES_SET.block().get()))
                 .save(output, ModConstants.locate("bloomed_calcite_tiles_stairs"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.BLOOMED_CALCITE.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.BLOOMED_CALCITE_TILES_SET.stairs().get(), 1)
+        SingleItemRecipeBuilder
+                .stonecutting(
+                    Ingredient.of(BlockRegistry.BLOOMED_CALCITE.get()),
+                    RecipeCategory.BUILDING_BLOCKS,
+                    BlockRegistry.BLOOMED_CALCITE_TILES_SET.stairs().get(),
+                    1
+                )
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.BLOOMED_CALCITE.get()))
                 .save(output, ModConstants.locate("bloomed_calcite_tiles_stairs_from_bloomed_calcite_stonecutting"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.BLOOMED_CALCITE_TILES_SET.block().get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.BLOOMED_CALCITE_TILES_SET.stairs().get(), 1)
+        SingleItemRecipeBuilder
+                .stonecutting(
+                    Ingredient.of(BlockRegistry.BLOOMED_CALCITE_TILES_SET.block().get()),
+                    RecipeCategory.BUILDING_BLOCKS,
+                    BlockRegistry.BLOOMED_CALCITE_TILES_SET.stairs().get(),
+                    1
+                )
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.BLOOMED_CALCITE_TILES_SET.block().get()))
                 .save(output, ModConstants.locate("bloomed_calcite_tiles_stairs_from_bloomed_calcite_tiles_stonecutting"));
 
@@ -285,15 +339,28 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.BLOOMED_CALCITE_TILES_SET.block().get()))
                 .save(output, ModConstants.locate("bloomed_calcite_tiles_wall"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.BLOOMED_CALCITE.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.BLOOMED_CALCITE_TILES_WALL.get(), 1)
+        SingleItemRecipeBuilder
+                .stonecutting(
+                    Ingredient.of(BlockRegistry.BLOOMED_CALCITE.get()),
+                    RecipeCategory.BUILDING_BLOCKS,
+                    BlockRegistry.BLOOMED_CALCITE_TILES_WALL.get(),
+                    1
+                )
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.BLOOMED_CALCITE.get()))
                 .save(output, ModConstants.locate("bloomed_calcite_tiles_wall_from_bloomed_calcite_stonecutting"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.BLOOMED_CALCITE_TILES_SET.block().get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.BLOOMED_CALCITE_TILES_WALL.get(), 1)
+        SingleItemRecipeBuilder
+                .stonecutting(
+                    Ingredient.of(BlockRegistry.BLOOMED_CALCITE_TILES_SET.block().get()),
+                    RecipeCategory.BUILDING_BLOCKS,
+                    BlockRegistry.BLOOMED_CALCITE_TILES_WALL.get(),
+                    1
+                )
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.BLOOMED_CALCITE_TILES_SET.block().get()))
                 .save(output, ModConstants.locate("bloomed_calcite_tiles_wall_from_bloomed_calcite_tiles_stonecutting"));
 
-        SimpleCookingRecipeBuilder.smelting(Ingredient.of(BlockRegistry.FLOESTONE.get()), RecipeCategory.MISC, BlockRegistry.BURNISHED_STONE_SET.block().get(), 0.1F, 200)
+        SimpleCookingRecipeBuilder
+                .smelting(Ingredient.of(BlockRegistry.FLOESTONE.get()), RecipeCategory.MISC, BlockRegistry.BURNISHED_STONE_SET.block().get(), 0.1F, 200)
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.FLOESTONE.get()))
                 .save(output, ModConstants.locate("burnished_stone"));
 
@@ -312,7 +379,13 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.BURNISHED_STONE_SET.block().get()))
                 .save(output, ModConstants.locate("burnished_stone_slab"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.BURNISHED_STONE_SET.block().get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.BURNISHED_STONE_SET.slab().get(), 2)
+        SingleItemRecipeBuilder
+                .stonecutting(
+                    Ingredient.of(BlockRegistry.BURNISHED_STONE_SET.block().get()),
+                    RecipeCategory.BUILDING_BLOCKS,
+                    BlockRegistry.BURNISHED_STONE_SET.slab().get(),
+                    2
+                )
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.BURNISHED_STONE_SET.block().get()))
                 .save(output, ModConstants.locate("burnished_stone_slab_from_burnished_stone_stonecutting"));
 
@@ -324,7 +397,13 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.BURNISHED_STONE_SET.block().get()))
                 .save(output, ModConstants.locate("burnished_stone_stairs"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.BURNISHED_STONE_SET.block().get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.BURNISHED_STONE_SET.stairs().get(), 1)
+        SingleItemRecipeBuilder
+                .stonecutting(
+                    Ingredient.of(BlockRegistry.BURNISHED_STONE_SET.block().get()),
+                    RecipeCategory.BUILDING_BLOCKS,
+                    BlockRegistry.BURNISHED_STONE_SET.stairs().get(),
+                    1
+                )
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.BURNISHED_STONE_SET.block().get()))
                 .save(output, ModConstants.locate("burnished_stone_stairs_from_burnished_stone_stonecutting"));
 
@@ -335,7 +414,13 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.BURNISHED_STONE_SET.block().get()))
                 .save(output, ModConstants.locate("burnished_stone_wall"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.BURNISHED_STONE_SET.block().get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.BURNISHED_STONE_WALL.get(), 1)
+        SingleItemRecipeBuilder
+                .stonecutting(
+                    Ingredient.of(BlockRegistry.BURNISHED_STONE_SET.block().get()),
+                    RecipeCategory.BUILDING_BLOCKS,
+                    BlockRegistry.BURNISHED_STONE_WALL.get(),
+                    1
+                )
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.BURNISHED_STONE_SET.block().get()))
                 .save(output, ModConstants.locate("burnished_stone_wall_from_burnished_stone_stonecutting"));
 
@@ -382,7 +467,13 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(Items.CALCITE))
                 .save(output, ModConstants.locate("calcite_tiles_slab_from_calcite_stonecutting"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.CALCITE_TILES_SET.block().get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.CALCITE_TILES_SET.slab().get(), 2)
+        SingleItemRecipeBuilder
+                .stonecutting(
+                    Ingredient.of(BlockRegistry.CALCITE_TILES_SET.block().get()),
+                    RecipeCategory.BUILDING_BLOCKS,
+                    BlockRegistry.CALCITE_TILES_SET.slab().get(),
+                    2
+                )
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.CALCITE_TILES_SET.block().get()))
                 .save(output, ModConstants.locate("calcite_tiles_slab_from_calcite_tiles_stonecutting"));
 
@@ -398,7 +489,13 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(Items.CALCITE))
                 .save(output, ModConstants.locate("calcite_tiles_stairs_from_calcite_stonecutting"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.CALCITE_TILES_SET.block().get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.CALCITE_TILES_SET.stairs().get(), 1)
+        SingleItemRecipeBuilder
+                .stonecutting(
+                    Ingredient.of(BlockRegistry.CALCITE_TILES_SET.block().get()),
+                    RecipeCategory.BUILDING_BLOCKS,
+                    BlockRegistry.CALCITE_TILES_SET.stairs().get(),
+                    1
+                )
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.CALCITE_TILES_SET.block().get()))
                 .save(output, ModConstants.locate("calcite_tiles_stairs_from_calcite_tiles_stonecutting"));
 
@@ -413,7 +510,13 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(Items.CALCITE))
                 .save(output, ModConstants.locate("calcite_tiles_wall_from_calcite_stonecutting"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.CALCITE_TILES_SET.block().get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.CALCITE_TILES_WALL.get(), 1)
+        SingleItemRecipeBuilder
+                .stonecutting(
+                    Ingredient.of(BlockRegistry.CALCITE_TILES_SET.block().get()),
+                    RecipeCategory.BUILDING_BLOCKS,
+                    BlockRegistry.CALCITE_TILES_WALL.get(),
+                    1
+                )
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.CALCITE_TILES_SET.block().get()))
                 .save(output, ModConstants.locate("calcite_tiles_wall_from_calcite_tiles_stonecutting"));
 
@@ -480,11 +583,13 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.FLOESTONE_BRICK_SLAB.get()))
                 .save(output, ModConstants.locate("chiseled_floestone"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.FLOESTONE_BRICK.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.CHISELED_FLOESTONE.get(), 1)
+        SingleItemRecipeBuilder
+                .stonecutting(Ingredient.of(BlockRegistry.FLOESTONE_BRICK.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.CHISELED_FLOESTONE.get(), 1)
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.FLOESTONE_BRICK.get()))
                 .save(output, ModConstants.locate("chiseled_floestone_from_floestone_brick_stonecutting"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.FLOESTONE.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.CHISELED_FLOESTONE.get(), 1)
+        SingleItemRecipeBuilder
+                .stonecutting(Ingredient.of(BlockRegistry.FLOESTONE.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.CHISELED_FLOESTONE.get(), 1)
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.FLOESTONE.get()))
                 .save(output, ModConstants.locate("chiseled_floestone_from_floestone_stonecutting"));
 
@@ -495,7 +600,13 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.LEVITA_BRICK_SET.slab().get()))
                 .save(output, ModConstants.locate("chiseled_levita_brick"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.LEVITA_BRICK_SET.block().get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.CHISELED_LEVITA_BRICK.get(), 1)
+        SingleItemRecipeBuilder
+                .stonecutting(
+                    Ingredient.of(BlockRegistry.LEVITA_BRICK_SET.block().get()),
+                    RecipeCategory.BUILDING_BLOCKS,
+                    BlockRegistry.CHISELED_LEVITA_BRICK.get(),
+                    1
+                )
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.LEVITA_BRICK_SET.block().get()))
                 .save(output, ModConstants.locate("chiseled_levita_brick_from_levita_brick_stonecutting"));
 
@@ -505,7 +616,13 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.COBBLED_FLOESTONE.get()))
                 .save(output, ModConstants.locate("cobbled_floestone_slab"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.COBBLED_FLOESTONE.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.COBBLED_FLOESTONE_SLAB.get(), 2)
+        SingleItemRecipeBuilder
+                .stonecutting(
+                    Ingredient.of(BlockRegistry.COBBLED_FLOESTONE.get()),
+                    RecipeCategory.BUILDING_BLOCKS,
+                    BlockRegistry.COBBLED_FLOESTONE_SLAB.get(),
+                    2
+                )
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.COBBLED_FLOESTONE.get()))
                 .save(output, ModConstants.locate("cobbled_floestone_slab_from_cobbled_floestone_stonecutting"));
 
@@ -517,7 +634,13 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.COBBLED_FLOESTONE.get()))
                 .save(output, ModConstants.locate("cobbled_floestone_stairs"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.COBBLED_FLOESTONE.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.COBBLED_FLOESTONE_STAIRS.get(), 1)
+        SingleItemRecipeBuilder
+                .stonecutting(
+                    Ingredient.of(BlockRegistry.COBBLED_FLOESTONE.get()),
+                    RecipeCategory.BUILDING_BLOCKS,
+                    BlockRegistry.COBBLED_FLOESTONE_STAIRS.get(),
+                    1
+                )
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.COBBLED_FLOESTONE.get()))
                 .save(output, ModConstants.locate("cobbled_floestone_stairs_from_cobbled_floestone_stonecutting"));
 
@@ -528,7 +651,13 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.COBBLED_FLOESTONE.get()))
                 .save(output, ModConstants.locate("cobbled_floestone_wall"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.COBBLED_FLOESTONE.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.COBBLED_FLOESTONE_WALL.get(), 1)
+        SingleItemRecipeBuilder
+                .stonecutting(
+                    Ingredient.of(BlockRegistry.COBBLED_FLOESTONE.get()),
+                    RecipeCategory.BUILDING_BLOCKS,
+                    BlockRegistry.COBBLED_FLOESTONE_WALL.get(),
+                    1
+                )
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.COBBLED_FLOESTONE.get()))
                 .save(output, ModConstants.locate("cobbled_floestone_wall_from_cobbled_floestone_stonecutting"));
 
@@ -551,7 +680,8 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(ItemRegistry.OLVITE.get()))
                 .save(output, ModConstants.locate("compass_olvite"));
 
-        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(ItemRegistry.MOA_MEAT.get()), RecipeCategory.MISC, ItemRegistry.COOKED_MOA_MEAT.get(), 0.3F, 600)
+        SimpleCookingRecipeBuilder
+                .campfireCooking(Ingredient.of(ItemRegistry.MOA_MEAT.get()), RecipeCategory.MISC, ItemRegistry.COOKED_MOA_MEAT.get(), 0.3F, 600)
                 .unlockedBy(HAS_INGREDIENT, has(ItemRegistry.MOA_MEAT.get()))
                 .save(output, ModConstants.locate("cooked_moa_meat_from_campfire_cooking"));
 
@@ -683,7 +813,8 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.FLOESTONE.get()))
                 .save(output, ModConstants.locate("floestone_brick"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.FLOESTONE.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.FLOESTONE_BRICK.get(), 1)
+        SingleItemRecipeBuilder
+                .stonecutting(Ingredient.of(BlockRegistry.FLOESTONE.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.FLOESTONE_BRICK.get(), 1)
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.FLOESTONE.get()))
                 .save(output, ModConstants.locate("floestone_brick_from_floestone_stonecutting"));
 
@@ -693,11 +824,13 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.FLOESTONE_BRICK.get()))
                 .save(output, ModConstants.locate("floestone_brick_slab"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.FLOESTONE_BRICK.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.FLOESTONE_BRICK_SLAB.get(), 2)
+        SingleItemRecipeBuilder
+                .stonecutting(Ingredient.of(BlockRegistry.FLOESTONE_BRICK.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.FLOESTONE_BRICK_SLAB.get(), 2)
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.FLOESTONE_BRICK.get()))
                 .save(output, ModConstants.locate("floestone_brick_slab_from_floestone_brick_stonecutting"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.FLOESTONE.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.FLOESTONE_BRICK_SLAB.get(), 2)
+        SingleItemRecipeBuilder
+                .stonecutting(Ingredient.of(BlockRegistry.FLOESTONE.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.FLOESTONE_BRICK_SLAB.get(), 2)
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.FLOESTONE.get()))
                 .save(output, ModConstants.locate("floestone_brick_slab_from_floestone_stonecutting"));
 
@@ -709,11 +842,13 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.FLOESTONE_BRICK.get()))
                 .save(output, ModConstants.locate("floestone_brick_stairs"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.FLOESTONE_BRICK.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.FLOESTONE_BRICK_STAIRS.get(), 1)
+        SingleItemRecipeBuilder
+                .stonecutting(Ingredient.of(BlockRegistry.FLOESTONE_BRICK.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.FLOESTONE_BRICK_STAIRS.get(), 1)
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.FLOESTONE_BRICK.get()))
                 .save(output, ModConstants.locate("floestone_brick_stairs_from_floestone_brick_stonecutting"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.FLOESTONE.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.FLOESTONE_BRICK_STAIRS.get(), 1)
+        SingleItemRecipeBuilder
+                .stonecutting(Ingredient.of(BlockRegistry.FLOESTONE.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.FLOESTONE_BRICK_STAIRS.get(), 1)
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.FLOESTONE.get()))
                 .save(output, ModConstants.locate("floestone_brick_stairs_from_floestone_stonecutting"));
 
@@ -724,11 +859,13 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.FLOESTONE_BRICK.get()))
                 .save(output, ModConstants.locate("floestone_brick_wall"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.FLOESTONE_BRICK.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.FLOESTONE_BRICK_WALL.get(), 1)
+        SingleItemRecipeBuilder
+                .stonecutting(Ingredient.of(BlockRegistry.FLOESTONE_BRICK.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.FLOESTONE_BRICK_WALL.get(), 1)
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.FLOESTONE_BRICK.get()))
                 .save(output, ModConstants.locate("floestone_brick_wall_from_floestone_brick_stonecutting"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.FLOESTONE.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.FLOESTONE_BRICK_WALL.get(), 1)
+        SingleItemRecipeBuilder
+                .stonecutting(Ingredient.of(BlockRegistry.FLOESTONE.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.FLOESTONE_BRICK_WALL.get(), 1)
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.FLOESTONE.get()))
                 .save(output, ModConstants.locate("floestone_brick_wall_from_floestone_stonecutting"));
 
@@ -752,7 +889,13 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.MOSSY_FLOESTONE_BRICK.get()))
                 .save(output, ModConstants.locate("mossy_floestone_brick_slab"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.MOSSY_FLOESTONE_BRICK.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.MOSSY_FLOESTONE_BRICK_SLAB.get(), 2)
+        SingleItemRecipeBuilder
+                .stonecutting(
+                    Ingredient.of(BlockRegistry.MOSSY_FLOESTONE_BRICK.get()),
+                    RecipeCategory.BUILDING_BLOCKS,
+                    BlockRegistry.MOSSY_FLOESTONE_BRICK_SLAB.get(),
+                    2
+                )
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.MOSSY_FLOESTONE_BRICK.get()))
                 .save(output, ModConstants.locate("mossy_floestone_brick_slab_from_mossy_floestone_brick_stonecutting"));
 
@@ -764,7 +907,13 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.MOSSY_FLOESTONE_BRICK.get()))
                 .save(output, ModConstants.locate("mossy_floestone_brick_stairs"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.MOSSY_FLOESTONE_BRICK.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.MOSSY_FLOESTONE_BRICK_STAIRS.get(), 1)
+        SingleItemRecipeBuilder
+                .stonecutting(
+                    Ingredient.of(BlockRegistry.MOSSY_FLOESTONE_BRICK.get()),
+                    RecipeCategory.BUILDING_BLOCKS,
+                    BlockRegistry.MOSSY_FLOESTONE_BRICK_STAIRS.get(),
+                    1
+                )
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.MOSSY_FLOESTONE_BRICK.get()))
                 .save(output, ModConstants.locate("mossy_floestone_brick_stairs_from_mossy_floestone_brick_stonecutting"));
 
@@ -775,7 +924,13 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.MOSSY_FLOESTONE_BRICK.get()))
                 .save(output, ModConstants.locate("mossy_floestone_brick_wall"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.MOSSY_FLOESTONE_BRICK.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.MOSSY_FLOESTONE_BRICK_WALL.get(), 1)
+        SingleItemRecipeBuilder
+                .stonecutting(
+                    Ingredient.of(BlockRegistry.MOSSY_FLOESTONE_BRICK.get()),
+                    RecipeCategory.BUILDING_BLOCKS,
+                    BlockRegistry.MOSSY_FLOESTONE_BRICK_WALL.get(),
+                    1
+                )
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.MOSSY_FLOESTONE_BRICK.get()))
                 .save(output, ModConstants.locate("mossy_floestone_brick_wall_from_mossy_floestone_brick_stonecutting"));
 
@@ -796,7 +951,8 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.FLOESTONE.get()))
                 .save(output, ModConstants.locate("floestone_slab"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.FLOESTONE.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.FLOESTONE_SLAB.get(), 2)
+        SingleItemRecipeBuilder
+                .stonecutting(Ingredient.of(BlockRegistry.FLOESTONE.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.FLOESTONE_SLAB.get(), 2)
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.FLOESTONE.get()))
                 .save(output, ModConstants.locate("floestone_slab_from_floestone_stonecutting"));
 
@@ -808,7 +964,8 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.FLOESTONE.get()))
                 .save(output, ModConstants.locate("floestone_stairs"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.FLOESTONE.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.FLOESTONE_STAIRS.get(), 1)
+        SingleItemRecipeBuilder
+                .stonecutting(Ingredient.of(BlockRegistry.FLOESTONE.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.FLOESTONE_STAIRS.get(), 1)
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.FLOESTONE.get()))
                 .save(output, ModConstants.locate("floestone_stairs_from_floestone_stonecutting"));
 
@@ -819,7 +976,8 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.FLOESTONE.get()))
                 .save(output, ModConstants.locate("floestone_wall"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.FLOESTONE.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.FLOESTONE_WALL.get(), 1)
+        SingleItemRecipeBuilder
+                .stonecutting(Ingredient.of(BlockRegistry.FLOESTONE.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.FLOESTONE_WALL.get(), 1)
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.FLOESTONE.get()))
                 .save(output, ModConstants.locate("floestone_wall_from_floestone_stonecutting"));
 
@@ -839,83 +997,92 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .save(output, ModConstants.locate("frost_wisteria_leaf_pile"));
 
         SmithingTransformRecipeBuilder.smithing(
-                        Ingredient.of(ItemRegistry.GLAZED_GOLD_UPGRADE.get()),
-                        Ingredient.of(Items.GOLDEN_AXE),
-                        Ingredient.of(Items.GOLD_BLOCK),
-                        RecipeCategory.MISC,
-                        ItemRegistry.GLAZED_GOLD_AXE.get().asItem())
+            Ingredient.of(ItemRegistry.GLAZED_GOLD_UPGRADE.get()),
+            Ingredient.of(Items.GOLDEN_AXE),
+            Ingredient.of(Items.GOLD_BLOCK),
+            RecipeCategory.MISC,
+            ItemRegistry.GLAZED_GOLD_AXE.get().asItem()
+        )
                 .unlocks("has_template", has(ItemRegistry.GLAZED_GOLD_UPGRADE.get()))
                 .save(output, ModConstants.locate("glazed_gold_axe"));
 
         SmithingTransformRecipeBuilder.smithing(
-                        Ingredient.of(ItemRegistry.GLAZED_GOLD_UPGRADE.get()),
-                        Ingredient.of(Items.GOLDEN_BOOTS),
-                        Ingredient.of(Items.GOLD_BLOCK),
-                        RecipeCategory.MISC,
-                        ItemRegistry.GLAZED_GOLD_BOOTS.get().asItem())
+            Ingredient.of(ItemRegistry.GLAZED_GOLD_UPGRADE.get()),
+            Ingredient.of(Items.GOLDEN_BOOTS),
+            Ingredient.of(Items.GOLD_BLOCK),
+            RecipeCategory.MISC,
+            ItemRegistry.GLAZED_GOLD_BOOTS.get().asItem()
+        )
                 .unlocks("has_template", has(ItemRegistry.GLAZED_GOLD_UPGRADE.get()))
                 .save(output, ModConstants.locate("glazed_gold_boots"));
 
         SmithingTransformRecipeBuilder.smithing(
-                        Ingredient.of(ItemRegistry.GLAZED_GOLD_UPGRADE.get()),
-                        Ingredient.of(Items.GOLDEN_CHESTPLATE),
-                        Ingredient.of(Items.GOLD_BLOCK),
-                        RecipeCategory.MISC,
-                        ItemRegistry.GLAZED_GOLD_CHESTPLATE.get().asItem())
+            Ingredient.of(ItemRegistry.GLAZED_GOLD_UPGRADE.get()),
+            Ingredient.of(Items.GOLDEN_CHESTPLATE),
+            Ingredient.of(Items.GOLD_BLOCK),
+            RecipeCategory.MISC,
+            ItemRegistry.GLAZED_GOLD_CHESTPLATE.get().asItem()
+        )
                 .unlocks("has_template", has(ItemRegistry.GLAZED_GOLD_UPGRADE.get()))
                 .save(output, ModConstants.locate("glazed_gold_chestplate"));
 
         SmithingTransformRecipeBuilder.smithing(
-                        Ingredient.of(ItemRegistry.GLAZED_GOLD_UPGRADE.get()),
-                        Ingredient.of(Items.GOLDEN_HELMET),
-                        Ingredient.of(Items.GOLD_BLOCK),
-                        RecipeCategory.MISC,
-                        ItemRegistry.GLAZED_GOLD_HELMET.get().asItem())
+            Ingredient.of(ItemRegistry.GLAZED_GOLD_UPGRADE.get()),
+            Ingredient.of(Items.GOLDEN_HELMET),
+            Ingredient.of(Items.GOLD_BLOCK),
+            RecipeCategory.MISC,
+            ItemRegistry.GLAZED_GOLD_HELMET.get().asItem()
+        )
                 .unlocks("has_template", has(ItemRegistry.GLAZED_GOLD_UPGRADE.get()))
                 .save(output, ModConstants.locate("glazed_gold_helmet"));
 
         SmithingTransformRecipeBuilder.smithing(
-                        Ingredient.of(ItemRegistry.GLAZED_GOLD_UPGRADE.get()),
-                        Ingredient.of(Items.GOLDEN_HOE),
-                        Ingredient.of(Items.GOLD_BLOCK),
-                        RecipeCategory.MISC,
-                        ItemRegistry.GLAZED_GOLD_HOE.get().asItem())
+            Ingredient.of(ItemRegistry.GLAZED_GOLD_UPGRADE.get()),
+            Ingredient.of(Items.GOLDEN_HOE),
+            Ingredient.of(Items.GOLD_BLOCK),
+            RecipeCategory.MISC,
+            ItemRegistry.GLAZED_GOLD_HOE.get().asItem()
+        )
                 .unlocks("has_template", has(ItemRegistry.GLAZED_GOLD_UPGRADE.get()))
                 .save(output, ModConstants.locate("glazed_gold_hoe"));
 
         SmithingTransformRecipeBuilder.smithing(
-                        Ingredient.of(ItemRegistry.GLAZED_GOLD_UPGRADE.get()),
-                        Ingredient.of(Items.GOLDEN_LEGGINGS),
-                        Ingredient.of(Items.GOLD_BLOCK),
-                        RecipeCategory.MISC,
-                        ItemRegistry.GLAZED_GOLD_LEGGINGS.get().asItem())
+            Ingredient.of(ItemRegistry.GLAZED_GOLD_UPGRADE.get()),
+            Ingredient.of(Items.GOLDEN_LEGGINGS),
+            Ingredient.of(Items.GOLD_BLOCK),
+            RecipeCategory.MISC,
+            ItemRegistry.GLAZED_GOLD_LEGGINGS.get().asItem()
+        )
                 .unlocks("has_template", has(ItemRegistry.GLAZED_GOLD_UPGRADE.get()))
                 .save(output, ModConstants.locate("glazed_gold_leggings"));
 
         SmithingTransformRecipeBuilder.smithing(
-                        Ingredient.of(ItemRegistry.GLAZED_GOLD_UPGRADE.get()),
-                        Ingredient.of(Items.GOLDEN_PICKAXE),
-                        Ingredient.of(Items.GOLD_BLOCK),
-                        RecipeCategory.MISC,
-                        ItemRegistry.GLAZED_GOLD_PICKAXE.get().asItem())
+            Ingredient.of(ItemRegistry.GLAZED_GOLD_UPGRADE.get()),
+            Ingredient.of(Items.GOLDEN_PICKAXE),
+            Ingredient.of(Items.GOLD_BLOCK),
+            RecipeCategory.MISC,
+            ItemRegistry.GLAZED_GOLD_PICKAXE.get().asItem()
+        )
                 .unlocks("has_template", has(ItemRegistry.GLAZED_GOLD_UPGRADE.get()))
                 .save(output, ModConstants.locate("glazed_gold_pickaxe"));
 
         SmithingTransformRecipeBuilder.smithing(
-                        Ingredient.of(ItemRegistry.GLAZED_GOLD_UPGRADE.get()),
-                        Ingredient.of(Items.GOLDEN_SHOVEL),
-                        Ingredient.of(Items.GOLD_BLOCK),
-                        RecipeCategory.MISC,
-                        ItemRegistry.GLAZED_GOLD_SHOVEL.get().asItem())
+            Ingredient.of(ItemRegistry.GLAZED_GOLD_UPGRADE.get()),
+            Ingredient.of(Items.GOLDEN_SHOVEL),
+            Ingredient.of(Items.GOLD_BLOCK),
+            RecipeCategory.MISC,
+            ItemRegistry.GLAZED_GOLD_SHOVEL.get().asItem()
+        )
                 .unlocks("has_template", has(ItemRegistry.GLAZED_GOLD_UPGRADE.get()))
                 .save(output, ModConstants.locate("glazed_gold_shovel"));
 
         SmithingTransformRecipeBuilder.smithing(
-                        Ingredient.of(ItemRegistry.GLAZED_GOLD_UPGRADE.get()),
-                        Ingredient.of(Items.GOLDEN_SWORD),
-                        Ingredient.of(Items.GOLD_BLOCK),
-                        RecipeCategory.MISC,
-                        ItemRegistry.GLAZED_GOLD_SWORD.get().asItem())
+            Ingredient.of(ItemRegistry.GLAZED_GOLD_UPGRADE.get()),
+            Ingredient.of(Items.GOLDEN_SWORD),
+            Ingredient.of(Items.GOLD_BLOCK),
+            RecipeCategory.MISC,
+            ItemRegistry.GLAZED_GOLD_SWORD.get().asItem()
+        )
                 .unlocks("has_template", has(ItemRegistry.GLAZED_GOLD_UPGRADE.get()))
                 .save(output, ModConstants.locate("glazed_gold_sword"));
 
@@ -949,7 +1116,13 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.GOLDEN_AMBER_TILE.get()))
                 .save(output, ModConstants.locate("golden_amber_tile_slab"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.GOLDEN_AMBER_TILE.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.GOLDEN_AMBER_TILE_SLAB.get(), 2)
+        SingleItemRecipeBuilder
+                .stonecutting(
+                    Ingredient.of(BlockRegistry.GOLDEN_AMBER_TILE.get()),
+                    RecipeCategory.BUILDING_BLOCKS,
+                    BlockRegistry.GOLDEN_AMBER_TILE_SLAB.get(),
+                    2
+                )
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.GOLDEN_AMBER_TILE.get()))
                 .save(output, ModConstants.locate("golden_amber_tile_slab_from_golden_amber_tile_stonecutting"));
 
@@ -961,7 +1134,13 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.GOLDEN_AMBER_TILE.get()))
                 .save(output, ModConstants.locate("golden_amber_tile_stairs"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.GOLDEN_AMBER_TILE.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.GOLDEN_AMBER_TILE_STAIRS.get(), 1)
+        SingleItemRecipeBuilder
+                .stonecutting(
+                    Ingredient.of(BlockRegistry.GOLDEN_AMBER_TILE.get()),
+                    RecipeCategory.BUILDING_BLOCKS,
+                    BlockRegistry.GOLDEN_AMBER_TILE_STAIRS.get(),
+                    1
+                )
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.GOLDEN_AMBER_TILE.get()))
                 .save(output, ModConstants.locate("golden_amber_tile_stairs_from_golden_amber_tile_stonecutting"));
 
@@ -1006,7 +1185,8 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.HELIOLITH.get()))
                 .save(output, ModConstants.locate("heliolith_slab"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.HELIOLITH.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.HELIOLITH_SLAB.get(), 2)
+        SingleItemRecipeBuilder
+                .stonecutting(Ingredient.of(BlockRegistry.HELIOLITH.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.HELIOLITH_SLAB.get(), 2)
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.HELIOLITH.get()))
                 .save(output, ModConstants.locate("heliolith_slab_from_heliolith_stonecutting"));
 
@@ -1018,7 +1198,8 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.HELIOLITH.get()))
                 .save(output, ModConstants.locate("heliolith_stairs"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.HELIOLITH.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.HELIOLITH_STAIRS.get(), 1)
+        SingleItemRecipeBuilder
+                .stonecutting(Ingredient.of(BlockRegistry.HELIOLITH.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.HELIOLITH_STAIRS.get(), 1)
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.HELIOLITH.get()))
                 .save(output, ModConstants.locate("heliolith_stairs_from_heliolith_stonecutting"));
 
@@ -1029,7 +1210,8 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.HELIOLITH.get()))
                 .save(output, ModConstants.locate("heliolith_wall"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.HELIOLITH.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.HELIOLITH_WALL.get(), 1)
+        SingleItemRecipeBuilder
+                .stonecutting(Ingredient.of(BlockRegistry.HELIOLITH.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.HELIOLITH_WALL.get(), 1)
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.HELIOLITH.get()))
                 .save(output, ModConstants.locate("heliolith_wall_from_heliolith_stonecutting"));
 
@@ -1087,7 +1269,13 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.LEVITA_BRICK_SET.block().get()))
                 .save(output, ModConstants.locate("levita_brick_slab"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.LEVITA_BRICK_SET.block().get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.LEVITA_BRICK_SET.slab().get(), 2)
+        SingleItemRecipeBuilder
+                .stonecutting(
+                    Ingredient.of(BlockRegistry.LEVITA_BRICK_SET.block().get()),
+                    RecipeCategory.BUILDING_BLOCKS,
+                    BlockRegistry.LEVITA_BRICK_SET.slab().get(),
+                    2
+                )
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.LEVITA_BRICK_SET.block().get()))
                 .save(output, ModConstants.locate("levita_brick_slab_from_levita_brick_stonecutting"));
 
@@ -1099,7 +1287,13 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.LEVITA_BRICK_SET.block().get()))
                 .save(output, ModConstants.locate("levita_brick_stairs"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.LEVITA_BRICK_SET.block().get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.LEVITA_BRICK_SET.stairs().get(), 1)
+        SingleItemRecipeBuilder
+                .stonecutting(
+                    Ingredient.of(BlockRegistry.LEVITA_BRICK_SET.block().get()),
+                    RecipeCategory.BUILDING_BLOCKS,
+                    BlockRegistry.LEVITA_BRICK_SET.stairs().get(),
+                    1
+                )
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.LEVITA_BRICK_SET.block().get()))
                 .save(output, ModConstants.locate("levita_brick_stairs_from_levita_brick_stonecutting"));
 
@@ -1177,7 +1371,8 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.MOSSY_FLOESTONE.get()))
                 .save(output, ModConstants.locate("mossy_floestone_slab"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.MOSSY_FLOESTONE.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.MOSSY_FLOESTONE_SLAB.get(), 2)
+        SingleItemRecipeBuilder
+                .stonecutting(Ingredient.of(BlockRegistry.MOSSY_FLOESTONE.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.MOSSY_FLOESTONE_SLAB.get(), 2)
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.MOSSY_FLOESTONE.get()))
                 .save(output, ModConstants.locate("mossy_floestone_slab_from_mossy_floestone_stonecutting"));
 
@@ -1189,7 +1384,8 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.MOSSY_FLOESTONE.get()))
                 .save(output, ModConstants.locate("mossy_floestone_stairs"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.MOSSY_FLOESTONE.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.MOSSY_FLOESTONE_STAIRS.get(), 1)
+        SingleItemRecipeBuilder
+                .stonecutting(Ingredient.of(BlockRegistry.MOSSY_FLOESTONE.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.MOSSY_FLOESTONE_STAIRS.get(), 1)
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.MOSSY_FLOESTONE.get()))
                 .save(output, ModConstants.locate("mossy_floestone_stairs_from_mossy_floestone_stonecutting"));
 
@@ -1200,7 +1396,8 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.MOSSY_FLOESTONE.get()))
                 .save(output, ModConstants.locate("mossy_floestone_wall"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.MOSSY_FLOESTONE.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.MOSSY_FLOESTONE_WALL.get(), 1)
+        SingleItemRecipeBuilder
+                .stonecutting(Ingredient.of(BlockRegistry.MOSSY_FLOESTONE.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.MOSSY_FLOESTONE_WALL.get(), 1)
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.MOSSY_FLOESTONE.get()))
                 .save(output, ModConstants.locate("mossy_floestone_wall_from_mossy_floestone_stonecutting"));
 
@@ -1306,11 +1503,45 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(ItemRegistry.OLVITE.get()))
                 .save(output, ModConstants.locate("olvite_fragment"));
 
-        SimpleCookingRecipeBuilder.blasting(Ingredient.of(ItemRegistry.OLVITE_PICKAXE.get(), ItemRegistry.OLVITE_SHOVEL.get(), ItemRegistry.OLVITE_AXE.get(), ItemRegistry.OLVITE_HOE.get(), ItemRegistry.OLVITE_SWORD.get(), ItemRegistry.OLVITE_HELMET.get(), ItemRegistry.OLVITE_CHESTPLATE.get(), ItemRegistry.OLVITE_LEGGINGS.get(), ItemRegistry.OLVITE_BOOTS.get()), RecipeCategory.MISC, ItemRegistry.OLVITE_NUGGET.get(), 0.1F, 100)
+        SimpleCookingRecipeBuilder
+                .blasting(
+                    Ingredient.of(
+                        ItemRegistry.OLVITE_PICKAXE.get(),
+                        ItemRegistry.OLVITE_SHOVEL.get(),
+                        ItemRegistry.OLVITE_AXE.get(),
+                        ItemRegistry.OLVITE_HOE.get(),
+                        ItemRegistry.OLVITE_SWORD.get(),
+                        ItemRegistry.OLVITE_HELMET.get(),
+                        ItemRegistry.OLVITE_CHESTPLATE.get(),
+                        ItemRegistry.OLVITE_LEGGINGS.get(),
+                        ItemRegistry.OLVITE_BOOTS.get()
+                    ),
+                    RecipeCategory.MISC,
+                    ItemRegistry.OLVITE_NUGGET.get(),
+                    0.1F,
+                    100
+                )
                 .unlockedBy(HAS_INGREDIENT, has(ItemRegistry.OLVITE_PICKAXE.get()))
                 .save(output, ModConstants.locate("olvite_fragment_from_blasting"));
 
-        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ItemRegistry.OLVITE_PICKAXE.get(), ItemRegistry.OLVITE_SHOVEL.get(), ItemRegistry.OLVITE_AXE.get(), ItemRegistry.OLVITE_HOE.get(), ItemRegistry.OLVITE_SWORD.get(), ItemRegistry.OLVITE_HELMET.get(), ItemRegistry.OLVITE_CHESTPLATE.get(), ItemRegistry.OLVITE_LEGGINGS.get(), ItemRegistry.OLVITE_BOOTS.get()), RecipeCategory.MISC, ItemRegistry.OLVITE_NUGGET.get(), 0.1F, 200)
+        SimpleCookingRecipeBuilder
+                .smelting(
+                    Ingredient.of(
+                        ItemRegistry.OLVITE_PICKAXE.get(),
+                        ItemRegistry.OLVITE_SHOVEL.get(),
+                        ItemRegistry.OLVITE_AXE.get(),
+                        ItemRegistry.OLVITE_HOE.get(),
+                        ItemRegistry.OLVITE_SWORD.get(),
+                        ItemRegistry.OLVITE_HELMET.get(),
+                        ItemRegistry.OLVITE_CHESTPLATE.get(),
+                        ItemRegistry.OLVITE_LEGGINGS.get(),
+                        ItemRegistry.OLVITE_BOOTS.get()
+                    ),
+                    RecipeCategory.MISC,
+                    ItemRegistry.OLVITE_NUGGET.get(),
+                    0.1F,
+                    200
+                )
                 .unlockedBy(HAS_INGREDIENT, has(ItemRegistry.OLVITE_PICKAXE.get()))
                 .save(output, ModConstants.locate("olvite_fragment_from_smelting"));
 
@@ -1514,7 +1745,8 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.FLOESTONE.get()))
                 .save(output, ModConstants.locate("smooth_floestone"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.FLOESTONE.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.SMOOTH_FLOESTONE.get(), 1)
+        SingleItemRecipeBuilder
+                .stonecutting(Ingredient.of(BlockRegistry.FLOESTONE.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.SMOOTH_FLOESTONE.get(), 1)
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.FLOESTONE.get()))
                 .save(output, ModConstants.locate("smooth_floestone_from_floestone_stonecutting"));
 
@@ -1524,11 +1756,13 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.SMOOTH_FLOESTONE.get()))
                 .save(output, ModConstants.locate("smooth_floestone_slab"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.FLOESTONE.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.SMOOTH_FLOESTONE_SLAB.get(), 2)
+        SingleItemRecipeBuilder
+                .stonecutting(Ingredient.of(BlockRegistry.FLOESTONE.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.SMOOTH_FLOESTONE_SLAB.get(), 2)
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.FLOESTONE.get()))
                 .save(output, ModConstants.locate("smooth_floestone_slab_from_floestone_stonecutting"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.SMOOTH_FLOESTONE.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.SMOOTH_FLOESTONE_SLAB.get(), 2)
+        SingleItemRecipeBuilder
+                .stonecutting(Ingredient.of(BlockRegistry.SMOOTH_FLOESTONE.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.SMOOTH_FLOESTONE_SLAB.get(), 2)
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.SMOOTH_FLOESTONE.get()))
                 .save(output, ModConstants.locate("smooth_floestone_slab_from_smooth_floestone_stonecutting"));
 
@@ -1540,11 +1774,18 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.SMOOTH_FLOESTONE.get()))
                 .save(output, ModConstants.locate("smooth_floestone_stairs"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.FLOESTONE.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.SMOOTH_FLOESTONE_STAIRS.get(), 1)
+        SingleItemRecipeBuilder
+                .stonecutting(Ingredient.of(BlockRegistry.FLOESTONE.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.SMOOTH_FLOESTONE_STAIRS.get(), 1)
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.FLOESTONE.get()))
                 .save(output, ModConstants.locate("smooth_floestone_stairs_from_floestone_stonecutting"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.SMOOTH_FLOESTONE.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.SMOOTH_FLOESTONE_STAIRS.get(), 1)
+        SingleItemRecipeBuilder
+                .stonecutting(
+                    Ingredient.of(BlockRegistry.SMOOTH_FLOESTONE.get()),
+                    RecipeCategory.BUILDING_BLOCKS,
+                    BlockRegistry.SMOOTH_FLOESTONE_STAIRS.get(),
+                    1
+                )
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.SMOOTH_FLOESTONE.get()))
                 .save(output, ModConstants.locate("smooth_floestone_stairs_from_smooth_floestone_stonecutting"));
 
@@ -1555,7 +1796,8 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.HELIOLITH.get()))
                 .save(output, ModConstants.locate("smooth_heliolith"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.HELIOLITH.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.SMOOTH_HELIOLITH.get(), 1)
+        SingleItemRecipeBuilder
+                .stonecutting(Ingredient.of(BlockRegistry.HELIOLITH.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.SMOOTH_HELIOLITH.get(), 1)
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.HELIOLITH.get()))
                 .save(output, ModConstants.locate("smooth_heliolith_from_heliolith_stonecutting"));
 
@@ -1565,11 +1807,13 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.SMOOTH_HELIOLITH.get()))
                 .save(output, ModConstants.locate("smooth_heliolith_slab"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.HELIOLITH.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.SMOOTH_HELIOLITH_SLAB.get(), 2)
+        SingleItemRecipeBuilder
+                .stonecutting(Ingredient.of(BlockRegistry.HELIOLITH.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.SMOOTH_HELIOLITH_SLAB.get(), 2)
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.HELIOLITH.get()))
                 .save(output, ModConstants.locate("smooth_heliolith_slab_from_heliolith_stonecutting"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.SMOOTH_HELIOLITH.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.SMOOTH_HELIOLITH_SLAB.get(), 2)
+        SingleItemRecipeBuilder
+                .stonecutting(Ingredient.of(BlockRegistry.SMOOTH_HELIOLITH.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.SMOOTH_HELIOLITH_SLAB.get(), 2)
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.SMOOTH_HELIOLITH.get()))
                 .save(output, ModConstants.locate("smooth_heliolith_slab_from_smooth_heliolith_stonecutting"));
 
@@ -1581,11 +1825,18 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.SMOOTH_HELIOLITH.get()))
                 .save(output, ModConstants.locate("smooth_heliolith_stairs"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.HELIOLITH.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.SMOOTH_HELIOLITH_STAIRS.get(), 1)
+        SingleItemRecipeBuilder
+                .stonecutting(Ingredient.of(BlockRegistry.HELIOLITH.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.SMOOTH_HELIOLITH_STAIRS.get(), 1)
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.HELIOLITH.get()))
                 .save(output, ModConstants.locate("smooth_heliolith_stairs_from_heliolith_stonecutting"));
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(BlockRegistry.SMOOTH_HELIOLITH.get()), RecipeCategory.BUILDING_BLOCKS, BlockRegistry.SMOOTH_HELIOLITH_STAIRS.get(), 1)
+        SingleItemRecipeBuilder
+                .stonecutting(
+                    Ingredient.of(BlockRegistry.SMOOTH_HELIOLITH.get()),
+                    RecipeCategory.BUILDING_BLOCKS,
+                    BlockRegistry.SMOOTH_HELIOLITH_STAIRS.get(),
+                    1
+                )
                 .unlockedBy(HAS_INGREDIENT, has(BlockRegistry.SMOOTH_HELIOLITH.get()))
                 .save(output, ModConstants.locate("smooth_heliolith_stairs_from_smooth_heliolith_stonecutting"));
 
@@ -1741,82 +1992,96 @@ public class ParadiseLostRecipeProvider extends RecipeProvider implements ICondi
                 .save(output, ModConstants.locate("thatch_stairs"));
 
         output.accept(
-                ModConstants.locate("tree_tap/dragon_breath"),
-                new TreeTapRecipe(
-                        Ingredient.of(Items.GLASS_BOTTLE),
-                        Blocks.DRAGON_HEAD,
-                        Blocks.DRAGON_HEAD,
-                        new ItemStack(Items.DRAGON_BREATH, 1),
-                        Optional.empty(),
-                        8),
-                null);
+            ModConstants.locate("tree_tap/dragon_breath"),
+            new TreeTapRecipe(
+                Ingredient.of(Items.GLASS_BOTTLE),
+                Blocks.DRAGON_HEAD,
+                Blocks.DRAGON_HEAD,
+                new ItemStack(Items.DRAGON_BREATH, 1),
+                Optional.empty(),
+                8
+            ),
+            null
+        );
 
         output.accept(
-                ModConstants.locate("tree_tap/honey"),
-                new TreeTapRecipe(
-                        Ingredient.of(Items.GLASS_BOTTLE),
-                        Blocks.BEE_NEST,
-                        Blocks.BEE_NEST,
-                        new ItemStack(Items.HONEY_BOTTLE, 1),
-                        Optional.empty(),
-                        4),
-                null);
+            ModConstants.locate("tree_tap/honey"),
+            new TreeTapRecipe(
+                Ingredient.of(Items.GLASS_BOTTLE),
+                Blocks.BEE_NEST,
+                Blocks.BEE_NEST,
+                new ItemStack(Items.HONEY_BOTTLE, 1),
+                Optional.empty(),
+                4
+            ),
+            null
+        );
 
         output.accept(
-                ModConstants.locate("tree_tap/regeneration_potion"),
-                new TreeTapRecipe(
-                        Ingredient.of(Items.GLASS_BOTTLE),
-                        Blocks.CRYING_OBSIDIAN,
-                        Blocks.OBSIDIAN,
-                        new ItemStack(Items.POTION, 1),
-                        Optional.empty(),
-                        2),
-                null);
+            ModConstants.locate("tree_tap/regeneration_potion"),
+            new TreeTapRecipe(
+                Ingredient.of(Items.GLASS_BOTTLE),
+                Blocks.CRYING_OBSIDIAN,
+                Blocks.OBSIDIAN,
+                new ItemStack(Items.POTION, 1),
+                Optional.empty(),
+                2
+            ),
+            null
+        );
 
         output.accept(
-                ModConstants.locate("tree_tap/stew"),
-                new TreeTapRecipe(
-                        Ingredient.of(Items.BOWL),
-                        Blocks.MUSHROOM_STEM,
-                        Blocks.MUSHROOM_STEM,
-                        new ItemStack(Items.MUSHROOM_STEW, 1),
-                        Optional.empty(),
-                        3),
-                null);
+            ModConstants.locate("tree_tap/stew"),
+            new TreeTapRecipe(
+                Ingredient.of(Items.BOWL),
+                Blocks.MUSHROOM_STEM,
+                Blocks.MUSHROOM_STEM,
+                new ItemStack(Items.MUSHROOM_STEW, 1),
+                Optional.empty(),
+                3
+            ),
+            null
+        );
 
         var wisteriaLog = BlockRegistry.WISTERIA_WOODSTUFF.log().get();
         output.accept(
-                ModConstants.locate("tree_tap/water"),
-                new TreeTapRecipe(
-                        Ingredient.of(Items.GLASS_BOTTLE),
-                        wisteriaLog,
-                        wisteriaLog,
-                        new ItemStack(Items.POTION, 1),
-                        Optional.empty(),
-                        1),
-                null);
+            ModConstants.locate("tree_tap/water"),
+            new TreeTapRecipe(
+                Ingredient.of(Items.GLASS_BOTTLE),
+                wisteriaLog,
+                wisteriaLog,
+                new ItemStack(Items.POTION, 1),
+                Optional.empty(),
+                1
+            ),
+            null
+        );
 
         output.accept(
-                ModConstants.locate("tree_tap/water_aurel_bucket"),
-                new TreeTapRecipe(
-                        Ingredient.of(ItemRegistry.AUREL_BUCKET.get()),
-                        wisteriaLog,
-                        wisteriaLog,
-                        new ItemStack(ItemRegistry.AUREL_WATER_BUCKET.get(), 1),
-                        Optional.empty(),
-                        2),
-                null);
+            ModConstants.locate("tree_tap/water_aurel_bucket"),
+            new TreeTapRecipe(
+                Ingredient.of(ItemRegistry.AUREL_BUCKET.get()),
+                wisteriaLog,
+                wisteriaLog,
+                new ItemStack(ItemRegistry.AUREL_WATER_BUCKET.get(), 1),
+                Optional.empty(),
+                2
+            ),
+            null
+        );
 
         output.accept(
-                ModConstants.locate("tree_tap/water_bucket"),
-                new TreeTapRecipe(
-                        Ingredient.of(Items.BUCKET),
-                        wisteriaLog,
-                        wisteriaLog,
-                        new ItemStack(Items.WATER_BUCKET, 1),
-                        Optional.empty(),
-                        2),
-                null);
+            ModConstants.locate("tree_tap/water_bucket"),
+            new TreeTapRecipe(
+                Ingredient.of(Items.BUCKET),
+                wisteriaLog,
+                wisteriaLog,
+                new ItemStack(Items.WATER_BUCKET, 1),
+                Optional.empty(),
+                2
+            ),
+            null
+        );
 
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BlockRegistry.TREE_TAP.get(), 1)
                 .define('P', TagKey.create(Registries.ITEM, ResourceLocation.parse("minecraft:planks")))

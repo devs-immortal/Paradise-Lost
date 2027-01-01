@@ -9,6 +9,7 @@ plugins {
     alias(libs.plugins.minotaur) apply false
     alias(libs.plugins.curseforgegradle) apply false
     alias(libs.plugins.ideaext)
+    alias(libs.plugins.spotless)
 
     id("com.matyrobbrt.mc.registrationutils") version "1.21.0-0.2.2"
 
@@ -30,3 +31,29 @@ registrationUtils {
 }
 
 idea.project.settings.taskTriggers.beforeSync(tasks.getByName("refactorOnInitialSetup"))
+
+repositories {
+    mavenCentral()
+}
+
+spotless {
+    java {
+        target(
+            "common/src/*/java/**/*.java",
+            "fabric/src/*/java/**/*.java",
+            "neoforge/src/*/java/**/*.java"
+        )
+        toggleOffOn()
+        removeUnusedImports()
+        importOrder("", "javax|java", "\\#")
+        eclipse("4.41").configFile(rootProject.file("config/spotless/eclipse-formatter.xml"))
+        // a bit of custom formatting. I hate regex
+        replaceRegex(
+            "StreamCodec.composite pairs",
+            "(StreamCodec\\.(?:<[^\\n;()]+>)?composite\\(|(?!\\A)\\G)(\\n( +)(?! )(?:(?!/[/*])[^\\n])+,)\\n\\3((?:[\\w.]+::\\w+|\\w+ -> \\w+(?:\\.\\w+(?:\\(\\))?)*),)(?=\\n)",
+            "$1$2 $4"
+        )
+        trimTrailingWhitespace()
+        endWithNewline()
+    }
+}

@@ -14,25 +14,36 @@ import net.minecraft.world.level.levelgen.feature.configurations.TreeConfigurati
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiConsumer;
 
 public class WisteriaTrunkPlacer extends TrunkPlacer {
 
-    public static final MapCodec<WisteriaTrunkPlacer> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+    public static final MapCodec<WisteriaTrunkPlacer> CODEC = RecordCodecBuilder.mapCodec(
+        instance -> instance.group(
             IntProvider.CODEC.fieldOf("max_branch_range").forGetter(placer -> placer.maxBranchRange),
             IntProvider.CODEC.fieldOf("branch_count").forGetter(placer -> placer.branchCount),
             FloatProvider.CODEC.fieldOf("branch_range").forGetter(placer -> placer.branchRange),
             FloatProvider.CODEC.fieldOf("branch_height").forGetter(placer -> placer.branchHeight)
-    ).and(TrunkPlacer.trunkPlacerParts(instance)).apply(instance, WisteriaTrunkPlacer::new));
+        ).and(TrunkPlacer.trunkPlacerParts(instance)).apply(instance, WisteriaTrunkPlacer::new)
+    );
 
     private final IntProvider maxBranchRange;
     private final IntProvider branchCount;
     private final FloatProvider branchHeight;
     private final FloatProvider branchRange;
 
-    public WisteriaTrunkPlacer(IntProvider maxBranchRange, IntProvider branchCount, FloatProvider branchRange, FloatProvider branchHeight, int baseHeight, int firstRandomHeight, int secondRandomHeight) {
+    public WisteriaTrunkPlacer(
+        IntProvider maxBranchRange,
+        IntProvider branchCount,
+        FloatProvider branchRange,
+        FloatProvider branchHeight,
+        int baseHeight,
+        int firstRandomHeight,
+        int secondRandomHeight
+    ) {
         super(baseHeight, firstRandomHeight, secondRandomHeight);
         this.maxBranchRange = maxBranchRange;
         this.branchCount = branchCount;
@@ -46,7 +57,14 @@ public class WisteriaTrunkPlacer extends TrunkPlacer {
     }
 
     @Override
-    public List<FoliagePlacer.FoliageAttachment> placeTrunk(LevelSimulatedReader world, BiConsumer<BlockPos, BlockState> replacer, RandomSource random, int height, BlockPos startPos, TreeConfiguration config) {
+    public List<FoliagePlacer.FoliageAttachment> placeTrunk(
+        LevelSimulatedReader world,
+        BiConsumer<BlockPos, BlockState> replacer,
+        RandomSource random,
+        int height,
+        BlockPos startPos,
+        TreeConfiguration config
+    ) {
         List<FoliagePlacer.FoliageAttachment> nodes = new ArrayList<>();
 
         int firstHeight = random.nextInt(baseHeight) + baseHeight / 2 + 1;
@@ -104,7 +122,8 @@ public class WisteriaTrunkPlacer extends TrunkPlacer {
         return (int) Math.ceil(-Math.log((2 * a / x) - b) + 3);
     }
 
-    private static final Direction[] directions = new Direction[] {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
+    private static final Direction[] directions = new Direction[]{Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
+
     private Direction randomDirection(RandomSource random) {
         return directions[random.nextInt(directions.length)];
     }

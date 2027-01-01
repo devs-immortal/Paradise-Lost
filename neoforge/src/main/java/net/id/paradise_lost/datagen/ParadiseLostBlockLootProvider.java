@@ -10,6 +10,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.BlockLootSubProvider;
+import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -36,11 +37,11 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.NumberProvider;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+
 import java.util.HashSet;
 import java.util.Set;
 
 import static net.id.paradise_lost.registry.BlockRegistry.*;
-import net.minecraft.world.flag.FeatureFlags;
 
 public class ParadiseLostBlockLootProvider extends BlockLootSubProvider {
 
@@ -174,19 +175,28 @@ public class ParadiseLostBlockLootProvider extends BlockLootSubProvider {
         addDrop(WISTERIA_WOODSTUFF.pressurePlate().get());
         addSignSetDrops(WISTERIA_SIGNS);
 
-        addDrop(ROSE_WISTERIA_LEAVES.get(), block -> createLeavesDrops(ROSE_WISTERIA_LEAVES.get(), ROSE_WISTERIA_SAPLING.get(), 0.05F, 0.0625F, 0.083333336F, 0.1F));
+        addDrop(
+            ROSE_WISTERIA_LEAVES.get(),
+            block -> createLeavesDrops(ROSE_WISTERIA_LEAVES.get(), ROSE_WISTERIA_SAPLING.get(), 0.05F, 0.0625F, 0.083333336F, 0.1F)
+        );
         addDropsWithShears(ROSE_WISTERIA_LEAF_PILE.get());
         addDrop(ROSE_WISTERIA_SAPLING.get());
         addPottedPlantDrops(POTTED_ROSE_WISTERIA_SAPLING.get());
         addDropsWithShears(ROSE_WISTERIA_HANGER.get());
 
-        addDrop(FROST_WISTERIA_LEAVES.get(), block -> createLeavesDrops(FROST_WISTERIA_LEAVES.get(), FROST_WISTERIA_SAPLING.get(), 0.05F, 0.0625F, 0.083333336F, 0.1F));
+        addDrop(
+            FROST_WISTERIA_LEAVES.get(),
+            block -> createLeavesDrops(FROST_WISTERIA_LEAVES.get(), FROST_WISTERIA_SAPLING.get(), 0.05F, 0.0625F, 0.083333336F, 0.1F)
+        );
         addDropsWithShears(FROST_WISTERIA_LEAF_PILE.get());
         addDrop(FROST_WISTERIA_SAPLING.get());
         addPottedPlantDrops(POTTED_FROST_WISTERIA_SAPLING.get());
         addDropsWithShears(FROST_WISTERIA_HANGER.get());
 
-        addDrop(LAVENDER_WISTERIA_LEAVES.get(), block -> createLeavesDrops(LAVENDER_WISTERIA_LEAVES.get(), LAVENDER_WISTERIA_SAPLING.get(), 0.05F, 0.0625F, 0.083333336F, 0.1F));
+        addDrop(
+            LAVENDER_WISTERIA_LEAVES.get(),
+            block -> createLeavesDrops(LAVENDER_WISTERIA_LEAVES.get(), LAVENDER_WISTERIA_SAPLING.get(), 0.05F, 0.0625F, 0.083333336F, 0.1F)
+        );
         addDropsWithShears(LAVENDER_WISTERIA_LEAF_PILE.get());
         addDrop(LAVENDER_WISTERIA_SAPLING.get());
         addPottedPlantDrops(POTTED_LAVENDER_WISTERIA_SAPLING.get());
@@ -212,21 +222,49 @@ public class ParadiseLostBlockLootProvider extends BlockLootSubProvider {
         addDrop(BROWN_SPORECAP_BLOCK.get());
         addDrop(PINK_SPORECAP_BLOCK.get());
 
-        addDrop(AMADRYS.get(), block -> createCropDrops(AMADRYS.get(), ItemRegistry.AMADRYS_BUSHEL.get(), ItemRegistry.AMADRYS_BUSHEL.get(),
+        addDrop(
+            AMADRYS.get(),
+            block -> createCropDrops(
+                AMADRYS.get(),
+                ItemRegistry.AMADRYS_BUSHEL.get(),
+                ItemRegistry.AMADRYS_BUSHEL.get(),
                 LootItemBlockStatePropertyCondition.hasBlockStateProperties(AMADRYS.get())
-                        .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CropBlock.AGE, 7))));
+                        .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CropBlock.AGE, 7))
+            )
+        );
 
-        addDrop(FLAX.get(), block -> tallCropDrops(FLAX.get(), ItemRegistry.FLAX_THREAD.get(), ItemRegistry.FLAXSEED.get(),
+        addDrop(
+            FLAX.get(),
+            block -> tallCropDrops(
+                FLAX.get(),
+                ItemRegistry.FLAX_THREAD.get(),
+                ItemRegistry.FLAXSEED.get(),
                 LootItemBlockStatePropertyCondition.hasBlockStateProperties(FLAX.get())
-                        .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CropBlock.AGE, 7))));
+                        .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CropBlock.AGE, 7))
+            )
+        );
 
-        addDrop(SWEDROOT.get(), block -> createCropDrops(SWEDROOT.get(), ItemRegistry.SWEDROOT.get(), ItemRegistry.SWEDROOT.get(),
+        addDrop(
+            SWEDROOT.get(),
+            block -> createCropDrops(
+                SWEDROOT.get(),
+                ItemRegistry.SWEDROOT.get(),
+                ItemRegistry.SWEDROOT.get(),
                 LootItemBlockStatePropertyCondition.hasBlockStateProperties(SWEDROOT.get())
-                        .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CropBlock.AGE, 7))));
+                        .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CropBlock.AGE, 7))
+            )
+        );
 
-        addDrop(NITRA.get(), block -> createCropDrops(NITRA.get(), ItemRegistry.NITRA_BULB.get(), ItemRegistry.NITRA_SEED.get(),
+        addDrop(
+            NITRA.get(),
+            block -> createCropDrops(
+                NITRA.get(),
+                ItemRegistry.NITRA_BULB.get(),
+                ItemRegistry.NITRA_SEED.get(),
                 LootItemBlockStatePropertyCondition.hasBlockStateProperties(NITRA.get())
-                        .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CropBlock.AGE, 7))));
+                        .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CropBlock.AGE, 7))
+            )
+        );
 
         addDrop(FLAXWEAVE_CUSHION.get());
         addDrop(FLAXWEAVE_CUSHION_SLAB.get(), this::createSlabItemTable);
@@ -283,129 +321,155 @@ public class ParadiseLostBlockLootProvider extends BlockLootSubProvider {
     private LootTable.Builder tallBlockDrops(Block block, LootPoolEntryContainer.Builder<?> dropBuilder) {
         return LootTable.lootTable()
                 .withPool(
-                        LootPool.lootPool()
-                                .add(dropBuilder)
-                                .when(
-                                        LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(DoublePlantBlock.HALF, DoubleBlockHalf.LOWER))
+                    LootPool.lootPool()
+                            .add(dropBuilder)
+                            .when(
+                                LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                                        .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(DoublePlantBlock.HALF, DoubleBlockHalf.LOWER))
+                            )
+                            .when(
+                                LocationCheck.checkLocation(
+                                    LocationPredicate.Builder.location()
+                                            .setBlock(
+                                                BlockPredicate.Builder.block().of(block).setProperties(
+                                                    StatePropertiesPredicate.Builder.properties().hasProperty(DoublePlantBlock.HALF, DoubleBlockHalf.UPPER)
+                                                )
+                                            ),
+                                    new BlockPos(0, 1, 0)
                                 )
-                                .when(
-                                        LocationCheck.checkLocation(
-                                                LocationPredicate.Builder.location()
-                                                        .setBlock(BlockPredicate.Builder.block().of(block).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(DoublePlantBlock.HALF, DoubleBlockHalf.UPPER))),
-                                                new BlockPos(0, 1, 0)
-                                        )
-                                )
+                            )
                 )
                 .withPool(
-                        LootPool.lootPool()
-                                .add(dropBuilder)
-                                .when(
-                                        LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(DoublePlantBlock.HALF, DoubleBlockHalf.UPPER))
+                    LootPool.lootPool()
+                            .add(dropBuilder)
+                            .when(
+                                LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                                        .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(DoublePlantBlock.HALF, DoubleBlockHalf.UPPER))
+                            )
+                            .when(
+                                LocationCheck.checkLocation(
+                                    LocationPredicate.Builder.location()
+                                            .setBlock(
+                                                BlockPredicate.Builder.block().of(block).setProperties(
+                                                    StatePropertiesPredicate.Builder.properties().hasProperty(DoublePlantBlock.HALF, DoubleBlockHalf.LOWER)
+                                                )
+                                            ),
+                                    new BlockPos(0, -1, 0)
                                 )
-                                .when(
-                                        LocationCheck.checkLocation(
-                                                LocationPredicate.Builder.location()
-                                                        .setBlock(BlockPredicate.Builder.block().of(block).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(DoublePlantBlock.HALF, DoubleBlockHalf.LOWER))),
-                                                new BlockPos(0, -1, 0)
-                                        )
-                                )
+                            )
                 );
     }
 
     private LootTable.Builder levitaDrops(Block block) {
-        HolderLookup.RegistryLookup<Enchantment> impl = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
-        return this.createSilkTouchDispatchTable(
+        HolderLookup.RegistryLookup<Enchantment> impl = registries.lookupOrThrow(Registries.ENCHANTMENT);
+        return createSilkTouchDispatchTable(
+            block,
+            applyExplosionCondition(
                 block,
-                this.applyExplosionCondition(
-                        block,
-                        LootItem.lootTableItem(ItemRegistry.LEVITA_SHARD.get())
-                                .when(
-                                        BonusLevelTableCondition.bonusLevelFlatChance(impl.getOrThrow(Enchantments.FORTUNE), 0.07F, 0.12F, 0.185F, 0.65F)
-                                )
-                                .otherwise(LootItem.lootTableItem(block))
-                )
+                LootItem.lootTableItem(ItemRegistry.LEVITA_SHARD.get())
+                        .when(
+                            BonusLevelTableCondition.bonusLevelFlatChance(impl.getOrThrow(Enchantments.FORTUNE), 0.07F, 0.12F, 0.185F, 0.65F)
+                        )
+                        .otherwise(LootItem.lootTableItem(block))
+            )
         );
     }
 
     private LootTable.Builder shearsWeightedDropsTall(Block block, ItemLike drop, NumberProvider provider) {
-        HolderLookup.RegistryLookup<Enchantment> impl = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
-        LootPoolEntryContainer.Builder<?> builder = (
-                LootItem.lootTableItem(block)
-                        .when(HAS_SHEARS))
+        HolderLookup.RegistryLookup<Enchantment> impl = registries.lookupOrThrow(Registries.ENCHANTMENT);
+        LootPoolEntryContainer.Builder<?> builder = (LootItem.lootTableItem(block)
+                .when(HAS_SHEARS))
                 .otherwise(
-                                LootItem.lootTableItem(drop)
-                                        .apply(SetItemCountFunction.setCount(provider))
-                                        .apply(ApplyBonusCount.addBonusBinomialDistributionCount(impl.getOrThrow(Enchantments.FORTUNE), 0.5714286F, 3))
+                    LootItem.lootTableItem(drop)
+                            .apply(SetItemCountFunction.setCount(provider))
+                            .apply(ApplyBonusCount.addBonusBinomialDistributionCount(impl.getOrThrow(Enchantments.FORTUNE), 0.5714286F, 3))
                 );
         return tallBlockDrops(block, builder);
     }
 
     private LootTable.Builder campfireDrops(Block block) {
-        return this.createSilkTouchDispatchTable(
-                block,
-                this.applyExplosionCondition(block, LootItem.lootTableItem(ItemRegistry.CHERINE.get()))
+        return createSilkTouchDispatchTable(
+            block,
+            applyExplosionCondition(block, LootItem.lootTableItem(ItemRegistry.CHERINE.get()))
         );
     }
 
     private LootTable.Builder bushDrops(Block block) {
-        HolderLookup.RegistryLookup<Enchantment> impl = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
-        return this.applyExplosionDecay(
-                block,
-                LootTable.lootTable()
-                        .withPool(
-                                LootPool.lootPool()
-                                        .when(
-                                                LootItemBlockStatePropertyCondition.hasBlockStateProperties(BLACKCURRANT_BUSH.get())
-                                                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(SweetBerryBushBlock.AGE, 3)))
-                                        .add(LootItem.lootTableItem(block).apply(ApplyBonusCount.addBonusBinomialDistributionCount(impl.getOrThrow(Enchantments.FORTUNE), 0.5714286F, 3)))
-                        )
+        HolderLookup.RegistryLookup<Enchantment> impl = registries.lookupOrThrow(Registries.ENCHANTMENT);
+        return applyExplosionDecay(
+            block,
+            LootTable.lootTable()
+                    .withPool(
+                        LootPool.lootPool()
+                                .when(
+                                    LootItemBlockStatePropertyCondition.hasBlockStateProperties(BLACKCURRANT_BUSH.get())
+                                            .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(SweetBerryBushBlock.AGE, 3))
+                                )
+                                .add(
+                                    LootItem.lootTableItem(block)
+                                            .apply(ApplyBonusCount.addBonusBinomialDistributionCount(impl.getOrThrow(Enchantments.FORTUNE), 0.5714286F, 3))
+                                )
+                    )
         );
     }
 
     private LootTable.Builder wildFlaxDrops() {
-        HolderLookup.RegistryLookup<Enchantment> impl = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
+        HolderLookup.RegistryLookup<Enchantment> impl = registries.lookupOrThrow(Registries.ENCHANTMENT);
         var condition = LootItemBlockStatePropertyCondition.hasBlockStateProperties(WILD_FLAX.get())
                 .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(DoublePlantBlock.HALF, DoubleBlockHalf.LOWER));
-        return this.applyExplosionDecay(
-                WILD_FLAX.get(),
-                LootTable.lootTable()
-                        .withPool(
-                                LootPool.lootPool()
-                                        .add(LootItem.lootTableItem(ItemRegistry.FLAX_THREAD.get()).when(condition))
-                                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 3)))
-                        )
-                        .withPool(
-                                LootPool.lootPool()
-                                        .when(condition)
-                                        .add(LootItem.lootTableItem(ItemRegistry.FLAXSEED.get()).apply(ApplyBonusCount.addBonusBinomialDistributionCount(impl.getOrThrow(Enchantments.FORTUNE), 0.5714286F, 3)))
-                        )
+        return applyExplosionDecay(
+            WILD_FLAX.get(),
+            LootTable.lootTable()
+                    .withPool(
+                        LootPool.lootPool()
+                                .add(LootItem.lootTableItem(ItemRegistry.FLAX_THREAD.get()).when(condition))
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 3)))
+                    )
+                    .withPool(
+                        LootPool.lootPool()
+                                .when(condition)
+                                .add(
+                                    LootItem.lootTableItem(ItemRegistry.FLAXSEED.get())
+                                            .apply(ApplyBonusCount.addBonusBinomialDistributionCount(impl.getOrThrow(Enchantments.FORTUNE), 0.5714286F, 3))
+                                )
+                    )
         );
     }
 
     protected LootTable.Builder tallCropDrops(Block cropBlock, Item grownCropItem, Item seedsItem, LootItemCondition.Builder dropGrownCropCondition) {
-        HolderLookup.RegistryLookup<Enchantment> registrylookup = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
+        HolderLookup.RegistryLookup<Enchantment> registrylookup = registries.lookupOrThrow(Registries.ENCHANTMENT);
         var halfCondition = LootItemBlockStatePropertyCondition.hasBlockStateProperties(cropBlock)
                 .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(DoublePlantBlock.HALF, DoubleBlockHalf.LOWER));
-        return this.applyExplosionDecay(
-                cropBlock,
-                LootTable.lootTable()
-                        .withPool(
-                                LootPool.lootPool()
-                                        .when(halfCondition)
-                                        .add((LootItem.lootTableItem(grownCropItem)
-                                                .when(dropGrownCropCondition))
-                                                .otherwise(LootItem.lootTableItem(seedsItem)))
-                        ).withPool(
-                                LootPool.lootPool()
-                                        .when(halfCondition)
-                                        .when(dropGrownCropCondition)
-                                        .add(LootItem.lootTableItem(grownCropItem).apply(ApplyBonusCount.addBonusBinomialDistributionCount(registrylookup.getOrThrow(Enchantments.FORTUNE), 0.5714286F, 3)))
-                        ).withPool(
-                                LootPool.lootPool()
-                                        .when(halfCondition)
-                                        .when(dropGrownCropCondition)
-                                        .add(LootItem.lootTableItem(seedsItem).apply(ApplyBonusCount.addBonusBinomialDistributionCount(registrylookup.getOrThrow(Enchantments.FORTUNE), 0.5714286F, 1)))
-                        )
+        return applyExplosionDecay(
+            cropBlock,
+            LootTable.lootTable()
+                    .withPool(
+                        LootPool.lootPool()
+                                .when(halfCondition)
+                                .add(
+                                    (LootItem.lootTableItem(grownCropItem)
+                                            .when(dropGrownCropCondition))
+                                            .otherwise(LootItem.lootTableItem(seedsItem))
+                                )
+                    ).withPool(
+                        LootPool.lootPool()
+                                .when(halfCondition)
+                                .when(dropGrownCropCondition)
+                                .add(
+                                    LootItem.lootTableItem(grownCropItem).apply(
+                                        ApplyBonusCount.addBonusBinomialDistributionCount(registrylookup.getOrThrow(Enchantments.FORTUNE), 0.5714286F, 3)
+                                    )
+                                )
+                    ).withPool(
+                        LootPool.lootPool()
+                                .when(halfCondition)
+                                .when(dropGrownCropCondition)
+                                .add(
+                                    LootItem.lootTableItem(seedsItem).apply(
+                                        ApplyBonusCount.addBonusBinomialDistributionCount(registrylookup.getOrThrow(Enchantments.FORTUNE), 0.5714286F, 1)
+                                    )
+                                )
+                    )
         );
     }
 
@@ -474,19 +538,22 @@ public class ParadiseLostBlockLootProvider extends BlockLootSubProvider {
     private LootTable.Builder decoratedPotTable(Block block) {
         return LootTable.lootTable()
                 .withPool(
-                        LootPool.lootPool()
-                                .setRolls(ConstantValue.exactly(1.0F))
-                                .add(
-                                        DynamicLoot.dynamicEntry(DecoratedPotBlock.SHERDS_DYNAMIC_DROP_ID)
-                                                .when(
-                                                        LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
-                                                                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(DecoratedPotBlock.CRACKED, true))
-                                                )
-                                                .otherwise(
-                                                        LootItem.lootTableItem(block)
-                                                                .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY).include(DataComponents.POT_DECORATIONS))
-                                                )
-                                )
+                    LootPool.lootPool()
+                            .setRolls(ConstantValue.exactly(1.0F))
+                            .add(
+                                DynamicLoot.dynamicEntry(DecoratedPotBlock.SHERDS_DYNAMIC_DROP_ID)
+                                        .when(
+                                            LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                                                    .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(DecoratedPotBlock.CRACKED, true))
+                                        )
+                                        .otherwise(
+                                            LootItem.lootTableItem(block)
+                                                    .apply(
+                                                        CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
+                                                                .include(DataComponents.POT_DECORATIONS)
+                                                    )
+                                        )
+                            )
                 );
     }
 

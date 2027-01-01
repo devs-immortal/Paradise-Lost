@@ -8,6 +8,5 @@ public final class DebugFlags {
     public static final boolean MINECART_FLOAT = Boolean.getBoolean(MINECART_FLOAT_PROPERTY);
     public static final boolean MINECART_ROTATION = Boolean.getBoolean(MINECART_ROTATION_PROPERTY);
 
-    private DebugFlags() {
-    }
+    private DebugFlags() {}
 }

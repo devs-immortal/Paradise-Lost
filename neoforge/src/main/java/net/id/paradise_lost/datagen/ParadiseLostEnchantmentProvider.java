@@ -28,18 +28,18 @@ public class ParadiseLostEnchantmentProvider extends DatapackBuiltinEntriesProvi
     private static void bootstrap(BootstrapContext<Enchantment> context) {
         HolderGetter<Item> items = context.lookup(Registries.ITEM);
         context.register(
-                ParadiseLostEnchantments.RENDING,
-                Enchantment.enchantment(
-                        Enchantment.definition(
-                                items.getOrThrow(ParadiseLostItemTags.RENDING_ENCHANTABLE),
-                                1,
-                                3,
-                                Enchantment.dynamicCost(15, 15),
-                                Enchantment.dynamicCost(45, 15),
-                                4,
-                                EquipmentSlotGroup.MAINHAND
-                        )
-                ).build(ParadiseLostEnchantments.RENDING.location())
+            ParadiseLostEnchantments.RENDING,
+            Enchantment.enchantment(
+                Enchantment.definition(
+                    items.getOrThrow(ParadiseLostItemTags.RENDING_ENCHANTABLE),
+                    1,
+                    3,
+                    Enchantment.dynamicCost(15, 15),
+                    Enchantment.dynamicCost(45, 15),
+                    4,
+                    EquipmentSlotGroup.MAINHAND
+                )
+            ).build(ParadiseLostEnchantments.RENDING.location())
         );
     }
 

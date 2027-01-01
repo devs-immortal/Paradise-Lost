@@ -17,18 +17,18 @@ public final class ServerTestRunner implements TestRun.Hooks {
     private static final int SITE_SPACING = 128;
     private static final int SITE_RADIUS = 64;
     private static final List<Class<?>> TEST_CLASSES = List.of(
-            BirdcageTests.class,
-            BlockTests.class,
-            BoatTests.class,
-            CreativeTabTests.class,
-            DimensionTests.class,
-            EntityTests.class,
-            ItemTests.class,
-            LevitaTests.class,
-            MoaTests.class,
-            NitraTests.class,
-            PotTests.class,
-            RegistryTests.class
+        BirdcageTests.class,
+        BlockTests.class,
+        BoatTests.class,
+        CreativeTabTests.class,
+        DimensionTests.class,
+        EntityTests.class,
+        ItemTests.class,
+        LevitaTests.class,
+        MoaTests.class,
+        NitraTests.class,
+        PotTests.class,
+        RegistryTests.class
     );
 
     private static MinecraftServer server;
@@ -36,8 +36,7 @@ public final class ServerTestRunner implements TestRun.Hooks {
 
     private TestRun run;
 
-    private ServerTestRunner() {
-    }
+    private ServerTestRunner() {}
 
     public static void init() {
         ServerTestRunner runner = new ServerTestRunner();
@@ -70,7 +69,8 @@ public final class ServerTestRunner implements TestRun.Hooks {
     }
 
     private static void forceSiteChunks(boolean forced) {
-        if (site == null) return;
+        if (site == null)
+            return;
         ServerLevel level = server.overworld();
         ChunkPos from = new ChunkPos(site.offset(-SITE_RADIUS, 0, -SITE_RADIUS));
         ChunkPos to = new ChunkPos(site.offset(SITE_RADIUS, 0, SITE_RADIUS));

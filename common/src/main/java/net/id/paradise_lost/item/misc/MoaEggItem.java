@@ -1,9 +1,9 @@
 package net.id.paradise_lost.item.misc;
 
-import net.id.paradise_lost.registry.EntityRegistry;
 import net.id.paradise_lost.entity.passive.moa.MoaAttributes;
 import net.id.paradise_lost.entity.passive.moa.MoaEntity;
 import net.id.paradise_lost.item.ParadiseLostDataComponentTypes;
+import net.id.paradise_lost.registry.EntityRegistry;
 import net.id.paradise_lost.registry.MoaRaceRegistry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -18,6 +18,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+
 import java.util.List;
 
 public class MoaEggItem extends Item {
@@ -51,7 +52,7 @@ public class MoaEggItem extends Item {
     }
 
     @Override
-        public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag type) {
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag type) {
         var genes = stack.getOrDefault(ParadiseLostDataComponentTypes.MOA_GENES, null);
         if (genes != null) {
             ResourceLocation raceId = genes.race();
@@ -61,7 +62,9 @@ public class MoaEggItem extends Item {
                         .flatMap(reg -> reg.get(ResourceKey.create(MoaRaceRegistry.REGISTRY.key(), raceId)))
                         .map(Holder.Reference::value)
                         .orElse(MoaRaceRegistry.FALLBACK_VALUE);
-                tooltip.add(Component.translatable(race.translationKey(raceId)).withStyle(race.legendary() ? ChatFormatting.LIGHT_PURPLE : ChatFormatting.DARK_AQUA));
+                tooltip.add(
+                    Component.translatable(race.translationKey(raceId)).withStyle(race.legendary() ? ChatFormatting.LIGHT_PURPLE : ChatFormatting.DARK_AQUA)
+                );
             }
             if (!genes.isBaby()) {
                 tooltip.add(Component.translatable("moa.egg.adult").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC));

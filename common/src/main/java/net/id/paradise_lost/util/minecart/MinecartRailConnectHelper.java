@@ -11,12 +11,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.RailShape;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
+
 /**
  * Reconnects a floating cart to a rail and eases slope motion onto a landing.
  */
 public final class MinecartRailConnectHelper {
-    private MinecartRailConnectHelper() {
-    }
+    private MinecartRailConnectHelper() {}
 
     public static void prepareReconnect(AbstractMinecart cart) {
         // Redirect onto the landing before sampling yaw (tick-path seats can skip hard-seat).
@@ -98,9 +98,11 @@ public final class MinecartRailConnectHelper {
                 Pair<Vec3i, Vec3i> exits = MinecartRailMotionHelper.RAIL_EXITS.get(landed);
                 if (exits != null) {
                     Vec3i upper = exits.getFirst().getY() >= exits.getSecond().getY()
-                            ? exits.getFirst() : exits.getSecond();
+                            ? exits.getFirst()
+                            : exits.getSecond();
                     Vec3i lower = exits.getFirst().getY() < exits.getSecond().getY()
-                            ? exits.getFirst() : exits.getSecond();
+                            ? exits.getFirst()
+                            : exits.getSecond();
                     Vec3i pick = incline < 0 ? lower : upper;
                     Vec3 along = new Vec3(pick.getX(), 0.0D, pick.getZ());
                     if (along.lengthSqr() > 1.0E-8D) {
@@ -271,8 +273,8 @@ public final class MinecartRailConnectHelper {
             // after levelling out used to leave junctions at 45 degrees.
             if (MinecartFloatStateHelper.getIncline(cart) != 0
                     && (MinecartFloatStateHelper.isClimbMemory(cart)
-                    || MinecartRailLookaheadHelper.hasContinuingAscendingRailAhead(cart)
-                    || MinecartRailLookaheadHelper.hasContinuingSlopeSolidAhead(cart))) {
+                            || MinecartRailLookaheadHelper.hasContinuingAscendingRailAhead(cart)
+                            || MinecartRailLookaheadHelper.hasContinuingSlopeSolidAhead(cart))) {
                 MinecartFloatRotationHelper.keepSlopeFloatThroughCorner(cart, MinecartRailLocatorHelper.findRailPos(cart), railState);
             } else if (MinecartFloatStateHelper.getIncline(cart) != 0 || MinecartFloatRotationHelper.poseHasSlopePitch(cart)) {
                 MinecartFloatStateHelper.setIncline(cart, 0);
@@ -310,7 +312,8 @@ public final class MinecartRailConnectHelper {
             return;
         }
         // Flat crest with more slope after it: don't flatten the pitch or incline yet.
-        if (MinecartFloatStateHelper.getIncline(cart) != 0 && MinecartFloatRenderHelper.slopePathStillContinues(cart, MinecartFloatStateHelper.getIncline(cart))) {
+        if (MinecartFloatStateHelper.getIncline(cart) != 0
+                && MinecartFloatRenderHelper.slopePathStillContinues(cart, MinecartFloatStateHelper.getIncline(cart))) {
             return;
         }
         if (MinecartRailLocatorHelper.isSettledOnRail(cart, railPos)) {
@@ -449,7 +452,8 @@ public final class MinecartRailConnectHelper {
             return;
         }
         // Flat crest while the slope continues (descending onto stairs and the like): don't take it yet.
-        if (MinecartFloatStateHelper.getIncline(cart) != 0 && MinecartFloatRenderHelper.slopePathStillContinues(cart, MinecartFloatStateHelper.getIncline(cart))) {
+        if (MinecartFloatStateHelper.getIncline(cart) != 0
+                && MinecartFloatRenderHelper.slopePathStillContinues(cart, MinecartFloatStateHelper.getIncline(cart))) {
             return;
         }
         double height = cart.getY() - railPos.getY();
@@ -472,7 +476,7 @@ public final class MinecartRailConnectHelper {
         float yaw = MinecartFloatPoseHelper.resolveFlatFloatYaw(cart, shape);
         boolean alreadyFlat = Math.abs(MinecartFloatStateHelper.getSyncedFloatPitch(cart)) <= 0.01F
                 && (!pose.paradiseLost$hasRailRenderPose()
-                || Math.abs(pose.paradiseLost$getRailRenderPitch()) <= 0.01F)
+                        || Math.abs(pose.paradiseLost$getRailRenderPitch()) <= 0.01F)
                 && MinecartFloatPoseHelper.isStraightRailAxisYaw(yaw, shape)
                 && pose.paradiseLost$hasRailRenderPose()
                 && Math.abs(Mth.wrapDegrees(pose.paradiseLost$getRailRenderYaw() - yaw)) <= 1.0F;
@@ -597,7 +601,11 @@ public final class MinecartRailConnectHelper {
     }
 
     public static boolean shouldCancelTrackWhileFloating(
-            AbstractMinecart cart, BlockPos railPos, BlockState railState, boolean leftRails) {
+        AbstractMinecart cart,
+        BlockPos railPos,
+        BlockState railState,
+        boolean leftRails
+    ) {
         if (MinecartRailLocatorHelper.isMidairAboveRail(cart, railPos, leftRails)) {
             return true;
         }
@@ -615,16 +623,26 @@ public final class MinecartRailConnectHelper {
      * moveAlongTrack drops a level cart onto a slope one block down. Put the old height and horizontal motion back.
      * Leave corner turns alone once the center is over the cell.
      */
-    public static void correctVanillaTrackSnap(AbstractMinecart cart,
-                                               double enterX, double enterY, double enterZ, Vec3 enterMotion) {
+    public static void correctVanillaTrackSnap(
+        AbstractMinecart cart,
+        double enterX,
+        double enterY,
+        double enterZ,
+        Vec3 enterMotion
+    ) {
         if (!MinecartFloatStateHelper.isFloating(cart) || enterMotion == null) {
             return;
         }
         keepFlightHeightOverGhostSlope(cart, enterX, enterY, enterZ, enterMotion);
     }
 
-    private static void keepFlightHeightOverGhostSlope(AbstractMinecart cart,
-                                                       double enterX, double enterY, double enterZ, Vec3 enterMotion) {
+    private static void keepFlightHeightOverGhostSlope(
+        AbstractMinecart cart,
+        double enterX,
+        double enterY,
+        double enterZ,
+        Vec3 enterMotion
+    ) {
         BlockPos snapped = MinecartRailLocatorHelper.railAtOrBelow(cart.level(), cart.getX(), cart.getY(), cart.getZ());
         if (snapped == null) {
             return;

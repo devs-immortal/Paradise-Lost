@@ -18,7 +18,16 @@ public class NitraItem extends Item {
 
     public InteractionResultHolder<ItemStack> use(Level world, Player user, InteractionHand hand) {
         ItemStack itemStack = user.getItemInHand(hand);
-        world.playSound(null, user.getX(), user.getY(), user.getZ(), ParadiseLostSoundEvents.ENTITY_NITRA_THROW, SoundSource.NEUTRAL, 0.5F, 0.4F / (world.getRandom().nextFloat() * 0.4F + 0.8F));
+        world.playSound(
+            null,
+            user.getX(),
+            user.getY(),
+            user.getZ(),
+            ParadiseLostSoundEvents.ENTITY_NITRA_THROW,
+            SoundSource.NEUTRAL,
+            0.5F,
+            0.4F / (world.getRandom().nextFloat() * 0.4F + 0.8F)
+        );
         user.getCooldowns().addCooldown(this, 10);
         if (!world.isClientSide) {
             ThrownNitraEntity nitraEntity = new ThrownNitraEntity(world, user);

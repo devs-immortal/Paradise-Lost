@@ -23,8 +23,8 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.UUID;
 
-import static net.id.paradise_lost.tag.ParadiseLostBlockTags.INCUBATOR_WARMER_LIGHTS;
 import static net.id.paradise_lost.tag.ParadiseLostBlockTags.INCUBATOR_WARMER_BEDS;
+import static net.id.paradise_lost.tag.ParadiseLostBlockTags.INCUBATOR_WARMER_LIGHTS;
 
 public class IncubatorBlockEntity extends BlockEntity {
 
@@ -36,14 +36,14 @@ public class IncubatorBlockEntity extends BlockEntity {
 
     public IncubatorBlockEntity(BlockPos pos, BlockState state, float offsetHeight) {
         super(ParadiseLostBlockEntityTypes.INCUBATOR.get(), pos, state);
-        this.egg = ItemStack.EMPTY;
+        egg = ItemStack.EMPTY;
         this.offsetHeight = offsetHeight;
     }
 
     public IncubatorBlockEntity(BlockPos pos, BlockState state) {
         super(ParadiseLostBlockEntityTypes.INCUBATOR.get(), pos, state);
-        this.egg = ItemStack.EMPTY;
-        this.offsetHeight = 0.55F;
+        egg = ItemStack.EMPTY;
+        offsetHeight = 0.55F;
     }
 
     public static <T extends BlockEntity> void tickServer(Level world, BlockPos pos, BlockState state, T entity) {
@@ -160,7 +160,7 @@ public class IncubatorBlockEntity extends BlockEntity {
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registryLookup) {
         CompoundTag nbtCompound = new CompoundTag();
-        this.saveAdditional(nbtCompound, registryLookup);
+        saveAdditional(nbtCompound, registryLookup);
         return nbtCompound;
     }
 

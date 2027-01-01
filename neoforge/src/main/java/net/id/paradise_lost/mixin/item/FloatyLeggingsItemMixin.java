@@ -11,7 +11,6 @@ import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 
-
 @Mixin(FloatyLeggingsItem.class)
 public abstract class FloatyLeggingsItemMixin extends ArmorItem {
 
@@ -21,7 +20,11 @@ public abstract class FloatyLeggingsItemMixin extends ArmorItem {
 
     @Override
     public @Nullable ResourceLocation getArmorTexture(
-            ItemStack stack, Entity entity, EquipmentSlot slot, ArmorMaterial.Layer layer, boolean innerModel
+        ItemStack stack,
+        Entity entity,
+        EquipmentSlot slot,
+        ArmorMaterial.Layer layer,
+        boolean innerModel
     ) {
         return FloatyLeggingsItem.anchoredTexture(stack, entity, innerModel);
     }

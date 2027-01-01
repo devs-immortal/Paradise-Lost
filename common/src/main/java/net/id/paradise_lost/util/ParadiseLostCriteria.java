@@ -19,6 +19,5 @@ public class ParadiseLostCriteria {
         return criterion;
     }
 
-    public static void init() {
-    }
+    public static void init() {}
 }

@@ -14,8 +14,7 @@ import org.jetbrains.annotations.Nullable;
  * Captures and computes the yaw and pitch a floating cart should hold.
  */
 public final class MinecartFloatPoseHelper {
-    private MinecartFloatPoseHelper() {
-    }
+    private MinecartFloatPoseHelper() {}
 
     static final ThreadLocal<Integer> POS_CAPTURE_BYPASS = ThreadLocal.withInitial(() -> 0);
 
@@ -157,8 +156,20 @@ public final class MinecartFloatPoseHelper {
                                 || Math.abs(Mth.wrapDegrees(yaw - prior.paradiseLost$getRailRenderYaw())) > 5.0F
                                 || Math.abs(pitch - prior.paradiseLost$getRailRenderPitch()) > 5.0F;
                         if (poseJump || usedMotionDir || allowUnsettledAscending) {
-                            MinecartFloatDebugHelper.slopeCapture(cart, shape, offsYaw, pitch, motionYaw, yaw, pitch,
-                                    dir, usedMotionDir, motionDisagrees, allowUnsettledAscending, railPos);
+                            MinecartFloatDebugHelper.slopeCapture(
+                                cart,
+                                shape,
+                                offsYaw,
+                                pitch,
+                                motionYaw,
+                                yaw,
+                                pitch,
+                                dir,
+                                usedMotionDir,
+                                motionDisagrees,
+                                allowUnsettledAscending,
+                                railPos
+                            );
                         }
                     } else if (shape == RailShape.EAST_WEST || shape == RailShape.NORTH_SOUTH) {
                         // Straight flat: offs near corners sampled yaw=-16.5 (carousel reconnect).
@@ -361,7 +372,7 @@ public final class MinecartFloatPoseHelper {
                     : MinecartFloatStateHelper.getSyncedFloatYaw(cart);
             if (Math.abs(MinecartFloatStateHelper.getSyncedFloatPitch(cart)) > 0.01F
                     || (pose.paradiseLost$hasRailRenderPose()
-                    && Math.abs(pose.paradiseLost$getRailRenderPitch()) > 0.01F)) {
+                            && Math.abs(pose.paradiseLost$getRailRenderPitch()) > 0.01F)) {
                 MinecartFloatStateHelper.setSyncedFloatPose(cart, yaw, 0.0F);
                 pose.paradiseLost$setRailRenderPose(yaw, 0.0F);
                 MinecartFloatDebugHelper.cornerClear(cart, yaw, shape);
@@ -389,8 +400,8 @@ public final class MinecartFloatPoseHelper {
             float axis = shape == RailShape.EAST_WEST ? 0.0F : 90.0F;
             boolean alongAxis = motion.lengthSqr() > MinecartRailMotionHelper.MOTION_EPSILON * MinecartRailMotionHelper.MOTION_EPSILON
                     && (shape == RailShape.EAST_WEST
-                    ? Math.abs(motion.x) >= Math.abs(motion.z)
-                    : Math.abs(motion.z) >= Math.abs(motion.x));
+                            ? Math.abs(motion.x) >= Math.abs(motion.z)
+                            : Math.abs(motion.z) >= Math.abs(motion.x));
             if (alongAxis) {
                 return yawAlongMotion(cart, axis);
             }

@@ -17,6 +17,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.piston.PistonBaseBlock;
 import net.minecraft.world.level.block.piston.PistonStructureResolver;
 import net.minecraft.world.level.block.state.BlockState;
+
 import java.util.Map;
 import java.util.function.Predicate;
 
@@ -69,7 +70,8 @@ public interface FloatingBlockHelper {
         BlockState state = world.getBlockState(pos);
         Item heldItem = context.getItemInHand().getItem();
         return world.getBlockEntity(pos) == null && state.getDestroySpeed(world, pos) != -1.0F
-                && (!state.requiresCorrectToolForDrops() || heldItem.canAttackBlock(state, world, pos, context.getPlayer()) || (heldItem instanceof GravityWandItem && validForWand(state)))
+                && (!state.requiresCorrectToolForDrops() || heldItem.canAttackBlock(state, world, pos, context.getPlayer())
+                        || (heldItem instanceof GravityWandItem && validForWand(state)))
                 && !state.is(ParadiseLostBlockTags.NON_FLOATERS);
     }
 
@@ -84,18 +86,18 @@ public interface FloatingBlockHelper {
         public SetBuilder(Level world, BlockPos initial) {
             super(initial);
             this.world = world;
-            this.add(initial);
+            add(initial);
         }
 
         public SetBuilder add(BlockPos pos) {
-            FloatingBlockEntity entity = new FloatingBlockEntity(this.world, pos, world.getBlockState(pos), true);
-            this.entries.put(pos.subtract(this.origin), entity);
+            FloatingBlockEntity entity = new FloatingBlockEntity(world, pos, world.getBlockState(pos), true);
+            entries.put(pos.subtract(origin), entity);
             return this;
         }
 
         public SetBuilder addif(BlockPos pos, Predicate<Map<Vec3i, BlockLikeEntity>> predicate) {
-            if (predicate.test(Map.copyOf(this.entries))) {
-                return this.add(pos);
+            if (predicate.test(Map.copyOf(entries))) {
+                return add(pos);
             }
             return this;
         }

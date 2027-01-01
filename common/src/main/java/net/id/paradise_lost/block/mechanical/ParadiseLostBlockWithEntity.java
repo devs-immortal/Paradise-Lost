@@ -71,8 +71,7 @@ public abstract class ParadiseLostBlockWithEntity extends BaseEntityBlock implem
         super.neighborChanged(state, world, pos, block, fromPos, notify);
     }
 
-    protected void pulseUpdate(BlockState state, Level world, BlockPos pos, boolean on) {
-    }
+    protected void pulseUpdate(BlockState state, Level world, BlockPos pos, boolean on) {}
 
     @Override
     public boolean hasAnalogOutputSignal(BlockState state) {

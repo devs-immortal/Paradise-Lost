@@ -14,6 +14,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackType;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
@@ -27,10 +28,9 @@ import net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 import java.util.EnumMap;
-import java.util.function.IntFunction;
 import java.util.List;
 import java.util.Map;
-import net.minecraft.world.item.Items;
+import java.util.function.IntFunction;
 
 public class ParadiseLostBlockStateProvider extends BlockStateProvider {
 
@@ -38,7 +38,7 @@ public class ParadiseLostBlockStateProvider extends BlockStateProvider {
 
     public ParadiseLostBlockStateProvider(PackOutput output, ExistingFileHelper exFileHelper) {
         super(output, ModConstants.MOD_ID, exFileHelper);
-        this.existingFileHelper = exFileHelper;
+        existingFileHelper = exFileHelper;
     }
 
     @Override
@@ -57,8 +57,11 @@ public class ParadiseLostBlockStateProvider extends BlockStateProvider {
         cube(BlockRegistry.SMOOTH_FLOESTONE.get());
         cube(BlockRegistry.OLVITE_BLOCK.get());
         cube(BlockRegistry.CHERINE_BLOCK.get());
-        columnWithItem(BlockRegistry.AUREL_BOOKSHELF,
-                modLoc("block/aurel_bookshelf"), modLoc("block/aurel_planks"));
+        columnWithItem(
+            BlockRegistry.AUREL_BOOKSHELF,
+            modLoc("block/aurel_bookshelf"),
+            modLoc("block/aurel_planks")
+        );
 
         cube(BlockRegistry.HELIOLITH.get());
         cube(BlockRegistry.SMOOTH_HELIOLITH.get());
@@ -71,16 +74,50 @@ public class ParadiseLostBlockStateProvider extends BlockStateProvider {
         cube(BlockRegistry.COLD_CLOUD.get());
         cube(BlockRegistry.BLUE_CLOUD.get());
         cube(BlockRegistry.GOLDEN_CLOUD.get());
-        directionalCloud(BlockRegistry.GREEN_CLOUD, modLoc("block/green_cloud_top"),
-                modLoc("block/green_cloud_bottom"), modLoc("block/green_cloud_side"));
-        slabStairsWall(BlockRegistry.FLOESTONE_SLAB.get(), BlockRegistry.FLOESTONE_STAIRS.get(), BlockRegistry.FLOESTONE_WALL.get(), BlockRegistry.FLOESTONE.get());
-        slabStairsWall(BlockRegistry.COBBLED_FLOESTONE_SLAB.get(), BlockRegistry.COBBLED_FLOESTONE_STAIRS.get(), BlockRegistry.COBBLED_FLOESTONE_WALL.get(), BlockRegistry.COBBLED_FLOESTONE.get());
-        slabStairsWall(BlockRegistry.MOSSY_FLOESTONE_SLAB.get(), BlockRegistry.MOSSY_FLOESTONE_STAIRS.get(), BlockRegistry.MOSSY_FLOESTONE_WALL.get(), BlockRegistry.MOSSY_FLOESTONE.get());
-        slabStairsWall(BlockRegistry.FLOESTONE_BRICK_SLAB.get(), BlockRegistry.FLOESTONE_BRICK_STAIRS.get(), BlockRegistry.FLOESTONE_BRICK_WALL.get(), BlockRegistry.FLOESTONE_BRICK.get());
+        directionalCloud(
+            BlockRegistry.GREEN_CLOUD,
+            modLoc("block/green_cloud_top"),
+            modLoc("block/green_cloud_bottom"),
+            modLoc("block/green_cloud_side")
+        );
+        slabStairsWall(
+            BlockRegistry.FLOESTONE_SLAB.get(),
+            BlockRegistry.FLOESTONE_STAIRS.get(),
+            BlockRegistry.FLOESTONE_WALL.get(),
+            BlockRegistry.FLOESTONE.get()
+        );
+        slabStairsWall(
+            BlockRegistry.COBBLED_FLOESTONE_SLAB.get(),
+            BlockRegistry.COBBLED_FLOESTONE_STAIRS.get(),
+            BlockRegistry.COBBLED_FLOESTONE_WALL.get(),
+            BlockRegistry.COBBLED_FLOESTONE.get()
+        );
+        slabStairsWall(
+            BlockRegistry.MOSSY_FLOESTONE_SLAB.get(),
+            BlockRegistry.MOSSY_FLOESTONE_STAIRS.get(),
+            BlockRegistry.MOSSY_FLOESTONE_WALL.get(),
+            BlockRegistry.MOSSY_FLOESTONE.get()
+        );
+        slabStairsWall(
+            BlockRegistry.FLOESTONE_BRICK_SLAB.get(),
+            BlockRegistry.FLOESTONE_BRICK_STAIRS.get(),
+            BlockRegistry.FLOESTONE_BRICK_WALL.get(),
+            BlockRegistry.FLOESTONE_BRICK.get()
+        );
         cube(BlockRegistry.MOSSY_FLOESTONE_BRICK.get());
-        slabStairsWall(BlockRegistry.MOSSY_FLOESTONE_BRICK_SLAB.get(), BlockRegistry.MOSSY_FLOESTONE_BRICK_STAIRS.get(), BlockRegistry.MOSSY_FLOESTONE_BRICK_WALL.get(), BlockRegistry.MOSSY_FLOESTONE_BRICK.get());
+        slabStairsWall(
+            BlockRegistry.MOSSY_FLOESTONE_BRICK_SLAB.get(),
+            BlockRegistry.MOSSY_FLOESTONE_BRICK_STAIRS.get(),
+            BlockRegistry.MOSSY_FLOESTONE_BRICK_WALL.get(),
+            BlockRegistry.MOSSY_FLOESTONE_BRICK.get()
+        );
         slabStairs(BlockRegistry.SMOOTH_FLOESTONE_SLAB.get(), BlockRegistry.SMOOTH_FLOESTONE_STAIRS.get(), BlockRegistry.SMOOTH_FLOESTONE.get());
-        slabStairsWall(BlockRegistry.HELIOLITH_SLAB.get(), BlockRegistry.HELIOLITH_STAIRS.get(), BlockRegistry.HELIOLITH_WALL.get(), BlockRegistry.HELIOLITH.get());
+        slabStairsWall(
+            BlockRegistry.HELIOLITH_SLAB.get(),
+            BlockRegistry.HELIOLITH_STAIRS.get(),
+            BlockRegistry.HELIOLITH_WALL.get(),
+            BlockRegistry.HELIOLITH.get()
+        );
         slabStairs(BlockRegistry.SMOOTH_HELIOLITH_SLAB.get(), BlockRegistry.SMOOTH_HELIOLITH_STAIRS.get(), BlockRegistry.SMOOTH_HELIOLITH.get());
 
         cube(BlockRegistry.THATCH_SET.block().get());
@@ -94,8 +131,11 @@ public class ParadiseLostBlockStateProvider extends BlockStateProvider {
         cube(BlockRegistry.BURNISHED_STONE_SET.block().get());
         simpleSet(BlockRegistry.BURNISHED_STONE_SET);
         wallOnly(BlockRegistry.BURNISHED_STONE_WALL.get(), BlockRegistry.BURNISHED_STONE_SET.block().get());
-        columnWithItem(BlockRegistry.BURNISHED_STONE_PLAQUE, modLoc("block/burnished_stone_plaque"),
-                modLoc("block/burnished_stone"));
+        columnWithItem(
+            BlockRegistry.BURNISHED_STONE_PLAQUE,
+            modLoc("block/burnished_stone_plaque"),
+            modLoc("block/burnished_stone")
+        );
 
         cube(BlockRegistry.GOLDEN_AMBER_TILE.get());
         slabStairs(BlockRegistry.GOLDEN_AMBER_TILE_SLAB.get(), BlockRegistry.GOLDEN_AMBER_TILE_STAIRS.get(), BlockRegistry.GOLDEN_AMBER_TILE.get());
@@ -114,10 +154,18 @@ public class ParadiseLostBlockStateProvider extends BlockStateProvider {
         cube(BlockRegistry.SURTRUM.get());
         cube(BlockRegistry.LEVITA_ORE.get());
         dustedBlock(BlockRegistry.SUSPICIOUS_DIRT.get(), "suspicious_dirt");
-        bottomTop(BlockRegistry.NITRA_BUNCH, modLoc("block/nitra_bunch_side"),
-                modLoc("block/nitra_bunch_bottom"), modLoc("block/nitra_bunch_top"));
-        bottomTop(BlockRegistry.LEVITATOR, modLoc("block/levitator_side"),
-                modLoc("block/smooth_floestone"), modLoc("block/smooth_floestone"));
+        bottomTop(
+            BlockRegistry.NITRA_BUNCH,
+            modLoc("block/nitra_bunch_side"),
+            modLoc("block/nitra_bunch_bottom"),
+            modLoc("block/nitra_bunch_top")
+        );
+        bottomTop(
+            BlockRegistry.LEVITATOR,
+            modLoc("block/levitator_side"),
+            modLoc("block/smooth_floestone"),
+            modLoc("block/smooth_floestone")
+        );
 
         buttonWithItem(BlockRegistry.FLOESTONE_BUTTON, blockTexture(BlockRegistry.FLOESTONE.get()));
         pressurePlateWithItem(BlockRegistry.FLOESTONE_PRESSURE_PLATE, blockTexture(BlockRegistry.FLOESTONE.get()));
@@ -125,12 +173,30 @@ public class ParadiseLostBlockStateProvider extends BlockStateProvider {
 
         mottledAurelWood();
 
-        wisteriaColor("rose", BlockRegistry.ROSE_WISTERIA_LEAVES.get(), BlockRegistry.ROSE_WISTERIA_LEAF_PILE.get(),
-                BlockRegistry.ROSE_WISTERIA_SAPLING.get(), BlockRegistry.POTTED_ROSE_WISTERIA_SAPLING.get(), BlockRegistry.ROSE_WISTERIA_HANGER.get());
-        wisteriaColor("frost", BlockRegistry.FROST_WISTERIA_LEAVES.get(), BlockRegistry.FROST_WISTERIA_LEAF_PILE.get(),
-                BlockRegistry.FROST_WISTERIA_SAPLING.get(), BlockRegistry.POTTED_FROST_WISTERIA_SAPLING.get(), BlockRegistry.FROST_WISTERIA_HANGER.get());
-        wisteriaColor("lavender", BlockRegistry.LAVENDER_WISTERIA_LEAVES.get(), BlockRegistry.LAVENDER_WISTERIA_LEAF_PILE.get(),
-                BlockRegistry.LAVENDER_WISTERIA_SAPLING.get(), BlockRegistry.POTTED_LAVENDER_WISTERIA_SAPLING.get(), BlockRegistry.LAVENDER_WISTERIA_HANGER.get());
+        wisteriaColor(
+            "rose",
+            BlockRegistry.ROSE_WISTERIA_LEAVES.get(),
+            BlockRegistry.ROSE_WISTERIA_LEAF_PILE.get(),
+            BlockRegistry.ROSE_WISTERIA_SAPLING.get(),
+            BlockRegistry.POTTED_ROSE_WISTERIA_SAPLING.get(),
+            BlockRegistry.ROSE_WISTERIA_HANGER.get()
+        );
+        wisteriaColor(
+            "frost",
+            BlockRegistry.FROST_WISTERIA_LEAVES.get(),
+            BlockRegistry.FROST_WISTERIA_LEAF_PILE.get(),
+            BlockRegistry.FROST_WISTERIA_SAPLING.get(),
+            BlockRegistry.POTTED_FROST_WISTERIA_SAPLING.get(),
+            BlockRegistry.FROST_WISTERIA_HANGER.get()
+        );
+        wisteriaColor(
+            "lavender",
+            BlockRegistry.LAVENDER_WISTERIA_LEAVES.get(),
+            BlockRegistry.LAVENDER_WISTERIA_LEAF_PILE.get(),
+            BlockRegistry.LAVENDER_WISTERIA_SAPLING.get(),
+            BlockRegistry.POTTED_LAVENDER_WISTERIA_SAPLING.get(),
+            BlockRegistry.LAVENDER_WISTERIA_HANGER.get()
+        );
 
         highlandsGrass(BlockRegistry.HIGHLANDS_GRASS.get(), "highlands_grass", "grass_snowy");
         frozenGrass();
@@ -165,15 +231,26 @@ public class ParadiseLostBlockStateProvider extends BlockStateProvider {
         cropStages(BlockRegistry.AMADRYS.get(), age -> "amadrys_stage" + age);
         cropStages(BlockRegistry.SWEDROOT.get(), ParadiseLostBlockStateProvider::swedrootStage);
         cropStages(BlockRegistry.NITRA.get(), ParadiseLostBlockStateProvider::nitraStage);
-        integerStages(BlockRegistry.BLACKCURRANT_BUSH.get(), BlockStateProperties.AGE_3, 4,
-                age -> "blackcurrant_bush_stage" + age);
+        integerStages(
+            BlockRegistry.BLACKCURRANT_BUSH.get(),
+            BlockStateProperties.AGE_3,
+            4,
+            age -> "blackcurrant_bush_stage" + age
+        );
         flaxCrop();
 
-        blockWithSlab(BlockRegistry.FLAXWEAVE_CUSHION, BlockRegistry.FLAXWEAVE_CUSHION_SLAB,
-                blockTexture(BlockRegistry.FLAXWEAVE_CUSHION.get()));
+        blockWithSlab(
+            BlockRegistry.FLAXWEAVE_CUSHION,
+            BlockRegistry.FLAXWEAVE_CUSHION_SLAB,
+            blockTexture(BlockRegistry.FLAXWEAVE_CUSHION.get())
+        );
 
-        pistonLike(BlockRegistry.AMADRYS_BUNDLE, modLoc("block/amadrys_bundle_top"),
-                modLoc("block/amadrys_bundle_bottom"), modLoc("block/amadrys_bundle_side"));
+        pistonLike(
+            BlockRegistry.AMADRYS_BUNDLE,
+            modLoc("block/amadrys_bundle_top"),
+            modLoc("block/amadrys_bundle_bottom"),
+            modLoc("block/amadrys_bundle_side")
+        );
         horizontalExisting(BlockRegistry.ROOTCAP.get());
 
         existingTorch(BlockRegistry.CHERINE_TORCH, BlockRegistry.CHERINE_TORCH_WALL);
@@ -213,11 +290,14 @@ public class ParadiseLostBlockStateProvider extends BlockStateProvider {
     private void mottledAurelWood() {
         ResourceLocation side = sideTex(BlockRegistry.MOTTLED_AUREL_LOG.get());
         rotatedPillar(BlockRegistry.MOTTLED_AUREL_LOG, side, topTex(BlockRegistry.MOTTLED_AUREL_LOG.get()));
-        simpleBlockWithItem(BlockRegistry.MOTTLED_AUREL_WOOD.get(),
-                models().cubeAll(name(BlockRegistry.MOTTLED_AUREL_WOOD.get()), side));
+        simpleBlockWithItem(
+            BlockRegistry.MOTTLED_AUREL_WOOD.get(),
+            models().cubeAll(name(BlockRegistry.MOTTLED_AUREL_WOOD.get()), side)
+        );
         axisExisting(BlockRegistry.MOTTLED_AUREL_FALLEN_LOG);
         leafPile(BlockRegistry.AUREL_LEAF_PILE, BlockRegistry.AUREL_WOODSTUFF.leaves().get());
     }
+
     private void wood(BlockRegistry.WoodBlockSet wood, BlockRegistry.SignSet signs) {
         ResourceLocation planks = blockTexture(wood.plank().get());
         ResourceLocation logSide = sideTex(wood.log().get());
@@ -240,10 +320,12 @@ public class ParadiseLostBlockStateProvider extends BlockStateProvider {
         itemModels().fenceInventory(name(wood.fence().get()), planks);
         fenceGateBlock(wood.fenceGate().get(), planks);
         itemModels().fenceGate(name(wood.fenceGate().get()), planks);
-        doorBlockWithRenderType(wood.door().get(),
-                modLoc("block/" + name(wood.door().get()) + "_bottom"),
-                modLoc("block/" + name(wood.door().get()) + "_top"),
-                "cutout");
+        doorBlockWithRenderType(
+            wood.door().get(),
+            modLoc("block/" + name(wood.door().get()) + "_bottom"),
+            modLoc("block/" + name(wood.door().get()) + "_top"),
+            "cutout"
+        );
         itemModels().basicItem(wood.door().get().asItem());
         trapdoorBlockWithRenderType(wood.trapdoor().get(), blockTexture(wood.trapdoor().get()), true, "cutout");
         blockItem(wood.trapdoor().get(), "_bottom");
@@ -422,9 +504,12 @@ public class ParadiseLostBlockStateProvider extends BlockStateProvider {
     }
 
     private void tintedCross(Block block, ResourceLocation texture) {
-        simpleBlock(block, models().withExistingParent(name(block), mcLoc("block/tinted_cross"))
-                .texture("cross", texture)
-                .renderType("cutout"));
+        simpleBlock(
+            block,
+            models().withExistingParent(name(block), mcLoc("block/tinted_cross"))
+                    .texture("cross", texture)
+                    .renderType("cutout")
+        );
 
         itemFromTexture(block, texture);
     }
@@ -453,11 +538,11 @@ public class ParadiseLostBlockStateProvider extends BlockStateProvider {
         ModelFile small = existingModel(shortModel);
         ModelFile tall = existingModel(tallModel);
         getVariantBuilder(groundcover).partialState().setModels(
-                ConfiguredModel.builder().modelFile(small).nextModel()
-                        .modelFile(small).rotationY(180).nextModel()
-                        .modelFile(tall).nextModel()
-                        .modelFile(tall).rotationY(180)
-                        .build()
+            ConfiguredModel.builder().modelFile(small).nextModel()
+                    .modelFile(small).rotationY(180).nextModel()
+                    .modelFile(tall).nextModel()
+                    .modelFile(tall).rotationY(180)
+                    .build()
         );
         blockItem(groundcover);
     }
@@ -498,9 +583,12 @@ public class ParadiseLostBlockStateProvider extends BlockStateProvider {
     }
 
     private void leaves(Block block) {
-        simpleBlockWithItem(block, models().withExistingParent(name(block), mcLoc("block/leaves"))
-                .texture("all", blockTexture(block))
-                .renderType("cutout_mipped"));
+        simpleBlockWithItem(
+            block,
+            models().withExistingParent(name(block), mcLoc("block/leaves"))
+                    .texture("all", blockTexture(block))
+                    .renderType("cutout_mipped")
+        );
     }
 
     private void sapling(Block block) {
@@ -688,8 +776,12 @@ public class ParadiseLostBlockStateProvider extends BlockStateProvider {
     private void existingCheesecake() {
         Block block = BlockRegistry.CHEESECAKE.get();
 
-        integerStages(block, FourBiteCakeBlock.BITES, 4,
-                bite -> bite == 0 ? "halflight_cheesecake" : "halflight_cheesecake_slice" + bite);
+        integerStages(
+            block,
+            FourBiteCakeBlock.BITES,
+            4,
+            bite -> bite == 0 ? "halflight_cheesecake" : "halflight_cheesecake_slice" + bite
+        );
         itemFromTexture(block, modLoc("item/halflight_cheesecake"));
     }
 
@@ -756,10 +848,9 @@ public class ParadiseLostBlockStateProvider extends BlockStateProvider {
         Block block = blockRegistryObject.get();
         String path = blockRegistryObject.getId().getPath();
 
-        @SuppressWarnings("unchecked")
-        Map<RailGeometry, ModelFile>[] byPower = new Map[4];
-        for (boolean triggered : new boolean[] {false, true}) {
-            for (boolean powered : new boolean[] {false, true}) {
+        @SuppressWarnings("unchecked") Map<RailGeometry, ModelFile>[] byPower = new Map[4];
+        for (boolean triggered : new boolean[]{false, true}) {
+            for (boolean powered : new boolean[]{false, true}) {
                 String base = path + (triggered ? "_triggered" : "") + (powered ? "_on" : "");
                 ResourceLocation texture = modLoc("block/" + base);
                 Map<RailGeometry, ModelFile> geometry = new EnumMap<>(RailGeometry.class);
@@ -794,7 +885,7 @@ public class ParadiseLostBlockStateProvider extends BlockStateProvider {
     }
 
     private enum RailGeometry {
-        FLAT, RAISED_NE, RAISED_SW
+            FLAT, RAISED_NE, RAISED_SW
     }
 
     private static int powerIndex(boolean triggered, boolean powered) {
@@ -814,8 +905,12 @@ public class ParadiseLostBlockStateProvider extends BlockStateProvider {
     }
 
     private void olvitePressurePlate() {
-        existingPowered(BlockRegistry.OLVITE_PRESSURE_PLATE.get(), BlockStateProperties.POWERED,
-                "olvite_pressure_plate", "olvite_pressure_plate_down");
+        existingPowered(
+            BlockRegistry.OLVITE_PRESSURE_PLATE.get(),
+            BlockStateProperties.POWERED,
+            "olvite_pressure_plate",
+            "olvite_pressure_plate_down"
+        );
     }
 
     protected <T extends Block> void itemFromTexture(RegistryObject<Block, T> block, ResourceLocation texture) {
@@ -846,7 +941,11 @@ public class ParadiseLostBlockStateProvider extends BlockStateProvider {
         simpleBlockWithItem(block.get(), models().cubeBottomTop(name(block.get()), side, bottom, top));
     }
 
-    protected <T extends Block, S extends SlabBlock> void blockWithSlab(RegistryObject<Block, T> block, RegistryObject<Block, S> slab, ResourceLocation texture) {
+    protected <T extends Block, S extends SlabBlock> void blockWithSlab(
+        RegistryObject<Block, T> block,
+        RegistryObject<Block, S> slab,
+        ResourceLocation texture
+    ) {
         simpleBlockWithItem(block.get(), models().cubeAll(name(block.get()), texture));
         slabBlock(slab.get(), texture, texture);
         blockItem(slab.get());
@@ -873,9 +972,12 @@ public class ParadiseLostBlockStateProvider extends BlockStateProvider {
     }
 
     private void pottedPlant(Block potted, Block plant, ResourceLocation texture) {
-        simpleBlock(potted, models().withExistingParent(name(potted), mcLoc("block/flower_pot_cross"))
-                .texture("plant", texture)
-                .renderType("cutout"));
+        simpleBlock(
+            potted,
+            models().withExistingParent(name(potted), mcLoc("block/flower_pot_cross"))
+                    .texture("plant", texture)
+                    .renderType("cutout")
+        );
     }
 
     private void existingPowered(Block block, BooleanProperty property, String offModel, String onModel) {

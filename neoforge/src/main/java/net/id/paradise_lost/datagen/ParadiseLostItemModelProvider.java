@@ -1,8 +1,7 @@
 package net.id.paradise_lost.datagen;
 
-import net.id.paradise_lost.item.ParadiseLostBoatItem;
-
 import net.id.paradise_lost.ModConstants;
+import net.id.paradise_lost.item.ParadiseLostBoatItem;
 import net.id.paradise_lost.registry.ItemRegistry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
@@ -72,7 +71,14 @@ public class ParadiseLostItemModelProvider extends ItemModelProvider {
     }
 
     private static final List<String> HELD_SUFFIXES = List.of(
-            "sword", "axe", "pickaxe", "shovel", "hoe", "blade", "wand");
+        "sword",
+        "axe",
+        "pickaxe",
+        "shovel",
+        "hoe",
+        "blade",
+        "wand"
+    );
 
     private void registerSpecialModels() {
         withExistingParent("template_spawn_egg", mcLoc("item/generated"))

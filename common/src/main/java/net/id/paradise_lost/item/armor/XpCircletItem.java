@@ -13,17 +13,22 @@ public class XpCircletItem extends ArmorItem {
     }
 
     public static void chargeCirclet(ItemStack stack, Player player) {
-        stack.set(ParadiseLostDataComponentTypes.XP_CIRCLET_CHARGE, new ParadiseLostDataComponentTypes.XpCircletChargeComponent(getExperienceFromPlayer(player)));
+        stack.set(
+            ParadiseLostDataComponentTypes.XP_CIRCLET_CHARGE,
+            new ParadiseLostDataComponentTypes.XpCircletChargeComponent(getExperienceFromPlayer(player))
+        );
     }
 
     public static void dischargeCirclet(ItemStack stack, Player player) {
-        var circletComponent = stack.getOrDefault(ParadiseLostDataComponentTypes.XP_CIRCLET_CHARGE, new ParadiseLostDataComponentTypes.XpCircletChargeComponent(0));
+        var circletComponent =
+                stack.getOrDefault(ParadiseLostDataComponentTypes.XP_CIRCLET_CHARGE, new ParadiseLostDataComponentTypes.XpCircletChargeComponent(0));
         player.giveExperiencePoints(circletComponent.storedXp());
         stack.remove(ParadiseLostDataComponentTypes.XP_CIRCLET_CHARGE);
     }
 
     public static boolean isCharged(ItemStack stack) {
-        var circletComponent = stack.getOrDefault(ParadiseLostDataComponentTypes.XP_CIRCLET_CHARGE, new ParadiseLostDataComponentTypes.XpCircletChargeComponent(0));
+        var circletComponent =
+                stack.getOrDefault(ParadiseLostDataComponentTypes.XP_CIRCLET_CHARGE, new ParadiseLostDataComponentTypes.XpCircletChargeComponent(0));
         return circletComponent.charged();
     }
 

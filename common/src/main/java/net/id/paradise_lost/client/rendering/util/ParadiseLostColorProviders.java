@@ -13,11 +13,11 @@ import java.util.function.BiConsumer;
 public final class ParadiseLostColorProviders {
     private ParadiseLostColorProviders() {}
 
-    public static final BlockColor FOLIAGE = (state, level, pos, tintIndex) ->
-            level != null && pos != null ? BiomeColors.getAverageFoliageColor(level, pos) : FoliageColor.getDefaultColor();
+    public static final BlockColor FOLIAGE =
+            (state, level, pos, tintIndex) -> level != null && pos != null ? BiomeColors.getAverageFoliageColor(level, pos) : FoliageColor.getDefaultColor();
 
-    public static final BlockColor GRASS = (state, level, pos, tintIndex) ->
-            level != null && pos != null ? BiomeColors.getAverageGrassColor(level, pos) : GrassColor.get(0.5D, 1.0D);
+    public static final BlockColor GRASS =
+            (state, level, pos, tintIndex) -> level != null && pos != null ? BiomeColors.getAverageGrassColor(level, pos) : GrassColor.get(0.5D, 1.0D);
 
     public static final ItemColor FOLIAGE_ITEM = (stack, tintIndex) -> 0xf1ff99;
 
@@ -25,12 +25,17 @@ public final class ParadiseLostColorProviders {
 
     public static void registerBlocks(BiConsumer<BlockColor, Block[]> registrar) {
         Block leaves = BlockRegistry.AUREL_WOODSTUFF.leaves().get();
-        registrar.accept(FOLIAGE, new Block[]{
+        registrar.accept(
+            FOLIAGE,
+            new Block[]{
                 leaves,
                 BlockRegistry.AUREL_LEAF_PILE.get(),
                 BlockRegistry.SHAMROCK.get()
-        });
-        registrar.accept(GRASS, new Block[]{
+            }
+        );
+        registrar.accept(
+            GRASS,
+            new Block[]{
                 BlockRegistry.HIGHLANDS_GRASS.get(),
                 BlockRegistry.GRASS.get(),
                 BlockRegistry.GRASS_FLOWERING.get(),
@@ -39,17 +44,23 @@ public final class ParadiseLostColorProviders {
                 BlockRegistry.FERN.get(),
                 BlockRegistry.BUSH.get(),
                 BlockRegistry.POTTED_FERN.get()
-        });
+            }
+        );
     }
 
     public static void registerItems(BiConsumer<ItemColor, Block[]> registrar) {
         Block leaves = BlockRegistry.AUREL_WOODSTUFF.leaves().get();
-        registrar.accept(FOLIAGE_ITEM, new Block[]{
+        registrar.accept(
+            FOLIAGE_ITEM,
+            new Block[]{
                 leaves,
                 BlockRegistry.AUREL_LEAF_PILE.get(),
                 BlockRegistry.SHAMROCK.get()
-        });
-        registrar.accept(GRASS_ITEM, new Block[]{
+            }
+        );
+        registrar.accept(
+            GRASS_ITEM,
+            new Block[]{
                 BlockRegistry.HIGHLANDS_GRASS.get(),
                 BlockRegistry.GRASS.get(),
                 BlockRegistry.GRASS_FLOWERING.get(),
@@ -57,6 +68,7 @@ public final class ParadiseLostColorProviders {
                 BlockRegistry.TALL_GRASS.get(),
                 BlockRegistry.FERN.get(),
                 BlockRegistry.BUSH.get()
-        });
+            }
+        );
     }
 }

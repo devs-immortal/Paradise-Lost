@@ -18,14 +18,30 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class PlayerHeldItemFeatureRendererMixin {
 
     @Inject(method = "renderArmWithItem", at = @At("HEAD"), cancellable = true)
-    public void renderItem(LivingEntity entity, ItemStack stack, ItemDisplayContext transformationMode, HumanoidArm arm, PoseStack matrices, MultiBufferSource vertexConsumers, int light, CallbackInfo ci) {
+    public void renderItem(
+        LivingEntity entity,
+        ItemStack stack,
+        ItemDisplayContext transformationMode,
+        HumanoidArm arm,
+        PoseStack matrices,
+        MultiBufferSource vertexConsumers,
+        int light,
+        CallbackInfo ci
+    ) {
         if (stack.is(ItemRegistry.OLVITE_SPYGLASS.get()) && entity.getUseItem() == stack && entity.swingTime == 0) {
-            this.renderArmWithSpyglass(entity, stack, arm, matrices, vertexConsumers, light);
+            renderArmWithSpyglass(entity, stack, arm, matrices, vertexConsumers, light);
             ci.cancel();
         }
     }
 
     @Shadow
-    protected abstract void renderArmWithSpyglass(LivingEntity entity, ItemStack stack, HumanoidArm arm, PoseStack matrices, MultiBufferSource vertexConsumers, int light);
+    protected abstract void renderArmWithSpyglass(
+        LivingEntity entity,
+        ItemStack stack,
+        HumanoidArm arm,
+        PoseStack matrices,
+        MultiBufferSource vertexConsumers,
+        int light
+    );
 
 }

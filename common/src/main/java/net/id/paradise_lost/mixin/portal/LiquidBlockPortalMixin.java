@@ -15,12 +15,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class LiquidBlockPortalMixin {
     @Inject(method = "onPlace", at = @At("TAIL"))
     private void paradiseLost$tryLightPortal(
-            BlockState state,
-            Level level,
-            BlockPos pos,
-            BlockState oldState,
-            boolean moved,
-            CallbackInfo ci
+        BlockState state,
+        Level level,
+        BlockPos pos,
+        BlockState oldState,
+        boolean moved,
+        CallbackInfo ci
     ) {
         if (level.isClientSide) {
             return;

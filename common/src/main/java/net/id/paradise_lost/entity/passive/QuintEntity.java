@@ -1,9 +1,9 @@
 package net.id.paradise_lost.entity.passive;
 
-import net.id.paradise_lost.particle.ParadiseLostParticleTypes;
 import net.id.paradise_lost.entity.hostile.EnvoyEntity;
 import net.id.paradise_lost.entity.hostile.IEnlightenable;
 import net.id.paradise_lost.entity.hostile.SentinelEntity;
+import net.id.paradise_lost.particle.ParadiseLostParticleTypes;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
@@ -38,8 +38,8 @@ public class QuintEntity extends PathfinderMob implements Enemy {
 
     public QuintEntity(EntityType<? extends QuintEntity> entityType, Level world) {
         super(entityType, world);
-        this.moveControl = new FlyingMoveControl(this, 20, true);
-        this.xpReward = 20;
+        moveControl = new FlyingMoveControl(this, 20, true);
+        xpReward = 20;
     }
 
     @Override
@@ -53,10 +53,10 @@ public class QuintEntity extends PathfinderMob implements Enemy {
 
     @Override
     protected void registerGoals() {
-        this.goalSelector.addGoal(1, new EnlightenGoal(this));
-        this.goalSelector.addGoal(2, new GetCloseToEnlightenGoal(this));
-        this.goalSelector.addGoal(3, new FloatIdleGoal(this));
-        this.goalSelector.addGoal(4, new RandomlyFloatGoal(this));
+        goalSelector.addGoal(1, new EnlightenGoal(this));
+        goalSelector.addGoal(2, new GetCloseToEnlightenGoal(this));
+        goalSelector.addGoal(3, new FloatIdleGoal(this));
+        goalSelector.addGoal(4, new RandomlyFloatGoal(this));
     }
 
     @Override
@@ -64,7 +64,7 @@ public class QuintEntity extends PathfinderMob implements Enemy {
         FlyingPathNavigation birdNavigation = new FlyingPathNavigation(this, world) {
             @Override
             public boolean isStableDestination(BlockPos pos) {
-                return !this.level.getBlockState(pos.below()).isAir();
+                return !level.getBlockState(pos.below()).isAir();
             }
         };
         birdNavigation.setCanOpenDoors(true);
@@ -74,28 +74,24 @@ public class QuintEntity extends PathfinderMob implements Enemy {
     }
 
     @Override
-    protected void checkFallDamage(double heightDifference, boolean onGround, BlockState state, BlockPos landedPosition) {
-    }
+    protected void checkFallDamage(double heightDifference, boolean onGround, BlockState state, BlockPos landedPosition) {}
 
     @Override
-    public void lookAt(EntityAnchorArgument.Anchor anchorPoint, Vec3 target) {
-    }
+    public void lookAt(EntityAnchorArgument.Anchor anchorPoint, Vec3 target) {}
 
     @Override
-    public void absRotateTo(float yaw, float pitch) {
-    }
+    public void absRotateTo(float yaw, float pitch) {}
 
     @Override
-    protected void setRot(float yaw, float pitch) {
-    }
+    protected void setRot(float yaw, float pitch) {}
 
     @Nullable
     private IEnlightenable findValidEnlightenTarget(double range) {
-        var world = this.level();
-        var pos = this.position();
+        var world = level();
+        var pos = position();
         var possibleEnvoys = world.getEntities(this, AABB.ofSize(pos, range, range, range), this::isEnlightenableEntity);
         for (var pe : possibleEnvoys) {
-            if (this.hasLineOfSight(pe)) {
+            if (hasLineOfSight(pe)) {
                 return (IEnlightenable) pe;
             }
         }
@@ -109,10 +105,15 @@ public class QuintEntity extends PathfinderMob implements Enemy {
 
     @Override
     public void tick() {
-        if (this.level().isClientSide && this.random.nextInt(3) == 0) {
-            this.level().addParticle(ParadiseLostParticleTypes.LIT_CLOUD,
-                    this.getRandomX(0.2), (this.getY() + 0.15 + this.random.nextDouble() * 0.4), this.getRandomZ(0.2),
-                    (this.random.nextDouble() - 0.5) * 0.05, -this.random.nextDouble() * 0.025, (this.random.nextDouble() - 0.5) * 0.05
+        if (level().isClientSide && random.nextInt(3) == 0) {
+            level().addParticle(
+                ParadiseLostParticleTypes.LIT_CLOUD,
+                getRandomX(0.2),
+                (getY() + 0.15 + random.nextDouble() * 0.4),
+                getRandomZ(0.2),
+                (random.nextDouble() - 0.5) * 0.05,
+                -random.nextDouble() * 0.025,
+                (random.nextDouble() - 0.5) * 0.05
             );
         }
         super.tick();
@@ -125,13 +126,13 @@ public class QuintEntity extends PathfinderMob implements Enemy {
         protected IEnlightenable target;
 
         GetCloseToEnlightenGoal(QuintEntity mob) {
-            this.setFlags(EnumSet.of(Goal.Flag.MOVE));
+            setFlags(EnumSet.of(Goal.Flag.MOVE));
             this.mob = mob;
         }
 
         @Override
         public boolean canUse() {
-            var valid = this.mob.findValidEnlightenTarget(ENLIGHTEN_FOLLOW_RANGE);
+            var valid = mob.findValidEnlightenTarget(ENLIGHTEN_FOLLOW_RANGE);
             if (valid != null) {
                 target = valid;
                 return mob.random.nextInt(10) == 0;
@@ -165,7 +166,7 @@ public class QuintEntity extends PathfinderMob implements Enemy {
 
         @Override
         public boolean canUse() {
-            var valid = this.mob.findValidEnlightenTarget(ENLIGHTEN_RANGE);
+            var valid = mob.findValidEnlightenTarget(ENLIGHTEN_RANGE);
             if (valid != null) {
                 target = valid;
                 return true;
@@ -176,14 +177,14 @@ public class QuintEntity extends PathfinderMob implements Enemy {
 
         @Override
         public boolean canContinueToUse() {
-            return (mob.navigation.isInProgress() || (target != null && !target.getEnlightened())) && ((Entity) target).distanceTo(this.mob) < 6;
+            return (mob.navigation.isInProgress() || (target != null && !target.getEnlightened())) && ((Entity) target).distanceTo(mob) < 6;
         }
 
         @Override
         public void tick() {
-            if (target != null && ((Entity) target).distanceTo(this.mob) < 1.0) {
+            if (target != null && ((Entity) target).distanceTo(mob) < 1.0) {
                 target.setEnlightened(true);
-                this.mob.discard();
+                mob.discard();
             }
         }
 
@@ -201,7 +202,7 @@ public class QuintEntity extends PathfinderMob implements Enemy {
         protected int timer;
 
         FloatIdleGoal(QuintEntity mob) {
-            this.setFlags(EnumSet.of(Goal.Flag.MOVE));
+            setFlags(EnumSet.of(Goal.Flag.MOVE));
             this.mob = mob;
         }
 
@@ -217,7 +218,7 @@ public class QuintEntity extends PathfinderMob implements Enemy {
 
         @Override
         public void start() {
-            this.timer = 200;
+            timer = 200;
         }
 
         @Override
@@ -232,7 +233,7 @@ public class QuintEntity extends PathfinderMob implements Enemy {
         protected int delay = 0;
 
         RandomlyFloatGoal(QuintEntity mob) {
-            this.setFlags(EnumSet.of(Goal.Flag.MOVE));
+            setFlags(EnumSet.of(Goal.Flag.MOVE));
             this.mob = mob;
         }
 
@@ -243,12 +244,12 @@ public class QuintEntity extends PathfinderMob implements Enemy {
 
         @Override
         public boolean canContinueToUse() {
-            return (mob.navigation.isInProgress() || ++this.delay < 80);
+            return (mob.navigation.isInProgress() || ++delay < 80);
         }
 
         @Override
         public void start() {
-            Vec3 vec3d = this.getRandomLocation();
+            Vec3 vec3d = getRandomLocation();
             if (vec3d != null) {
                 mob.navigation.moveTo(mob.navigation.createPath(BlockPos.containing(vec3d), 1), 1.0);
             }
@@ -256,7 +257,7 @@ public class QuintEntity extends PathfinderMob implements Enemy {
 
         @Override
         public void stop() {
-            this.delay = 0;
+            delay = 0;
         }
 
         @Nullable

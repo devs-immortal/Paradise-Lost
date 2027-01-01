@@ -23,6 +23,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.SaddleItem;
 import net.minecraft.world.level.block.AbstractChestBlock;
+
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
@@ -34,13 +35,14 @@ public class MoaScreenHandler extends AbstractContainerMenu {
     private final SimpleContainer dummy = new SimpleContainer(20) {
         @Override
         public void setItem(int slot, ItemStack stack) {
-            if (!stack.isEmpty() && stack.getCount() > this.getMaxStackSize()) {
+            if (!stack.isEmpty() && stack.getCount() > getMaxStackSize()) {
                 stack = stack.copy();
-                stack.setCount(this.getMaxStackSize());
+                stack.setCount(getMaxStackSize());
             }
             super.setItem(slot, stack);
-            this.setChanged();
+            setChanged();
         }
+
         @Override
         public boolean canPlaceItem(int slot, ItemStack stack) {
             return false;
@@ -54,8 +56,10 @@ public class MoaScreenHandler extends AbstractContainerMenu {
         super(ParadiseLostScreens.MOA.get(), syncId);
         this.moa = moa;
 
-        addSlot(new FakeSlot(
-                8, 18,
+        addSlot(
+            new FakeSlot(
+                8,
+                18,
                 () -> moa.isSaddled() ? new ItemStack(Items.SADDLE) : ItemStack.EMPTY,
                 (stack) -> moa.setSaddled(!stack.isEmpty() && stack.getItem() instanceof SaddleItem),
                 (stack) -> stack.getItem() instanceof SaddleItem
@@ -71,8 +75,10 @@ public class MoaScreenHandler extends AbstractContainerMenu {
                 }
             }
         );
-        addSlot(new FakeSlot(
-                8, 36,
+        addSlot(
+            new FakeSlot(
+                8,
+                36,
                 moa::getChest,
                 moa::setChest,
                 (stack) -> stack.getItem() instanceof BlockItem item && item.getBlock() instanceof AbstractChestBlock
@@ -155,7 +161,8 @@ public class MoaScreenHandler extends AbstractContainerMenu {
     @Override
     public ItemStack quickMoveStack(Player player, int sourceSlot) {
         ItemStack result = ItemStack.EMPTY;
-        if (!moa.hasChest()) return result;
+        if (!moa.hasChest())
+            return result;
         Slot slot = slots.get(sourceSlot);
         if (!slot.hasItem()) {
             return result;
@@ -182,15 +189,17 @@ public class MoaScreenHandler extends AbstractContainerMenu {
 
         public static Type<MoaScreenData> ID = new Type<>(locate("moa_data"));
 
-        public static final Codec<MoaScreenData> CODEC = RecordCodecBuilder.create((instance) -> instance.group(
+        public static final Codec<MoaScreenData> CODEC = RecordCodecBuilder.create(
+            (instance) -> instance.group(
                 Codec.INT.fieldOf("entity_id").forGetter(MoaScreenData::entityId)
-        ).apply(instance, MoaScreenData::new));
+            ).apply(instance, MoaScreenData::new)
+        );
         public static final StreamCodec<RegistryFriendlyByteBuf, MoaScreenData> PACKET_CODEC;
 
         static {
             PACKET_CODEC = StreamCodec.composite(
-                    ByteBufCodecs.INT, MoaScreenData::entityId,
-                    MoaScreenData::new
+                ByteBufCodecs.INT, MoaScreenData::entityId,
+                MoaScreenData::new
             );
         }
 

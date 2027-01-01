@@ -1,19 +1,19 @@
 package net.id.paradise_lost.entity.vehicle;
 
-import net.id.paradise_lost.registry.BlockRegistry;
 import net.id.paradise_lost.registration.RegistryObject;
+import net.id.paradise_lost.registry.BlockRegistry;
+import net.id.paradise_lost.registry.ItemRegistry;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
 
 import java.util.function.Supplier;
-import net.id.paradise_lost.registry.ItemRegistry;
 
 public enum ParadiseLostBoatType {
-    AUREL("aurel", BlockRegistry.AUREL_WOODSTUFF::plank),
-    MOTHER_AUREL("mother_aurel", BlockRegistry.MOTHER_AUREL_WOODSTUFF::plank),
-    MENTH("menth", BlockRegistry.MENTH_WOODSTUFF::plank),
-    WISTERIA("wisteria", BlockRegistry.WISTERIA_WOODSTUFF::plank);
+        AUREL("aurel", BlockRegistry.AUREL_WOODSTUFF::plank),
+        MOTHER_AUREL("mother_aurel", BlockRegistry.MOTHER_AUREL_WOODSTUFF::plank),
+        MENTH("menth", BlockRegistry.MENTH_WOODSTUFF::plank),
+        WISTERIA("wisteria", BlockRegistry.WISTERIA_WOODSTUFF::plank);
 
     private final String name;
     private final Supplier<? extends RegistryObject<Block, ? extends Block>> planks;

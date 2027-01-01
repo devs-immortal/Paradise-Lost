@@ -27,12 +27,12 @@ public class FloatingBlock extends DropExperienceBlock {
 
     @Override
     public void onPlace(BlockState state, Level worldIn, BlockPos posIn, BlockState oldState, boolean notify) {
-        worldIn.scheduleTick(posIn, this, this.getFallDelay());
+        worldIn.scheduleTick(posIn, this, getFallDelay());
     }
 
     @Override
     public BlockState updateShape(BlockState stateIn, Direction facingIn, BlockState facingState, LevelAccessor worldIn, BlockPos posIn, BlockPos facingPosIn) {
-        worldIn.scheduleTick(posIn, this, this.getFallDelay());
+        worldIn.scheduleTick(posIn, this, getFallDelay());
         return super.updateShape(stateIn, facingIn, facingState, worldIn, posIn, facingPosIn);
     }
 
@@ -43,11 +43,11 @@ public class FloatingBlock extends DropExperienceBlock {
 
     @Override
     public void tick(BlockState stateIn, ServerLevel worldIn, BlockPos posIn, RandomSource randIn) {
-        this.checkFloatable(worldIn, posIn);
+        checkFloatable(worldIn, posIn);
     }
 
     private void checkFloatable(Level worldIn, BlockPos pos) {
-        if ((!this.powered || worldIn.hasNeighborSignal(pos)) && !worldIn.isClientSide) {
+        if ((!powered || worldIn.hasNeighborSignal(pos)) && !worldIn.isClientSide) {
             FloatingBlockHelper.ANY.tryCreate(worldIn, pos);
         }
     }

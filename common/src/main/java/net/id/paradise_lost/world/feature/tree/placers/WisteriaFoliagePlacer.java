@@ -18,13 +18,17 @@ import net.minecraft.world.level.levelgen.feature.TreeFeature;
 import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType;
+
 import java.util.Set;
 
 public class WisteriaFoliagePlacer extends FoliagePlacer {
 
-    public static final MapCodec<WisteriaFoliagePlacer> CODEC = RecordCodecBuilder.mapCodec((instance) -> createCodec(instance).apply(instance, WisteriaFoliagePlacer::new));
+    public static final MapCodec<WisteriaFoliagePlacer> CODEC =
+            RecordCodecBuilder.mapCodec((instance) -> createCodec(instance).apply(instance, WisteriaFoliagePlacer::new));
 
-    protected static <P extends WisteriaFoliagePlacer> Products.P2<RecordCodecBuilder.Mu<P>, IntProvider, IntProvider> createCodec(RecordCodecBuilder.Instance<P> builder) {
+    protected static <P extends WisteriaFoliagePlacer> Products.P2<RecordCodecBuilder.Mu<P>, IntProvider, IntProvider> createCodec(
+        RecordCodecBuilder.Instance<P> builder
+    ) {
         return foliagePlacerParts(builder);
     }
 
@@ -38,7 +42,17 @@ public class WisteriaFoliagePlacer extends FoliagePlacer {
     }
 
     @Override
-    protected void createFoliage(LevelSimulatedReader world, FoliageSetter placer, RandomSource random, TreeConfiguration config, int trunkHeight, FoliageAttachment treeNode, int foliageHeight, int radius, int offset) {
+    protected void createFoliage(
+        LevelSimulatedReader world,
+        FoliageSetter placer,
+        RandomSource random,
+        TreeConfiguration config,
+        int trunkHeight,
+        FoliageAttachment treeNode,
+        int foliageHeight,
+        int radius,
+        int offset
+    ) {
         Set<BlockPos> leaves = Sets.newHashSet();
         if (radius < 3) {
             radius = 3;
@@ -63,7 +77,8 @@ public class WisteriaFoliagePlacer extends FoliagePlacer {
             for (int j = -radius; j <= radius; j++) {
                 for (int k = 0; k < radius; k++) {
                     BlockPos offPos = nodePos.offset(i - k, k, j - k);
-                    if ((world.isStateAtPosition(offPos, BlockBehaviour.BlockStateBase::isAir) || TreeFeature.validTreePos(world, offPos)) && offPos.closerThan(random.nextBoolean() ? nodePos : altNodePos, radius)) {
+                    if ((world.isStateAtPosition(offPos, BlockBehaviour.BlockStateBase::isAir) || TreeFeature.validTreePos(world, offPos))
+                            && offPos.closerThan(random.nextBoolean() ? nodePos : altNodePos, radius)) {
                         placer.set(offPos, leafBlock);
                         leaves.add(offPos);
                     }

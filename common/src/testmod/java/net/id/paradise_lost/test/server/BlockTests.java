@@ -31,32 +31,31 @@ public final class BlockTests {
     private static BlockPos pos;
     private static int entityId;
 
-    private BlockTests() {
-    }
+    private BlockTests() {}
 
     @ServerTest(value = "does not cook while unlit, cooks after relighting", group = "Campfire")
     private static List<Step> campfireUnlit() {
         return List.of(
-                Step.run(0, () -> {
-                    ServerLevel world = level();
-                    pos = ahead(2, 0);
+            Step.run(0, () -> {
+                ServerLevel world = level();
+                pos = ahead(2, 0);
 
-                    world.setBlockAndUpdate(pos, BlockRegistry.CHERINE_CAMPFIRE.get().defaultBlockState());
-                    ((CherineCampfireBlockEntity) world.getBlockEntity(pos)).addItem(null, new ItemStack(Items.BEEF), 20);
+                world.setBlockAndUpdate(pos, BlockRegistry.CHERINE_CAMPFIRE.get().defaultBlockState());
+                ((CherineCampfireBlockEntity) world.getBlockEntity(pos)).addItem(null, new ItemStack(Items.BEEF), 20);
 
-                    world.setBlockAndUpdate(pos, world.getBlockState(pos).setValue(CampfireBlock.LIT, false));
-                }),
-                Step.run(40, () -> {
-                    ServerLevel world = level();
-                    Map<Item, Integer> dropped = drops(world, pos);
-                    check(dropped.isEmpty(), "unlit campfire dropped " + describe(dropped));
+                world.setBlockAndUpdate(pos, world.getBlockState(pos).setValue(CampfireBlock.LIT, false));
+            }),
+            Step.run(40, () -> {
+                ServerLevel world = level();
+                Map<Item, Integer> dropped = drops(world, pos);
+                check(dropped.isEmpty(), "unlit campfire dropped " + describe(dropped));
 
-                    var campfire = (CherineCampfireBlockEntity) world.getBlockEntity(pos);
-                    check(campfire.getItemsBeingCooked().getFirst().is(Items.BEEF), "unlit campfire lost its beef");
+                var campfire = (CherineCampfireBlockEntity) world.getBlockEntity(pos);
+                check(campfire.getItemsBeingCooked().getFirst().is(Items.BEEF), "unlit campfire lost its beef");
 
-                    world.setBlockAndUpdate(pos, world.getBlockState(pos).setValue(CampfireBlock.LIT, true));
-                }),
-                Step.until("cooked beef to drop after relighting", 80, () -> drops(level(), pos).containsKey(Items.COOKED_BEEF))
+                world.setBlockAndUpdate(pos, world.getBlockState(pos).setValue(CampfireBlock.LIT, true));
+            }),
+            Step.until("cooked beef to drop after relighting", 80, () -> drops(level(), pos).containsKey(Items.COOKED_BEEF))
         );
     }
 
@@ -74,7 +73,10 @@ public final class BlockTests {
 
             BlockPos nestTap = ahead(3, 1);
             BlockPos nest = nestTap.relative(FACING);
-            world.setBlockAndUpdate(nest, Blocks.BEE_NEST.defaultBlockState().setValue(BeehiveBlock.HONEY_LEVEL, 5).setValue(BeehiveBlock.FACING, FACING.getOpposite()));
+            world.setBlockAndUpdate(
+                nest,
+                Blocks.BEE_NEST.defaultBlockState().setValue(BeehiveBlock.HONEY_LEVEL, 5).setValue(BeehiveBlock.FACING, FACING.getOpposite())
+            );
             TreeTapBlockEntity honey = placeTap(world, nestTap, FACING);
             for (int i = 0; i < 100 && !honey.getItem(0).is(Items.HONEY_BOTTLE); i++) {
                 honey.tryCraft();
@@ -104,44 +106,44 @@ public final class BlockTests {
     @ServerTest(value = "splash healing potion turns calcite into bloomed calcite", group = "Calcite")
     private static List<Step> splashHealingBloomsCalcite() {
         return List.of(
-                Step.run(0, () -> {
-                    ServerLevel world = level();
-                    pos = ahead(4, 0);
+            Step.run(0, () -> {
+                ServerLevel world = level();
+                pos = ahead(4, 0);
 
-                    world.setBlockAndUpdate(pos, Blocks.CALCITE.defaultBlockState());
+                world.setBlockAndUpdate(pos, Blocks.CALCITE.defaultBlockState());
 
-                    ThrownPotion potion = new ThrownPotion(world, pos.getX() + 0.5, pos.getY() + 3D, pos.getZ() + 0.5);
-                    potion.setItem(PotionContents.createItemStack(Items.SPLASH_POTION, Potions.HEALING));
-                    potion.setDeltaMovement(0, -0.5, 0);
-                    world.addFreshEntity(potion);
-                }),
-                Step.until("bloomed calcite", 40, () -> level().getBlockState(pos).is(BlockRegistry.BLOOMED_CALCITE.get()))
+                ThrownPotion potion = new ThrownPotion(world, pos.getX() + 0.5, pos.getY() + 3D, pos.getZ() + 0.5);
+                potion.setItem(PotionContents.createItemStack(Items.SPLASH_POTION, Potions.HEALING));
+                potion.setDeltaMovement(0, -0.5, 0);
+                world.addFreshEntity(potion);
+            }),
+            Step.until("bloomed calcite", 40, () -> level().getBlockState(pos).is(BlockRegistry.BLOOMED_CALCITE.get()))
         );
     }
 
     @ServerTest(value = "surtrum air disappears and burns nearby mobs when opened", group = "Blocks")
     private static List<Step> surtrumAirPoofs() {
         return List.of(
-                Step.run(0, () -> {
-                    ServerLevel world = level();
+            Step.run(0, () -> {
+                ServerLevel world = level();
 
-                    pos = ahead(4, 0);
-                    world.setBlockAndUpdate(pos, BlockRegistry.SURTRUM_AIR.get().defaultBlockState());
-                    world.setBlockAndUpdate(pos.above(), Blocks.STONE.defaultBlockState());
+                pos = ahead(4, 0);
+                world.setBlockAndUpdate(pos, BlockRegistry.SURTRUM_AIR.get().defaultBlockState());
+                world.setBlockAndUpdate(pos.above(), Blocks.STONE.defaultBlockState());
 
-                    Cow cow = EntityType.COW.create(world);
-                    cow.moveTo(pos.getX() + 2.5, pos.getY(), pos.getZ() + 0.5, 0, 0);
-                    world.addFreshEntity(cow);
-                    entityId = cow.getId();
-                }),
-                Step.run(5, () -> {
-                    ServerLevel world = level();
-                    check(world.getBlockState(pos).is(BlockRegistry.SURTRUM_AIR.get()), "surtrum air went away before it was opened");
+                Cow cow = EntityType.COW.create(world);
+                cow.moveTo(pos.getX() + 2.5, pos.getY(), pos.getZ() + 0.5, 0, 0);
+                world.addFreshEntity(cow);
+                entityId = cow.getId();
+            }),
+            Step.run(5, () -> {
+                ServerLevel world = level();
+                check(world.getBlockState(pos).is(BlockRegistry.SURTRUM_AIR.get()), "surtrum air went away before it was opened");
 
-                    world.setBlockAndUpdate(pos.above(), Blocks.AIR.defaultBlockState());
-                    check(world.getBlockState(pos).isAir(), "surtrum air is still there " + world.getBlockState(pos));
-                    check(world.getEntity(entityId).getRemainingFireTicks() > 0, "cow next to it is not burning");
-                })
+                world.setBlockAndUpdate(pos.above(), Blocks.AIR.defaultBlockState());
+                check(world.getBlockState(pos).isAir(), "surtrum air is still there " + world.getBlockState(pos));
+                check(world.getEntity(entityId).getRemainingFireTicks() > 0, "cow next to it is not burning");
+            })
         );
     }
 }

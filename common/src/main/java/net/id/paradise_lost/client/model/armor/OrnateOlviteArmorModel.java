@@ -19,15 +19,15 @@ public class OrnateOlviteArmorModel extends HumanoidModel<LivingEntity> {
         var modelData = createMesh(new CubeDeformation(1F), 0F);
         var headModelData = modelData.getRoot().getChild(PartNames.HEAD);
         headModelData.addOrReplaceChild(
-                PartNames.HAT,
-                CubeListBuilder.create().texOffs(32, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(1.5F)),
-                PartPose.ZERO
+            PartNames.HAT,
+            CubeListBuilder.create().texOffs(32, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(1.5F)),
+            PartPose.ZERO
         );
 
         headModelData.addOrReplaceChild(
-                "plume",
-                CubeListBuilder.create().texOffs(32, 16).addBox(-1.0F, -12.5F, -3.0F, 2.0F, 6.0F, 9.0F, new CubeDeformation(0.25F)),
-                PartPose.ZERO
+            "plume",
+            CubeListBuilder.create().texOffs(32, 16).addBox(-1.0F, -12.5F, -3.0F, 2.0F, 6.0F, 9.0F, new CubeDeformation(0.25F)),
+            PartPose.ZERO
         );
 
         return LayerDefinition.create(modelData, 64, 32);

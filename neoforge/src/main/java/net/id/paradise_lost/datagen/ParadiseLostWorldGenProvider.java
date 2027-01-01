@@ -51,24 +51,24 @@ public final class ParadiseLostWorldGenProvider extends DatapackBuiltinEntriesPr
 
     public static void bootstrapDimensionTypes(BootstrapContext<DimensionType> context) {
         context.register(
-                ParadiseLostDimension.DIMENSION_TYPE,
-                new DimensionType(
-                        OptionalLong.empty(),
-                        true,
-                        false,
-                        false,
-                        true,
-                        1.0,
-                        true,
-                        false,
-                        -64,
-                        512,
-                        384,
-                        BlockTags.INFINIBURN_OVERWORLD,
-                        ResourceLocation.withDefaultNamespace("overworld"),
-                        0.03F,
-                        new DimensionType.MonsterSettings(false, false, UniformInt.of(0, 3), 0)
-                )
+            ParadiseLostDimension.DIMENSION_TYPE,
+            new DimensionType(
+                OptionalLong.empty(),
+                true,
+                false,
+                false,
+                true,
+                1.0,
+                true,
+                false,
+                -64,
+                512,
+                384,
+                BlockTags.INFINIBURN_OVERWORLD,
+                ResourceLocation.withDefaultNamespace("overworld"),
+                0.03F,
+                new DimensionType.MonsterSettings(false, false, UniformInt.of(0, 3), 0)
+            )
         );
     }
 

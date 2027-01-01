@@ -15,12 +15,16 @@ public class FloatingBlockCommand {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
 
         dispatcher.register(
-                literal("gravitate")
-                        .requires((source) -> source.hasPermission(2))
-                        .then(argument("pos", BlockPosArgument.blockPos())
+            literal("gravitate")
+                    .requires((source) -> source.hasPermission(2))
+                    .then(
+                        argument("pos", BlockPosArgument.blockPos())
                                 .executes((context -> floatBlock(context.getSource(), BlockPosArgument.getLoadedBlockPos(context, "pos"), false)))
-                                .then(literal("force")
-                                        .executes((context) -> floatBlock(context.getSource(), BlockPosArgument.getLoadedBlockPos(context, "pos"), true))))
+                                .then(
+                                    literal("force")
+                                            .executes((context) -> floatBlock(context.getSource(), BlockPosArgument.getLoadedBlockPos(context, "pos"), true))
+                                )
+                    )
         );
     }
 

@@ -37,26 +37,32 @@ public class EnvoyEntity extends Skeleton implements IEnlightenable {
     }
 
     public boolean getEnlightened() {
-        return this.entityData.get(ENLIGHTENED);
+        return entityData.get(ENLIGHTENED);
     }
 
     public void setEnlightened(boolean value) {
-        if (value) playEnlighteningEffects();
-        this.entityData.set(ENLIGHTENED, value);
+        if (value)
+            playEnlighteningEffects();
+        entityData.set(ENLIGHTENED, value);
     }
 
     private void playEnlighteningEffects() {
-        this.makeSound(ParadiseLostSoundEvents.ENTITY_ENVOY_GETS_ENLIGHTENED);
-        this.level().broadcastEntityEvent(this, EntityEvent.WITCH_HAT_MAGIC);
+        makeSound(ParadiseLostSoundEvents.ENTITY_ENVOY_GETS_ENLIGHTENED);
+        level().broadcastEntityEvent(this, EntityEvent.WITCH_HAT_MAGIC);
     }
 
     @Override
     public void handleEntityEvent(byte status) {
         if (status == EntityEvent.WITCH_HAT_MAGIC) {
             for (int i = 0; i < 18; i++) {
-                this.level().addParticle(ParadiseLostParticleTypes.LIT_CLOUD,
-                        this.getRandomX(0.2), (this.getY() + this.random.nextDouble() * 0.6) + 0.85, this.getRandomZ(0.2),
-                        (this.random.nextDouble() - 0.5) * 0.3, (this.random.nextDouble() - 0.5) * 0.3, (this.random.nextDouble() - 0.5) * 0.3
+                level().addParticle(
+                    ParadiseLostParticleTypes.LIT_CLOUD,
+                    getRandomX(0.2),
+                    (getY() + random.nextDouble() * 0.6) + 0.85,
+                    getRandomZ(0.2),
+                    (random.nextDouble() - 0.5) * 0.3,
+                    (random.nextDouble() - 0.5) * 0.3,
+                    (random.nextDouble() - 0.5) * 0.3
                 );
             }
         } else {
@@ -64,10 +70,15 @@ public class EnvoyEntity extends Skeleton implements IEnlightenable {
         }
     }
 
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType spawnReason, @Nullable SpawnGroupData entityData) {
+    public SpawnGroupData finalizeSpawn(
+        ServerLevelAccessor world,
+        DifficultyInstance difficulty,
+        MobSpawnType spawnReason,
+        @Nullable SpawnGroupData entityData
+    ) {
         entityData = super.finalizeSpawn(world, difficulty, spawnReason, entityData);
         if (spawnReason == MobSpawnType.NATURAL && world.getRandom().nextFloat() < 0.05F) {
-            this.setEnlightened(true);
+            setEnlightened(true);
         }
 
         return entityData;
@@ -75,8 +86,8 @@ public class EnvoyEntity extends Skeleton implements IEnlightenable {
 
     public void die(DamageSource damageSource) {
         super.die(damageSource);
-        if (this.level() instanceof ServerLevel serverWorld && this.getEnlightened() && damageSource.is(DamageTypeTags.IS_PLAYER_ATTACK)) {
-            EntityRegistry.QUINT.get().spawn(serverWorld, this.blockPosition().above(), MobSpawnType.MOB_SUMMONED);
+        if (level() instanceof ServerLevel serverWorld && getEnlightened() && damageSource.is(DamageTypeTags.IS_PLAYER_ATTACK)) {
+            EntityRegistry.QUINT.get().spawn(serverWorld, blockPosition().above(), MobSpawnType.MOB_SUMMONED);
         }
     }
 
@@ -85,45 +96,49 @@ public class EnvoyEntity extends Skeleton implements IEnlightenable {
         builder.define(ENLIGHTENED, false);
     }
 
-    protected void populateDefaultEquipmentSlots(RandomSource random, DifficultyInstance localDifficulty) {
-    }
+    protected void populateDefaultEquipmentSlots(RandomSource random, DifficultyInstance localDifficulty) {}
 
     public boolean isShaking() {
-        return this.getEnlightened() || super.isShaking();
+        return getEnlightened() || super.isShaking();
     }
 
     public void tick() {
-        if (this.level().isClientSide && this.getEnlightened() && this.random.nextInt(3) == 0) {
-            this.level().addParticle(ParadiseLostParticleTypes.LIT_CLOUD,
-                    this.getRandomX(0.2), (this.getY() + this.random.nextDouble() * 0.6) + 0.85, this.getRandomZ(0.2),
-                    (this.random.nextDouble() - 0.5) * 0.05, -this.random.nextDouble() * 0.025, (this.random.nextDouble() - 0.5) * 0.05
+        if (level().isClientSide && getEnlightened() && random.nextInt(3) == 0) {
+            level().addParticle(
+                ParadiseLostParticleTypes.LIT_CLOUD,
+                getRandomX(0.2),
+                (getY() + random.nextDouble() * 0.6) + 0.85,
+                getRandomZ(0.2),
+                (random.nextDouble() - 0.5) * 0.05,
+                -random.nextDouble() * 0.025,
+                (random.nextDouble() - 0.5) * 0.05
             );
         }
         super.tick();
     }
 
     protected SoundEvent getHurtSound(DamageSource source) {
-        return this.getEnlightened() ? ParadiseLostSoundEvents.ENTITY_ENVOY_ENLIGHTENED_HURT : ParadiseLostSoundEvents.ENTITY_ENVOY_HURT;
+        return getEnlightened() ? ParadiseLostSoundEvents.ENTITY_ENVOY_ENLIGHTENED_HURT : ParadiseLostSoundEvents.ENTITY_ENVOY_HURT;
     }
 
     protected SoundEvent getDeathSound() {
-        return this.getEnlightened() ? ParadiseLostSoundEvents.ENTITY_ENVOY_ENLIGHTENED_DEATH : ParadiseLostSoundEvents.ENTITY_ENVOY_DEATH;
+        return getEnlightened() ? ParadiseLostSoundEvents.ENTITY_ENVOY_ENLIGHTENED_DEATH : ParadiseLostSoundEvents.ENTITY_ENVOY_DEATH;
     }
 
     protected SoundEvent getStepSound() {
-        return this.getEnlightened() ? ParadiseLostSoundEvents.ENTITY_ENVOY_ENLIGHTENED_STEP : ParadiseLostSoundEvents.ENTITY_ENVOY_STEP;
+        return getEnlightened() ? ParadiseLostSoundEvents.ENTITY_ENVOY_ENLIGHTENED_STEP : ParadiseLostSoundEvents.ENTITY_ENVOY_STEP;
     }
 
     protected SoundEvent getAmbientSound() {
-        return this.getEnlightened() ? ParadiseLostSoundEvents.ENTITY_ENVOY_ENLIGHTENED_AMBIENT : ParadiseLostSoundEvents.ENTITY_ENVOY_AMBIENT;
+        return getEnlightened() ? ParadiseLostSoundEvents.ENTITY_ENVOY_ENLIGHTENED_AMBIENT : ParadiseLostSoundEvents.ENTITY_ENVOY_AMBIENT;
     }
 
     public boolean hurt(DamageSource source, float amount) {
         float dmg = amount;
-        if (this.getEnlightened()) {
+        if (getEnlightened()) {
             dmg /= 2;
         }
-        if (this.isSunBurnTick()) {
+        if (isSunBurnTick()) {
             dmg *= 3f;
         }
         return super.hurt(source, dmg);
@@ -139,6 +154,7 @@ public class EnvoyEntity extends Skeleton implements IEnlightenable {
             return true;
         }
     }
+
     public static AttributeSupplier.Builder createEnvoyAttributes() {
         return createMonsterAttributes()
                 .add(Attributes.MOVEMENT_SPEED, 0.2D)
@@ -150,13 +166,13 @@ public class EnvoyEntity extends Skeleton implements IEnlightenable {
     @Override
     public void addAdditionalSaveData(CompoundTag compound) {
         super.addAdditionalSaveData(compound);
-        compound.putBoolean("Enlightened", this.entityData.get(ENLIGHTENED));
+        compound.putBoolean("Enlightened", entityData.get(ENLIGHTENED));
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.entityData.set(ENLIGHTENED, compound.getBoolean("Enlightened"));
+        entityData.set(ENLIGHTENED, compound.getBoolean("Enlightened"));
     }
 
     static {

@@ -5,8 +5,7 @@ import java.util.function.BooleanSupplier;
 public sealed interface Step {
     int delay();
 
-    record Run(int delay, Runnable action) implements Step {
-    }
+    record Run(int delay, Runnable action) implements Step {}
 
     record Until(String what, int timeout, BooleanSupplier condition) implements Step {
         @Override

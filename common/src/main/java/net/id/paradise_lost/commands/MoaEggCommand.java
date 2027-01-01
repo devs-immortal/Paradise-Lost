@@ -17,6 +17,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
+
 import java.util.Collection;
 import java.util.concurrent.CompletableFuture;
 
@@ -29,12 +30,32 @@ public class MoaEggCommand {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(
-                literal("moaegg")
-                        .requires((source) -> source.hasPermission(2))
-                        .then(argument("target", EntityArgument.players()).then((argument("race", ResourceLocationArgument.id()).suggests(RACES)
-                                .executes(context -> execute(context.getSource(), EntityArgument.getPlayers(context, "target"), ResourceLocationArgument.getId(context, "race"), false)))
-                                .then(literal("asBaby")
-                                        .executes(context -> execute(context.getSource(), EntityArgument.getPlayers(context, "target"), ResourceLocationArgument.getId(context, "race"), true)))))
+            literal("moaegg")
+                    .requires((source) -> source.hasPermission(2))
+                    .then(
+                        argument("target", EntityArgument.players()).then(
+                            (argument("race", ResourceLocationArgument.id()).suggests(RACES)
+                                    .executes(
+                                        context -> execute(
+                                            context.getSource(),
+                                            EntityArgument.getPlayers(context, "target"),
+                                            ResourceLocationArgument.getId(context, "race"),
+                                            false
+                                        )
+                                    ))
+                                    .then(
+                                        literal("asBaby")
+                                                .executes(
+                                                    context -> execute(
+                                                        context.getSource(),
+                                                        EntityArgument.getPlayers(context, "target"),
+                                                        ResourceLocationArgument.getId(context, "race"),
+                                                        true
+                                                    )
+                                                )
+                                    )
+                        )
+                    )
         );
     }
 

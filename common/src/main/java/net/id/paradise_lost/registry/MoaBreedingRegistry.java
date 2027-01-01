@@ -37,36 +37,63 @@ public final class MoaBreedingRegistry {
 
     private static final Set<ResourceLocation> WARNED_MISSING_RACES = ConcurrentHashMap.newKeySet();
 
-    public static void init() {
-    }
+    public static void init() {}
 
     private static void bootstrap(BootstrapContext<BreedingRecipes> context) {
-        table(context, MoaRaceRegistry.TANGERINE,
-                pair(MoaRaceRegistry.GOLDENROD, MoaRaceRegistry.STRAWBERRY_WISTAR, 0.5F));
-        table(context, MoaRaceRegistry.FOXTROT,
-                pair(MoaRaceRegistry.TANGERINE, MoaRaceRegistry.GOLDENROD, 0.2F));
-        table(context, MoaRaceRegistry.SCARLET,
-                pair(MoaRaceRegistry.STRAWBERRY_WISTAR, MoaRaceRegistry.HIGHLANDS_BLUE, 0.15F));
-        table(context, MoaRaceRegistry.REDHOOD,
-                pair(MoaRaceRegistry.FOXTROT, MoaRaceRegistry.HIGHLANDS_BLUE, 0.2F));
-        table(context, MoaRaceRegistry.GREENSEED,
-                pair(MoaRaceRegistry.SCARLET, MoaRaceRegistry.MINTGRASS, 0.33F));
-        table(context, MoaRaceRegistry.AQUILAN,
-                pair(MoaRaceRegistry.GREYHOUND, MoaRaceRegistry.FROSTGRASS, 0.2F));
-        table(context, MoaRaceRegistry.MOONSTRUCK,
-                pair(MoaRaceRegistry.REDHOOD, MoaRaceRegistry.STRAWBERRY_WISTAR, 0.25F, night()));
+        table(
+            context,
+            MoaRaceRegistry.TANGERINE,
+            pair(MoaRaceRegistry.GOLDENROD, MoaRaceRegistry.STRAWBERRY_WISTAR, 0.5F)
+        );
+        table(
+            context,
+            MoaRaceRegistry.FOXTROT,
+            pair(MoaRaceRegistry.TANGERINE, MoaRaceRegistry.GOLDENROD, 0.2F)
+        );
+        table(
+            context,
+            MoaRaceRegistry.SCARLET,
+            pair(MoaRaceRegistry.STRAWBERRY_WISTAR, MoaRaceRegistry.HIGHLANDS_BLUE, 0.15F)
+        );
+        table(
+            context,
+            MoaRaceRegistry.REDHOOD,
+            pair(MoaRaceRegistry.FOXTROT, MoaRaceRegistry.HIGHLANDS_BLUE, 0.2F)
+        );
+        table(
+            context,
+            MoaRaceRegistry.GREENSEED,
+            pair(MoaRaceRegistry.SCARLET, MoaRaceRegistry.MINTGRASS, 0.33F)
+        );
+        table(
+            context,
+            MoaRaceRegistry.AQUILAN,
+            pair(MoaRaceRegistry.GREYHOUND, MoaRaceRegistry.FROSTGRASS, 0.2F)
+        );
+        table(
+            context,
+            MoaRaceRegistry.MOONSTRUCK,
+            pair(MoaRaceRegistry.REDHOOD, MoaRaceRegistry.STRAWBERRY_WISTAR, 0.25F, night())
+        );
     }
 
-    private static void table(BootstrapContext<BreedingRecipes> context,
-                              ResourceKey<MoaRace> child,
-                              BreedingEntry... recipes) {
-        context.register(ResourceKey.create(REGISTRY.key(), child.location()),
-                new BreedingRecipes(List.of(recipes)));
+    private static void table(
+        BootstrapContext<BreedingRecipes> context,
+        ResourceKey<MoaRace> child,
+        BreedingEntry... recipes
+    ) {
+        context.register(
+            ResourceKey.create(REGISTRY.key(), child.location()),
+            new BreedingRecipes(List.of(recipes))
+        );
     }
 
-    private static BreedingEntry pair(ResourceKey<MoaRace> first,
-                                      ResourceKey<MoaRace> second,
-                                      float chance, LootItemCondition... conditions) {
+    private static BreedingEntry pair(
+        ResourceKey<MoaRace> first,
+        ResourceKey<MoaRace> second,
+        float chance,
+        LootItemCondition... conditions
+    ) {
         return new BreedingEntry(first.location(), second.location(), chance, List.of(conditions));
     }
 
@@ -156,16 +183,22 @@ public final class MoaBreedingRegistry {
                 BreedingEntry.CODEC.listOf().xmap(BreedingRecipes::new, BreedingRecipes::recipes);
     }
 
-    public record BreedingEntry(ResourceLocation parent1, ResourceLocation parent2,
-                                float chance, List<LootItemCondition> conditions) {
+    public record BreedingEntry(
+        ResourceLocation parent1,
+        ResourceLocation parent2,
+        float chance,
+        List<LootItemCondition> conditions
+    ) {
 
-        public static final Codec<BreedingEntry> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+        public static final Codec<BreedingEntry> CODEC = RecordCodecBuilder.create(
+            instance -> instance.group(
                 ResourceLocation.CODEC.fieldOf("parent1").forGetter(BreedingEntry::parent1),
                 ResourceLocation.CODEC.fieldOf("parent2").forGetter(BreedingEntry::parent2),
                 Codec.floatRange(0F, 1F).fieldOf("chance").forGetter(BreedingEntry::chance),
                 LootItemCondition.DIRECT_CODEC.listOf().optionalFieldOf("conditions", List.of())
                         .forGetter(BreedingEntry::conditions)
-        ).apply(instance, BreedingEntry::new));
+            ).apply(instance, BreedingEntry::new)
+        );
 
         boolean conditionsHold(LootContext context) {
             for (LootItemCondition condition : conditions) {

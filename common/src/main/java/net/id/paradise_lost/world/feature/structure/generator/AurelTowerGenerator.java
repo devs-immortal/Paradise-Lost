@@ -1,5 +1,6 @@
 package net.id.paradise_lost.world.feature.structure.generator;
 
+import net.id.paradise_lost.ModConstants;
 import net.id.paradise_lost.registry.BlockRegistry;
 import net.id.paradise_lost.tag.ParadiseLostBlockTags;
 import net.id.paradise_lost.world.feature.structure.ParadiseLostStructureFeatures;
@@ -22,7 +23,6 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSeriali
 import net.minecraft.world.level.levelgen.structure.templatesystem.BlockIgnoreProcessor;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
-import net.id.paradise_lost.ModConstants;
 
 public class AurelTowerGenerator {
     private static final ResourceLocation AUREL_TOWER = ModConstants.locate("aurel_tower");
@@ -52,15 +52,22 @@ public class AurelTowerGenerator {
         @Override
         protected void addAdditionalSaveData(StructurePieceSerializationContext ctx, CompoundTag nbt) {
             super.addAdditionalSaveData(ctx, nbt);
-            nbt.putString("Rot", this.placeSettings.getRotation().name());
+            nbt.putString("Rot", placeSettings.getRotation().name());
         }
 
         @Override
-        protected void handleDataMarker(String metadata, BlockPos pos, ServerLevelAccessor world, RandomSource random, BoundingBox boundingBox) {
-        }
+        protected void handleDataMarker(String metadata, BlockPos pos, ServerLevelAccessor world, RandomSource random, BoundingBox boundingBox) {}
 
         @Override
-        public void postProcess(WorldGenLevel world, StructureManager structureAccessor, ChunkGenerator chunkGenerator, RandomSource random, BoundingBox boundingBox, ChunkPos chunkPos, BlockPos pos) {
+        public void postProcess(
+            WorldGenLevel world,
+            StructureManager structureAccessor,
+            ChunkGenerator chunkGenerator,
+            RandomSource random,
+            BoundingBox boundingBox,
+            ChunkPos chunkPos,
+            BlockPos pos
+        ) {
 
             fillSupport(world, pos.below().north(2).east(2), BlockRegistry.AUREL_WOODSTUFF.log().get().defaultBlockState());
             fillSupport(world, pos.below().north(2).east(-2), BlockRegistry.AUREL_WOODSTUFF.log().get().defaultBlockState());
@@ -75,7 +82,7 @@ public class AurelTowerGenerator {
                     }
                 }
             }
-            boundingBox.encapsulate(this.template.getBoundingBox(this.placeSettings, this.templatePosition));
+            boundingBox.encapsulate(template.getBoundingBox(placeSettings, templatePosition));
             super.postProcess(world, structureAccessor, chunkGenerator, random, boundingBox, chunkPos, pos);
         }
 

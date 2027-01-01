@@ -37,31 +37,37 @@ public class SentinelEntity extends Zombie implements IEnlightenable {
 
     public SentinelEntity(EntityType<? extends SentinelEntity> entityType, Level world) {
         super(entityType, world);
-        Arrays.fill(this.handDropChances, 0.125F);
-        this.xpReward = 10;
+        Arrays.fill(handDropChances, 0.125F);
+        xpReward = 10;
     }
 
     public boolean getEnlightened() {
-        return this.entityData.get(ENLIGHTENED);
+        return entityData.get(ENLIGHTENED);
     }
 
     public void setEnlightened(boolean value) {
-        if (value) playEnlighteningEffects();
-        this.entityData.set(ENLIGHTENED, value);
+        if (value)
+            playEnlighteningEffects();
+        entityData.set(ENLIGHTENED, value);
     }
 
     private void playEnlighteningEffects() {
-        this.makeSound(ParadiseLostSoundEvents.ENTITY_ENVOY_GETS_ENLIGHTENED);
-        this.level().broadcastEntityEvent(this, EntityEvent.WITCH_HAT_MAGIC);
+        makeSound(ParadiseLostSoundEvents.ENTITY_ENVOY_GETS_ENLIGHTENED);
+        level().broadcastEntityEvent(this, EntityEvent.WITCH_HAT_MAGIC);
     }
 
     @Override
     public void handleEntityEvent(byte status) {
         if (status == EntityEvent.WITCH_HAT_MAGIC) {
             for (int i = 0; i < 18; i++) {
-                this.level().addParticle(ParadiseLostParticleTypes.LIT_CLOUD,
-                        this.getRandomX(0.2), (this.getY() + this.random.nextDouble() * 0.6) + 0.85, this.getRandomZ(0.2),
-                        (this.random.nextDouble() - 0.5) * 0.3, (this.random.nextDouble() - 0.5) * 0.3, (this.random.nextDouble() - 0.5) * 0.3
+                level().addParticle(
+                    ParadiseLostParticleTypes.LIT_CLOUD,
+                    getRandomX(0.2),
+                    (getY() + random.nextDouble() * 0.6) + 0.85,
+                    getRandomZ(0.2),
+                    (random.nextDouble() - 0.5) * 0.3,
+                    (random.nextDouble() - 0.5) * 0.3,
+                    (random.nextDouble() - 0.5) * 0.3
                 );
             }
         } else {
@@ -71,8 +77,8 @@ public class SentinelEntity extends Zombie implements IEnlightenable {
 
     public void die(DamageSource damageSource) {
         super.die(damageSource);
-        if (this.level() instanceof ServerLevel serverWorld && this.getEnlightened() && damageSource.is(DamageTypeTags.IS_PLAYER_ATTACK)) {
-            EntityRegistry.QUINT.get().spawn(serverWorld, this.blockPosition().above(), MobSpawnType.MOB_SUMMONED);
+        if (level() instanceof ServerLevel serverWorld && getEnlightened() && damageSource.is(DamageTypeTags.IS_PLAYER_ATTACK)) {
+            EntityRegistry.QUINT.get().spawn(serverWorld, blockPosition().above(), MobSpawnType.MOB_SUMMONED);
         }
     }
 
@@ -83,7 +89,12 @@ public class SentinelEntity extends Zombie implements IEnlightenable {
 
     @Nullable
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType spawnReason, @Nullable SpawnGroupData entityData) {
+    public SpawnGroupData finalizeSpawn(
+        ServerLevelAccessor world,
+        DifficultyInstance difficulty,
+        MobSpawnType spawnReason,
+        @Nullable SpawnGroupData entityData
+    ) {
         return super.finalizeSpawn(world, difficulty, spawnReason, new Zombie.ZombieGroupData(false, false));
     }
 
@@ -94,12 +105,11 @@ public class SentinelEntity extends Zombie implements IEnlightenable {
 
     @Override
     protected void populateDefaultEquipmentSlots(RandomSource random, DifficultyInstance localDifficulty) {
-        this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ItemRegistry.SOUL_BLADE.get()));
+        setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ItemRegistry.SOUL_BLADE.get()));
     }
 
     @Override
-    public void playAmbientSound() {
-    }
+    public void playAmbientSound() {}
 
     @Override
     protected SoundEvent getAmbientSound() {
@@ -122,7 +132,7 @@ public class SentinelEntity extends Zombie implements IEnlightenable {
     }
 
     public boolean hurt(DamageSource source, float amount) {
-        if (!this.getEnlightened()) {
+        if (!getEnlightened()) {
             if (source.isCreativePlayer()) {
                 return super.hurt(source, 1000);
             }
@@ -132,7 +142,7 @@ public class SentinelEntity extends Zombie implements IEnlightenable {
     }
 
     public boolean isNoAi() {
-        return !this.getEnlightened();
+        return !getEnlightened();
     }
 
     public static AttributeSupplier.Builder createSentinelAttributes() {
@@ -146,8 +156,7 @@ public class SentinelEntity extends Zombie implements IEnlightenable {
                 .add(Attributes.SPAWN_REINFORCEMENTS_CHANCE, 0F);
     }
 
-    protected void randomizeReinforcementsChance() {
-    }
+    protected void randomizeReinforcementsChance() {}
 
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
@@ -157,13 +166,13 @@ public class SentinelEntity extends Zombie implements IEnlightenable {
     @Override
     public void addAdditionalSaveData(CompoundTag compound) {
         super.addAdditionalSaveData(compound);
-        compound.putBoolean("Enlightened", this.entityData.get(ENLIGHTENED));
+        compound.putBoolean("Enlightened", entityData.get(ENLIGHTENED));
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.entityData.set(ENLIGHTENED, compound.getBoolean("Enlightened"));
+        entityData.set(ENLIGHTENED, compound.getBoolean("Enlightened"));
     }
 
     static {

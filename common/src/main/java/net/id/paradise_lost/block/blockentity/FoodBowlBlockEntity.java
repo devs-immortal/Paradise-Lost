@@ -1,12 +1,12 @@
 package net.id.paradise_lost.block.blockentity;
 
-import net.minecraft.tags.ItemTags;
 import net.id.paradise_lost.block.mechanical.FoodBowlBlock;
 import net.id.paradise_lost.util.PlayerInventoryHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;

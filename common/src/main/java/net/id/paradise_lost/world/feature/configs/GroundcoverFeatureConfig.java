@@ -7,9 +7,11 @@ import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfigur
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 
 public record GroundcoverFeatureConfig(BlockStateProvider states, IntProvider size, IntProvider spacing) implements FeatureConfiguration {
-    public static final Codec<GroundcoverFeatureConfig> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+    public static final Codec<GroundcoverFeatureConfig> CODEC = RecordCodecBuilder.create(
+        instance -> instance.group(
             BlockStateProvider.CODEC.fieldOf("states").forGetter(GroundcoverFeatureConfig::states),
             IntProvider.CODEC.fieldOf("size").forGetter(GroundcoverFeatureConfig::size),
             IntProvider.CODEC.fieldOf("spacing").forGetter(GroundcoverFeatureConfig::spacing)
-    ).apply(instance, GroundcoverFeatureConfig::new));
+        ).apply(instance, GroundcoverFeatureConfig::new)
+    );
 }

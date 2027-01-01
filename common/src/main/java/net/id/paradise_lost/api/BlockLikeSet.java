@@ -1,22 +1,26 @@
 package net.id.paradise_lost.api;
 
-import java.util.*;
-import java.util.function.Predicate;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+
+import java.util.*;
+import java.util.function.Predicate;
 
 @SuppressWarnings("unused")
 public record BlockLikeSet(Map<Vec3i, BlockLikeEntity> entries) {
     private static final Set<BlockLikeSet> structures = new HashSet<>();
 
     public BlockLikeSet(BlockLikeEntity entity1, BlockLikeEntity entity2, Vec3i offset) {
-        this(Map.of(
-                Vec3i.ZERO, entity1,
-                offset, entity2
-        ));
+        this(
+            Map.of(
+                Vec3i.ZERO,
+                entity1,
+                offset,
+                entity2
+            )
+        );
     }
 
     public static Iterator<BlockLikeSet> getAllSets() {
@@ -43,7 +47,7 @@ public record BlockLikeSet(Map<Vec3i, BlockLikeEntity> entries) {
     }
 
     public void postTick() {
-        this.synchronize();
+        synchronize();
 
         for (BlockLikeEntity block : entries.values()) {
             if (block.isRemoved()) {
@@ -51,14 +55,14 @@ public record BlockLikeSet(Map<Vec3i, BlockLikeEntity> entries) {
                 Level world = block.level();
                 BlockState state = block.getBlockState();
                 boolean success = world.getBlockState(block.blockPosition()).is(state.getBlock());
-                this.land(block, success);
+                land(block, success);
                 break;
             }
         }
     }
 
     public void land(BlockLikeEntity lander, boolean success) {
-        this.synchronize();
+        synchronize();
 
         for (BlockLikeEntity block : entries.values()) {
             if (block != lander) {
@@ -77,7 +81,7 @@ public record BlockLikeSet(Map<Vec3i, BlockLikeEntity> entries) {
             }
             block.dropItem = false;
         }
-        this.remove();
+        remove();
     }
 
     public BlockLikeEntity getMasterBlock() {
@@ -116,7 +120,7 @@ public record BlockLikeSet(Map<Vec3i, BlockLikeEntity> entries) {
 
         public Builder addIf(BlockLikeEntity entity, Predicate<Map<Vec3i, BlockLikeEntity>> predicate) {
             if (predicate.test(Map.copyOf(entries))) {
-                return this.add(entity);
+                return add(entity);
             }
             return this;
         }

@@ -24,13 +24,14 @@ public class MinecartRendererMixin {
 
     @Inject(method = "render", at = @At("HEAD"))
     private void paradiseLost$captureRenderCart(
-            AbstractMinecart entity,
-            float entityYaw,
-            float partialTicks,
-            PoseStack poseStack,
-            MultiBufferSource buffer,
-            int packedLight,
-            CallbackInfo ci) {
+        AbstractMinecart entity,
+        float entityYaw,
+        float partialTicks,
+        PoseStack poseStack,
+        MultiBufferSource buffer,
+        int packedLight,
+        CallbackInfo ci
+    ) {
         PARADISE_LOST$RENDER_CART.set(entity);
         PARADISE_LOST$RENDER_PARTIAL.set(partialTicks);
     }
@@ -45,13 +46,13 @@ public class MinecartRendererMixin {
      * First rotationDegrees call: {@code 180 - entityYaw} (offs may already have set yaw).
      */
     @ModifyArg(
-            method = "render",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lcom/mojang/math/Axis;rotationDegrees(F)Lorg/joml/Quaternionf;",
-                    ordinal = 0
-            ),
-            index = 0
+        method = "render",
+        at = @At(
+            value = "INVOKE",
+            target = "Lcom/mojang/math/Axis;rotationDegrees(F)Lorg/joml/Quaternionf;",
+            ordinal = 0
+        ),
+        index = 0
     )
     private float paradiseLost$forceFloatYawDegrees(float degrees) {
         AbstractMinecart entity = PARADISE_LOST$RENDER_CART.get();
@@ -70,13 +71,13 @@ public class MinecartRendererMixin {
      * Second call: {@code -pitch}.
      */
     @ModifyArg(
-            method = "render",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lcom/mojang/math/Axis;rotationDegrees(F)Lorg/joml/Quaternionf;",
-                    ordinal = 1
-            ),
-            index = 0
+        method = "render",
+        at = @At(
+            value = "INVOKE",
+            target = "Lcom/mojang/math/Axis;rotationDegrees(F)Lorg/joml/Quaternionf;",
+            ordinal = 1
+        ),
+        index = 0
     )
     private float paradiseLost$forceFloatPitchDegrees(float degrees) {
         AbstractMinecart entity = PARADISE_LOST$RENDER_CART.get();
@@ -88,10 +89,12 @@ public class MinecartRendererMixin {
             wanted = -MinecartFloatRenderHelper.getFloatRenderPitch(entity);
             Float partial = PARADISE_LOST$RENDER_PARTIAL.get();
             float t = partial == null ? 1.0F : partial;
-            Float scale = MinecartFloatRenderHelper.railSlopeScale(entity,
-                    Mth.lerp(t, entity.xOld, entity.getX()),
-                    Mth.lerp(t, entity.yOld, entity.getY()),
-                    Mth.lerp(t, entity.zOld, entity.getZ()));
+            Float scale = MinecartFloatRenderHelper.railSlopeScale(
+                entity,
+                Mth.lerp(t, entity.xOld, entity.getX()),
+                Mth.lerp(t, entity.yOld, entity.getY()),
+                Mth.lerp(t, entity.zOld, entity.getZ())
+            );
             if (scale != null) {
                 wanted *= scale;
             }

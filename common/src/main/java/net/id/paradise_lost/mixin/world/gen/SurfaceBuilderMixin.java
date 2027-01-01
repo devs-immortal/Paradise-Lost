@@ -46,7 +46,17 @@ public abstract class SurfaceBuilderMixin {
     private NormalNoise badlandsSurfaceNoise;
 
     @Inject(method = "buildSurface", at = @At("TAIL"))
-    public void buildSurface(RandomState noiseConfig, BiomeManager biomeAccess, Registry<Biome> biomeRegistry, boolean useLegacyRandom, WorldGenerationContext heightContext, ChunkAccess chunk, NoiseChunk chunkNoiseSampler, SurfaceRules.RuleSource materialRule, CallbackInfo ci) {
+    public void buildSurface(
+        RandomState noiseConfig,
+        BiomeManager biomeAccess,
+        Registry<Biome> biomeRegistry,
+        boolean useLegacyRandom,
+        WorldGenerationContext heightContext,
+        ChunkAccess chunk,
+        NoiseChunk chunkNoiseSampler,
+        SurfaceRules.RuleSource materialRule,
+        CallbackInfo ci
+    ) {
         final BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
         final ChunkPos chunkPos = chunk.getPos();
         int i = chunkPos.getMinBlockX();
@@ -82,7 +92,7 @@ public abstract class SurfaceBuilderMixin {
                 mutable.setX(xPos).setZ(zPos);
                 Holder<Biome> registryEntry = biomeAccess.getBiome(mutable2.set(xPos, useLegacyRandom ? 0 : yPos, zPos));
                 if (registryEntry.is(ParadiseLostBiomes.CALCITE_CRAGLANDS_KEY)) {
-                    this.placeCragPillar(blockColumn, xPos, zPos, yPos, chunk);
+                    placeCragPillar(blockColumn, xPos, zPos, yPos, chunk);
                 }
             }
         }
@@ -90,17 +100,17 @@ public abstract class SurfaceBuilderMixin {
 
     @Unique
     private void placeCragPillar(BlockColumn column, int x, int z, int surfaceY, LevelHeightAccessor chunk) {
-        double e = Math.min(Math.abs(this.badlandsSurfaceNoise.getValue(x, 0.0, z) * 8.25), this.badlandsPillarNoise.getValue(x * 0.2, 0.0, z * 0.2) * 15.0);
+        double e = Math.min(Math.abs(badlandsSurfaceNoise.getValue(x, 0.0, z) * 8.25), badlandsPillarNoise.getValue(x * 0.2, 0.0, z * 0.2) * 15.0);
         if (surfaceY > 60 && !(e <= 0.0)) {
-            double h = Math.abs(this.badlandsPillarRoofNoise.getValue(x * 0.75, 0.0, z * 0.75) * 1.5);
+            double h = Math.abs(badlandsPillarRoofNoise.getValue(x * 0.75, 0.0, z * 0.75) * 1.5);
             double preHeight = Math.min(e * e * 2.5, Math.ceil(h * 30.0) + 10.0);
             int j = Mth.floor(surfaceY + preHeight);
             if (surfaceY <= j && preHeight > 5) {
                 int steps = 0;
                 for (int k = j; k >= chunk.getMinBuildHeight(); k--) {
                     if (!column.getBlock(k).isAir()) {
-                        column.setBlock(k, this.defaultBlock);
-                        column.setBlock(k - 1, this.defaultBlock);
+                        column.setBlock(k, defaultBlock);
+                        column.setBlock(k - 1, defaultBlock);
                         break;
                     }
                     if (e > 3.2 && steps == 0) {
@@ -108,7 +118,7 @@ public abstract class SurfaceBuilderMixin {
                     } else if (e > 3.3 && steps == 1) {
                         column.setBlock(k, BlockRegistry.DIRT.get().defaultBlockState());
                     } else {
-                        column.setBlock(k, (steps > preHeight / 2) ? this.defaultBlock : Blocks.CALCITE.defaultBlockState());
+                        column.setBlock(k, (steps > preHeight / 2) ? defaultBlock : Blocks.CALCITE.defaultBlockState());
                     }
                     steps++;
                 }

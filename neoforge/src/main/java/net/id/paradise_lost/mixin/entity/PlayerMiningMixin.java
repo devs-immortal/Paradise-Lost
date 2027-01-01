@@ -10,8 +10,8 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(Player.class)
 public class PlayerMiningMixin {
     @WrapOperation(
-            method = "getDigSpeed",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;onGround()Z")
+        method = "getDigSpeed",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;onGround()Z")
     )
     private boolean paradiseLost$anchoredMiningIsGrounded(Player player, Operation<Boolean> onGround) {
         return onGround.call(player) || FloatyLeggingsItem.isAnchored(player);

@@ -18,12 +18,11 @@ import net.minecraft.world.level.levelgen.Heightmap;
  */
 public final class WilderWildSnowSearch {
     private static final TagKey<Block> SEARCH_THROUGH = TagKey.create(
-            Registries.BLOCK,
-            ResourceLocation.fromNamespaceAndPath("wilderwild", "snow_generation_can_search_through")
+        Registries.BLOCK,
+        ResourceLocation.fromNamespaceAndPath("wilderwild", "snow_generation_can_search_through")
     );
 
-    private WilderWildSnowSearch() {
-    }
+    private WilderWildSnowSearch() {}
 
     public static int findLowestHeightForSnow(WorldGenLevel level, int x, int z, Operation<Integer> original) {
         int surface = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);

@@ -1,18 +1,19 @@
 package net.id.paradise_lost.world.feature.placed_features;
 
+import net.id.paradise_lost.registry.BlockRegistry;
 import net.id.paradise_lost.world.feature.configured_features.ParadiseLostTreeConfiguredFeatures;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
-import net.id.paradise_lost.registry.BlockRegistry;
+import net.minecraft.util.random.SimpleWeightedRandomList;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.util.valueproviders.WeightedListInt;
-import net.minecraft.util.random.SimpleWeightedRandomList;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
-import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.heightproviders.UniformHeight;
 import net.minecraft.world.level.levelgen.placement.BiomeFilter;
 import net.minecraft.world.level.levelgen.placement.BlockPredicateFilter;
 import net.minecraft.world.level.levelgen.placement.CountPlacement;
@@ -22,8 +23,6 @@ import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.placement.RarityFilter;
 import net.minecraft.world.level.levelgen.placement.SurfaceWaterDepthFilter;
-import net.minecraft.world.level.levelgen.heightproviders.UniformHeight;
-
 
 @SuppressWarnings("unused")
 public class ParadiseLostTreePlacedFeatures extends ParadiseLostPlacedFeatures {
@@ -61,127 +60,256 @@ public class ParadiseLostTreePlacedFeatures extends ParadiseLostPlacedFeatures {
     public static final ResourceKey<PlacedFeature> THICKET_FALLEN_LOG = of("thicket_fallen_log");
     public static final ResourceKey<PlacedFeature> THICKET_TREES = of("trees_thicket");
 
-    public static void init() {
-    }
+    public static void init() {}
 
     public static void bootstrap(BootstrapContext<PlacedFeature> context) {
         var configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
-        register(context, AUREL_SHRUB, configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.AUREL_SHRUB),
-                BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(BlockRegistry.AUREL_WOODSTUFF.sapling().get().defaultBlockState(), BlockPos.ZERO)));
-        register(context, FALLEN_LAVENDER_LEAVES, configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.FALLEN_LAVENDER_LEAVES),
-                HeightRangePlacement.of(UniformHeight.of(VerticalAnchor.aboveBottom(32), VerticalAnchor.belowTop(0))),
-                InSquarePlacement.spread(),
-                HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE),
-                CountPlacement.of(2));
-        register(context, FALLEN_LEAVES, configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.FALLEN_LEAVES),
-                HeightRangePlacement.of(UniformHeight.of(VerticalAnchor.aboveBottom(32), VerticalAnchor.belowTop(0))),
-                InSquarePlacement.spread(),
-                HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE),
-                CountPlacement.of(3));
-        register(context, FALLEN_ROSE_LEAVES, configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.FALLEN_ROSE_LEAVES),
-                HeightRangePlacement.of(UniformHeight.of(VerticalAnchor.aboveBottom(32), VerticalAnchor.belowTop(0))),
-                InSquarePlacement.spread(),
-                HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE),
-                CountPlacement.of(2));
-        register(context, MOTTLED_HOLLOW_FALLEN_LOG, configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.MOTTLED_HOLLOW_FALLEN_LOG),
-                HeightRangePlacement.of(UniformHeight.of(VerticalAnchor.aboveBottom(32), VerticalAnchor.belowTop(0))),
-                InSquarePlacement.spread(),
-                HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE),
-                RarityFilter.onAverageOnceEvery(2));
-        register(context, SHIELD_HOLLOW_STUMPS, configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.SHIELD_HOLLOW_STUMPS),
-                HeightRangePlacement.of(UniformHeight.of(VerticalAnchor.aboveBottom(32), VerticalAnchor.belowTop(0))),
-                InSquarePlacement.spread(),
-                HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE),
-                RarityFilter.onAverageOnceEvery(4));
-        register(context, SHIELD_STUMPS, configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.SHIELD_STUMPS),
-                HeightRangePlacement.of(UniformHeight.of(VerticalAnchor.aboveBottom(32), VerticalAnchor.belowTop(0))),
-                InSquarePlacement.spread(),
-                HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE),
-                RarityFilter.onAverageOnceEvery(2));
-        register(context, THICKET_FALLEN_LOG, configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.THICKET_FALLEN_LOG),
-                HeightRangePlacement.of(UniformHeight.of(VerticalAnchor.aboveBottom(32), VerticalAnchor.belowTop(0))),
-                InSquarePlacement.spread(),
-                HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE),
-                CountPlacement.of(2));
-        register(context, AUREL_TREE, configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.AUREL_TREE),
-                BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(BlockRegistry.AUREL_WOODSTUFF.sapling().get().defaultBlockState(), BlockPos.ZERO)));
-        register(context, DWARF_MOTTLED_AUREL, configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.DWARF_MOTTLED_AUREL),
-                BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(BlockRegistry.AUREL_WOODSTUFF.sapling().get().defaultBlockState(), BlockPos.ZERO)));
-        register(context, FANCY_AUREL_TREE, configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.FANCY_AUREL_TREE),
-                BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(BlockRegistry.AUREL_WOODSTUFF.sapling().get().defaultBlockState(), BlockPos.ZERO)));
-        register(context, FANCY_FROST_WISTERIA_TREE, configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.FANCY_FROST_WISTERIA_TREE),
-                BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(BlockRegistry.FROST_WISTERIA_SAPLING.get().defaultBlockState(), BlockPos.ZERO)));
-        register(context, FANCY_LAVENDER_WISTERIA_TREE, configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.FANCY_LAVENDER_WISTERIA_TREE),
-                BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(BlockRegistry.LAVENDER_WISTERIA_SAPLING.get().defaultBlockState(), BlockPos.ZERO)));
-        register(context, FANCY_ROSE_WISTERIA_TREE, configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.FANCY_ROSE_WISTERIA_TREE),
-                BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(BlockRegistry.ROSE_WISTERIA_SAPLING.get().defaultBlockState(), BlockPos.ZERO)));
-        register(context, FROST_WISTERIA_TREE, configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.FROST_WISTERIA_TREE),
-                BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(BlockRegistry.FROST_WISTERIA_SAPLING.get().defaultBlockState(), BlockPos.ZERO)));
-        register(context, LAVENDER_WISTERIA_TREE, configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.LAVENDER_WISTERIA_TREE),
-                BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(BlockRegistry.LAVENDER_WISTERIA_SAPLING.get().defaultBlockState(), BlockPos.ZERO)));
-        register(context, MENTH_TREE, configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.MENTH_TREE),
-                BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(BlockRegistry.MENTH_WOODSTUFF.sapling().get().defaultBlockState(), BlockPos.ZERO)));
-        register(context, MOTHER_AUREL_TREE, configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.MOTHER_AUREL_TREE),
-                BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(BlockRegistry.AUREL_WOODSTUFF.sapling().get().defaultBlockState(), BlockPos.ZERO)));
-        register(context, MOTTLED_AUREL, configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.MOTTLED_AUREL),
-                BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(BlockRegistry.AUREL_WOODSTUFF.sapling().get().defaultBlockState(), BlockPos.ZERO)));
-        register(context, ROSE_WISTERIA_TREE, configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.ROSE_WISTERIA_TREE),
-                BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(BlockRegistry.ROSE_WISTERIA_SAPLING.get().defaultBlockState(), BlockPos.ZERO)));
-        register(context, THICKET_AUREL_TREE, configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.THICKET_AUREL_TREE),
-                BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(BlockRegistry.AUREL_WOODSTUFF.sapling().get().defaultBlockState(), BlockPos.ZERO)));
-        register(context, CRAGLANDS_TREES, configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.CRAGLANDS_TREES),
-                CountPlacement.of(new WeightedListInt(SimpleWeightedRandomList.<IntProvider>builder().add(ConstantInt.of(1), 9).add(ConstantInt.of(3), 1).build())),
-                InSquarePlacement.spread(),
-                SurfaceWaterDepthFilter.forMaxDepth(0),
-                HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR),
-                BiomeFilter.biome());
-        register(context, DENSE_SHIELD_TREES, configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.DENSE_SHIELD_TREES),
-                CountPlacement.of(new WeightedListInt(SimpleWeightedRandomList.<IntProvider>builder().add(ConstantInt.of(4), 9).add(ConstantInt.of(6), 1).build())),
-                InSquarePlacement.spread(),
-                SurfaceWaterDepthFilter.forMaxDepth(0),
-                HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR),
-                BiomeFilter.biome());
-        register(context, MIXED_TREES, configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.MIXED_TREES),
-                CountPlacement.of(new WeightedListInt(SimpleWeightedRandomList.<IntProvider>builder().add(ConstantInt.of(0), 15).add(ConstantInt.of(1), 1).build())),
-                InSquarePlacement.spread(),
-                SurfaceWaterDepthFilter.forMaxDepth(0),
-                HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR),
-                BiomeFilter.biome());
-        register(context, PLATEAU_TREES, configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.PLATEAU_TREES),
-                CountPlacement.of(new WeightedListInt(SimpleWeightedRandomList.<IntProvider>builder().add(ConstantInt.of(0), 10).add(ConstantInt.of(1), 1).build())),
-                InSquarePlacement.spread(),
-                SurfaceWaterDepthFilter.forMaxDepth(0),
-                HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR),
-                BiomeFilter.biome());
-        register(context, RAINBOW_FOREST_TREES, configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.RAINBOW_FOREST_TREES),
-                CountPlacement.of(new WeightedListInt(SimpleWeightedRandomList.<IntProvider>builder().add(ConstantInt.of(11), 9).add(ConstantInt.of(12), 1).build())),
-                InSquarePlacement.spread(),
-                SurfaceWaterDepthFilter.forMaxDepth(0),
-                HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR),
-                BiomeFilter.biome());
-        register(context, SCATTERED_TREES, configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.SCATTERED_TREES),
-                CountPlacement.of(new WeightedListInt(SimpleWeightedRandomList.<IntProvider>builder().add(ConstantInt.of(5), 9).add(ConstantInt.of(6), 1).build())),
-                InSquarePlacement.spread(),
-                SurfaceWaterDepthFilter.forMaxDepth(0),
-                HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR),
-                BiomeFilter.biome());
-        register(context, SHIELD_TREES, configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.SHIELD_TREES),
-                CountPlacement.of(new WeightedListInt(SimpleWeightedRandomList.<IntProvider>builder().add(ConstantInt.of(0), 6).add(ConstantInt.of(1), 6).add(ConstantInt.of(10), 3).build())),
-                InSquarePlacement.spread(),
-                SurfaceWaterDepthFilter.forMaxDepth(0),
-                HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR),
-                BiomeFilter.biome());
-        register(context, SPARSE_TREES, configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.SPARSE_TREES),
-                CountPlacement.of(new WeightedListInt(SimpleWeightedRandomList.<IntProvider>builder().add(ConstantInt.of(0), 15).add(ConstantInt.of(1), 1).build())),
-                InSquarePlacement.spread(),
-                SurfaceWaterDepthFilter.forMaxDepth(0),
-                HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR),
-                BiomeFilter.biome());
-        register(context, THICKET_TREES, configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.THICKET_TREES),
-                CountPlacement.of(new WeightedListInt(SimpleWeightedRandomList.<IntProvider>builder().add(ConstantInt.of(6), 7).add(ConstantInt.of(8), 1).build())),
-                InSquarePlacement.spread(),
-                SurfaceWaterDepthFilter.forMaxDepth(0),
-                HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR),
-                BiomeFilter.biome());
+        register(
+            context,
+            AUREL_SHRUB,
+            configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.AUREL_SHRUB),
+            BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(BlockRegistry.AUREL_WOODSTUFF.sapling().get().defaultBlockState(), BlockPos.ZERO))
+        );
+        register(
+            context,
+            FALLEN_LAVENDER_LEAVES,
+            configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.FALLEN_LAVENDER_LEAVES),
+            HeightRangePlacement.of(UniformHeight.of(VerticalAnchor.aboveBottom(32), VerticalAnchor.belowTop(0))),
+            InSquarePlacement.spread(),
+            HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE),
+            CountPlacement.of(2)
+        );
+        register(
+            context,
+            FALLEN_LEAVES,
+            configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.FALLEN_LEAVES),
+            HeightRangePlacement.of(UniformHeight.of(VerticalAnchor.aboveBottom(32), VerticalAnchor.belowTop(0))),
+            InSquarePlacement.spread(),
+            HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE),
+            CountPlacement.of(3)
+        );
+        register(
+            context,
+            FALLEN_ROSE_LEAVES,
+            configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.FALLEN_ROSE_LEAVES),
+            HeightRangePlacement.of(UniformHeight.of(VerticalAnchor.aboveBottom(32), VerticalAnchor.belowTop(0))),
+            InSquarePlacement.spread(),
+            HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE),
+            CountPlacement.of(2)
+        );
+        register(
+            context,
+            MOTTLED_HOLLOW_FALLEN_LOG,
+            configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.MOTTLED_HOLLOW_FALLEN_LOG),
+            HeightRangePlacement.of(UniformHeight.of(VerticalAnchor.aboveBottom(32), VerticalAnchor.belowTop(0))),
+            InSquarePlacement.spread(),
+            HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE),
+            RarityFilter.onAverageOnceEvery(2)
+        );
+        register(
+            context,
+            SHIELD_HOLLOW_STUMPS,
+            configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.SHIELD_HOLLOW_STUMPS),
+            HeightRangePlacement.of(UniformHeight.of(VerticalAnchor.aboveBottom(32), VerticalAnchor.belowTop(0))),
+            InSquarePlacement.spread(),
+            HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE),
+            RarityFilter.onAverageOnceEvery(4)
+        );
+        register(
+            context,
+            SHIELD_STUMPS,
+            configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.SHIELD_STUMPS),
+            HeightRangePlacement.of(UniformHeight.of(VerticalAnchor.aboveBottom(32), VerticalAnchor.belowTop(0))),
+            InSquarePlacement.spread(),
+            HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE),
+            RarityFilter.onAverageOnceEvery(2)
+        );
+        register(
+            context,
+            THICKET_FALLEN_LOG,
+            configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.THICKET_FALLEN_LOG),
+            HeightRangePlacement.of(UniformHeight.of(VerticalAnchor.aboveBottom(32), VerticalAnchor.belowTop(0))),
+            InSquarePlacement.spread(),
+            HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE),
+            CountPlacement.of(2)
+        );
+        register(
+            context,
+            AUREL_TREE,
+            configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.AUREL_TREE),
+            BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(BlockRegistry.AUREL_WOODSTUFF.sapling().get().defaultBlockState(), BlockPos.ZERO))
+        );
+        register(
+            context,
+            DWARF_MOTTLED_AUREL,
+            configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.DWARF_MOTTLED_AUREL),
+            BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(BlockRegistry.AUREL_WOODSTUFF.sapling().get().defaultBlockState(), BlockPos.ZERO))
+        );
+        register(
+            context,
+            FANCY_AUREL_TREE,
+            configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.FANCY_AUREL_TREE),
+            BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(BlockRegistry.AUREL_WOODSTUFF.sapling().get().defaultBlockState(), BlockPos.ZERO))
+        );
+        register(
+            context,
+            FANCY_FROST_WISTERIA_TREE,
+            configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.FANCY_FROST_WISTERIA_TREE),
+            BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(BlockRegistry.FROST_WISTERIA_SAPLING.get().defaultBlockState(), BlockPos.ZERO))
+        );
+        register(
+            context,
+            FANCY_LAVENDER_WISTERIA_TREE,
+            configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.FANCY_LAVENDER_WISTERIA_TREE),
+            BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(BlockRegistry.LAVENDER_WISTERIA_SAPLING.get().defaultBlockState(), BlockPos.ZERO))
+        );
+        register(
+            context,
+            FANCY_ROSE_WISTERIA_TREE,
+            configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.FANCY_ROSE_WISTERIA_TREE),
+            BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(BlockRegistry.ROSE_WISTERIA_SAPLING.get().defaultBlockState(), BlockPos.ZERO))
+        );
+        register(
+            context,
+            FROST_WISTERIA_TREE,
+            configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.FROST_WISTERIA_TREE),
+            BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(BlockRegistry.FROST_WISTERIA_SAPLING.get().defaultBlockState(), BlockPos.ZERO))
+        );
+        register(
+            context,
+            LAVENDER_WISTERIA_TREE,
+            configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.LAVENDER_WISTERIA_TREE),
+            BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(BlockRegistry.LAVENDER_WISTERIA_SAPLING.get().defaultBlockState(), BlockPos.ZERO))
+        );
+        register(
+            context,
+            MENTH_TREE,
+            configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.MENTH_TREE),
+            BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(BlockRegistry.MENTH_WOODSTUFF.sapling().get().defaultBlockState(), BlockPos.ZERO))
+        );
+        register(
+            context,
+            MOTHER_AUREL_TREE,
+            configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.MOTHER_AUREL_TREE),
+            BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(BlockRegistry.AUREL_WOODSTUFF.sapling().get().defaultBlockState(), BlockPos.ZERO))
+        );
+        register(
+            context,
+            MOTTLED_AUREL,
+            configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.MOTTLED_AUREL),
+            BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(BlockRegistry.AUREL_WOODSTUFF.sapling().get().defaultBlockState(), BlockPos.ZERO))
+        );
+        register(
+            context,
+            ROSE_WISTERIA_TREE,
+            configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.ROSE_WISTERIA_TREE),
+            BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(BlockRegistry.ROSE_WISTERIA_SAPLING.get().defaultBlockState(), BlockPos.ZERO))
+        );
+        register(
+            context,
+            THICKET_AUREL_TREE,
+            configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.THICKET_AUREL_TREE),
+            BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(BlockRegistry.AUREL_WOODSTUFF.sapling().get().defaultBlockState(), BlockPos.ZERO))
+        );
+        register(
+            context,
+            CRAGLANDS_TREES,
+            configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.CRAGLANDS_TREES),
+            CountPlacement.of(new WeightedListInt(SimpleWeightedRandomList.<IntProvider>builder().add(ConstantInt.of(1), 9).add(ConstantInt.of(3), 1).build())),
+            InSquarePlacement.spread(),
+            SurfaceWaterDepthFilter.forMaxDepth(0),
+            HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR),
+            BiomeFilter.biome()
+        );
+        register(
+            context,
+            DENSE_SHIELD_TREES,
+            configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.DENSE_SHIELD_TREES),
+            CountPlacement.of(new WeightedListInt(SimpleWeightedRandomList.<IntProvider>builder().add(ConstantInt.of(4), 9).add(ConstantInt.of(6), 1).build())),
+            InSquarePlacement.spread(),
+            SurfaceWaterDepthFilter.forMaxDepth(0),
+            HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR),
+            BiomeFilter.biome()
+        );
+        register(
+            context,
+            MIXED_TREES,
+            configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.MIXED_TREES),
+            CountPlacement
+                    .of(new WeightedListInt(SimpleWeightedRandomList.<IntProvider>builder().add(ConstantInt.of(0), 15).add(ConstantInt.of(1), 1).build())),
+            InSquarePlacement.spread(),
+            SurfaceWaterDepthFilter.forMaxDepth(0),
+            HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR),
+            BiomeFilter.biome()
+        );
+        register(
+            context,
+            PLATEAU_TREES,
+            configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.PLATEAU_TREES),
+            CountPlacement
+                    .of(new WeightedListInt(SimpleWeightedRandomList.<IntProvider>builder().add(ConstantInt.of(0), 10).add(ConstantInt.of(1), 1).build())),
+            InSquarePlacement.spread(),
+            SurfaceWaterDepthFilter.forMaxDepth(0),
+            HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR),
+            BiomeFilter.biome()
+        );
+        register(
+            context,
+            RAINBOW_FOREST_TREES,
+            configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.RAINBOW_FOREST_TREES),
+            CountPlacement
+                    .of(new WeightedListInt(SimpleWeightedRandomList.<IntProvider>builder().add(ConstantInt.of(11), 9).add(ConstantInt.of(12), 1).build())),
+            InSquarePlacement.spread(),
+            SurfaceWaterDepthFilter.forMaxDepth(0),
+            HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR),
+            BiomeFilter.biome()
+        );
+        register(
+            context,
+            SCATTERED_TREES,
+            configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.SCATTERED_TREES),
+            CountPlacement.of(new WeightedListInt(SimpleWeightedRandomList.<IntProvider>builder().add(ConstantInt.of(5), 9).add(ConstantInt.of(6), 1).build())),
+            InSquarePlacement.spread(),
+            SurfaceWaterDepthFilter.forMaxDepth(0),
+            HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR),
+            BiomeFilter.biome()
+        );
+        register(
+            context,
+            SHIELD_TREES,
+            configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.SHIELD_TREES),
+            CountPlacement
+                    .of(
+                        new WeightedListInt(
+                            SimpleWeightedRandomList.<IntProvider>builder().add(ConstantInt.of(0), 6).add(ConstantInt.of(1), 6).add(ConstantInt.of(10), 3)
+                                    .build()
+                        )
+                    ),
+            InSquarePlacement.spread(),
+            SurfaceWaterDepthFilter.forMaxDepth(0),
+            HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR),
+            BiomeFilter.biome()
+        );
+        register(
+            context,
+            SPARSE_TREES,
+            configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.SPARSE_TREES),
+            CountPlacement
+                    .of(new WeightedListInt(SimpleWeightedRandomList.<IntProvider>builder().add(ConstantInt.of(0), 15).add(ConstantInt.of(1), 1).build())),
+            InSquarePlacement.spread(),
+            SurfaceWaterDepthFilter.forMaxDepth(0),
+            HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR),
+            BiomeFilter.biome()
+        );
+        register(
+            context,
+            THICKET_TREES,
+            configuredFeatures.getOrThrow(ParadiseLostTreeConfiguredFeatures.THICKET_TREES),
+            CountPlacement.of(new WeightedListInt(SimpleWeightedRandomList.<IntProvider>builder().add(ConstantInt.of(6), 7).add(ConstantInt.of(8), 1).build())),
+            InSquarePlacement.spread(),
+            SurfaceWaterDepthFilter.forMaxDepth(0),
+            HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR),
+            BiomeFilter.biome()
+        );
     }
 }

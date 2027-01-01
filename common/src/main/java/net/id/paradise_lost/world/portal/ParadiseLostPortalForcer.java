@@ -38,12 +38,12 @@ public class ParadiseLostPortalForcer {
 
     private static void playTravelSound(Entity entity) {
         entity.level().playSound(
-                null,
-                entity.blockPosition(),
-                ParadiseLostSoundEvents.BLOCK_PORTAL_TRAVEL,
-                SoundSource.PLAYERS,
-                1.0F,
-                1.0F
+            null,
+            entity.blockPosition(),
+            ParadiseLostSoundEvents.BLOCK_PORTAL_TRAVEL,
+            SoundSource.PLAYERS,
+            1.0F,
+            1.0F
         );
     }
 
@@ -54,15 +54,15 @@ public class ParadiseLostPortalForcer {
     }
 
     public Optional<BlockPos> findClosestPortalPosition(BlockPos exitPos, WorldBorder worldBorder) {
-        PoiManager poiManager = this.level.getPoiManager();
+        PoiManager poiManager = level.getPoiManager();
         int radius = 128;
-        poiManager.ensureLoadedAndValid(this.level, exitPos, radius);
+        poiManager.ensureLoadedAndValid(level, exitPos, radius);
         return poiManager.getInSquare(
-                        type -> type.is(ParadiseLostPoi.BLUE_PORTAL_KEY),
-                        exitPos,
-                        radius,
-                        PoiManager.Occupancy.ANY
-                )
+            type -> type.is(ParadiseLostPoi.BLUE_PORTAL_KEY),
+            exitPos,
+            radius,
+            PoiManager.Occupancy.ANY
+        )
                 .map(PoiRecord::getPos)
                 .filter(worldBorder::isWithinBounds)
                 .filter(this::isLinkedPortalBlock)
@@ -70,14 +70,14 @@ public class ParadiseLostPortalForcer {
     }
 
     private boolean isLinkedPortalBlock(BlockPos pos) {
-        BlockState state = this.level.getBlockState(pos);
+        BlockState state = level.getBlockState(pos);
         return state.is(BlockRegistry.BLUE_PORTAL.get())
                 && (state.hasProperty(ParadiseLostPortalBlock.AXIS)
-                || state.hasProperty(BlockStateProperties.HORIZONTAL_AXIS));
+                        || state.hasProperty(BlockStateProperties.HORIZONTAL_AXIS));
     }
 
     public Optional<BlockUtil.FoundRectangle> createPortal(BlockPos pos, Direction.Axis axis) {
-        if (!this.level.getGameRules().getBoolean(ParadiseLostGameRules.PARADISE_PORTAL_ENABLED)) {
+        if (!level.getGameRules().getBoolean(ParadiseLostGameRules.PARADISE_PORTAL_ENABLED)) {
             return Optional.empty();
         }
 
@@ -87,19 +87,19 @@ public class ParadiseLostPortalForcer {
         BlockPos bestPos = null;
         double backupDist = -1.0;
         BlockPos backupPos = null;
-        WorldBorder worldBorder = this.level.getWorldBorder();
-        int maxY = Math.min(this.level.getMaxBuildHeight(), this.level.getMinBuildHeight() + this.level.getLogicalHeight()) - 1;
+        WorldBorder worldBorder = level.getWorldBorder();
+        int maxY = Math.min(level.getMaxBuildHeight(), level.getMinBuildHeight() + level.getLogicalHeight()) - 1;
         BlockPos.MutableBlockPos scratch = pos.mutable();
-        boolean paradise = this.level.dimension() == ParadiseLostDimension.PARADISE_LOST_WORLD_KEY;
+        boolean paradise = level.dimension() == ParadiseLostDimension.PARADISE_LOST_WORLD_KEY;
         int minSearchY = paradise
-                ? Math.max(this.level.getMinBuildHeight() + 1, PARADISE_MIN_PORTAL_Y)
-                : this.level.getMinBuildHeight();
+                ? Math.max(level.getMinBuildHeight() + 1, PARADISE_MIN_PORTAL_Y)
+                : level.getMinBuildHeight();
 
         for (BlockPos.MutableBlockPos cursor : BlockPos.spiralAround(pos, 64, Direction.EAST, Direction.SOUTH)) {
             boolean on_land = true;
             int surfaceY = paradise
-                    ? this.findIslandSurfaceY(cursor.getX(), cursor.getZ(), maxY, minSearchY, scratch)
-                    : Math.min(maxY, this.level.getHeight(Heightmap.Types.MOTION_BLOCKING, cursor.getX(), cursor.getZ()));
+                    ? findIslandSurfaceY(cursor.getX(), cursor.getZ(), maxY, minSearchY, scratch)
+                    : Math.min(maxY, level.getHeight(Heightmap.Types.MOTION_BLOCKING, cursor.getX(), cursor.getZ()));
             if (surfaceY == Integer.MIN_VALUE) {
                 surfaceY = minSearchY;
                 on_land = false;
@@ -114,7 +114,7 @@ public class ParadiseLostPortalForcer {
                 cursor.move(direction.getOpposite(), 1);
 
                 var y = surfaceY;
-                while (y > searchFloor && this.isPortalIgnore(this.level.getBlockState(new BlockPos(cursor.getX(), y, cursor.getZ())))) {
+                while (y > searchFloor && isPortalIgnore(level.getBlockState(new BlockPos(cursor.getX(), y, cursor.getZ())))) {
                     --y;
                 }
 
@@ -142,7 +142,7 @@ public class ParadiseLostPortalForcer {
 
         if (bestDist == -1.0) {
             int minSafeY = paradise
-                    ? Math.max(this.level.getMinBuildHeight() + 1, PARADISE_MIN_PORTAL_Y)
+                    ? Math.max(level.getMinBuildHeight() + 1, PARADISE_MIN_PORTAL_Y)
                     : OVERWORLD_MIN_PORTAL_Y;
             int maxSafeY = maxY - 9;
             if (maxSafeY < minSafeY) {
@@ -151,7 +151,7 @@ public class ParadiseLostPortalForcer {
 
             int fallbackY = pos.getY();
             if (paradise) {
-                int islandSurface = this.findIslandSurfaceY(pos.getX(), pos.getZ(), maxY, minSafeY, scratch);
+                int islandSurface = findIslandSurfaceY(pos.getX(), pos.getZ(), maxY, minSafeY, scratch);
                 fallbackY = islandSurface != Integer.MIN_VALUE ? islandSurface : minSafeY;
             }
             bestPos = new BlockPos(pos.getX(), Mth.clamp(fallbackY, minSafeY, maxSafeY), pos.getZ()).immutable();
@@ -167,18 +167,19 @@ public class ParadiseLostPortalForcer {
                                 ? BlockRegistry.BLOOMED_CALCITE.get().defaultBlockState()
                                 : Blocks.AIR.defaultBlockState();
                         scratch.setWithOffset(
-                                bestPos,
-                                oz * direction.getStepX() + ox * clockwise.getStepX(),
-                                oy,
-                                oz * direction.getStepZ() + ox * clockwise.getStepZ()
+                            bestPos,
+                            oz * direction.getStepX() + ox * clockwise.getStepX(),
+                            oy,
+                            oz * direction.getStepZ() + ox * clockwise.getStepZ()
                         );
-                        this.level.setBlockAndUpdate(scratch, state);
+                        level.setBlockAndUpdate(scratch, state);
                     }
                 }
             }
         }
 
-        if (!paradise && bestPos.getY() < OVERWORLD_MIN_PORTAL_Y) bestPos = bestPos.atY(OVERWORLD_MIN_PORTAL_Y);
+        if (!paradise && bestPos.getY() < OVERWORLD_MIN_PORTAL_Y)
+            bestPos = bestPos.atY(OVERWORLD_MIN_PORTAL_Y);
         placeStandardFrame(bestPos, direction, plane);
         return Optional.of(new BlockUtil.FoundRectangle(bestPos.immutable(), 2, 3));
     }
@@ -190,8 +191,8 @@ public class ParadiseLostPortalForcer {
     }
 
     private int findIslandSurfaceY(int x, int z, int maxY, int minY, BlockPos.MutableBlockPos scratch) {
-        this.level.getChunk(x >> 4, z >> 4, ChunkStatus.FULL, true);
-        int y = Math.min(maxY, this.level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) + 20);
+        level.getChunk(x >> 4, z >> 4, ChunkStatus.FULL, true);
+        int y = Math.min(maxY, level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) + 20);
         if (y < minY) {
             return Integer.MIN_VALUE;
         }
@@ -221,7 +222,7 @@ public class ParadiseLostPortalForcer {
             for (int h = -1; h < 4; ++h) {
                 if (w == -1 || w == 2 || h == -1 || h == 3) {
                     mutable.setWithOffset(bottomLeft, w * direction.getStepX(), h, w * direction.getStepZ());
-                    this.level.setBlock(mutable, frame, 1 | 2);
+                    level.setBlock(mutable, frame, 1 | 2);
                 }
             }
         }
@@ -230,16 +231,16 @@ public class ParadiseLostPortalForcer {
         for (int w = 0; w < 2; ++w) {
             for (int d : new int[]{-1, 1}) {
                 mutable.setWithOffset(
-                        bottomLeft,
-                        w * direction.getStepX() + d * depth.getStepX(),
-                        -1,
-                        w * direction.getStepZ() + d * depth.getStepZ()
+                    bottomLeft,
+                    w * direction.getStepX() + d * depth.getStepX(),
+                    -1,
+                    w * direction.getStepZ() + d * depth.getStepZ()
                 );
-                if (!this.level.getBlockState(mutable).blocksMotion()) {
-                    this.level.setBlock(mutable, frame, 3);
+                if (!level.getBlockState(mutable).blocksMotion()) {
+                    level.setBlock(mutable, frame, 3);
                 }
                 for (int h = 1; h < 4; ++h) {
-                    this.level.setBlock(mutable.above(h), Blocks.AIR.defaultBlockState(), 3);
+                    level.setBlock(mutable.above(h), Blocks.AIR.defaultBlockState(), 3);
                 }
             }
         }
@@ -249,8 +250,8 @@ public class ParadiseLostPortalForcer {
         for (int w = 0; w < 2; ++w) {
             for (int h = 0; h < 3; ++h) {
                 mutable.setWithOffset(bottomLeft, w * direction.getStepX(), h, w * direction.getStepZ());
-                this.level.setBlock(mutable, portal, 2 | 16);
-                this.level.getPoiManager().add(mutable.immutable(), ParadiseLostPoi.BLUE_PORTAL.asHolder());
+                level.setBlock(mutable, portal, 2 | 16);
+                level.getPoiManager().add(mutable.immutable(), ParadiseLostPoi.BLUE_PORTAL.asHolder());
             }
         }
     }

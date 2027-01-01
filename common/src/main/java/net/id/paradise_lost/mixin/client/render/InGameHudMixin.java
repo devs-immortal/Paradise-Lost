@@ -1,10 +1,10 @@
 package net.id.paradise_lost.mixin.client.render;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import net.id.paradise_lost.client.rendering.ui.ParadiseLostOverlayRegistrar;
+import com.mojang.blaze3d.systems.RenderSystem;
 import net.id.paradise_lost.client.rendering.ui.BloodstoneHUDRenderer;
+import net.id.paradise_lost.client.rendering.ui.ParadiseLostOverlayRegistrar;
 import net.id.paradise_lost.registry.BlockRegistry;
 import net.id.paradise_lost.registry.ItemRegistry;
 import net.minecraft.client.DeltaTracker;
@@ -60,16 +60,18 @@ public abstract class InGameHudMixin {
     }
 
     @WrapOperation(
-            method = "renderPortalOverlay",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lnet/minecraft/client/renderer/block/BlockModelShaper;"
-                            + "getParticleIcon(Lnet/minecraft/world/level/block/state/BlockState;)"
-                            + "Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;"
-            )
+        method = "renderPortalOverlay",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/client/renderer/block/BlockModelShaper;"
+                    + "getParticleIcon(Lnet/minecraft/world/level/block/state/BlockState;)"
+                    + "Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;"
+        )
     )
     private TextureAtlasSprite paradiseLost$bluePortalSprite(
-            BlockModelShaper shaper, BlockState state, Operation<TextureAtlasSprite> original
+        BlockModelShaper shaper,
+        BlockState state,
+        Operation<TextureAtlasSprite> original
     ) {
         if (paradiseLost$isBluePortal()) {
             return shaper.getParticleIcon(BlockRegistry.BLUE_PORTAL.get().defaultBlockState());
@@ -79,20 +81,20 @@ public abstract class InGameHudMixin {
 
     @Unique
     private boolean paradiseLost$isBluePortal() {
-        if (this.minecraft.player == null) {
+        if (minecraft.player == null) {
             return false;
         }
-        if (this.minecraft.player.portalProcess != null) {
-            return this.minecraft.player.portalProcess.isSamePortal(BlockRegistry.BLUE_PORTAL.get());
+        if (minecraft.player.portalProcess != null) {
+            return minecraft.player.portalProcess.isSamePortal(BlockRegistry.BLUE_PORTAL.get());
         }
-        return this.minecraft.player.level()
-                .getBlockState(this.minecraft.player.blockPosition())
+        return minecraft.player.level()
+                .getBlockState(minecraft.player.blockPosition())
                 .is(BlockRegistry.BLUE_PORTAL.get());
     }
 
     @Inject(method = "renderSpyglassOverlay", at = @At("HEAD"), cancellable = true)
     private void renderSpyglassOverlay(GuiGraphics context, float scale, CallbackInfo ci) {
-        if (this.minecraft.player.getUseItem().is(ItemRegistry.OLVITE_SPYGLASS.get())) {
+        if (minecraft.player.getUseItem().is(ItemRegistry.OLVITE_SPYGLASS.get())) {
             float f = (float) Math.min(context.guiWidth(), context.guiHeight());
             float h = Math.min((float) context.guiWidth() / f, (float) context.guiHeight() / f) * scale;
             int i = Mth.floor(f * h);

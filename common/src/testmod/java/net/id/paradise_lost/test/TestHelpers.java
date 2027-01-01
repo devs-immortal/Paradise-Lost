@@ -28,15 +28,16 @@ import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 public final class TestHelpers {
-    private TestHelpers() {
-    }
+    private TestHelpers() {}
 
     public static void check(boolean condition, String message) {
-        if (!condition) throw new AssertionError(message);
+        if (!condition)
+            throw new AssertionError(message);
     }
 
     public static void expect(List<String> wrong, boolean ok, String what) {
-        if (!ok) wrong.add(what);
+        if (!ok)
+            wrong.add(what);
     }
 
     public static void checkAll(List<String> wrong) {
@@ -45,7 +46,8 @@ public final class TestHelpers {
 
     public static <T> void forEachOurs(Registry<T> registry, Consumer<T> action) {
         for (T entry : registry) {
-            if (registry.getKey(entry).getNamespace().equals(ModConstants.MOD_ID)) action.accept(entry);
+            if (registry.getKey(entry).getNamespace().equals(ModConstants.MOD_ID))
+                action.accept(entry);
         }
     }
 
@@ -123,7 +125,8 @@ public final class TestHelpers {
     }
 
     public static String describe(Map<Item, Integer> items) {
-        if (items.isEmpty()) return "nothing";
+        if (items.isEmpty())
+            return "nothing";
         return items.entrySet().stream()
                 .map(e -> BuiltInRegistries.ITEM.getKey(e.getKey()) + " x" + e.getValue())
                 .collect(Collectors.joining(", "));

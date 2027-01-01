@@ -48,13 +48,17 @@ public final class MoaRaceRegistry {
 
     /** Used before registry access is available (genes field init, missing lookups). */
     public static final MoaRace FALLBACK_VALUE = new MoaRace(
-            GROUND_SPEED, MoaSpawnStatWeightingRegistry.TANK_HOLDER, false, false, ParticleTypes.ENCHANT, Optional.empty());
+        GROUND_SPEED,
+        MoaSpawnStatWeightingRegistry.TANK_HOLDER,
+        false,
+        false,
+        ParticleTypes.ENCHANT,
+        Optional.empty()
+    );
 
-    private MoaRaceRegistry() {
-    }
+    private MoaRaceRegistry() {}
 
-    public static void init() {
-    }
+    public static void init() {}
 
     public static ResourceKey<MoaRace> key(String path) {
         return ResourceKey.create(REGISTRY.key(), ModConstants.locate(path));

@@ -3,6 +3,7 @@ package net.id.paradise_lost.item;
 import net.id.paradise_lost.entity.vehicle.ParadiseLostBoatEntity;
 import net.id.paradise_lost.entity.vehicle.ParadiseLostBoatType;
 import net.id.paradise_lost.entity.vehicle.ParadiseLostChestBoatEntity;
+import net.id.paradise_lost.registry.EntityRegistry;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -21,7 +22,6 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 import java.util.function.Predicate;
-import net.id.paradise_lost.registry.EntityRegistry;
 
 public class ParadiseLostBoatItem extends Item {
     private static final Predicate<Entity> ENTITY_PREDICATE = EntitySelector.NO_SPECTATORS.and(Entity::isPickable);

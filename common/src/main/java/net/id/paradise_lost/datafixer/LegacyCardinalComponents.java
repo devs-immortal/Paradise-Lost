@@ -11,8 +11,7 @@ public final class LegacyCardinalComponents {
     public static final ResourceLocation MOA_GENETICS = ModConstants.locate("moa_genetics");
     public static final ResourceLocation MINECART_FLOAT = ModConstants.locate("minecart_float");
 
-    private LegacyCardinalComponents() {
-    }
+    private LegacyCardinalComponents() {}
 
     @Nullable
     public static CompoundTag get(CompoundTag entityTag, ResourceLocation componentId) {

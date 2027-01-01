@@ -28,8 +28,7 @@ import static net.id.paradise_lost.world.ParadiseLostGameRules.PARADISE_VOID_KIL
 public final class ParadiseLostVoidEscape {
     private static final Set<UUID> ESCAPING = ConcurrentHashMap.newKeySet();
 
-    private ParadiseLostVoidEscape() {
-    }
+    private ParadiseLostVoidEscape() {}
 
     public static boolean isOutOfWorldDamage(DamageSource source) {
         return source.is(ParadiseLostDamageTypes.FALL_FROM_PARADISE);
@@ -64,9 +63,9 @@ public final class ParadiseLostVoidEscape {
             double zMax = Math.min(2.9999872E7D, border.getMaxZ() - 16.0D);
             double scale = DimensionType.getTeleportationScale(level.dimensionType(), overworld.dimensionType());
             Vec3 dest = new Vec3(
-                    Mth.clamp(root.getX() * scale, xMin, xMax),
-                    overworld.getMaxBuildHeight() + 128,
-                    Mth.clamp(root.getZ() * scale, zMin, zMax)
+                Mth.clamp(root.getX() * scale, xMin, xMax),
+                overworld.getMaxBuildHeight() + 128,
+                Mth.clamp(root.getZ() * scale, zMin, zMax)
             );
 
             List<PassengerLink> links = capturePassengerTree(root);
@@ -80,14 +79,16 @@ public final class ParadiseLostVoidEscape {
                 }
             }
 
-            Entity teleported = root.changeDimension(new DimensionTransition(
+            Entity teleported = root.changeDimension(
+                new DimensionTransition(
                     overworld,
                     dest,
                     root.getDeltaMovement(),
                     root.getYRot(),
                     root.getXRot(),
                     DimensionTransition.DO_NOTHING
-            ));
+                )
+            );
             if (teleported == null) {
                 return false;
             }
@@ -132,6 +133,5 @@ public final class ParadiseLostVoidEscape {
         }
     }
 
-    private record PassengerLink(UUID passengerId, UUID vehicleId) {
-    }
+    private record PassengerLink(UUID passengerId, UUID vehicleId) {}
 }

@@ -26,7 +26,8 @@ public class GoldenParadiseLostCloudBlock extends ParadiseLostCloudBlock {
         Vec3 motion = entity.getDeltaMovement();
         BlockPos position = entity.blockPosition();
 
-        if ((Math.abs(motion.y()) > 0.1f) && canFallThrough(world.getBlockState(position.below())) && canFallThrough(world.getBlockState(position.below().below()))) {
+        if ((Math.abs(motion.y()) > 0.1f) && canFallThrough(world.getBlockState(position.below()))
+                && canFallThrough(world.getBlockState(position.below().below()))) {
             entity.fallDistance = 23F;
             entity.setDeltaMovement(motion.x, -3.9, motion.z);
         }
@@ -38,6 +39,7 @@ public class GoldenParadiseLostCloudBlock extends ParadiseLostCloudBlock {
     }
 
     private boolean canFallThrough(BlockState state) {
-        return state.isAir() || state.is(BlockTags.FIRE) || state.liquid() || state.canBeReplaced() || state == BlockRegistry.GOLDEN_CLOUD.get().defaultBlockState();
+        return state.isAir() || state.is(BlockTags.FIRE) || state.liquid() || state.canBeReplaced()
+                || state == BlockRegistry.GOLDEN_CLOUD.get().defaultBlockState();
     }
 }

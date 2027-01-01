@@ -15,23 +15,23 @@ public class LitCloudParticle extends TextureSheetParticle {
 
     LitCloudParticle(ClientLevel world, double x, double y, double z, double velocityX, double velocityY, double velocityZ, SpriteSet spriteProvider) {
         super(world, x, y, z, 0.0, 0.0, 0.0);
-        this.friction = 0.96F;
+        friction = 0.96F;
         this.spriteProvider = spriteProvider;
-        this.xd *= 0.10000000149011612;
-        this.yd *= 0.10000000149011612;
-        this.zd *= 0.10000000149011612;
-        this.xd += velocityX;
-        this.yd += velocityY;
-        this.zd += velocityZ;
+        xd *= 0.10000000149011612;
+        yd *= 0.10000000149011612;
+        zd *= 0.10000000149011612;
+        xd += velocityX;
+        yd += velocityY;
+        zd += velocityZ;
         float g = 1.0F - (float) (Math.random() * 0.30000001192092896);
-        this.rCol = g;
-        this.gCol = g;
-        this.bCol = g;
-        this.quadSize *= 1.875F;
+        rCol = g;
+        gCol = g;
+        bCol = g;
+        quadSize *= 1.875F;
         int i = (int) (8.0 / (Math.random() * 0.8 + 0.3));
-        this.lifetime = (int) Math.max((float) i * 2.5F, 1.0F);
-        this.hasPhysics = false;
-        this.setSpriteFromAge(spriteProvider);
+        lifetime = (int) Math.max((float) i * 2.5F, 1.0F);
+        hasPhysics = false;
+        setSpriteFromAge(spriteProvider);
     }
 
     public ParticleRenderType getRenderType() {
@@ -39,20 +39,20 @@ public class LitCloudParticle extends TextureSheetParticle {
     }
 
     public float getQuadSize(float tickDelta) {
-        return this.quadSize * Mth.clamp(((float) this.age + tickDelta) / (float) this.lifetime * 32.0F, 0.0F, 1.0F);
+        return quadSize * Mth.clamp(((float) age + tickDelta) / (float) lifetime * 32.0F, 0.0F, 1.0F);
     }
 
     public void tick() {
         super.tick();
-        if (!this.removed) {
-            this.setSpriteFromAge(this.spriteProvider);
-            Player playerEntity = this.level.getNearestPlayer(this.x, this.y, this.z, 2.0, false);
+        if (!removed) {
+            setSpriteFromAge(spriteProvider);
+            Player playerEntity = level.getNearestPlayer(x, y, z, 2.0, false);
             if (playerEntity != null) {
                 double d = playerEntity.getY();
-                if (this.y > d) {
-                    this.y += (d - this.y) * 0.2;
-                    this.yd += (playerEntity.getDeltaMovement().y - this.yd) * 0.2;
-                    this.setPos(this.x, this.y, this.z);
+                if (y > d) {
+                    y += (d - y) * 0.2;
+                    yd += (playerEntity.getDeltaMovement().y - yd) * 0.2;
+                    setPos(x, y, z);
                 }
             }
         }
@@ -71,7 +71,16 @@ public class LitCloudParticle extends TextureSheetParticle {
             this.spriteProvider = spriteProvider;
         }
 
-        public Particle createParticle(SimpleParticleType simpleParticleType, ClientLevel clientWorld, double d, double e, double f, double g, double h, double i) {
+        public Particle createParticle(
+            SimpleParticleType simpleParticleType,
+            ClientLevel clientWorld,
+            double d,
+            double e,
+            double f,
+            double g,
+            double h,
+            double i
+        ) {
             return new LitCloudParticle(clientWorld, d, e, f, g, h, i, this.spriteProvider);
         }
     }

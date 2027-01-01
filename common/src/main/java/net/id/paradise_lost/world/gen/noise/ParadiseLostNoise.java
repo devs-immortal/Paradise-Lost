@@ -28,8 +28,7 @@ public final class ParadiseLostNoise {
     public static final ResourceKey<NormalNoise.NoiseParameters> TOPSOIL_SHIELD_NOISE = of("topsoil/shield_noise");
     public static final ResourceKey<NormalNoise.NoiseParameters> TOPSOIL_THICKET_NOISE = of("topsoil/thicket_noise");
 
-    private ParadiseLostNoise() {
-    }
+    private ParadiseLostNoise() {}
 
     private static ResourceKey<NormalNoise.NoiseParameters> of(String name) {
         return ResourceKey.create(Registries.NOISE, locate(name));

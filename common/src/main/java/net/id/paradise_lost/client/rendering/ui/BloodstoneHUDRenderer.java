@@ -4,8 +4,8 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import net.id.paradise_lost.ModConstants;
 import net.id.paradise_lost.api.MoaAPI;
 import net.id.paradise_lost.entity.passive.moa.MoaAttributes;
-import net.id.paradise_lost.item.tool.bloodstone.*;
 import net.id.paradise_lost.item.ParadiseLostDataComponentTypes;
+import net.id.paradise_lost.item.tool.bloodstone.*;
 import net.id.paradise_lost.registry.MoaRaceRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -26,7 +26,8 @@ public class BloodstoneHUDRenderer {
         Player player = Minecraft.getInstance().player;
         ItemStack stack = player.getMainHandItem();
         if (stack.getItem() instanceof BloodstoneItem) {
-            var hasBloodstoneData = stack.getComponents().stream().anyMatch((c) -> c.type() == ParadiseLostDataComponentTypes.MOA_GENES || c.type() == ParadiseLostDataComponentTypes.BLOODSTONE);
+            var hasBloodstoneData = stack.getComponents().stream()
+                    .anyMatch((c) -> c.type() == ParadiseLostDataComponentTypes.MOA_GENES || c.type() == ParadiseLostDataComponentTypes.BLOODSTONE);
             if (hasBloodstoneData) {
                 Minecraft client = Minecraft.getInstance();
                 BloodstoneCapturedData capturedData = BloodstoneCapturedData.fromComponents(stack);
@@ -89,8 +90,22 @@ public class BloodstoneHUDRenderer {
 
         if (bloodstoneCapturedData.moaGeneComponent != null) {
             renderIconWText(context, client, affinitySprite, Component.translatable(bloodstoneCapturedData.moaGeneComponent.affinity()), 76, -25);
-            renderIconWText(context, client, statusEffectSpriteManager.get(MobEffects.INVISIBILITY), Component.literal(bloodstoneCapturedData.bloodstoneComponent.owner()), 47, 65);
-            renderIconWText(context, client, statusEffectSpriteManager.get(MobEffects.HUNGER), Component.literal(String.format("%.1f", bloodstoneCapturedData.moaGeneComponent.hunger()) + "/" + 100.0), -47, 65);
+            renderIconWText(
+                context,
+                client,
+                statusEffectSpriteManager.get(MobEffects.INVISIBILITY),
+                Component.literal(bloodstoneCapturedData.bloodstoneComponent.owner()),
+                47,
+                65
+            );
+            renderIconWText(
+                context,
+                client,
+                statusEffectSpriteManager.get(MobEffects.HUNGER),
+                Component.literal(String.format("%.1f", bloodstoneCapturedData.moaGeneComponent.hunger()) + "/" + 100.0),
+                -47,
+                65
+            );
             var raceId = bloodstoneCapturedData.moaGeneComponent.race();
             var race = client.level != null
                     ? MoaAPI.getRace(client.level, raceId)
@@ -103,12 +118,72 @@ public class BloodstoneHUDRenderer {
         renderRing(context, 0, 0);
         renderText(context, client, bloodstoneCapturedData.bloodstoneComponent.name(), 0, -80);
         if (bloodstoneCapturedData.moaGeneComponent != null) {
-            renderText(context, client, Component.translatable("moa.attribute.ground_speed").append(": ").append(bloodstoneCapturedData.getRatingWithColor(MoaAttributes.GROUND_SPEED.getRatingTierTranslationKey(bloodstoneCapturedData.moaGeneComponent.attributes().groundSpeed()))), 63, -50);
-            renderText(context, client, Component.translatable("moa.attribute.gliding_speed").append(": ").append(bloodstoneCapturedData.getRatingWithColor(MoaAttributes.GLIDING_SPEED.getRatingTierTranslationKey(bloodstoneCapturedData.moaGeneComponent.attributes().glidingSpeed()))), 80, 0);
-            renderText(context, client, Component.translatable("moa.attribute.gliding_decay").append(": ").append(bloodstoneCapturedData.getRatingWithColor(MoaAttributes.GLIDING_DECAY.getRatingTierTranslationKey(bloodstoneCapturedData.moaGeneComponent.attributes().glidingDecay()))), 63, 50);
-            renderText(context, client, Component.translatable("moa.attribute.jumping_strength").append(": ").append(bloodstoneCapturedData.getRatingWithColor(MoaAttributes.JUMPING_STRENGTH.getRatingTierTranslationKey(bloodstoneCapturedData.moaGeneComponent.attributes().jumpStrength()))), -63, -50);
-            renderText(context, client, Component.translatable("moa.attribute.drop_multiplier").append(": ").append(bloodstoneCapturedData.getRatingWithColor(MoaAttributes.DROP_MULTIPLIER.getRatingTierTranslationKey(bloodstoneCapturedData.moaGeneComponent.attributes().dropMultiplier()))), -80, 0);
-            renderText(context, client, Component.translatable("moa.attribute.max_health").append(": ").append(bloodstoneCapturedData.getRatingWithColor(MoaAttributes.MAX_HEALTH.getRatingTierTranslationKey(bloodstoneCapturedData.moaGeneComponent.attributes().maxHealth()))), -63, 50);
+            renderText(
+                context,
+                client,
+                Component.translatable("moa.attribute.ground_speed").append(": ").append(
+                    bloodstoneCapturedData.getRatingWithColor(
+                        MoaAttributes.GROUND_SPEED.getRatingTierTranslationKey(bloodstoneCapturedData.moaGeneComponent.attributes().groundSpeed())
+                    )
+                ),
+                63,
+                -50
+            );
+            renderText(
+                context,
+                client,
+                Component.translatable("moa.attribute.gliding_speed").append(": ").append(
+                    bloodstoneCapturedData.getRatingWithColor(
+                        MoaAttributes.GLIDING_SPEED.getRatingTierTranslationKey(bloodstoneCapturedData.moaGeneComponent.attributes().glidingSpeed())
+                    )
+                ),
+                80,
+                0
+            );
+            renderText(
+                context,
+                client,
+                Component.translatable("moa.attribute.gliding_decay").append(": ").append(
+                    bloodstoneCapturedData.getRatingWithColor(
+                        MoaAttributes.GLIDING_DECAY.getRatingTierTranslationKey(bloodstoneCapturedData.moaGeneComponent.attributes().glidingDecay())
+                    )
+                ),
+                63,
+                50
+            );
+            renderText(
+                context,
+                client,
+                Component.translatable("moa.attribute.jumping_strength").append(": ").append(
+                    bloodstoneCapturedData.getRatingWithColor(
+                        MoaAttributes.JUMPING_STRENGTH.getRatingTierTranslationKey(bloodstoneCapturedData.moaGeneComponent.attributes().jumpStrength())
+                    )
+                ),
+                -63,
+                -50
+            );
+            renderText(
+                context,
+                client,
+                Component.translatable("moa.attribute.drop_multiplier").append(": ").append(
+                    bloodstoneCapturedData.getRatingWithColor(
+                        MoaAttributes.DROP_MULTIPLIER.getRatingTierTranslationKey(bloodstoneCapturedData.moaGeneComponent.attributes().dropMultiplier())
+                    )
+                ),
+                -80,
+                0
+            );
+            renderText(
+                context,
+                client,
+                Component.translatable("moa.attribute.max_health").append(": ").append(
+                    bloodstoneCapturedData.getRatingWithColor(
+                        MoaAttributes.MAX_HEALTH.getRatingTierTranslationKey(bloodstoneCapturedData.moaGeneComponent.attributes().maxHealth())
+                    )
+                ),
+                -63,
+                50
+            );
         }
     }
 

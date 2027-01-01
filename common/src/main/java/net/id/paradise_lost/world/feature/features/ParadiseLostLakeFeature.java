@@ -60,12 +60,12 @@ public class ParadiseLostLakeFeature extends Feature<BlockStateConfiguration> {
                 for (int yOff = 0; yOff < 8; yOff++) {
                     boolean lakeEdge =
                             !waterMap[(xOff * 16 + zOff) * 8 + yOff]
-                            && (xOff < 15 && waterMap[((xOff + 1) * 16 + zOff) * 8 + yOff]
-                                || xOff > 0 && waterMap[((xOff - 1) * 16 + zOff) * 8 + yOff]
-                                || zOff < 15 && waterMap[(xOff * 16 + zOff + 1) * 8 + yOff]
-                                || zOff > 0 && waterMap[(xOff * 16 + (zOff - 1)) * 8 + yOff]
-                                || yOff < 7 && waterMap[(xOff * 16 + zOff) * 8 + yOff + 1]
-                                || yOff > 0 && waterMap[(xOff * 16 + zOff) * 8 + (yOff - 1)]);
+                                    && (xOff < 15 && waterMap[((xOff + 1) * 16 + zOff) * 8 + yOff]
+                                            || xOff > 0 && waterMap[((xOff - 1) * 16 + zOff) * 8 + yOff]
+                                            || zOff < 15 && waterMap[(xOff * 16 + zOff + 1) * 8 + yOff]
+                                            || zOff > 0 && waterMap[(xOff * 16 + (zOff - 1)) * 8 + yOff]
+                                            || yOff < 7 && waterMap[(xOff * 16 + zOff) * 8 + yOff + 1]
+                                            || yOff > 0 && waterMap[(xOff * 16 + zOff) * 8 + (yOff - 1)]);
 
                     if (lakeEdge) {
                         var state = context.level().getBlockState(blockPos.offset(xOff, yOff, zOff));
@@ -95,7 +95,8 @@ public class ParadiseLostLakeFeature extends Feature<BlockStateConfiguration> {
                 for (int yOff = 4; yOff < 8; yOff++) {
                     if (waterMap[(xOff * 16 + zOff) * 8 + yOff]) {
                         var below = blockPos.offset(xOff, yOff - 1, zOff);
-                        if (isDirt(context.level().getBlockState(below)) && context.level().getBrightness(LightLayer.SKY, blockPos.offset(xOff, yOff, zOff)) > 0) {
+                        if (isDirt(context.level().getBlockState(below))
+                                && context.level().getBrightness(LightLayer.SKY, blockPos.offset(xOff, yOff, zOff)) > 0) {
                             context.level().setBlock(below, BlockRegistry.HIGHLANDS_GRASS.get().defaultBlockState(), Block.UPDATE_CLIENTS);
                         }
                     }
@@ -109,14 +110,16 @@ public class ParadiseLostLakeFeature extends Feature<BlockStateConfiguration> {
                     for (int yOff = 0; yOff < 8; yOff++) {
                         boolean lakeEdge =
                                 !waterMap[(xOff * 16 + zOff) * 8 + yOff]
-                                && (xOff < 15 && waterMap[((xOff + 1) * 16 + zOff) * 8 + yOff]
-                                    || xOff > 0 && waterMap[((xOff - 1) * 16 + zOff) * 8 + yOff]
-                                    || zOff < 15 && waterMap[(xOff * 16 + zOff + 1) * 8 + yOff]
-                                    || zOff > 0 && waterMap[(xOff * 16 + (zOff - 1)) * 8 + yOff]
-                                    || yOff < 7 && waterMap[(xOff * 16 + zOff) * 8 + yOff + 1]
-                                    || yOff > 0 && waterMap[(xOff * 16 + zOff) * 8 + (yOff - 1)]);
-                        if (lakeEdge && (yOff < 4 || context.random().nextInt(2) != 0) && context.level().getBlockState(blockPos.offset(xOff, yOff, zOff)).isSolid()) {
-                            context.level().setBlock(blockPos.offset(xOff, yOff, zOff), BlockRegistry.FLOESTONE.get().defaultBlockState(), Block.UPDATE_CLIENTS);
+                                        && (xOff < 15 && waterMap[((xOff + 1) * 16 + zOff) * 8 + yOff]
+                                                || xOff > 0 && waterMap[((xOff - 1) * 16 + zOff) * 8 + yOff]
+                                                || zOff < 15 && waterMap[(xOff * 16 + zOff + 1) * 8 + yOff]
+                                                || zOff > 0 && waterMap[(xOff * 16 + (zOff - 1)) * 8 + yOff]
+                                                || yOff < 7 && waterMap[(xOff * 16 + zOff) * 8 + yOff + 1]
+                                                || yOff > 0 && waterMap[(xOff * 16 + zOff) * 8 + (yOff - 1)]);
+                        if (lakeEdge && (yOff < 4 || context.random().nextInt(2) != 0)
+                                && context.level().getBlockState(blockPos.offset(xOff, yOff, zOff)).isSolid()) {
+                            context.level()
+                                    .setBlock(blockPos.offset(xOff, yOff, zOff), BlockRegistry.FLOESTONE.get().defaultBlockState(), Block.UPDATE_CLIENTS);
                         }
                     }
                 }

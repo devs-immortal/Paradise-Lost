@@ -13,9 +13,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(CropBlock.class)
 public class CropBlockMixin {
     @Inject(
-            method = "mayPlaceOn",
-            at = @At("HEAD"),
-            cancellable = true
+        method = "mayPlaceOn",
+        at = @At("HEAD"),
+        cancellable = true
     )
     private void canPlantOnTop(BlockState floor, BlockGetter world, BlockPos pos, CallbackInfoReturnable<Boolean> cir) {
         if (floor.is(BlockRegistry.FARMLAND.get())) {

@@ -23,8 +23,7 @@ import static net.id.paradise_lost.test.TestHelpers.topOf;
 public final class ClientTestHelpers {
     private static final Logger LOG = LoggerFactory.getLogger("ClientTest");
 
-    private ClientTestHelpers() {
-    }
+    private ClientTestHelpers() {}
 
     public static Minecraft client() {
         return Minecraft.getInstance();

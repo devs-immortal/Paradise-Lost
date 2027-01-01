@@ -28,8 +28,7 @@ import static net.id.paradise_lost.test.TestHelpers.*;
 public final class RegistryTests {
     private static final Set<String> DROP_NOTHING = Set.of("blocks/surtrum_air", "blocks/blue_portal", "blocks/suspicious_dirt");
 
-    private RegistryTests() {
-    }
+    private RegistryTests() {}
 
     @ServerTest("every block that names a loot table has one")
     private static Step lootTables() {
@@ -38,7 +37,8 @@ public final class RegistryTests {
             List<String> wrong = new ArrayList<>();
             forEachOurs(BuiltInRegistries.BLOCK, block -> {
                 var key = block.getLootTable();
-                if (key == BuiltInLootTables.EMPTY || DROP_NOTHING.contains(key.location().getPath())) return;
+                if (key == BuiltInLootTables.EMPTY || DROP_NOTHING.contains(key.location().getPath()))
+                    return;
                 if (server.reloadableRegistries().getLootTable(key) == LootTable.EMPTY)
                     wrong.add(key.location().toString());
             });

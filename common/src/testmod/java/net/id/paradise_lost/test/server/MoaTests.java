@@ -23,8 +23,7 @@ import static net.id.paradise_lost.test.server.ServerTestHelpers.ahead;
 import static net.id.paradise_lost.test.server.ServerTestHelpers.level;
 
 public final class MoaTests {
-    private MoaTests() {
-    }
+    private MoaTests() {}
 
     public static ItemStack goldenrodEgg(ServerLevel world, boolean baby) {
         ResourceLocation raceId = MoaRaceRegistry.GOLDENROD.location();

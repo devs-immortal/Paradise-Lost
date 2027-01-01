@@ -7,8 +7,7 @@ import net.minecraft.nbt.Tag;
 public final class MoaGenesDataFix {
     public static final String MOA_GENES_KEY = "moaGenes";
 
-    private MoaGenesDataFix() {
-    }
+    private MoaGenesDataFix() {}
 
     public static boolean migrate(CompoundTag entityTag) {
         if (entityTag == null || entityTag.contains(MOA_GENES_KEY, Tag.TAG_COMPOUND)) {

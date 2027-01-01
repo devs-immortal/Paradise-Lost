@@ -26,43 +26,75 @@ public class ParadiseLostEntityLootProvider extends EntityLootSubProvider {
 
     @Override
     public void generate() {
-        add(EntityRegistry.MOA.get(), LootTable.lootTable()
-                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
-                        .add(LootItem.lootTableItem(Items.FEATHER)
-                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(0, 3)))
-                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(this.registries, UniformGenerator.between(0, 1))))));
+        add(
+            EntityRegistry.MOA.get(),
+            LootTable.lootTable()
+                    .withPool(
+                        LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+                                .add(
+                                    LootItem.lootTableItem(Items.FEATHER)
+                                            .apply(SetItemCountFunction.setCount(UniformGenerator.between(0, 3)))
+                                            .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0, 1)))
+                                )
+                    )
+        );
 
-        add(EntityRegistry.ENVOY.get(), LootTable.lootTable()
-                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
-                        .when(LootItemRandomChanceCondition.randomChance(0.05F))
-                        .add(LootItem.lootTableItem(BlockRegistry.BLOOMED_CALCITE.get())))
-                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
-                        .add(LootItem.lootTableItem(Items.BONE)
-                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(0, 2)))
-                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(this.registries, UniformGenerator.between(0, 1))))));
+        add(
+            EntityRegistry.ENVOY.get(),
+            LootTable.lootTable()
+                    .withPool(
+                        LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+                                .when(LootItemRandomChanceCondition.randomChance(0.05F))
+                                .add(LootItem.lootTableItem(BlockRegistry.BLOOMED_CALCITE.get()))
+                    )
+                    .withPool(
+                        LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+                                .add(
+                                    LootItem.lootTableItem(Items.BONE)
+                                            .apply(SetItemCountFunction.setCount(UniformGenerator.between(0, 2)))
+                                            .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0, 1)))
+                                )
+                    )
+        );
 
-        add(EntityRegistry.SENTINEL.get(), LootTable.lootTable()
-                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
-                        .add(LootItem.lootTableItem(BlockRegistry.BLOOMED_CALCITE.get())
-                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(2, 5)))
-                                .apply(EnchantedCountIncreaseFunction.lootingMultiplier(this.registries, UniformGenerator.between(0, 1))))));
+        add(
+            EntityRegistry.SENTINEL.get(),
+            LootTable.lootTable()
+                    .withPool(
+                        LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+                                .add(
+                                    LootItem.lootTableItem(BlockRegistry.BLOOMED_CALCITE.get())
+                                            .apply(SetItemCountFunction.setCount(UniformGenerator.between(2, 5)))
+                                            .apply(EnchantedCountIncreaseFunction.lootingMultiplier(registries, UniformGenerator.between(0, 1)))
+                                )
+                    )
+        );
 
-        add(EntityRegistry.POPOM.get(), LootTable.lootTable()
-                .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(1, 3))
-                        .add(LootItem.lootTableItem(Items.WHITE_WOOL).setWeight(4))
-                        .add(LootItem.lootTableItem(Items.MAGENTA_WOOL).setWeight(1)))
-                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
-                        .add(LootItem.lootTableItem(ItemRegistry.POPOM_JELLY.get())
-                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(-1, 1))))));
+        add(
+            EntityRegistry.POPOM.get(),
+            LootTable.lootTable()
+                    .withPool(
+                        LootPool.lootPool().setRolls(UniformGenerator.between(1, 3))
+                                .add(LootItem.lootTableItem(Items.WHITE_WOOL).setWeight(4))
+                                .add(LootItem.lootTableItem(Items.MAGENTA_WOOL).setWeight(1))
+                    )
+                    .withPool(
+                        LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+                                .add(
+                                    LootItem.lootTableItem(ItemRegistry.POPOM_JELLY.get())
+                                            .apply(SetItemCountFunction.setCount(UniformGenerator.between(-1, 1)))
+                                )
+                    )
+        );
     }
 
     @Override
     protected Stream<EntityType<?>> getKnownEntityTypes() {
         return Stream.of(
-                EntityRegistry.MOA.get(),
-                EntityRegistry.ENVOY.get(),
-                EntityRegistry.SENTINEL.get(),
-                EntityRegistry.POPOM.get()
+            EntityRegistry.MOA.get(),
+            EntityRegistry.ENVOY.get(),
+            EntityRegistry.SENTINEL.get(),
+            EntityRegistry.POPOM.get()
         );
     }
 }

@@ -16,7 +16,7 @@ public class SixFacingBlock extends Block {
 
     public SixFacingBlock(BlockBehaviour.Properties settings) {
         super(settings);
-        this.registerDefaultState(this.defaultBlockState().setValue(FACING, Direction.UP));
+        registerDefaultState(defaultBlockState().setValue(FACING, Direction.UP));
     }
 
     @Override

@@ -4,12 +4,12 @@ import com.mojang.serialization.Codec;
 import net.minecraft.util.StringRepresentable;
 
 public enum MoaAttributes implements StringRepresentable {
-    GROUND_SPEED(0.24F, 1F, 0.1F),
-    GLIDING_SPEED(0.055F, 0.25F, 0.03F),
-    GLIDING_DECAY(0.5F, 0.9F, 0.06F),
-    JUMPING_STRENGTH(0.15F, 0.25F, 0.018F),
-    DROP_MULTIPLIER(1, 6, 1),
-    MAX_HEALTH(15, 40, 5);
+        GROUND_SPEED(0.24F, 1F, 0.1F),
+        GLIDING_SPEED(0.055F, 0.25F, 0.03F),
+        GLIDING_DECAY(0.5F, 0.9F, 0.06F),
+        JUMPING_STRENGTH(0.15F, 0.25F, 0.018F),
+        DROP_MULTIPLIER(1, 6, 1),
+        MAX_HEALTH(15, 40, 5);
 
     public static final Codec<MoaAttributes> CODEC = StringRepresentable.fromEnum(MoaAttributes::values);
 
@@ -81,6 +81,6 @@ public enum MoaAttributes implements StringRepresentable {
     }
 
     public String getTranslationKey() {
-        return "moa.attribute." + this.name().toLowerCase();
+        return "moa.attribute." + name().toLowerCase();
     }
 }

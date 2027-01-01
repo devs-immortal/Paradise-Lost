@@ -18,6 +18,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+
 import java.util.List;
 
 public class PoofBlock extends Block {
@@ -30,12 +31,30 @@ public class PoofBlock extends Block {
         RandomSource rand = world.getRandom();
         if (neighborState.isAir()) {
             for (int i = 0; i < 4; i++) {
-                world.addParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE, pos.getX(), pos.getY(), pos.getZ(), rand.nextFloat() * 0.5, rand.nextFloat() * 0.5, rand.nextFloat() * 0.5);
+                world.addParticle(
+                    ParticleTypes.CAMPFIRE_COSY_SMOKE,
+                    pos.getX(),
+                    pos.getY(),
+                    pos.getZ(),
+                    rand.nextFloat() * 0.5,
+                    rand.nextFloat() * 0.5,
+                    rand.nextFloat() * 0.5
+                );
             }
-            if (rand.nextBoolean()) world.playSound(null, pos, ParadiseLostSoundEvents.BLOCK_SURTRUM_RUSH, SoundSource.BLOCKS, 0.1F + rand.nextFloat() * 0.2F, rand.nextFloat() * 0.7F + 0.3F);
-            List<Entity> entities = world.getEntitiesOfClass(Entity.class, new AABB(pos.getX() - 5, pos.getY() - 5, pos.getZ() - 5, pos.getX() + 5, pos.getY() + 5, pos.getZ() + 5));
+            if (rand.nextBoolean())
+                world.playSound(
+                    null,
+                    pos,
+                    ParadiseLostSoundEvents.BLOCK_SURTRUM_RUSH,
+                    SoundSource.BLOCKS,
+                    0.1F + rand.nextFloat() * 0.2F,
+                    rand.nextFloat() * 0.7F + 0.3F
+                );
+            List<Entity> entities = world
+                    .getEntitiesOfClass(Entity.class, new AABB(pos.getX() - 5, pos.getY() - 5, pos.getZ() - 5, pos.getX() + 5, pos.getY() + 5, pos.getZ() + 5));
             for (Entity p : entities) {
-                if (p != null && p.isAlive() && p.blockPosition().closerThan(pos, 5)) p.setRemainingFireTicks(60);
+                if (p != null && p.isAlive() && p.blockPosition().closerThan(pos, 5))
+                    p.setRemainingFireTicks(60);
             }
             return Blocks.AIR.defaultBlockState();
         }
@@ -44,7 +63,16 @@ public class PoofBlock extends Block {
 
     public void animateTick(BlockState state, Level world, BlockPos pos, RandomSource random) {
         if (random.nextInt(48) == 0) {
-            world.playLocalSound((double) pos.getX() + 0.5, (double) pos.getY() + 0.5, (double) pos.getZ() + 0.5, ParadiseLostSoundEvents.BLOCK_SURTRUM_CRACKLE, SoundSource.BLOCKS, 1.0F + random.nextFloat(), random.nextFloat() * 0.7F + 0.3F, false);
+            world.playLocalSound(
+                (double) pos.getX() + 0.5,
+                (double) pos.getY() + 0.5,
+                (double) pos.getZ() + 0.5,
+                ParadiseLostSoundEvents.BLOCK_SURTRUM_CRACKLE,
+                SoundSource.BLOCKS,
+                1.0F + random.nextFloat(),
+                random.nextFloat() * 0.7F + 0.3F,
+                false
+            );
         }
     }
 

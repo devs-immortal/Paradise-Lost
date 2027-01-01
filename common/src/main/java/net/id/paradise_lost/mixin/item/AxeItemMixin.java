@@ -1,7 +1,7 @@
 package net.id.paradise_lost.mixin.item;
 
-import net.id.paradise_lost.registry.BlockRegistry;
 import net.id.paradise_lost.loot.ParadiseLostLootTables;
+import net.id.paradise_lost.registry.BlockRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
@@ -42,22 +42,27 @@ public class AxeItemMixin {
         paradiseLost$originalTreeLike.remove();
 
         Level level = context.getLevel();
-        if (original == null || !(level instanceof ServerLevel server)) return;
-        if (!cir.getReturnValue().consumesAction()) return;
+        if (original == null || !(level instanceof ServerLevel server))
+            return;
+        if (!cir.getReturnValue().consumesAction())
+            return;
 
         Block treeLike = original.getBlock();
         if (!treeLike.equals(BlockRegistry.MOTHER_AUREL_WOODSTUFF.log().get())
-                && !treeLike.equals(BlockRegistry.MOTHER_AUREL_WOODSTUFF.wood().get())) return;
+                && !treeLike.equals(BlockRegistry.MOTHER_AUREL_WOODSTUFF.wood().get()))
+            return;
 
         BlockPos pos = context.getClickedPos();
         LootTable table = server.getServer().reloadableRegistries()
                 .getLootTable(ParadiseLostLootTables.MOTHER_AUREL_STRIPPING);
 
-        List<ItemStack> items = table.getRandomItems(new LootParams.Builder(server)
-                .withParameter(LootContextParams.BLOCK_STATE, original)
-                .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
-                .withParameter(LootContextParams.TOOL, context.getItemInHand())
-                .create(LootContextParamSets.BLOCK));
+        List<ItemStack> items = table.getRandomItems(
+            new LootParams.Builder(server)
+                    .withParameter(LootContextParams.BLOCK_STATE, original)
+                    .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
+                    .withParameter(LootContextParams.TOOL, context.getItemInHand())
+                    .create(LootContextParamSets.BLOCK)
+        );
 
         Vec3 loc = context.getClickLocation();
         for (ItemStack stack : items) {

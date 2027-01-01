@@ -1,24 +1,25 @@
 package net.id.paradise_lost.entity.passive.moa;
 
 import it.unimi.dsi.fastutil.objects.Object2FloatOpenHashMap;
-import net.minecraft.nbt.CompoundTag;
+import net.id.paradise_lost.api.MoaAPI;
+import net.id.paradise_lost.item.ParadiseLostDataComponentTypes;
 import net.id.paradise_lost.registry.EntityRegistry;
 import net.id.paradise_lost.registry.ItemRegistry;
-import net.id.paradise_lost.item.ParadiseLostDataComponentTypes;
 import net.id.paradise_lost.registry.MoaRaceRegistry;
 import net.id.paradise_lost.registry.MoaSpawnRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistryAccess;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
-import net.id.paradise_lost.api.MoaAPI;
+
 import java.util.Arrays;
 import java.util.UUID;
-import net.minecraft.nbt.Tag;
 
 public class MoaGenes {
     private final Object2FloatOpenHashMap<MoaAttributes> attributeMap = new Object2FloatOpenHashMap<>();
@@ -30,8 +31,7 @@ public class MoaGenes {
     private UUID owner;
     private float hunger = 100F;
 
-    public MoaGenes() {
-    }
+    public MoaGenes() {}
 
     public static ItemStack getEggForCommand(MoaAPI.MoaRace race, ResourceLocation raceId, Level world, boolean baby) {
         RandomSource random = world.getRandom();
@@ -45,7 +45,14 @@ public class MoaGenes {
         float attr6 = race.weighting().configure(MoaAttributes.MAX_HEALTH, race, random);
 
         var attributes = new ParadiseLostDataComponentTypes.MoaAttributeComponent(attr1, attr2, attr3, attr4, attr5, attr6);
-        var genes = new ParadiseLostDataComponentTypes.MoaGeneComponent(raceId, race.defaultAffinity().name(), baby, 100.0F, UUID.fromString("00000000-0000-0000-0000-000000000000"), attributes);
+        var genes = new ParadiseLostDataComponentTypes.MoaGeneComponent(
+            raceId,
+            race.defaultAffinity().name(),
+            baby,
+            100.0F,
+            UUID.fromString("00000000-0000-0000-0000-000000000000"),
+            attributes
+        );
 
         stack.set(ParadiseLostDataComponentTypes.MOA_GENES, genes);
         return stack;
@@ -80,7 +87,10 @@ public class MoaGenes {
         Level world = moa.level();
         RandomSource random = moa.getRandom();
         raceId = MoaSpawnRegistry.getMoaRaceIdFromSpawning(
-                world, world.getBiome(moa.blockPosition()).unwrapKey().get(), random);
+            world,
+            world.getBiome(moa.blockPosition()).unwrapKey().get(),
+            random
+        );
         race = MoaAPI.getRace(world, raceId);
         affinity = race.defaultAffinity();
 
@@ -108,8 +118,8 @@ public class MoaGenes {
         }
         genes.raceId = childRaceId;
         genes.race = childRace;
-        genes.affinity = random.nextBoolean() ? this.affinity : otherParent.affinity;
-        genes.owner = random.nextBoolean() ? this.owner : otherParent.owner;
+        genes.affinity = random.nextBoolean() ? affinity : otherParent.affinity;
+        genes.owner = random.nextBoolean() ? owner : otherParent.owner;
         genes.initialized = true;
 
         var com = genes.intoComponent();
@@ -142,9 +152,9 @@ public class MoaGenes {
     }
 
     public void setRace(ResourceLocation id, MoaAPI.MoaRace race) {
-        this.raceId = id;
+        raceId = id;
         this.race = race;
-        this.legendary = race.legendary();
+        legendary = race.legendary();
     }
 
     public ResourceLocation getTexture() {
@@ -168,7 +178,7 @@ public class MoaGenes {
     }
 
     public void tame(UUID newOwner) {
-        this.owner = newOwner;
+        owner = newOwner;
     }
 
     public UUID getOwner() {
@@ -218,7 +228,8 @@ public class MoaGenes {
         affinity = com.affinity().isEmpty() ? race.defaultAffinity() : MoaAttributes.valueOf(com.affinity());
         legendary = race.legendary();
         hunger = com.hunger();
-        if (!com.ownerId().equals(UUID.fromString("00000000-0000-0000-0000-000000000000"))) owner = com.ownerId();
+        if (!com.ownerId().equals(UUID.fromString("00000000-0000-0000-0000-000000000000")))
+            owner = com.ownerId();
         attributeMap.put(MoaAttributes.GROUND_SPEED, com.attributes().groundSpeed());
         attributeMap.put(MoaAttributes.GLIDING_SPEED, com.attributes().glidingSpeed());
         attributeMap.put(MoaAttributes.GLIDING_DECAY, com.attributes().glidingDecay());
@@ -254,13 +265,20 @@ public class MoaGenes {
 
     public ParadiseLostDataComponentTypes.MoaGeneComponent intoComponent() {
         var attributes = new ParadiseLostDataComponentTypes.MoaAttributeComponent(
-                attributeMap.getFloat(MoaAttributes.GROUND_SPEED),
-                attributeMap.getFloat(MoaAttributes.GLIDING_SPEED),
-                attributeMap.getFloat(MoaAttributes.GLIDING_DECAY),
-                attributeMap.getFloat(MoaAttributes.JUMPING_STRENGTH),
-                attributeMap.getFloat(MoaAttributes.DROP_MULTIPLIER),
-                attributeMap.getFloat(MoaAttributes.MAX_HEALTH)
+            attributeMap.getFloat(MoaAttributes.GROUND_SPEED),
+            attributeMap.getFloat(MoaAttributes.GLIDING_SPEED),
+            attributeMap.getFloat(MoaAttributes.GLIDING_DECAY),
+            attributeMap.getFloat(MoaAttributes.JUMPING_STRENGTH),
+            attributeMap.getFloat(MoaAttributes.DROP_MULTIPLIER),
+            attributeMap.getFloat(MoaAttributes.MAX_HEALTH)
         );
-        return new ParadiseLostDataComponentTypes.MoaGeneComponent(raceId, affinity.name(), true, hunger, owner == null ? UUID.fromString("00000000-0000-0000-0000-000000000000") : owner, attributes);
+        return new ParadiseLostDataComponentTypes.MoaGeneComponent(
+            raceId,
+            affinity.name(),
+            true,
+            hunger,
+            owner == null ? UUID.fromString("00000000-0000-0000-0000-000000000000") : owner,
+            attributes
+        );
     }
 }

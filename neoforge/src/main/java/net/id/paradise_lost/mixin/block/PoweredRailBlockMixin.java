@@ -12,18 +12,18 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(PoweredRailBlock.class)
 public class PoweredRailBlockMixin {
     @Definition(
-            id = "isActivatorRail",
-            method = "Lnet/minecraft/world/level/block/PoweredRailBlock;isActivatorRail()Z"
+        id = "isActivatorRail",
+        method = "Lnet/minecraft/world/level/block/PoweredRailBlock;isActivatorRail()Z"
     )
     @Definition(
-            id = "other",
-            local = @Local(type = PoweredRailBlock.class)
+        id = "other",
+        local = @Local(type = PoweredRailBlock.class)
     )
     @Expression("this.isActivatorRail() != other.isActivatorRail()")
     @ModifyExpressionValue(method = "isSameRailWithPower", at = @At("MIXINEXTRAS:EXPRESSION"))
     private boolean paradiseLost$levitaRailIsItsOwnKindOfRun(
-            boolean activatorStatusMismatch,
-            @Local(type = PoweredRailBlock.class) PoweredRailBlock other
+        boolean activatorStatusMismatch,
+        @Local(type = PoweredRailBlock.class) PoweredRailBlock other
     ) {
         return activatorStatusMismatch
                 || ((Object) this instanceof LevitaRailBlock) != (other instanceof LevitaRailBlock);

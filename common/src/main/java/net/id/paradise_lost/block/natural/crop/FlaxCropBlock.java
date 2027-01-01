@@ -19,7 +19,7 @@ public class FlaxCropBlock extends TallCropBlock {
 
     @Override
     public void randomTick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random) {
-        if (this.getHalf(state) == DoubleBlockHalf.UPPER) {
+        if (getHalf(state) == DoubleBlockHalf.UPPER) {
             return;
         }
         var data = new Object() {
@@ -27,7 +27,8 @@ public class FlaxCropBlock extends TallCropBlock {
         };
         BlockPos.withinManhattan(pos, 1, 1, 1).iterator().forEachRemaining(check -> {
             BlockState checkState = world.getBlockState(check);
-            if (checkState.is(ParadiseLostBlockTags.BASE_PARADISE_LOST_STONE) || checkState.is(BlockTags.BASE_STONE_OVERWORLD) || checkState.is(Blocks.GRAVEL)) {
+            if (checkState.is(ParadiseLostBlockTags.BASE_PARADISE_LOST_STONE) || checkState.is(BlockTags.BASE_STONE_OVERWORLD)
+                    || checkState.is(Blocks.GRAVEL)) {
                 data.stoneSpots++;
             }
         });

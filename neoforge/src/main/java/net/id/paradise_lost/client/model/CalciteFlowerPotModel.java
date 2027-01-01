@@ -48,10 +48,11 @@ public class CalciteFlowerPotModel extends BakedModelWrapper<BakedModel> {
         TextureAtlasSprite pot = textures.apply(new Material(TextureAtlas.LOCATION_BLOCKS, POT_TEXTURE));
         TextureAtlasSprite soil = textures.apply(new Material(TextureAtlas.LOCATION_BLOCKS, SOIL_TEXTURE));
 
-        event.getModels().replaceAll((location, model) ->
-                wantsCalcite(location.getVariant())
-                        ? new CalciteFlowerPotModel(model, pot, soil)
-                        : model);
+        event.getModels().replaceAll(
+            (location, model) -> wantsCalcite(location.getVariant())
+                    ? new CalciteFlowerPotModel(model, pot, soil)
+                    : model
+        );
     }
 
     private static boolean wantsCalcite(String variant) {
@@ -78,8 +79,14 @@ public class CalciteFlowerPotModel extends BakedModelWrapper<BakedModel> {
             vertices[base + UV + 1] = Float.floatToRawIntBits(replacement.getV(v));
         }
 
-        return new BakedQuad(vertices, quad.getTintIndex(), quad.getDirection(), replacement,
-                quad.isShade(), quad.hasAmbientOcclusion());
+        return new BakedQuad(
+            vertices,
+            quad.getTintIndex(),
+            quad.getDirection(),
+            replacement,
+            quad.isShade(),
+            quad.hasAmbientOcclusion()
+        );
     }
 
     private List<BakedQuad> retextureQuads(List<BakedQuad> quads) {
@@ -91,9 +98,9 @@ public class CalciteFlowerPotModel extends BakedModelWrapper<BakedModel> {
             BakedQuad replacement = null;
 
             if (VANILLA_POT_TEXTURE.equals(sprite)) {
-                replacement = retexture(quad, this.pot);
+                replacement = retexture(quad, pot);
             } else if (VANILLA_SOIL_TEXTURE.equals(sprite)) {
-                replacement = retexture(quad, this.soil);
+                replacement = retexture(quad, soil);
             }
 
             if (replacement != null) {
@@ -109,12 +116,17 @@ public class CalciteFlowerPotModel extends BakedModelWrapper<BakedModel> {
 
     @Override
     public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, RandomSource rand) {
-        return retextureQuads(this.originalModel.getQuads(state, side, rand));
+        return retextureQuads(originalModel.getQuads(state, side, rand));
     }
 
     @Override
-    public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, RandomSource rand,
-                                    ModelData extraData, @Nullable RenderType renderType) {
-        return retextureQuads(this.originalModel.getQuads(state, side, rand, extraData, renderType));
+    public List<BakedQuad> getQuads(
+        @Nullable BlockState state,
+        @Nullable Direction side,
+        RandomSource rand,
+        ModelData extraData,
+        @Nullable RenderType renderType
+    ) {
+        return retextureQuads(originalModel.getQuads(state, side, rand, extraData, renderType));
     }
 }

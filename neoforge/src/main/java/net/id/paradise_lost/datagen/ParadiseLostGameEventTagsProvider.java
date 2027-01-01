@@ -12,11 +12,13 @@ import org.jetbrains.annotations.Nullable;
 import java.util.concurrent.CompletableFuture;
 
 public class ParadiseLostGameEventTagsProvider extends GameEventTagsProvider {
-    public ParadiseLostGameEventTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> provider,
-                                             @Nullable ExistingFileHelper existingFileHelper) {
+    public ParadiseLostGameEventTagsProvider(
+        PackOutput output,
+        CompletableFuture<HolderLookup.Provider> provider,
+        @Nullable ExistingFileHelper existingFileHelper
+    ) {
         super(output, provider, ModConstants.MOD_ID, existingFileHelper);
     }
-
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {

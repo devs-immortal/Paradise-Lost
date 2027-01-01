@@ -29,7 +29,7 @@ public class ParadiseLostCloudBlock extends TransparentBlock {
     }
 
     @Override
-        public float getShadeBrightness(BlockState state, BlockGetter worldIn, BlockPos pos) {
+    public float getShadeBrightness(BlockState state, BlockGetter worldIn, BlockPos pos) {
         return 1.0F;
     }
 

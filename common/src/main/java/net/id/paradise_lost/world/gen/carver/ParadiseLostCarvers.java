@@ -20,6 +20,5 @@ public class ParadiseLostCarvers {
         return carver;
     }
 
-    public static void init() {
-    }
+    public static void init() {}
 }

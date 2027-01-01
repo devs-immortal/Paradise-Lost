@@ -32,8 +32,7 @@ import static net.id.paradise_lost.test.client.ClientTestHelpers.*;
 final class TestWorld {
     private static final String NAME = "clienttest";
 
-    private TestWorld() {
-    }
+    private TestWorld() {}
 
     static void create(WorldDataConfiguration data) {
         try {
@@ -70,7 +69,8 @@ final class TestWorld {
         client().options.keyUse.setDown(false);
         client().options.keyShift.setDown(false);
         client().player.getInventory().selected = 0;
-        if (client().screen != null) client().player.closeContainer();
+        if (client().screen != null)
+            client().player.closeContainer();
         onServer(server -> {
             server.setDifficulty(Difficulty.PEACEFUL, true);
             server.getGameRules().getRule(ParadiseLostGameRules.PARADISE_VOID_KILLS).set(false, server);

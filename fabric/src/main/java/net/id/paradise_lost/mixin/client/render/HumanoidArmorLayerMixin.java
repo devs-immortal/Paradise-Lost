@@ -18,22 +18,22 @@ import org.spongepowered.asm.mixin.injection.At;
 public class HumanoidArmorLayerMixin {
 
     @WrapOperation(
-            method = "renderArmorPiece",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lnet/minecraft/world/item/ArmorMaterial$Layer;texture(Z)Lnet/minecraft/resources/ResourceLocation;"
-            )
+        method = "renderArmorPiece",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/world/item/ArmorMaterial$Layer;texture(Z)Lnet/minecraft/resources/ResourceLocation;"
+        )
     )
     private ResourceLocation paradiseLost$floatyAnchoredTexture(
-            ArmorMaterial.Layer layer,
-            boolean secondLayer,
-            Operation<ResourceLocation> original,
-            PoseStack poseStack,
-            MultiBufferSource buffer,
-            LivingEntity entity,
-            EquipmentSlot slot,
-            int light,
-            HumanoidModel<?> model
+        ArmorMaterial.Layer layer,
+        boolean secondLayer,
+        Operation<ResourceLocation> original,
+        PoseStack poseStack,
+        MultiBufferSource buffer,
+        LivingEntity entity,
+        EquipmentSlot slot,
+        int light,
+        HumanoidModel<?> model
     ) {
         ResourceLocation anchored = FloatyLeggingsItem.anchoredTexture(entity.getItemBySlot(slot), entity, secondLayer);
         return anchored != null ? anchored : original.call(layer, secondLayer);

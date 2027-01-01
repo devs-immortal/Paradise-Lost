@@ -15,8 +15,7 @@ import java.util.Locale;
  * Float timer, off-rail flag, incline, stored rail shape, and the pose synced to clients.
  */
 public final class MinecartFloatStateHelper {
-    private MinecartFloatStateHelper() {
-    }
+    private MinecartFloatStateHelper() {}
 
     private static final double FLOAT_SECONDS = 4.1;
 

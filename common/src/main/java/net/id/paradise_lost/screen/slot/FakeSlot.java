@@ -3,6 +3,7 @@ package net.id.paradise_lost.screen.slot;
 import net.id.paradise_lost.util.DummyInventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
@@ -52,6 +53,5 @@ public class FakeSlot extends Slot {
     }
 
     @Override
-    public void setChanged() {
-    }
+    public void setChanged() {}
 }

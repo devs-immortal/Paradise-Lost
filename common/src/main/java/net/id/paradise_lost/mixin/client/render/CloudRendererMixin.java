@@ -59,7 +59,8 @@ public final class CloudRendererMixin {
     @Nullable
     private VertexBuffer cloudBuffer;
 
-    @Shadow private MeshData buildClouds(Tesselator tessellator, double x, double y, double z, Vec3 color) {
+    @Shadow
+    private MeshData buildClouds(Tesselator tessellator, double x, double y, double z, Vec3 color) {
         throw new AssertionError();
     }
 
@@ -68,7 +69,16 @@ public final class CloudRendererMixin {
     }
 
     @Inject(method = "renderClouds", at = @At("HEAD"), cancellable = true)
-    public void renderClouds(PoseStack matrices, Matrix4f matrix4f, Matrix4f matrix4f2, float tickDelta, double cameraX, double cameraY, double cameraZ, CallbackInfo ci) {
+    public void renderClouds(
+        PoseStack matrices,
+        Matrix4f matrix4f,
+        Matrix4f matrix4f2,
+        float tickDelta,
+        double cameraX,
+        double cameraY,
+        double cameraZ,
+        CallbackInfo ci
+    ) {
         if (level.dimension() == ParadiseLostDimension.PARADISE_LOST_WORLD_KEY) {
             internalCloudRender(matrices, matrix4f, matrix4f2, tickDelta, cameraX, cameraY, cameraZ, 160, 1f, 1f);
             internalCloudRender(matrices, matrix4f, matrix4f2, tickDelta, cameraX, cameraY, cameraZ, 64, 1.25f, -2f);
@@ -77,10 +87,21 @@ public final class CloudRendererMixin {
         }
     }
 
-    private void internalCloudRender(PoseStack matrices, Matrix4f matrix4f, Matrix4f matrix4f2, float tickDelta, double cameraX, double cameraY, double cameraZ, float cloudOffset, float cloudScale, float speedMod) {
-        float cloudHeight = this.level.effects().getCloudHeight();
+    private void internalCloudRender(
+        PoseStack matrices,
+        Matrix4f matrix4f,
+        Matrix4f matrix4f2,
+        float tickDelta,
+        double cameraX,
+        double cameraY,
+        double cameraZ,
+        float cloudOffset,
+        float cloudScale,
+        float speedMod
+    ) {
+        float cloudHeight = level.effects().getCloudHeight();
         if (!Float.isNaN(cloudHeight)) {
-            double speed = ((this.ticks + tickDelta) * (0.03F * speedMod));
+            double speed = ((ticks + tickDelta) * (0.03F * speedMod));
             double posX = (cameraX + speed) / 12.0D / cloudScale;
             double posY = (cloudHeight - cameraY + cloudOffset) / cloudScale + 0.33F;
             double posZ = cameraZ / 12.0D / cloudScale + 0.33000001311302185D;
@@ -89,28 +110,29 @@ public final class CloudRendererMixin {
             float l = (float) (posX - (double) Mth.floor(posX));
             float m = (float) (posY / 4.0 - (double) Mth.floor(posY / 4.0)) * 4.0F;
             float n = (float) (posZ - (double) Mth.floor(posZ));
-            Vec3 vec3d = this.level.getCloudColor(tickDelta);
+            Vec3 vec3d = level.getCloudColor(tickDelta);
             int o = (int) Math.floor(posX);
             int p = (int) Math.floor(posY / 4.0);
             int q = (int) Math.floor(posZ);
-            if (o != this.prevCloudX || p != this.prevCloudY || q != this.prevCloudZ || this.minecraft.options.getCloudsType() != this.prevCloudsType || this.prevCloudColor.distanceToSqr(vec3d) > 2.0E-4) {
-                this.prevCloudX = o;
-                this.prevCloudY = p;
-                this.prevCloudZ = q;
-                this.prevCloudColor = vec3d;
-                this.prevCloudsType = this.minecraft.options.getCloudsType();
-                this.generateClouds = true;
+            if (o != prevCloudX || p != prevCloudY || q != prevCloudZ || minecraft.options.getCloudsType() != prevCloudsType
+                    || prevCloudColor.distanceToSqr(vec3d) > 2.0E-4) {
+                prevCloudX = o;
+                prevCloudY = p;
+                prevCloudZ = q;
+                prevCloudColor = vec3d;
+                prevCloudsType = minecraft.options.getCloudsType();
+                generateClouds = true;
             }
 
-            if (this.generateClouds) {
-                this.generateClouds = false;
-                if (this.cloudBuffer != null) {
-                    this.cloudBuffer.close();
+            if (generateClouds) {
+                generateClouds = false;
+                if (cloudBuffer != null) {
+                    cloudBuffer.close();
                 }
 
-                this.cloudBuffer = new VertexBuffer(VertexBuffer.Usage.STATIC);
-                this.cloudBuffer.bind();
-                this.cloudBuffer.upload(this.buildClouds(Tesselator.getInstance(), posX, posY, posZ, vec3d));
+                cloudBuffer = new VertexBuffer(VertexBuffer.Usage.STATIC);
+                cloudBuffer.bind();
+                cloudBuffer.upload(buildClouds(Tesselator.getInstance(), posX, posY, posZ, vec3d));
                 VertexBuffer.unbind();
             }
 
@@ -120,15 +142,15 @@ public final class CloudRendererMixin {
             matrices.scale(12.0F, 1.0F, 12.0F);
             matrices.scale(cloudScale, cloudScale, cloudScale);
             matrices.translate(-l, m, -n);
-            if (this.cloudBuffer != null) {
-                this.cloudBuffer.bind();
-                int r = this.prevCloudsType == CloudStatus.FANCY ? 0 : 1;
+            if (cloudBuffer != null) {
+                cloudBuffer.bind();
+                int r = prevCloudsType == CloudStatus.FANCY ? 0 : 1;
 
                 for (int s = r; s < 2; ++s) {
                     RenderType renderLayer = s == 0 ? RenderType.cloudsDepthOnly() : RenderType.clouds();
                     renderLayer.setupRenderState();
                     ShaderInstance shaderProgram = RenderSystem.getShader();
-                    this.cloudBuffer.drawWithShader(matrices.last().pose(), matrix4f2, shaderProgram);
+                    cloudBuffer.drawWithShader(matrices.last().pose(), matrix4f2, shaderProgram);
                     renderLayer.clearRenderState();
                 }
 

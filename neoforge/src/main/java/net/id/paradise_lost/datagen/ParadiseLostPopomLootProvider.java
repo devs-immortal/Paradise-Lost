@@ -18,8 +18,7 @@ import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import java.util.function.BiConsumer;
 
 public class ParadiseLostPopomLootProvider implements LootTableSubProvider {
-    public ParadiseLostPopomLootProvider(HolderLookup.Provider registries) {
-    }
+    public ParadiseLostPopomLootProvider(HolderLookup.Provider registries) {}
 
     @Override
     public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
@@ -30,12 +29,18 @@ public class ParadiseLostPopomLootProvider implements LootTableSubProvider {
 
     private static LootTable.Builder popomJelly(int whiteWoolWeight, float jellyMin, float jellyMax) {
         return LootTable.lootTable()
-                .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(1, 3)).setBonusRolls(ConstantValue.exactly(0))
-                        .add(item(Items.WHITE_WOOL, whiteWoolWeight))
-                        .add(item(Items.MAGENTA_WOOL, 1)))
-                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).setBonusRolls(ConstantValue.exactly(0))
-                        .add(LootItem.lootTableItem(ItemRegistry.POPOM_JELLY.get())
-                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(jellyMin, jellyMax)))));
+                .withPool(
+                    LootPool.lootPool().setRolls(UniformGenerator.between(1, 3)).setBonusRolls(ConstantValue.exactly(0))
+                            .add(item(Items.WHITE_WOOL, whiteWoolWeight))
+                            .add(item(Items.MAGENTA_WOOL, 1))
+                )
+                .withPool(
+                    LootPool.lootPool().setRolls(ConstantValue.exactly(1)).setBonusRolls(ConstantValue.exactly(0))
+                            .add(
+                                LootItem.lootTableItem(ItemRegistry.POPOM_JELLY.get())
+                                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(jellyMin, jellyMax)))
+                            )
+                );
     }
 
     private static LootPoolSingletonContainer.Builder<?> item(ItemLike item, int weight) {

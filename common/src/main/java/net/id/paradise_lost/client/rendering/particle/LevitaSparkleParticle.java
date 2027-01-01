@@ -20,28 +20,28 @@ public class LevitaSparkleParticle extends TextureSheetParticle {
     protected LevitaSparkleParticle(ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, SpriteSet sprites) {
         super(level, x, y, z);
         this.sprites = sprites;
-        this.lifetime = 12;
-        this.gravity = -random.nextFloat(0.002F, 0.004F);
-        this.xd = xSpeed;
-        this.yd = ySpeed;
-        this.zd = zSpeed;
-        this.polarity = random.nextBoolean() ? 0.01F : -0.01F;
+        lifetime = 12;
+        gravity = -random.nextFloat(0.002F, 0.004F);
+        xd = xSpeed;
+        yd = ySpeed;
+        zd = zSpeed;
+        polarity = random.nextBoolean() ? 0.01F : -0.01F;
         //this.roll = random.nextFloat();
-        this.setSpriteFromAge(sprites);
+        setSpriteFromAge(sprites);
     }
 
     @Override
     public void tick() {
-        this.xo = this.x;
-        this.yo = this.y;
-        this.zo = this.z;
-        if (this.age++ >= this.lifetime) {
-            this.remove();
+        xo = x;
+        yo = y;
+        zo = z;
+        if (age++ >= lifetime) {
+            remove();
         } else {
-            this.yd = this.yd - (double) this.gravity;
-            this.roll += polarity;
-            this.move(this.xd, this.yd, this.zd);
-            this.setSpriteFromAge(this.sprites);
+            yd = yd - (double) gravity;
+            roll += polarity;
+            move(xd, yd, zd);
+            setSpriteFromAge(sprites);
         }
     }
 
@@ -57,8 +57,17 @@ public class LevitaSparkleParticle extends TextureSheetParticle {
 
     public record DefaultFactory(SpriteSet spriteProvider) implements ParticleProvider<SimpleParticleType> {
 
-        public Particle createParticle(SimpleParticleType simpleParticleType, ClientLevel clientWorld, double d, double e, double f, double g, double h, double i) {
-            return new LevitaSparkleParticle(clientWorld, d, e, f, g, h, i, this.spriteProvider);
+        public Particle createParticle(
+            SimpleParticleType simpleParticleType,
+            ClientLevel clientWorld,
+            double d,
+            double e,
+            double f,
+            double g,
+            double h,
+            double i
+        ) {
+            return new LevitaSparkleParticle(clientWorld, d, e, f, g, h, i, spriteProvider);
         }
     }
 

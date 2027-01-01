@@ -6,6 +6,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
@@ -15,7 +16,6 @@ import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraft.util.RandomSource;
 
 public class ParadiseLostHangingMushroomPlantBlock extends ParadiseLostMushroomPlantBlock {
     public ParadiseLostHangingMushroomPlantBlock(TagKey<Block> plantableOn, Properties settings) {
@@ -43,7 +43,7 @@ public class ParadiseLostHangingMushroomPlantBlock extends ParadiseLostMushroomP
         int mushroomHeight = random.nextInt(4) + 4;
         BlockState stemState = Blocks.MUSHROOM_STEM.defaultBlockState().setValue(HugeMushroomBlock.DOWN, false);
         BlockState capState = BlockRegistry.PINK_SPORECAP_BLOCK.get().defaultBlockState().setValue(HugeMushroomBlock.UP, false);
-        if (this.hasRoomToGrow(mushroomHeight + 1, world, pos)) {
+        if (hasRoomToGrow(mushroomHeight + 1, world, pos)) {
 
             for (int i = 0; i < mushroomHeight; i++) {
                 world.setBlockAndUpdate(pos.below(i), stemState);
@@ -51,7 +51,8 @@ public class ParadiseLostHangingMushroomPlantBlock extends ParadiseLostMushroomP
 
             for (int i = 1; i <= 2; i++) {
                 for (Direction d : PipeBlock.PROPERTY_BY_DIRECTION.keySet()) {
-                    if (!d.getAxis().isHorizontal()) continue;
+                    if (!d.getAxis().isHorizontal())
+                        continue;
                     BlockPos layer = pos.below(mushroomHeight - i).relative(d, 2);
                     BlockState insideCapState = capState.setValue(PipeBlock.PROPERTY_BY_DIRECTION.get(d.getOpposite()), false);
                     world.setBlockAndUpdate(layer, insideCapState);

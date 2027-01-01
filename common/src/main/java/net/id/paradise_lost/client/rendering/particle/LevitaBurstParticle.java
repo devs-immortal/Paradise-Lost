@@ -10,7 +10,7 @@ import net.minecraft.core.particles.SimpleParticleType;
 public class LevitaBurstParticle extends HugeExplosionParticle {
     protected LevitaBurstParticle(ClientLevel level, double x, double y, double z, double quadSizeMultiplier, SpriteSet sprites) {
         super(level, x, y, z, quadSizeMultiplier, sprites);
-        this.lifetime = 6;
+        lifetime = 6;
     }
 
     @Override
@@ -20,8 +20,17 @@ public class LevitaBurstParticle extends HugeExplosionParticle {
 
     public record DefaultFactory(SpriteSet spriteProvider) implements ParticleProvider<SimpleParticleType> {
         @Override
-        public Particle createParticle(SimpleParticleType simpleParticleType, ClientLevel clientWorld, double d, double e, double f, double g, double h, double i) {
-            return new LevitaBurstParticle(clientWorld, d, e, f, g, this.spriteProvider);
+        public Particle createParticle(
+            SimpleParticleType simpleParticleType,
+            ClientLevel clientWorld,
+            double d,
+            double e,
+            double f,
+            double g,
+            double h,
+            double i
+        ) {
+            return new LevitaBurstParticle(clientWorld, d, e, f, g, spriteProvider);
         }
     }
 }

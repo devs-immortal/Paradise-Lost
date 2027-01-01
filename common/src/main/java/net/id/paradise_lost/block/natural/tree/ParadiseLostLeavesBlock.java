@@ -1,7 +1,7 @@
 package net.id.paradise_lost.block.natural.tree;
 
-import net.id.paradise_lost.registry.BlockRegistry;
 import net.id.paradise_lost.particle.ParadiseLostParticleTypes;
+import net.id.paradise_lost.registry.BlockRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -57,7 +57,15 @@ public class ParadiseLostLeavesBlock extends LeavesBlock implements Bonemealable
                     if (world.random.nextInt(3) == 0) {
                         double d = direction.getStepX() == 0 ? random.nextDouble() : 0.5D + (double) direction.getStepX() * 0.6D;
                         double f = direction.getStepZ() == 0 ? random.nextDouble() : 0.5D + (double) direction.getStepZ() * 0.6D;
-                        world.addParticle(ParadiseLostParticleTypes.MOTHER_AUREL_LEAF, (double) pos.getX() + d, pos.getY(), (double) pos.getZ() + f, speed, world.getRandom().nextDouble() / -20.0, 0);
+                        world.addParticle(
+                            ParadiseLostParticleTypes.MOTHER_AUREL_LEAF,
+                            (double) pos.getX() + d,
+                            pos.getY(),
+                            (double) pos.getZ() + f,
+                            speed,
+                            world.getRandom().nextDouble() / -20.0,
+                            0
+                        );
                     }
                 }
             }

@@ -29,7 +29,7 @@ public class IncubatorBlock extends ParadiseLostBlockWithEntity {
 
     public IncubatorBlock(Properties settings) {
         super(settings, true);
-        this.offsetHeight = 0.55F;
+        offsetHeight = 0.55F;
     }
 
     public IncubatorBlock(Properties settings, float offsetHeight) {
@@ -43,7 +43,15 @@ public class IncubatorBlock extends ParadiseLostBlockWithEntity {
     }
 
     @Override
-    public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    public ItemInteractionResult useItemOn(
+        ItemStack stack,
+        BlockState state,
+        Level world,
+        BlockPos pos,
+        Player player,
+        InteractionHand hand,
+        BlockHitResult hit
+    ) {
         if (!player.isShiftKeyDown() && world.getBlockEntity(pos) instanceof IncubatorBlockEntity incubator) {
             if (incubator.handleUse(player, hand, player.getItemInHand(hand)))
                 return ItemInteractionResult.sidedSuccess(world.isClientSide());
@@ -76,6 +84,6 @@ public class IncubatorBlock extends ParadiseLostBlockWithEntity {
     @Nullable
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return new IncubatorBlockEntity(pos, state, this.offsetHeight);
+        return new IncubatorBlockEntity(pos, state, offsetHeight);
     }
 }

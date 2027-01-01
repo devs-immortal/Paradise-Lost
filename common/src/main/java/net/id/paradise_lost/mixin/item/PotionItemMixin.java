@@ -35,7 +35,8 @@ public class PotionItemMixin {
         BlockState blockState = world.getBlockState(blockPos);
         RandomSource random = world.random;
         PotionContents potionContentsComponent = itemStack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
-        if (blockState.is(Blocks.CALCITE) && itemStack.is(Items.POTION) && (potionContentsComponent.is(Potions.HEALING) || potionContentsComponent.is(Potions.STRONG_HEALING))) {
+        if (blockState.is(Blocks.CALCITE) && itemStack.is(Items.POTION)
+                && (potionContentsComponent.is(Potions.HEALING) || potionContentsComponent.is(Potions.STRONG_HEALING))) {
             playerEntity.setItemInHand(context.getHand(), ItemUtils.createFilledResult(itemStack, playerEntity, new ItemStack(Items.GLASS_BOTTLE)));
             BloomedCalciteUtil.applyHealing(playerEntity, world, blockPos, random, itemStack);
             if (!world.isClientSide) {

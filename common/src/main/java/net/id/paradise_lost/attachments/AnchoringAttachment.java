@@ -29,27 +29,27 @@ public class AnchoringAttachment extends CommonDataAttachment<AnchoringAttachmen
     }
 
     public void update(Entity player, UnaryOperator<State> change) {
-        State current = this.get(player);
+        State current = get(player);
         State next = change.apply(current);
         if (!next.equals(current)) {
-            this.set(player, next);
+            set(player, next);
         }
     }
 
     public boolean isAnchored(Entity player) {
-        return this.get(player).anchored();
+        return get(player).anchored();
     }
 
     public void setAnchored(Entity player, boolean anchored) {
-        this.update(player, state -> state.withAnchored(anchored));
+        update(player, state -> state.withAnchored(anchored));
     }
 
     public boolean wasAnchoredBeforeLeavingSurvival(Entity player) {
-        return this.get(player).anchoredBeforeLeavingSurvival();
+        return get(player).anchoredBeforeLeavingSurvival();
     }
 
     public void setAnchoredBeforeLeavingSurvival(Entity player, boolean anchored) {
-        this.update(player, state -> state.withAnchoredBeforeLeavingSurvival(anchored));
+        update(player, state -> state.withAnchoredBeforeLeavingSurvival(anchored));
     }
 
     /**
@@ -59,24 +59,26 @@ public class AnchoringAttachment extends CommonDataAttachment<AnchoringAttachmen
     public record State(boolean anchored, boolean anchoredBeforeLeavingSurvival) {
         public static final State DEFAULT = new State(false, false);
 
-        public static final Codec<State> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+        public static final Codec<State> CODEC = RecordCodecBuilder.create(
+            instance -> instance.group(
                 Codec.BOOL.optionalFieldOf("anchored", false).forGetter(State::anchored),
                 Codec.BOOL.optionalFieldOf("anchored_before_leaving_survival", false)
                         .forGetter(State::anchoredBeforeLeavingSurvival)
-        ).apply(instance, State::new));
+            ).apply(instance, State::new)
+        );
 
         public static final StreamCodec<ByteBuf, State> STREAM_CODEC = StreamCodec.composite(
-                ByteBufCodecs.BOOL, State::anchored,
-                ByteBufCodecs.BOOL, State::anchoredBeforeLeavingSurvival,
-                State::new
+            ByteBufCodecs.BOOL, State::anchored,
+            ByteBufCodecs.BOOL, State::anchoredBeforeLeavingSurvival,
+            State::new
         );
 
         public State withAnchored(boolean value) {
-            return new State(value, this.anchoredBeforeLeavingSurvival);
+            return new State(value, anchoredBeforeLeavingSurvival);
         }
 
         public State withAnchoredBeforeLeavingSurvival(boolean value) {
-            return new State(this.anchored, value);
+            return new State(anchored, value);
         }
     }
 }

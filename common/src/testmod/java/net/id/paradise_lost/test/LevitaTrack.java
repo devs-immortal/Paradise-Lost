@@ -34,8 +34,7 @@ public final class LevitaTrack {
     public static int activeGapLen = 0;
     public static double launchPhase;
 
-    private LevitaTrack() {
-    }
+    private LevitaTrack() {}
 
     public static void track(ServerLevel world, BlockPos from, String layout) {
         for (int i = 0; i < layout.length(); i++) {
@@ -158,11 +157,17 @@ public final class LevitaTrack {
 
     public static void trench(ServerLevel world, int from, int to) {
         Direction side = dir.getClockWise();
-        fill(world, start.relative(dir, from).relative(side).below(3), start.relative(dir, to).relative(side.getOpposite()).below(), Blocks.AIR.defaultBlockState());
+        fill(
+            world,
+            start.relative(dir, from).relative(side).below(3),
+            start.relative(dir, to).relative(side.getOpposite()).below(),
+            Blocks.AIR.defaultBlockState()
+        );
     }
 
     public static void fill(ServerLevel world, BlockPos a, BlockPos b, BlockState state) {
-        for (BlockPos at : BlockPos.betweenClosed(a, b)) world.setBlockAndUpdate(at, state);
+        for (BlockPos at : BlockPos.betweenClosed(a, b))
+            world.setBlockAndUpdate(at, state);
     }
 
     public static int launch(ServerLevel world, EntityType<? extends AbstractMinecart> type, BlockPos at, double speed) {
@@ -190,34 +195,61 @@ public final class LevitaTrack {
                 float yaw = hasPose
                         ? pose.paradiseLost$getRailRenderYaw()
                         : MinecartFloatStateHelper.getSyncedFloatYaw(cart);
-                check(Math.abs(pitch) > 1 || hasPose, where + " floating slope has no pitch pose/sync"
-                        + describe(cart) + floatState(cart));
-                check(Math.abs(Math.abs(pitch) - 45) < 8, where + " floating slope pitch is " + fmt(pitch)
-                        + ", expected about +-45" + describe(cart) + floatState(cart));
-                check(Math.abs(Math.abs(cart.getXRot()) - 45) < 8, where + " entity pitch is " + fmt(cart.getXRot())
-                        + ", expected about +-45" + describe(cart) + floatState(cart));
-                check(Math.abs(cart.getXRot() - pitch) < 5, where + " entity pitch " + fmt(cart.getXRot())
-                        + " != float pitch " + fmt(pitch) + describe(cart) + floatState(cart));
+                check(
+                    Math.abs(pitch) > 1 || hasPose,
+                    where + " floating slope has no pitch pose/sync"
+                            + describe(cart) + floatState(cart)
+                );
+                check(
+                    Math.abs(Math.abs(pitch) - 45) < 8,
+                    where + " floating slope pitch is " + fmt(pitch)
+                            + ", expected about +-45" + describe(cart) + floatState(cart)
+                );
+                check(
+                    Math.abs(Math.abs(cart.getXRot()) - 45) < 8,
+                    where + " entity pitch is " + fmt(cart.getXRot())
+                            + ", expected about +-45" + describe(cart) + floatState(cart)
+                );
+                check(
+                    Math.abs(cart.getXRot() - pitch) < 5,
+                    where + " entity pitch " + fmt(cart.getXRot())
+                            + " != float pitch " + fmt(pitch) + describe(cart) + floatState(cart)
+                );
                 if (hasPose || Math.abs(MinecartFloatStateHelper.getSyncedFloatPitch(cart)) > 1) {
-                    check(Math.abs(Mth.wrapDegrees(cart.getYRot() - yaw)) < 8, where + " entity yaw " + fmt(cart.getYRot())
-                            + " != float yaw " + fmt(yaw) + describe(cart) + floatState(cart));
+                    check(
+                        Math.abs(Mth.wrapDegrees(cart.getYRot() - yaw)) < 8,
+                        where + " entity yaw " + fmt(cart.getYRot())
+                                + " != float yaw " + fmt(yaw) + describe(cart) + floatState(cart)
+                    );
                 }
                 checkSlopeFacing(cart, where, yaw);
             } else if (hasPose) {
                 float pitch = pose.paradiseLost$getRailRenderPitch();
-                check(Math.abs(Math.abs(pitch) - 45) < 8, where + " on-rail slope pose pitch is " + fmt(pitch)
-                        + ", expected about +-45" + describe(cart) + floatState(cart));
+                check(
+                    Math.abs(Math.abs(pitch) - 45) < 8,
+                    where + " on-rail slope pose pitch is " + fmt(pitch)
+                            + ", expected about +-45" + describe(cart) + floatState(cart)
+                );
                 checkSlopeFacing(cart, where, pose.paradiseLost$getRailRenderYaw());
             }
         } else if (offRail) {
-            check(Math.abs(cart.getXRot()) < 2, where + " flat float entity pitch is " + fmt(cart.getXRot())
-                    + describe(cart) + floatState(cart));
+            check(
+                Math.abs(cart.getXRot()) < 2,
+                where + " flat float entity pitch is " + fmt(cart.getXRot())
+                        + describe(cart) + floatState(cart)
+            );
             if (hasPose) {
-                check(Math.abs(pose.paradiseLost$getRailRenderPitch()) < 2, where + " flat float pose pitch is "
-                        + fmt(pose.paradiseLost$getRailRenderPitch()) + describe(cart) + floatState(cart));
+                check(
+                    Math.abs(pose.paradiseLost$getRailRenderPitch()) < 2,
+                    where + " flat float pose pitch is "
+                            + fmt(pose.paradiseLost$getRailRenderPitch()) + describe(cart) + floatState(cart)
+                );
             }
-            check(Math.abs(MinecartFloatStateHelper.getSyncedFloatPitch(cart)) < 2, where + " flat float sync pitch is "
-                    + fmt(MinecartFloatStateHelper.getSyncedFloatPitch(cart)) + describe(cart) + floatState(cart));
+            check(
+                Math.abs(MinecartFloatStateHelper.getSyncedFloatPitch(cart)) < 2,
+                where + " flat float sync pitch is "
+                        + fmt(MinecartFloatStateHelper.getSyncedFloatPitch(cart)) + describe(cart) + floatState(cart)
+            );
         }
     }
 
@@ -226,16 +258,25 @@ public final class LevitaTrack {
         Vec3 facing = new Vec3(Math.cos(yawRad), 0, Math.sin(yawRad));
         Vec3 alongTrack = Vec3.atLowerCornerOf(dir.getNormal());
         Vec3 sideways = Vec3.atLowerCornerOf(dir.getClockWise().getNormal());
-        check(Math.abs(facing.dot(alongTrack)) > 0.85, where + " cart yaw is not along the track (diagonal float), poseYaw="
-                + fmt(railYaw) + describe(cart) + floatState(cart));
-        check(Math.abs(facing.dot(sideways)) < 0.15, where + " cart renders across the track, shape "
-                + MinecartFloatStateHelper.getRailShapeName(cart) + describe(cart) + floatState(cart));
+        check(
+            Math.abs(facing.dot(alongTrack)) > 0.85,
+            where + " cart yaw is not along the track (diagonal float), poseYaw="
+                    + fmt(railYaw) + describe(cart) + floatState(cart)
+        );
+        check(
+            Math.abs(facing.dot(sideways)) < 0.15,
+            where + " cart renders across the track, shape "
+                    + MinecartFloatStateHelper.getRailShapeName(cart) + describe(cart) + floatState(cart)
+        );
 
         Vec3 motion = cart.getDeltaMovement().multiply(1, 0, 1);
         if (motion.lengthSqr() > 0.01) {
             motion = motion.normalize();
-            check(Math.abs(facing.dot(motion)) > 0.85, where + " cart yaw is not on the motion axis (diagonal float pose), poseYaw="
-                    + fmt(railYaw) + describe(cart) + floatState(cart));
+            check(
+                Math.abs(facing.dot(motion)) > 0.85,
+                where + " cart yaw is not on the motion axis (diagonal float pose), poseYaw="
+                        + fmt(railYaw) + describe(cart) + floatState(cart)
+            );
         }
     }
 

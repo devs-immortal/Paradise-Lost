@@ -1,18 +1,18 @@
 package net.id.paradise_lost.client;
 
 import net.id.paradise_lost.ModConstants;
-import net.id.paradise_lost.client.rendering.particle.LevitaSparkleParticle;
-import net.id.paradise_lost.services.NeoForgeClientHelper;
 import net.id.paradise_lost.client.model.CalciteFlowerPotModel;
 import net.id.paradise_lost.client.model.ParadiseLostModelLayers;
 import net.id.paradise_lost.client.rendering.armor.OrnateOlviteArmorClientExtensions;
 import net.id.paradise_lost.client.rendering.block.PalaceDoorBlockEntityRendererNeoForge;
 import net.id.paradise_lost.client.rendering.particle.*;
+import net.id.paradise_lost.client.rendering.particle.LevitaSparkleParticle;
 import net.id.paradise_lost.client.rendering.util.ParadiseLostColorProviders;
 import net.id.paradise_lost.client.screen.MoaScreen;
-import net.id.paradise_lost.registry.ItemRegistry;
 import net.id.paradise_lost.particle.ParadiseLostParticleTypes;
+import net.id.paradise_lost.registry.ItemRegistry;
 import net.id.paradise_lost.screen.ParadiseLostScreens;
+import net.id.paradise_lost.services.NeoForgeClientHelper;
 import net.id.paradise_lost.util.ParadiseLostSoundEvents;
 import net.id.paradise_lost.world.dimension.ParadiseLostDimension;
 import net.minecraft.client.Minecraft;
@@ -62,13 +62,15 @@ public class NeoForgeClient {
     }
 
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        ClientRegistration.registerRenderers(event::registerEntityRenderer, event::registerBlockEntityRenderer,
-                PalaceDoorBlockEntityRendererNeoForge::new);
+        ClientRegistration.registerRenderers(
+            event::registerEntityRenderer,
+            event::registerBlockEntityRenderer,
+            PalaceDoorBlockEntityRendererNeoForge::new
+        );
     }
 
     private static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
-        ParadiseLostModelLayers.ENTRIES.forEach((layer, definition) ->
-                event.registerLayerDefinition(layer, () -> definition));
+        ParadiseLostModelLayers.ENTRIES.forEach((layer, definition) -> event.registerLayerDefinition(layer, () -> definition));
     }
 
     private static void registerParticles(RegisterParticleProvidersEvent event) {

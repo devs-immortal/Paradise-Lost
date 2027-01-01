@@ -24,7 +24,7 @@ public abstract class ServerWorldMixin {
 
     @Inject(method = "tick", at = @At(value = "RETURN"))
     void postEntityTick(BooleanSupplier shouldKeepTicking, CallbackInfo ci) {
-        if (this.emptyTime < 300) {
+        if (emptyTime < 300) {
             entityTickList.forEach(entityObj -> {
                 if (entityObj instanceof PostTickEntity entity) {
                     entity.incubus_Concern$postTick();

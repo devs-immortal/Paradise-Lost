@@ -1,9 +1,9 @@
 package net.id.paradise_lost.item.armor;
 
 import net.id.paradise_lost.ModConstants;
+import net.id.paradise_lost.registration.RegistrationProvider;
 import net.id.paradise_lost.registry.BlockRegistry;
 import net.id.paradise_lost.registry.ItemRegistry;
-import net.id.paradise_lost.registration.RegistrationProvider;
 import net.id.paradise_lost.util.ParadiseLostSoundEvents;
 import net.minecraft.Util;
 import net.minecraft.core.Holder;
@@ -12,6 +12,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.crafting.Ingredient;
+
 import java.util.EnumMap;
 import java.util.List;
 import java.util.function.Supplier;
@@ -74,12 +75,29 @@ public class ParadiseLostArmorMaterials {
         }), 10, ParadiseLostSoundEvents.ITEM_ARMOR_EQUIP_FLAXWEAVE, 0.0F, 0.0F, () -> Ingredient.of(ItemRegistry.FLAXWEAVE.get()));
     }
 
-    private static Holder<ArmorMaterial> register(String id, EnumMap<ArmorItem.Type, Integer> defense, int enchantability, Holder<SoundEvent> equipSound, float toughness, float knockbackResistance, Supplier<Ingredient> repairIngredient) {
+    private static Holder<ArmorMaterial> register(
+        String id,
+        EnumMap<ArmorItem.Type, Integer> defense,
+        int enchantability,
+        Holder<SoundEvent> equipSound,
+        float toughness,
+        float knockbackResistance,
+        Supplier<Ingredient> repairIngredient
+    ) {
         List<ArmorMaterial.Layer> list = List.of(new ArmorMaterial.Layer(ModConstants.locate(id)));
         return register(id, defense, enchantability, equipSound, toughness, knockbackResistance, repairIngredient, list);
     }
 
-    private static Holder<ArmorMaterial> register(String id, EnumMap<ArmorItem.Type, Integer> defense, int enchantability, Holder<SoundEvent> equipSound, float toughness, float knockbackResistance, Supplier<Ingredient> repairIngredient, List<ArmorMaterial.Layer> layers) {
+    private static Holder<ArmorMaterial> register(
+        String id,
+        EnumMap<ArmorItem.Type, Integer> defense,
+        int enchantability,
+        Holder<SoundEvent> equipSound,
+        float toughness,
+        float knockbackResistance,
+        Supplier<Ingredient> repairIngredient,
+        List<ArmorMaterial.Layer> layers
+    ) {
         EnumMap<ArmorItem.Type, Integer> enumMap = new EnumMap<>(ArmorItem.Type.class);
 
         for (ArmorItem.Type type : ArmorItem.Type.values()) {

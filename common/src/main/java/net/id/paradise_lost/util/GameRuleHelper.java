@@ -11,8 +11,7 @@ import static net.id.paradise_lost.world.ParadiseLostGameRules.RUN_MIDAIR;
 public final class GameRuleHelper {
     private static boolean clientAnchoredRun;
 
-    private GameRuleHelper() {
-    }
+    private GameRuleHelper() {}
 
     public static boolean clientAnchoredRun() {
         return clientAnchoredRun;

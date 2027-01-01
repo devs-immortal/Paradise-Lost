@@ -50,7 +50,7 @@ public class ParadiseLostPortalBlock extends Block implements Portal {
 
     public ParadiseLostPortalBlock(Properties properties) {
         super(properties);
-        this.registerDefaultState(this.stateDefinition.any().setValue(AXIS, Direction.Axis.X));
+        registerDefaultState(stateDefinition.any().setValue(AXIS, Direction.Axis.X));
     }
 
     public static Direction.Axis axisOf(BlockState state) {
@@ -73,12 +73,12 @@ public class ParadiseLostPortalBlock extends Block implements Portal {
 
     @Override
     protected BlockState updateShape(
-            BlockState state,
-            Direction direction,
-            BlockState neighborState,
-            LevelAccessor level,
-            BlockPos pos,
-            BlockPos neighborPos
+        BlockState state,
+        Direction direction,
+        BlockState neighborState,
+        LevelAccessor level,
+        BlockPos pos,
+        BlockPos neighborPos
     ) {
         Direction.Axis directionAxis = direction.getAxis();
         Direction.Axis blockAxis = state.getValue(AXIS);
@@ -143,11 +143,11 @@ public class ParadiseLostPortalBlock extends Block implements Portal {
 
     @Nullable
     private DimensionTransition getExitPortal(
-            ServerLevel destination,
-            Entity entity,
-            BlockPos enteredPos,
-            BlockPos exitSearchPos,
-            WorldBorder border
+        ServerLevel destination,
+        Entity entity,
+        BlockPos enteredPos,
+        BlockPos exitSearchPos,
+        WorldBorder border
     ) {
         ParadiseLostPortalForcer forcer = new ParadiseLostPortalForcer(destination);
         Optional<BlockPos> existing = forcer.findClosestPortalPosition(exitSearchPos, border);
@@ -158,12 +158,12 @@ public class ParadiseLostPortalBlock extends Block implements Portal {
             BlockPos portalPos = existing.get();
             BlockState portalState = destination.getBlockState(portalPos);
             rectangle = BlockUtil.getLargestRectangleAround(
-                    portalPos,
-                    axisOf(portalState),
-                    21,
-                    Direction.Axis.Y,
-                    21,
-                    testPos -> destination.getBlockState(testPos) == portalState
+                portalPos,
+                axisOf(portalState),
+                21,
+                Direction.Axis.Y,
+                21,
+                testPos -> destination.getBlockState(testPos) == portalState
             );
             post = ParadiseLostPortalForcer.PLAY_PORTAL_SOUND.then(e -> e.placePortalTicket(portalPos));
         } else {
@@ -181,11 +181,11 @@ public class ParadiseLostPortalBlock extends Block implements Portal {
     }
 
     private static DimensionTransition getDimensionTransitionFromExit(
-            Entity entity,
-            BlockPos enteredPos,
-            BlockUtil.FoundRectangle rectangle,
-            ServerLevel destination,
-            DimensionTransition.PostDimensionTransition post
+        Entity entity,
+        BlockPos enteredPos,
+        BlockUtil.FoundRectangle rectangle,
+        ServerLevel destination,
+        DimensionTransition.PostDimensionTransition post
     ) {
         BlockState enteredState = entity.level().getBlockState(enteredPos);
         Direction.Axis axis;
@@ -194,12 +194,12 @@ public class ParadiseLostPortalBlock extends Block implements Portal {
 
             axis = axisOf(enteredState);
             BlockUtil.FoundRectangle entryRect = BlockUtil.getLargestRectangleAround(
-                    enteredPos,
-                    axis,
-                    21,
-                    Direction.Axis.Y,
-                    21,
-                    testPos -> entity.level().getBlockState(testPos) == enteredState
+                enteredPos,
+                axis,
+                21,
+                Direction.Axis.Y,
+                21,
+                testPos -> entity.level().getBlockState(testPos) == enteredState
             );
             relative = entity.getRelativePortalPosition(axis, entryRect);
         } else {
@@ -208,28 +208,28 @@ public class ParadiseLostPortalBlock extends Block implements Portal {
         }
 
         return createDimensionTransition(
-                destination,
-                rectangle,
-                axis,
-                relative,
-                entity,
-                entity.getDeltaMovement(),
-                entity.getYRot(),
-                entity.getXRot(),
-                post
+            destination,
+            rectangle,
+            axis,
+            relative,
+            entity,
+            entity.getDeltaMovement(),
+            entity.getYRot(),
+            entity.getXRot(),
+            post
         );
     }
 
     private static DimensionTransition createDimensionTransition(
-            ServerLevel destination,
-            BlockUtil.FoundRectangle rectangle,
-            Direction.Axis entryAxis,
-            Vec3 relative,
-            Entity entity,
-            Vec3 speed,
-            float yRot,
-            float xRot,
-            DimensionTransition.PostDimensionTransition post
+        ServerLevel destination,
+        BlockUtil.FoundRectangle rectangle,
+        Direction.Axis entryAxis,
+        Vec3 relative,
+        Entity entity,
+        Vec3 speed,
+        float yRot,
+        float xRot,
+        DimensionTransition.PostDimensionTransition post
     ) {
         BlockPos minCorner = rectangle.minCorner;
         BlockState cornerState = destination.getBlockState(minCorner);
@@ -242,9 +242,9 @@ public class ParadiseLostPortalBlock extends Block implements Portal {
         double d4 = 0.5 + relative.z();
         boolean alongX = exitAxis == Direction.Axis.X;
         Vec3 raw = new Vec3(
-                (double) minCorner.getX() + (alongX ? d2 : d4),
-                (double) minCorner.getY() + d3,
-                (double) minCorner.getZ() + (alongX ? d4 : d2)
+            (double) minCorner.getX() + (alongX ? d2 : d4),
+            (double) minCorner.getY() + d3,
+            (double) minCorner.getZ() + (alongX ? d4 : d2)
         );
         Vec3 dest = ParadiseLostPortalShape.findCollisionFreePosition(raw, destination, entity, dimensions);
         return new DimensionTransition(destination, dest, exitSpeed, yRot + (float) yawOffset, xRot, post);
@@ -257,14 +257,14 @@ public class ParadiseLostPortalBlock extends Block implements Portal {
         }
         if (random.nextInt(200) == 0) {
             level.playLocalSound(
-                    pos.getX() + 0.5D,
-                    pos.getY() + 0.5D,
-                    pos.getZ() + 0.5D,
-                    ParadiseLostSoundEvents.BLOCK_PORTAL_AMBIENT,
-                    SoundSource.BLOCKS,
-                    0.5F,
-                    random.nextFloat() * 0.4F + 0.8F,
-                    false
+                pos.getX() + 0.5D,
+                pos.getY() + 0.5D,
+                pos.getZ() + 0.5D,
+                ParadiseLostSoundEvents.BLOCK_PORTAL_AMBIENT,
+                SoundSource.BLOCKS,
+                0.5F,
+                random.nextFloat() * 0.4F + 0.8F,
+                false
             );
         }
 

@@ -36,106 +36,106 @@ public class ParadiseLostStaticModelsProvider extends ModelProvider<ParadiseLost
         calcite_flower_pot.texture("dirt", "paradise_lost:block/dirt");
         calcite_flower_pot.element().from(5, 0, 5).to(6, 6, 11)
                 .face(Direction.DOWN)
-                        .uvs(5, 5, 6, 11)
-                        .texture("#flowerpot")
-                        .cullface(Direction.DOWN)
-                        .end()
+                .uvs(5, 5, 6, 11)
+                .texture("#flowerpot")
+                .cullface(Direction.DOWN)
+                .end()
                 .face(Direction.UP)
-                        .uvs(5, 5, 6, 11)
-                        .texture("#flowerpot")
-                        .end()
+                .uvs(5, 5, 6, 11)
+                .texture("#flowerpot")
+                .end()
                 .face(Direction.NORTH)
-                        .uvs(10, 10, 11, 16)
-                        .texture("#flowerpot")
-                        .end()
+                .uvs(10, 10, 11, 16)
+                .texture("#flowerpot")
+                .end()
                 .face(Direction.SOUTH)
-                        .uvs(5, 10, 6, 16)
-                        .texture("#flowerpot")
-                        .end()
+                .uvs(5, 10, 6, 16)
+                .texture("#flowerpot")
+                .end()
                 .face(Direction.WEST)
-                        .uvs(5, 10, 11, 16)
-                        .texture("#flowerpot")
-                        .end()
+                .uvs(5, 10, 11, 16)
+                .texture("#flowerpot")
+                .end()
                 .face(Direction.EAST)
-                        .uvs(5, 10, 11, 16)
-                        .texture("#flowerpot")
-                        .end()
+                .uvs(5, 10, 11, 16)
+                .texture("#flowerpot")
+                .end()
                 .end();
         calcite_flower_pot.element().from(10, 0, 5).to(11, 6, 11)
                 .face(Direction.DOWN)
-                        .uvs(10, 5, 11, 11)
-                        .texture("#flowerpot")
-                        .cullface(Direction.DOWN)
-                        .end()
+                .uvs(10, 5, 11, 11)
+                .texture("#flowerpot")
+                .cullface(Direction.DOWN)
+                .end()
                 .face(Direction.UP)
-                        .uvs(10, 5, 11, 11)
-                        .texture("#flowerpot")
-                        .end()
+                .uvs(10, 5, 11, 11)
+                .texture("#flowerpot")
+                .end()
                 .face(Direction.NORTH)
-                        .uvs(5, 10, 6, 16)
-                        .texture("#flowerpot")
-                        .end()
+                .uvs(5, 10, 6, 16)
+                .texture("#flowerpot")
+                .end()
                 .face(Direction.SOUTH)
-                        .uvs(10, 10, 11, 16)
-                        .texture("#flowerpot")
-                        .end()
+                .uvs(10, 10, 11, 16)
+                .texture("#flowerpot")
+                .end()
                 .face(Direction.WEST)
-                        .uvs(5, 10, 11, 16)
-                        .texture("#flowerpot")
-                        .end()
+                .uvs(5, 10, 11, 16)
+                .texture("#flowerpot")
+                .end()
                 .face(Direction.EAST)
-                        .uvs(5, 10, 11, 16)
-                        .texture("#flowerpot")
-                        .end()
+                .uvs(5, 10, 11, 16)
+                .texture("#flowerpot")
+                .end()
                 .end();
         calcite_flower_pot.element().from(6, 0, 5).to(10, 6, 6)
                 .face(Direction.DOWN)
-                        .uvs(6, 10, 10, 11)
-                        .texture("#flowerpot")
-                        .cullface(Direction.DOWN)
-                        .end()
+                .uvs(6, 10, 10, 11)
+                .texture("#flowerpot")
+                .cullface(Direction.DOWN)
+                .end()
                 .face(Direction.UP)
-                        .uvs(6, 5, 10, 6)
-                        .texture("#flowerpot")
-                        .end()
+                .uvs(6, 5, 10, 6)
+                .texture("#flowerpot")
+                .end()
                 .face(Direction.NORTH)
-                        .uvs(6, 10, 10, 16)
-                        .texture("#flowerpot")
-                        .end()
+                .uvs(6, 10, 10, 16)
+                .texture("#flowerpot")
+                .end()
                 .face(Direction.SOUTH)
-                        .uvs(6, 10, 10, 16)
-                        .texture("#flowerpot")
-                        .end()
+                .uvs(6, 10, 10, 16)
+                .texture("#flowerpot")
+                .end()
                 .end();
         calcite_flower_pot.element().from(6, 0, 10).to(10, 6, 11)
                 .face(Direction.DOWN)
-                        .uvs(6, 5, 10, 6)
-                        .texture("#flowerpot")
-                        .cullface(Direction.DOWN)
-                        .end()
+                .uvs(6, 5, 10, 6)
+                .texture("#flowerpot")
+                .cullface(Direction.DOWN)
+                .end()
                 .face(Direction.UP)
-                        .uvs(6, 10, 10, 11)
-                        .texture("#flowerpot")
-                        .end()
+                .uvs(6, 10, 10, 11)
+                .texture("#flowerpot")
+                .end()
                 .face(Direction.NORTH)
-                        .uvs(6, 10, 10, 16)
-                        .texture("#flowerpot")
-                        .end()
+                .uvs(6, 10, 10, 16)
+                .texture("#flowerpot")
+                .end()
                 .face(Direction.SOUTH)
-                        .uvs(6, 10, 10, 16)
-                        .texture("#flowerpot")
-                        .end()
+                .uvs(6, 10, 10, 16)
+                .texture("#flowerpot")
+                .end()
                 .end();
         calcite_flower_pot.element().from(6, 0, 6).to(10, 4, 10)
                 .face(Direction.DOWN)
-                        .uvs(6, 12, 10, 16)
-                        .texture("#flowerpot")
-                        .cullface(Direction.DOWN)
-                        .end()
+                .uvs(6, 12, 10, 16)
+                .texture("#flowerpot")
+                .cullface(Direction.DOWN)
+                .end()
                 .face(Direction.UP)
-                        .uvs(6, 6, 10, 10)
-                        .texture("#dirt")
-                        .end()
+                .uvs(6, 6, 10, 10)
+                .texture("#dirt")
+                .end()
                 .end();
 
         cherineCampfire(true);
@@ -156,24 +156,24 @@ public class ParadiseLostStaticModelsProvider extends ModelProvider<ParadiseLost
         cakeTextures(halflight_cheesecake, false);
         halflight_cheesecake.element().from(1, 0, 1).to(15, 8, 15)
                 .face(Direction.DOWN)
-                        .texture("#bottom")
-                        .cullface(Direction.DOWN)
-                        .end()
+                .texture("#bottom")
+                .cullface(Direction.DOWN)
+                .end()
                 .face(Direction.UP)
-                        .texture("#top")
-                        .end()
+                .texture("#top")
+                .end()
                 .face(Direction.NORTH)
-                        .texture("#side")
-                        .end()
+                .texture("#side")
+                .end()
                 .face(Direction.SOUTH)
-                        .texture("#side")
-                        .end()
+                .texture("#side")
+                .end()
                 .face(Direction.WEST)
-                        .texture("#side")
-                        .end()
+                .texture("#side")
+                .end()
                 .face(Direction.EAST)
-                        .texture("#side")
-                        .end()
+                .texture("#side")
+                .end()
                 .end();
 
         Builder halflight_cheesecake_slice1 = getBuilder("block/halflight_cheesecake_slice1");
@@ -181,26 +181,26 @@ public class ParadiseLostStaticModelsProvider extends ModelProvider<ParadiseLost
         cakeRightSlab(halflight_cheesecake_slice1);
         halflight_cheesecake_slice1.element().from(1, 0, 8).to(8, 8, 15)
                 .face(Direction.NORTH)
-                        .uvs(8, 8, 15, 16)
-                        .texture("#inside")
-                        .end()
+                .uvs(8, 8, 15, 16)
+                .texture("#inside")
+                .end()
                 .face(Direction.SOUTH)
-                        .uvs(1, 8, 8, 16)
-                        .texture("#side")
-                        .end()
+                .uvs(1, 8, 8, 16)
+                .texture("#side")
+                .end()
                 .face(Direction.WEST)
-                        .uvs(8, 8, 15, 16)
-                        .texture("#side")
-                        .end()
+                .uvs(8, 8, 15, 16)
+                .texture("#side")
+                .end()
                 .face(Direction.UP)
-                        .uvs(1, 8, 8, 15)
-                        .texture("#top")
-                        .end()
+                .uvs(1, 8, 8, 15)
+                .texture("#top")
+                .end()
                 .face(Direction.DOWN)
-                        .uvs(1, 1, 8, 8)
-                        .texture("#bottom")
-                        .cullface(Direction.DOWN)
-                        .end()
+                .uvs(1, 1, 8, 8)
+                .texture("#bottom")
+                .cullface(Direction.DOWN)
+                .end()
                 .end();
 
         Builder halflight_cheesecake_slice2 = getBuilder("block/halflight_cheesecake_slice2");
@@ -211,30 +211,30 @@ public class ParadiseLostStaticModelsProvider extends ModelProvider<ParadiseLost
         cakeTextures(halflight_cheesecake_slice3, true);
         halflight_cheesecake_slice3.element().from(8, 0, 8).to(15, 8, 15)
                 .face(Direction.NORTH)
-                        .uvs(1, 8, 8, 16)
-                        .texture("#inside")
-                        .end()
+                .uvs(1, 8, 8, 16)
+                .texture("#inside")
+                .end()
                 .face(Direction.EAST)
-                        .uvs(1, 8, 8, 16)
-                        .texture("#side")
-                        .end()
+                .uvs(1, 8, 8, 16)
+                .texture("#side")
+                .end()
                 .face(Direction.SOUTH)
-                        .uvs(8, 8, 15, 16)
-                        .texture("#side")
-                        .end()
+                .uvs(8, 8, 15, 16)
+                .texture("#side")
+                .end()
                 .face(Direction.WEST)
-                        .uvs(8, 8, 15, 16)
-                        .texture("#inside")
-                        .end()
+                .uvs(8, 8, 15, 16)
+                .texture("#inside")
+                .end()
                 .face(Direction.UP)
-                        .uvs(8, 8, 15, 15)
-                        .texture("#top")
-                        .end()
+                .uvs(8, 8, 15, 15)
+                .texture("#top")
+                .end()
                 .face(Direction.DOWN)
-                        .uvs(8, 1, 15, 8)
-                        .texture("#bottom")
-                        .cullface(Direction.DOWN)
-                        .end()
+                .uvs(8, 1, 15, 8)
+                .texture("#bottom")
+                .cullface(Direction.DOWN)
+                .end()
                 .end();
 
         Builder highlands_grass = getBuilder("block/highlands_grass");
@@ -327,89 +327,89 @@ public class ParadiseLostStaticModelsProvider extends ModelProvider<ParadiseLost
                 .rotation().origin(10.5f, 10, 8).axis(Direction.Axis.Z).angle(22.5f)
                 .end()
                 .face(Direction.NORTH)
-                        .uvs(8, 4, 0, 7)
-                        .texture("#0")
-                        .end()
+                .uvs(8, 4, 0, 7)
+                .texture("#0")
+                .end()
                 .face(Direction.EAST)
-                        .uvs(8, 2, 12, 5)
-                        .texture("#0")
-                        .end()
+                .uvs(8, 2, 12, 5)
+                .texture("#0")
+                .end()
                 .face(Direction.SOUTH)
-                        .uvs(0, 4, 8, 7)
-                        .texture("#0")
-                        .end()
+                .uvs(0, 4, 8, 7)
+                .texture("#0")
+                .end()
                 .face(Direction.WEST)
-                        .uvs(8, 2, 12, 5)
-                        .texture("#0")
-                        .end()
+                .uvs(8, 2, 12, 5)
+                .texture("#0")
+                .end()
                 .face(Direction.UP)
-                        .uvs(0, 0, 8, 4)
-                        .texture("#0")
-                        .end()
+                .uvs(0, 0, 8, 4)
+                .texture("#0")
+                .end()
                 .face(Direction.DOWN)
-                        .uvs(0, 0, 8, 4)
-                        .texture("#0")
-                        .end()
+                .uvs(0, 0, 8, 4)
+                .texture("#0")
+                .end()
                 .end();
         tree_tap.element().from(10.5f, 10.95f, 9.05f).to(18.5f, 13, 6.95f)
                 .rotation().origin(10.5f, 10, 11).axis(Direction.Axis.Z).angle(22.5f)
                 .end()
                 .face(Direction.NORTH)
-                        .uvs(0, 4, 8, 6)
-                        .texture("#0")
-                        .end()
+                .uvs(0, 4, 8, 6)
+                .texture("#0")
+                .end()
                 .face(Direction.SOUTH)
-                        .uvs(8, 4, 0, 6)
-                        .texture("#0")
-                        .end()
+                .uvs(8, 4, 0, 6)
+                .texture("#0")
+                .end()
                 .face(Direction.DOWN)
-                        .uvs(8, 0, 16, 2)
-                        .texture("#0")
-                        .end()
+                .uvs(8, 0, 16, 2)
+                .texture("#0")
+                .end()
                 .end();
         tree_tap.element().from(3, 0, 3).to(13, 2, 13)
                 .rotation().origin(5, 0, 3).axis(Direction.Axis.Y).angle(0)
                 .end()
                 .face(Direction.NORTH)
-                        .uvs(6, 6, 16, 8)
-                        .texture("#0")
-                        .end()
+                .uvs(6, 6, 16, 8)
+                .texture("#0")
+                .end()
                 .face(Direction.EAST)
-                        .uvs(6, 6, 16, 8)
-                        .texture("#0")
-                        .end()
+                .uvs(6, 6, 16, 8)
+                .texture("#0")
+                .end()
                 .face(Direction.SOUTH)
-                        .uvs(6, 6, 16, 8)
-                        .texture("#0")
-                        .end()
+                .uvs(6, 6, 16, 8)
+                .texture("#0")
+                .end()
                 .face(Direction.WEST)
-                        .uvs(6, 6, 16, 8)
-                        .texture("#0")
-                        .end()
+                .uvs(6, 6, 16, 8)
+                .texture("#0")
+                .end()
                 .face(Direction.UP)
-                        .uvs(6, 6, 16, 16)
-                        .texture("#0")
-                        .end()
+                .uvs(6, 6, 16, 16)
+                .texture("#0")
+                .end()
                 .face(Direction.DOWN)
-                        .uvs(6, 6, 16, 16)
-                        .texture("#0")
-                        .end()
+                .uvs(6, 6, 16, 16)
+                .texture("#0")
+                .end()
                 .end();
 
         Builder wisteria_hanger = getBuilder("block/wisteria_hanger");
         wisteria_hanger.ao(false);
         wisteria_hanger.texture("particle", "#leaves");
         float[][] wisteriaPlanes = {
-                {0, 0, 14, 16, 16, 14},
-                {14, 0, 0, 14, 16, 16},
-                {0, 0, 2, 16, 16, 2},
-                {2, 0, 0, 2, 16, 16},
+            {0, 0, 14, 16, 16, 14},
+            {14, 0, 0, 14, 16, 16},
+            {0, 0, 2, 16, 16, 2},
+            {2, 0, 0, 2, 16, 16},
         };
         Direction[][] wisteriaFaces = {
-                {Direction.NORTH, Direction.SOUTH},
-                {Direction.EAST, Direction.WEST},
-                {Direction.NORTH, Direction.SOUTH},
-                {Direction.EAST, Direction.WEST},
+            {Direction.NORTH, Direction.SOUTH},
+            {Direction.EAST, Direction.WEST},
+            {Direction.NORTH, Direction.SOUTH},
+            {Direction.EAST, Direction.WEST},
         };
         for (int i = 0; i < wisteriaPlanes.length; i++) {
             float[] box = wisteriaPlanes[i];
@@ -447,23 +447,23 @@ public class ParadiseLostStaticModelsProvider extends ModelProvider<ParadiseLost
         portal.texture("particle", blockTex("bloomed_calcite"));
         // Frame cubes in original element order
         float[][] portalFrame = {
-                {2, 0, 6, 6, 4, 10},
-                {2, 12, 6, 6, 16, 10},
-                {2, 4, 6, 6, 8, 10},
-                {2, 8, 6, 6, 12, 10},
-                {6, 0, 6, 10, 4, 10},
-                {6, 12, 6, 10, 16, 10},
-                {10, 0, 6, 14, 4, 10},
-                {10, 12, 6, 14, 16, 10},
-                {10, 4, 6, 14, 8, 10},
-                {10, 8, 6, 14, 12, 10},
+            {2, 0, 6, 6, 4, 10},
+            {2, 12, 6, 6, 16, 10},
+            {2, 4, 6, 6, 8, 10},
+            {2, 8, 6, 6, 12, 10},
+            {6, 0, 6, 10, 4, 10},
+            {6, 12, 6, 10, 16, 10},
+            {10, 0, 6, 14, 4, 10},
+            {10, 12, 6, 14, 16, 10},
+            {10, 4, 6, 14, 8, 10},
+            {10, 8, 6, 14, 12, 10},
         };
         for (float[] box : portalFrame) {
             addFullCube(portal, box[0], box[1], box[2], box[3], box[4], box[5], "#0");
         }
         float[][] portalPanes = {
-                {6, 4, 7, 10, 8, 9},
-                {6, 8, 7, 10, 12, 9},
+            {6, 4, 7, 10, 8, 9},
+            {6, 8, 7, 10, 12, 9},
         };
         for (float[] box : portalPanes) {
             addNsFaces(portal, box[0], box[1], box[2], box[3], box[4], box[5], "#1");
@@ -514,20 +514,33 @@ public class ParadiseLostStaticModelsProvider extends ModelProvider<ParadiseLost
         registerSimpleModels();
     }
 
-
-
-
     private static final Direction[] HORIZONTAL = {
-            Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST
+        Direction.NORTH,
+        Direction.SOUTH,
+        Direction.WEST,
+        Direction.EAST
     };
 
     private static final Direction[] NESW = {
-            Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST
+        Direction.NORTH,
+        Direction.EAST,
+        Direction.SOUTH,
+        Direction.WEST
     };
 
-
-    private void incubatorTuft(Builder incubator, float x1, float y1, float z1, float x2, float y2, float z2,
-                               Direction.Axis axis, float angle, FaceRotation upRot, FaceRotation downRot) {
+    private void incubatorTuft(
+        Builder incubator,
+        float x1,
+        float y1,
+        float z1,
+        float x2,
+        float y2,
+        float z2,
+        Direction.Axis axis,
+        float angle,
+        FaceRotation upRot,
+        FaceRotation downRot
+    ) {
         boolean zAxis = axis == Direction.Axis.Z;
         float thin = 3.5f;
         float thick = 7.0f;
@@ -552,13 +565,31 @@ public class ParadiseLostStaticModelsProvider extends ModelProvider<ParadiseLost
         element.end();
     }
 
-    private void tintedCuboid(Builder model,
-                              float x1, float y1, float z1, float x2, float y2, float z2,
-                              String texture,
-                              float sideU0, float sideV0, float sideU1, float sideV1,
-                              float upU0, float upV0, float upU1, float upV1,
-                              float downU0, float downV0, float downU1, float downV1,
-                              FaceRotation upRot, FaceRotation downRot, FaceRotation sideRot) {
+    private void tintedCuboid(
+        Builder model,
+        float x1,
+        float y1,
+        float z1,
+        float x2,
+        float y2,
+        float z2,
+        String texture,
+        float sideU0,
+        float sideV0,
+        float sideU1,
+        float sideV1,
+        float upU0,
+        float upV0,
+        float upU1,
+        float upV1,
+        float downU0,
+        float downV0,
+        float downU1,
+        float downV1,
+        FaceRotation upRot,
+        FaceRotation downRot,
+        FaceRotation sideRot
+    ) {
         var element = model.element().from(x1, y1, z1).to(x2, y2, z2);
         for (Direction side : NESW) {
             var face = element.face(side).uvs(sideU0, sideV0, sideU1, sideV1).texture(texture).tintindex(0);
@@ -776,12 +807,12 @@ public class ParadiseLostStaticModelsProvider extends ModelProvider<ParadiseLost
         rootcap.texture("particle", blockTex("rootcap0"));
         // y, angle, rescale, texture, flipUD, sideFaces
         Object[][] layers = {
-                {3f, -22.5f, false, "#2", false, true},
-                {5f, -22.5f, true, "#1", false, true},
-                {8f, -22.5f, true, "#3", true, false},
-                {13f, 22.5f, false, "#2", true, true},
-                {11f, 22.5f, true, "#1", true, true},
-                {8f, 22.5f, true, "#3", false, false},
+            {3f, -22.5f, false, "#2", false, true},
+            {5f, -22.5f, true, "#1", false, true},
+            {8f, -22.5f, true, "#3", true, false},
+            {13f, 22.5f, false, "#2", true, true},
+            {11f, 22.5f, true, "#1", true, true},
+            {8f, 22.5f, true, "#3", false, false},
         };
         for (Object[] layer : layers) {
             float y = (Float) layer[0];
@@ -812,9 +843,22 @@ public class ParadiseLostStaticModelsProvider extends ModelProvider<ParadiseLost
         }
     }
 
-    private void addRotatedBillboard(Builder model, float x1, float y1, float z1, float x2, float y2, float z2,
-                                      Direction faceA, Direction faceB, String texture,
-                                      float u0, float v0, float u1, float v1) {
+    private void addRotatedBillboard(
+        Builder model,
+        float x1,
+        float y1,
+        float z1,
+        float x2,
+        float y2,
+        float z2,
+        Direction faceA,
+        Direction faceB,
+        String texture,
+        float u0,
+        float v0,
+        float u1,
+        float v1
+    ) {
         model.element().from(x1, y1, z1).to(x2, y2, z2)
                 .shade(false)
                 .rotation().origin(8, 8, 8).axis(Direction.Axis.Y).angle(45).end()
@@ -964,7 +1008,12 @@ public class ParadiseLostStaticModelsProvider extends ModelProvider<ParadiseLost
     }
 
     private static final Direction[] CUBE_FACES = {
-            Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST, Direction.UP, Direction.DOWN
+        Direction.NORTH,
+        Direction.EAST,
+        Direction.SOUTH,
+        Direction.WEST,
+        Direction.UP,
+        Direction.DOWN
     };
 
     private void addFullCube(Builder model, float x1, float y1, float z1, float x2, float y2, float z2, String texture) {
@@ -989,8 +1038,19 @@ public class ParadiseLostStaticModelsProvider extends ModelProvider<ParadiseLost
         addRotatedCrossPlane(model, 8, 0, 0.8f, 8, 16, 15.2f, Direction.WEST, Direction.EAST, texture, tint);
     }
 
-    private void addRotatedCrossPlane(Builder model, float x1, float y1, float z1, float x2, float y2, float z2,
-                                       Direction faceA, Direction faceB, String texture, boolean tint) {
+    private void addRotatedCrossPlane(
+        Builder model,
+        float x1,
+        float y1,
+        float z1,
+        float x2,
+        float y2,
+        float z2,
+        Direction faceA,
+        Direction faceB,
+        String texture,
+        boolean tint
+    ) {
         var element = model.element().from(x1, y1, z1).to(x2, y2, z2)
                 .shade(false)
                 .rotation().origin(8, 8, 8).axis(Direction.Axis.Y).angle(45).rescale(true).end();
@@ -1014,9 +1074,21 @@ public class ParadiseLostStaticModelsProvider extends ModelProvider<ParadiseLost
         addStellatedPlane(model, 0, 0, 12, 16, 16, 12, Direction.NORTH, true, Direction.SOUTH, false, texture, tint);
     }
 
-    private void addStellatedPlane(Builder model, float x1, float y1, float z1, float x2, float y2, float z2,
-                                   Direction faceA, boolean flipA, Direction faceB, boolean flipB,
-                                   String texture, boolean tint) {
+    private void addStellatedPlane(
+        Builder model,
+        float x1,
+        float y1,
+        float z1,
+        float x2,
+        float y2,
+        float z2,
+        Direction faceA,
+        boolean flipA,
+        Direction faceB,
+        boolean flipB,
+        String texture,
+        boolean tint
+    ) {
         var element = model.element().from(x1, y1, z1).to(x2, y2, z2).shade(false);
         var a = element.face(faceA).uvs(flipA ? 16 : 0, 0, flipA ? 0 : 16, 16).texture(texture);
         if (tint) {
@@ -1031,8 +1103,18 @@ public class ParadiseLostStaticModelsProvider extends ModelProvider<ParadiseLost
         element.end();
     }
 
-    private void addTintedPlane(Builder model, float x1, float y1, float z1, float x2, float y2, float z2,
-                                Direction faceA, Direction faceB, String texture) {
+    private void addTintedPlane(
+        Builder model,
+        float x1,
+        float y1,
+        float z1,
+        float x2,
+        float y2,
+        float z2,
+        Direction faceA,
+        Direction faceB,
+        String texture
+    ) {
         var element = model.element().from(x1, y1, z1).to(x2, y2, z2);
         element.face(faceA).uvs(0, 0, 16, 16).texture(texture).tintindex(0).end();
         element.face(faceB).uvs(0, 0, 16, 16).texture(texture).tintindex(0).end();
@@ -1210,13 +1292,13 @@ public class ParadiseLostStaticModelsProvider extends ModelProvider<ParadiseLost
         }
 
         public Builder variableTexture(String key, String variable) {
-            this.textures.put(key, variable);
+            textures.put(key, variable);
             return this;
         }
 
         public Builder display(String model, String key, float[] rotation, float[] translation, float[] scale) {
-            if (this.display == null) {
-                this.display = new JsonObject();
+            if (display == null) {
+                display = new JsonObject();
             }
 
             JsonObject transform = new JsonObject();
@@ -1233,7 +1315,7 @@ public class ParadiseLostStaticModelsProvider extends ModelProvider<ParadiseLost
             if (!isIdentity(scale, 1.0F)) {
                 transform.add("scale", floats(scale));
             }
-            this.display.add(key, transform);
+            display.add(key, transform);
             return this;
         }
 
@@ -1257,8 +1339,8 @@ public class ParadiseLostStaticModelsProvider extends ModelProvider<ParadiseLost
         @Override
         public JsonObject toJson() {
             JsonObject json = super.toJson();
-            if (this.display != null) {
-                json.add("display", this.display);
+            if (display != null) {
+                json.add("display", display);
             }
             return json;
         }

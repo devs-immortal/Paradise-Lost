@@ -36,22 +36,29 @@ public final class DimensionTests {
     private static final ResourceKey<Level> PARADISE = ParadiseLostDimension.PARADISE_LOST_WORLD_KEY;
     private static final BlockPos ORIGIN = new BlockPos(0, 128, 0);
 
-    private DimensionTests() {
-    }
+    private DimensionTests() {}
 
     @ServerTest("the Paradise Lost level is loaded")
     private static Step levelLoaded() {
-        return Step.run(0, () -> check(ServerTestRunner.server().getLevel(PARADISE) != null,
-                "level " + PARADISE.location() + " is missing"));
+        return Step.run(
+            0,
+            () -> check(
+                ServerTestRunner.server().getLevel(PARADISE) != null,
+                "level " + PARADISE.location() + " is missing"
+            )
+        );
     }
 
     public static void buildPortalFrame(ServerLevel world, BlockPos pos, Direction across) {
         for (int x = -1; x <= 2; x++) {
             for (int y = 0; y <= 4; y++) {
                 boolean edge = x == -1 || x == 2 || y == 0 || y == 4;
-                world.setBlockAndUpdate(pos.relative(across, x).above(y), edge
-                        ? BlockRegistry.BLOOMED_CALCITE.get().defaultBlockState()
-                        : Blocks.AIR.defaultBlockState());
+                world.setBlockAndUpdate(
+                    pos.relative(across, x).above(y),
+                    edge
+                            ? BlockRegistry.BLOOMED_CALCITE.get().defaultBlockState()
+                            : Blocks.AIR.defaultBlockState()
+                );
             }
         }
     }
@@ -59,18 +66,18 @@ public final class DimensionTests {
     @ServerTest(value = "does not light when paradisePortalEnabled is false", group = "Portal")
     private static List<Step> portalDisabled() {
         return List.of(
-                Step.run(0, () -> {
-                    MinecraftServer server = ServerTestRunner.server();
-                    server.getGameRules().getRule(ParadiseLostGameRules.PARADISE_PORTAL_ENABLED).set(false, server);
-                    buildPortalFrame(level(), ahead(3, 0), FACING.getClockWise());
-                    level().setBlockAndUpdate(ahead(3, 0).above(), Blocks.WATER.defaultBlockState());
-                }),
-                Step.run(10, () -> {
-                    MinecraftServer server = ServerTestRunner.server();
-                    boolean lit = level().getBlockState(ahead(3, 0).above()).is(BlockRegistry.BLUE_PORTAL.get());
-                    server.getGameRules().getRule(ParadiseLostGameRules.PARADISE_PORTAL_ENABLED).set(true, server);
-                    check(!lit, "portal lit while disabled");
-                })
+            Step.run(0, () -> {
+                MinecraftServer server = ServerTestRunner.server();
+                server.getGameRules().getRule(ParadiseLostGameRules.PARADISE_PORTAL_ENABLED).set(false, server);
+                buildPortalFrame(level(), ahead(3, 0), FACING.getClockWise());
+                level().setBlockAndUpdate(ahead(3, 0).above(), Blocks.WATER.defaultBlockState());
+            }),
+            Step.run(10, () -> {
+                MinecraftServer server = ServerTestRunner.server();
+                boolean lit = level().getBlockState(ahead(3, 0).above()).is(BlockRegistry.BLUE_PORTAL.get());
+                server.getGameRules().getRule(ParadiseLostGameRules.PARADISE_PORTAL_ENABLED).set(true, server);
+                check(!lit, "portal lit while disabled");
+            })
         );
     }
 
@@ -120,12 +127,14 @@ public final class DimensionTests {
         int stored = 0;
 
         for (var placement : chunks.getGeneratorState().getPlacementsForStructure(structure)) {
-            if (!(placement instanceof RandomSpreadStructurePlacement spread)) continue;
+            if (!(placement instanceof RandomSpreadStructurePlacement spread))
+                continue;
             int regions = 48 / spread.spacing();
             for (int x = -regions; x <= regions; x++) {
                 for (int z = -regions; z <= regions; z++) {
                     ChunkPos spot = spread.getPotentialStructureChunk(chunks.getGeneratorState().getLevelSeed(), x * spread.spacing(), z * spread.spacing());
-                    int height = chunks.getGenerator().getBaseHeight(spot.getMiddleBlockX(), spot.getMiddleBlockZ(), Heightmap.Types.WORLD_SURFACE_WG, paradise, chunks.randomState());
+                    int height = chunks.getGenerator()
+                            .getBaseHeight(spot.getMiddleBlockX(), spot.getMiddleBlockZ(), Heightmap.Types.WORLD_SURFACE_WG, paradise, chunks.randomState());
                     spots++;
 
                     if (height <= paradise.getMinBuildHeight())
@@ -157,15 +166,25 @@ public final class DimensionTests {
 
     private static boolean startAt(ServerLevel paradise, Holder<Structure> structure, ChunkPos spot, Predicate<Holder<Biome>> validBiome) {
         var chunks = paradise.getChunkSource();
-        var context = new Structure.GenerationContext(paradise.registryAccess(), chunks.getGenerator(), chunks.getGenerator().getBiomeSource(),
-                chunks.randomState(), paradise.getStructureManager(), paradise.getSeed(), spot, paradise, validBiome);
+        var context = new Structure.GenerationContext(
+            paradise.registryAccess(),
+            chunks.getGenerator(),
+            chunks.getGenerator().getBiomeSource(),
+            chunks.randomState(),
+            paradise.getStructureManager(),
+            paradise.getSeed(),
+            spot,
+            paradise,
+            validBiome
+        );
         return structure.value().findValidGenerationPoint(context).isPresent();
     }
 
     @ServerTest(value = "RegistryUtil handles a missing dimension type", group = "Skylands")
     private static Step registryUtilMissingKey() {
         return Step.run(0, () -> {
-            ResourceKey<DimensionType> missing = ResourceKey.create(Registries.DIMENSION_TYPE, ResourceLocation.fromNamespaceAndPath("paradise_lost", "missing"));
+            ResourceKey<DimensionType> missing =
+                    ResourceKey.create(Registries.DIMENSION_TYPE, ResourceLocation.fromNamespaceAndPath("paradise_lost", "missing"));
 
             boolean matches;
             try {

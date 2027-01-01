@@ -18,8 +18,7 @@ import static net.id.paradise_lost.test.TestHelpers.*;
 import static net.id.paradise_lost.test.server.ServerTestHelpers.level;
 
 public final class PotTests {
-    private PotTests() {
-    }
+    private PotTests() {}
 
     @ServerTest("calcite pot recipe uses its own serializer")
     private static Step calcitePotSerializer() {
@@ -28,7 +27,10 @@ public final class PotTests {
                     .byKey(ResourceLocation.fromNamespaceAndPath("paradise_lost", "calcite_decorated_pot"))
                     .orElseThrow(() -> new AssertionError("recipe paradise_lost:calcite_decorated_pot not found"));
             var serializer = recipe.value().getSerializer();
-            check(serializer == ParadiseLostRecipeTypes.CALCITE_DECORATED_POT_RECIPE_SERIALIZER, "serializer is " + BuiltInRegistries.RECIPE_SERIALIZER.getKey(serializer));
+            check(
+                serializer == ParadiseLostRecipeTypes.CALCITE_DECORATED_POT_RECIPE_SERIALIZER,
+                "serializer is " + BuiltInRegistries.RECIPE_SERIALIZER.getKey(serializer)
+            );
         });
     }
 
@@ -37,10 +39,21 @@ public final class PotTests {
         return Step.run(0, () -> {
             ServerLevel world = level();
             ItemStack calcite = new ItemStack(Items.CALCITE);
-            CraftingInput input = CraftingInput.of(3, 3, List.of(
-                    ItemStack.EMPTY, calcite, ItemStack.EMPTY,
-                    calcite, calcite, calcite,
-                    ItemStack.EMPTY, calcite, ItemStack.EMPTY));
+            CraftingInput input = CraftingInput.of(
+                3,
+                3,
+                List.of(
+                    ItemStack.EMPTY,
+                    calcite,
+                    ItemStack.EMPTY,
+                    calcite,
+                    calcite,
+                    calcite,
+                    ItemStack.EMPTY,
+                    calcite,
+                    ItemStack.EMPTY
+                )
+            );
             var recipes = ServerTestRunner.server().getRecipeManager().getRecipesFor(RecipeType.CRAFTING, input, world);
             check(!recipes.isEmpty(), "no recipe matched 5 calcite");
 
@@ -48,8 +61,11 @@ public final class PotTests {
             List<String> wrong = new ArrayList<>();
             for (var recipe : recipes) {
                 ItemStack crafted = recipe.value().assemble(input, world.registryAccess());
-                expect(wrong, ItemStack.isSameItemSameComponents(crafted, creative),
-                        recipe.id() + " crafted " + crafted + " with " + crafted.getComponentsPatch() + " creative pot has " + creative.getComponentsPatch());
+                expect(
+                    wrong,
+                    ItemStack.isSameItemSameComponents(crafted, creative),
+                    recipe.id() + " crafted " + crafted + " with " + crafted.getComponentsPatch() + " creative pot has " + creative.getComponentsPatch()
+                );
             }
             checkAll(wrong);
         });
